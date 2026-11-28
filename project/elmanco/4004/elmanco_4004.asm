@@ -95,14 +95,13 @@ M_LOOP,				/ MAIN LOOP
         SRC 0P			/ send R0:R1 to bus as RAM address
 	RDM			/ write machine status to A
 
-
-
+\ *** eddig 4004 (1971-es szintaxis) ***
+; *** ettol 8008 (1973-es szintaxis) ***
 
 ;	SHL	MACHIN		H, L = machine state address
 ;	LAM			A = machine state
 ;	CPI	2		check run state
 ;	JFZ	M_SKIP		in other skip this block
-
 
 ;	LCI	4		counter = 4
 ;M_DIGI				increment digits

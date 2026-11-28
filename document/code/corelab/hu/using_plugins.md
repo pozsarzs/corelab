@@ -22,7 +22,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
 
 ### A végrehajtás lépései
 
-1. ***Exportálás*** (Plugin oldal): A modulban megírt metódust kifejezetten
+1. **Exportálás** (Plugin oldal): A modulban megírt metódust kifejezetten
    publikálni kell egy egyedi névvel (például 'memory_create'), hogy a
    keretrendszer számára hívható, exportált címként jelenjen meg.  
 
@@ -35,7 +35,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   exports CreateMemory name 'memory_create';
 ```   
 
-2. ***Keresés*** (Főprogram): A betöltő rutin végignézi a mappát a megfelelő
+2. **Keresés** (Főprogram): A betöltő rutin végignézi a mappát a megfelelő
    előtaggal rendelkező (pl. memory_*.dll) fájlok után, a találatokat egy
    *TStringList* példányban tárolja.
 
@@ -47,7 +47,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   LibList := FindAllFiles(ADirectory, 'memory_*.dll;memory_*.so', False);
 ```
 
-3. ***Csatolás:*** A LoadLibrary paranccsal a program a memóriába tölti a külső
+3. **Csatolás:** A LoadLibrary paranccsal a program a memóriába tölti a külső
    fájlt, ami egy egyedi azonosítót ad vissza. Ezt a program eltárolja egy új
    *TMemPluginItem* példány *FHandle* mezőjében.  
 
@@ -68,28 +68,18 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   MemPluginItem.FHandle := LoadLibrary(LibList.Strings[i]);
 ```
 
-4. ***Címek kinyerése és a hozzárendelés***: A *GetProcedureAddress* függvény a
+4. **Címek kinyerése és a hozzárendelés**: A *GetProcedureAddress* függvény a
    kapott könyvtárazonosító és az exportált név alapján megkeresi a metódus
    pontos fizikai memóriacímét a betöltött modulban. A kapott memóriacímet a
    főprogram típuskényszerítéssel hozzárendeli a leíró eljárásmutató mezőjéhez
-   (a *TMemPluginItem.FCreate* változóhoz).  
+   (a *TMemPluginItem.FCreate* változóhoz). A kész leíró objektum bekerül az
+   *FMemPluginDict* szótárba, így az a későbbiekben a plugin modul neve alapján
+   kikereshető.    
 
 ```pascal
   type
     // A kinyerendő függvény típusa
     TMemoryCreateFunc = function: TMemory; CALLTYPE;
-    
-  {...}
-  
-  Pointer(MemPluginItem.FCreate) := GetProcedureAddress(MemPluginItem.FHandle,
-                                    'memory_create');
-```
-
-5. ***Címjegyzékbe vétel***: A kész leíró objektum bekerül a *FMemPluginDict*
-   szótárba, így az a későbbiekben a plugin modul neve alapján kikereshető.  
-
-```pascal
-  type
     // A leírókat tároló szótár típusa
     TMemPluginDict = specialize TObjectDictionary<string, TMemPluginItem>;
   var
@@ -97,11 +87,13 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
     
   {...}
   
+  Pointer(MemPluginItem.FCreate) := GetProcedureAddress(MemPluginItem.FHandle,
+                                    'memory_create');
   FMemPluginDict.Add(ChangeFileExt(ExtractFileName(LibList.Strings[i]), ''),
     MemPluginItem);
 ```
 
-7. ***Hívás és példányosítás***: Amikor a kiválasztó ablakban megtörténik a
+5. **Hívás és példányosítás**: Amikor a kiválasztó ablakban megtörténik a
    döntés, a program kiveszi a névhez tartozó leírót a szótárból, leellenőrzi a
    cím meglétét, majd lefuttatja a benne lévő mutatót (pl. *FCreate()*).
 
@@ -125,7 +117,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   end;
 ```
 
-8. ***Regisztráció***: A függvény visszatérési értékeként létrejött új
+6. **Regisztráció**: A függvény visszatérési értékeként létrejött új
    memóriapéldány bekerül a *FMemInstanceDict* szótárba, ezzel elérhetővé válik
    a szimuláció többi része számára.
 
@@ -142,7 +134,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   FMemInstanceDict.Add(SelectedName, MemInfo);
 ```
 
-9. ***Használat***: A futásidejű műveletek (például a Reset funkció)
+7. **Használat**: A futásidejű műveletek (például a Reset funkció)
    végrehajtásához a program az aktív példányokat tartalmazó szótár
    (*FMemInstanceDict*) kulcsaiból épít listát a kiválasztó ablak (Form17)
    számára. A kiválasztás után a kulcs alapján lekéri a tárolt rekordot, majd a
@@ -159,7 +151,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   MemInfo.Memory.Reset;
 ```
 
-10. ***Megszüntetés***: A példány eltávolításakor az objektumot a létrehozó
+8. **Megszüntetés**: A példány eltávolításakor az objektumot a létrehozó
     pluginnak kell memóriaszinten felszabadítania. A program a lekérdezett
     *MemInfo* rekordban tárolt modulnév (ModuleName) alapján kikeresi a
     *FMemPluginDict* szótárból a vonatkozó plugin leírót. Meghívja annak
