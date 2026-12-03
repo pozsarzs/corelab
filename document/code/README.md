@@ -13,6 +13,6 @@ Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
 |clprocessor    |CPU plugin tester applications     |
 |corelab        |Main application                   |
 |corelab-core   |Base classes                       |
-|corelab-parts  |Virtual parts                      |
+|corelab-parts  |Virtual hardware part classes      |
 |corelab-plugins|Plugins                            |
 |diagrams       |UML diagrams                       |

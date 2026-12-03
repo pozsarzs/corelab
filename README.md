@@ -68,22 +68,22 @@ The second release is planned to include the following changes:
 
 ### General features
 
-|Features                  |Specification / Description                                                         |
-|--------------------------|------------------------------------------------------------------------------------|
-|**project type**          |Functional processor simulator                                                      |
-|**current version**       |v0.1                                                                                |
-|**license**               |EUPL v1.2                                                                           |
-|**language**              |en, hu                                                                              |
-|**architecture**          |i586, amd64, armhf                                                                  |
-|**operating system**      |FreeBSD, Linux, Windows                                                             |
-|**user interface**        |Graphical User Interface (GUI) with scriptable command-line control                 |
-|**running modes**         |Normal mode or interpreter mode                                                     |
-|**simulation type**       |Instruction-level operation (not cycle-accurate)                                    |
-|**supported architecture**|Von Neumann and Harvard architectures                                               |
-|**supported processors**  |4-bit and 8-bit microprocessors and simple microcontrollers                         |
-|**simulation environment**|Configurable memory space and virtual I/O ports or devices                          |
-|**modular architecture**  |Dynamically loadable CPUs and peripherals                                           |
-|**script syntax plugins** |For editors using GtkSourceView, MCEdit, Micro, Nano, Notepad++, (Neo)Vim and VSCode|
+|Features                  |Specification / Description                                                          |
+|--------------------------|-------------------------------------------------------------------------------------|
+|**project type**          |Functional processor simulator                                                       |
+|**current version**       |v0.1                                                                                 |
+|**license**               |EUPL v1.2                                                                            |
+|**language**              |en, hu                                                                               |
+|**architecture**          |i586, amd64, armhf                                                                   |
+|**operating system**      |FreeBSD, Linux, Windows                                                              |
+|**user interface**        |Graphical User Interface (GUI) with scriptable command-line control                  |
+|**running modes**         |Normal mode or interpreter mode                                                      |
+|**simulation type**       |Instruction-level operation (not cycle-accurate)                                     |
+|**supported architecture**|Von Neumann and Harvard architectures                                                |
+|**supported processors**  |4-bit and 8-bit microprocessors and simple microcontrollers                          |
+|**simulation environment**|Configurable memory space and virtual I/O ports or devices                           |
+|**modular architecture**  |Dynamically loadable CPUs and peripherals                                            |
+|**script syntax plugins** |For editors using GtkSourceView, MCEdit, Micro, Nano, Notepad++, (Neo)Vim and VS Code|
 
 ### Applications
 

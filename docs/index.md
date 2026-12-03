@@ -48,19 +48,6 @@ Printable, tabulated opcode reference sheets are provided as PDF files. The
 source package also includes the editable ODS source files for all reference
 sheets, bundled together in a compressed `.tar.gz` archive.
 
-## Packaging support
-
-The source package includes files and resources to help build and package
-CoreLAB for the following operating systems and formats:
-
-| Operating system | Package formats |
-|------------------|-----------------|
-| FreeBSD          | TXZ, BIN, ZIP |
-| Linux            | BIN, ZIP, Slackware TXZ, DEB, RPM |
-| Windows          | EXE, MSI, ZIP |
-
-These files provide a starting point for creating platform-specific packages.
-
 ![CoreLAB application](corelab.png)
 
 ## Documentation and downloads

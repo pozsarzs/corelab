@@ -18,7 +18,7 @@ shift
 goto :loop
 :done
 
-if %buildapp%==0 goto :end
+if %buildapp%==0 goto :lib
 cd corelab
 make -f Makefile.w64
 cd ..
@@ -33,13 +33,13 @@ make -f Makefile.w64
 cd ..
 
 :lib
-if %buildlib%==0 goto :end
+if %buildlib%==0 goto :lhelp
 cd corelab-plugins
 make -f Makefile.w64
 cd ..
 
 :lhelp
-if %buildlhelp%==0 goto :gui
+if %buildlhelp%==0 goto :end
 cd lhelp
 make -f Makefile.w64
 cd ..
