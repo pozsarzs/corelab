@@ -1,6 +1,10 @@
-> [!WARNING]
-> The program is still under development, it is not yet suitable for its task.  
+> [!WARNING]**THIS IS AN ABANDONED, ARCHIVED BRANCH; IT IS NO LONGER BEING DEVELOPED.**
+> 
+> The project originally included the simulation of legacy word-based processor
+> modules, but this concept was discarded due to time constraints. Development
+> continues on the default `CoreLAB8` branch.
 >
+> 22/08/2026
 
 <img align="left" style="float: left; margin: 0 10px 0 0;" alt="Icon"
   src="desktop/48x48/apps/corelab-orange.png">
