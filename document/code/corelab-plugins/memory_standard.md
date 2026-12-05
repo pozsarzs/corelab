@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## TStandardMemory from TMemory class in memory_standard unit
 
 `TStandardMemory` is the standard memory plugin of the CoreLAB framework. It is
@@ -17,7 +11,7 @@ inherited fields of `TMemory`.
 
 ### Public methods
 
-|name                 |flags|description                                                                                                                                                                            |
+|Name                 |Flags|Description                                                                                                                                                                            |
 |---------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`constructor Create;`|Or   |Creates a standard memory object by calling the inherited constructor and configuring the module as `Standard memory`, with the description `Up to 16MB RAM/ROM` and RAM mode selected.|
 |`destructor Destroy;`|Or   |Destroys the standard memory object by calling the inherited destructor.                                                                                                               |
@@ -26,7 +20,7 @@ inherited fields of `TMemory`.
 
 The class inherits the complete memory interface from `TMemory`, including:
 
-|member            |description                                                        |
+|Member            |Description                                                        |
 |------------------|-------------------------------------------------------------------|
 |`AddressRangeSize`|Configurable memory address-space size.                            |
 |`DataWidth`       |Configurable memory data width.                                    |
@@ -46,7 +40,7 @@ The class inherits the complete memory interface from `TMemory`, including:
 
 ### Exported functions
 
-|exported name     |function       |description                                                                                                  |
+|Exported Name     |Function       |Description                                                                                                  |
 |------------------|---------------|-------------------------------------------------------------------------------------------------------------|
 |`memory_create`   |`CreateMemory` |Creates and returns a new `TStandardMemory` instance.                                                        |
 |`memory_destroy`  |`DestroyMemory`|Destroys the supplied memory object when it is assigned.                                                     |
@@ -55,7 +49,7 @@ The class inherits the complete memory interface from `TMemory`, including:
 
 ### Module configuration
 
-|item               |value                                   |
+|Item               |Value                                   |
 |-------------------|----------------------------------------|
 |Module class       |`TStandardMemory`                       |
 |Base class         |`TMemory`                               |

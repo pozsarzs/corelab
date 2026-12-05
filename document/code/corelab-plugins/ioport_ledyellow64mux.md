@@ -1,57 +1,38 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TLEDYellow64MUX from TGIOPort class in ioport_ledyellow64mux unit
 
 Select the column and write the row status.
 
 ### I/O behaviour
 
-|port|description                                                                                                  |
+|Port|Description                                                                                                  |
 |----|-------------------------------------------------------------------------------------------------------------|
 |0   |Each bit of the written byte controls one LED in the selected column; `FDataInNegation` may invert the input.|
 |1   |Selects the LED column, accepting indices from 0 to the last column.                                         |
 
-### Abbreviations
-
-- _Ab_: means 'abstract',
-- _Co_: means 'constant',
-- _Il_: means 'inline',
-- _Ol_: means 'overload',
-- _Or_: means 'override',
-- _Re_: means 'read',
-- _Ri_: means 'reintroduce',
-- _St_: means 'static',
-- _Vi_: means 'virtual',
-- _Wr_: means 'write'.
-
 ### Private fields
 
-|name    |type                  |description                        |default|
-|--------|----------------------|-----------------------------------|-------|
-|`FValue`|array[0..MAXX] of Byte|Device-specific state or GUI object|0      |
+|Name    |Type                    |Description                        |Default|
+|--------|------------------------|-----------------------------------|-------|
+|`FValue`|`array[0..MAXX] of Byte`|Device-specific state or GUI object|0      |
 
 ### Protected fields
 
-|name       |type                                 |description                        |default|
-|-----------|-------------------------------------|-----------------------------------|-------|
-|`FPanel`   |TPanel                               |Device-specific state or GUI object|nil    |
-|`FPaintBox`|TPaintBox                            |Device-specific state or GUI object|nil    |
-|`FLED`     |array[0..MAXX, 0..MAXY] of TLEDSquare|Device-specific state or GUI object|       |
-|`FSelLine` |Byte                                 |Device-specific state or GUI object|0      |
+|Name       |Type                                   |Description                        |Default|
+|-----------|---------------------------------------|-----------------------------------|-------|
+|`FPanel`   |`TPanel`                               |Device-specific state or GUI object|nil    |
+|`FPaintBox`|`TPaintBox`                            |Device-specific state or GUI object|nil    |
+|`FLED`     |`array[0..MAXX, 0..MAXY] of TLEDSquare`|Device-specific state or GUI object|       |
+|`FSelLine` |`Byte`                                 |Device-specific state or GUI object|0      |
 
 ### Protected methods
 
-|name                                       |flags|description                                   |
+|Name                                       |Flags|Description                                   |
 |-------------------------------------------|-----|----------------------------------------------|
 |`procedure PaintBoxPaint(Sender: TObject);`|     |Paints the device representation on the panel.|
 
 ### Public methods
 
-|name                                                       |flags|description                                          |
+|Name                                                       |Flags|Description                                          |
 |-----------------------------------------------------------|-----|-----------------------------------------------------|
 |`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
 |`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
@@ -69,7 +50,7 @@ Select the column and write the row status.
 - on Windows: `stdcall`,
 - on Unix-like OS: `cdecl`.
 
-|name                                                                                    |exported name       |description                                     |
+|Name                                                                                    |Exported Name       |Description                                     |
 |----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
 |`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
 |`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |

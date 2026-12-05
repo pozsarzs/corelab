@@ -1,55 +1,36 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TLEDYellow8 from TGIOPort class in ioport_ledyellow8 unit
 
 This is an output with yellow LEDs, each bit controls a specific LED within a Byte.
 
 ### I/O behaviour
 
-|port|description                                                                                                                                      |
+|Port|Description                                                                                                                                      |
 |----|-------------------------------------------------------------------------------------------------------------------------------------------------|
 |0   |Each input bit controls the corresponding LED; `FDataInNegation` may invert the input. Read returns `00h` while enabled and `FFh` while disabled.|
 
-### Abbreviations
-
-- _Ab_: means 'abstract',
-- _Co_: means 'constant',
-- _Il_: means 'inline',
-- _Ol_: means 'overload',
-- _Or_: means 'override',
-- _Re_: means 'read',
-- _Ri_: means 'reintroduce',
-- _St_: means 'static',
-- _Vi_: means 'virtual',
-- _Wr_: means 'write'.
-
 ### Private fields
 
-|name    |type|description                        |default|
-|--------|----|-----------------------------------|-------|
-|`FValue`|Byte|Device-specific state or GUI object|0      |
+|Name    |Type  |Description                        |Default|
+|--------|------|-----------------------------------|-------|
+|`FValue`|`Byte`|Device-specific state or GUI object|0      |
 
 ### Protected fields
 
-|name       |type                       |description                        |default|
-|-----------|---------------------------|-----------------------------------|-------|
-|`FPanel`   |TPanel                     |Device-specific state or GUI object|nil    |
-|`FPaintBox`|TPaintBox                  |Device-specific state or GUI object|nil    |
-|`FLED`     |array[0..MAXX] of TLEDRound|Device-specific state or GUI object|       |
+|Name       |Type                         |Description                        |Default|
+|-----------|-----------------------------|-----------------------------------|-------|
+|`FPanel`   |`TPanel`                     |Device-specific state or GUI object|nil    |
+|`FPaintBox`|`TPaintBox`                  |Device-specific state or GUI object|nil    |
+|`FLED`     |`array[0..MAXX] of TLEDRound`|Device-specific state or GUI object|       |
 
 ### Protected methods
 
-|name                                       |flags|description                                   |
+|Name                                       |Flags|Description                                   |
 |-------------------------------------------|-----|----------------------------------------------|
 |`procedure PaintBoxPaint(Sender: TObject);`|     |Paints the device representation on the panel.|
 
 ### Public methods
 
-|name                                                       |flags|description                                          |
+|Name                                                       |Flags|Description                                          |
 |-----------------------------------------------------------|-----|-----------------------------------------------------|
 |`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
 |`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
@@ -67,7 +48,7 @@ This is an output with yellow LEDs, each bit controls a specific LED within a By
 - on Windows: `stdcall`,
 - on Unix-like OS: `cdecl`.
 
-|name                                                                                    |exported name       |description                                     |
+|Name                                                                                    |Exported Name       |Description                                     |
 |----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
 |`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
 |`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |

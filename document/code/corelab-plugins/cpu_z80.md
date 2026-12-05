@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TZ80CPU from TCPU class in cpu_z80 unit
 
 `TZ80CPU` is the Zilog Z80 processor implementation for the CoreLAB framework.
@@ -15,39 +9,39 @@ interrupt reporting, current-instruction reporting and register access.
 
 The constructor configures the inherited `TCPU` properties as follows:
 
-|item                    |value                      |
-|------------------------|---------------------------|
-|Module name             |`Z80`                      |
-|Description             |`Zilog Z80 microprocessor` |
-|Architecture            |`arNeumann`                |
-|Address width           |16                         |
-|Endianness              |`enLittle`                 |
-|Maximum memory address  |`$FFFF`                    |
-|Maximum code address    |`$FFFF`                    |
-|Maximum I/O port address|`$00FF`                    |
-|Separate I/O bus        |`True`                     |
-|Default clock frequency |2500000 Hz (2.5 MHz)       |
+|Item                    |Value                   |
+|------------------------|------------------------|
+|Module name             |Z80                     |
+|Description             |Zilog Z80 microprocessor|
+|Architecture            |`arNeumann`             |
+|Address width           |16                      |
+|Endianness              |enLittle                |
+|Maximum memory address  |$FFFF                   |
+|Maximum code address    |$FFFF                   |
+|Maximum I/O port address|$00FF                   |
+|Separate I/O bus        |True                    |
+|Default clock frequency |2500000 Hz (2.5 MHz)    |
 
 ### Reset state
 
 `Reset` disables execution, clears the halt and interrupt-pending states,
 resets the execution counters, clears the complete `TZ80Registers` record and
-sets the stack pointer to `$FFFF`.
+sets the stack pointer to $FFFF.
 
-|register/state     |value  |
-|-------------------|-------|
-|`PC`               |`$0000`|
-|`SP`               |`$FFFF`|
-|`Running`          |`False`|
-|`Halted`           |`False`|
-|`InterruptEnabled` |`False`|
-|`FIRQPending`      |`False`|
-|`FNMIPending`      |`False`|
-|`TotalCycles`      |`0`    |
-|`TotalInstructions`|`0`    |
+|Register/State     |Value|
+|-------------------|-----|
+|`PC`               |$0000|
+|`SP`               |$FFFF|
+|`Running`          |False|
+|`Halted`           |False|
+|`InterruptEnabled` |False|
+|`FIRQPending`      |False|
+|`FNMIPending`      |False|
+|`TotalCycles`      |0    |
+|`TotalInstructions`|0    |
 
 Because the complete register record is cleared, the main and alternate
-register sets, the index registers, `I`, and `R` are initially zero. The method
+register sets, the index registers, I, and R are initially zero. The method
 emits the inherited `ceReset` event.
 
 The source does not explicitly reset `FInterruptMode` or
@@ -61,16 +55,16 @@ The source does not explicitly reset `FInterruptMode` or
 2. Calls `CheckInterrupts`; execution stops immediately when an interrupt is accepted.
 3. Stops immediately if the CPU is halted.
 4. Initializes the last-instruction address, cycle count, prefix count and operand count.
-5. Fetches bytes from the system bus at the current `PC`, incrementing `PC` after each fetch.
-6. Recognizes repeated `DD` and `FD` prefix bytes, records four cycles for each such prefix, and selects the corresponding prefix mode.
+5. Fetches bytes from the system bus at the current PC, incrementing PC after each fetch.
+6. Recognizes repeated DD and FD prefix bytes, records four cycles for each such prefix, and selects the corresponding prefix mode.
 7. Passes the final opcode and selected prefix to `RunOpCode`.
 8. Adds the instruction cycle count to `FTotalCycles`.
 9. Emits `ceInstructionBoundary`.
 10. Increments `FTotalInstructions`.
 
 `RunOpCode` dispatches to one of seven included microcode sources according to
-the prefix mode: unprefixed, `CB`, `DD`, `ED`, `FD`, `DDCB` or `FDCB`.
-The supplied `Step` implementation explicitly consumes `DD` and `FD` prefixes;
+the prefix mode: unprefixed, CB, DD, ED, FD, DDCB or FDCB.
+The supplied Step implementation explicitly consumes DD and FD prefixes;
 the handling of other prefix sequences depends on the included microcode.
 
 The source requires a connected `FBus` for instruction fetching. Memory and
@@ -78,23 +72,23 @@ I/O operations are delegated to the bus calls used by the microcode.
 
 ### Flag handling
 
-`UpdateFlags` updates the Z80 flag register `F` using the supplied result,
+`UpdateFlags` updates the Z80 flag register F using the supplied result,
 original value, operand and two mode parameters.
 
-|flag |meaning                                                     |
-|-----|------------------------------------------------------------|
-|`S`  |Sign, copied from bit 7 of the 8-bit result                 |
-|`Z`  |Zero, set when the 8-bit result is zero                     |
-|`Y`  |Undocumented flag bit 5, copied from bit 5 of the result    |
-|`H`  |Half-carry, calculated from bit 4 of the result and operands|
-|`X`  |Undocumented flag bit 3, copied from bit 3 of the result    |
-|`P/V`|Parity or arithmetic overflow, selected by the `P` parameter|
-|`N`  |Add/subtract flag, set when the `N` parameter is `True`     |
-|`C`  |Carry, copied from bit 8 of the 16-bit result               |
+|Flag|Meaning                                                     |
+|----|------------------------------------------------------------|
+|S   |Sign, copied from bit 7 of the 8-bit result                 |
+|Z   |Zero, set when the 8-bit result is zero                     |
+|Y   |Undocumented flag bit 5, copied from bit 5 of the result    |
+|H   |Half-carry, calculated from bit 4 of the result and operands|
+|X   |Undocumented flag bit 3, copied from bit 3 of the result    |
+|P/V |Parity or arithmetic overflow, selected by the P parameter  |
+|N   |Add/subtract flag, set when the N parameter is True         |
+|C   |Carry, copied from bit 8 of the 16-bit result               |
 
-When `P` is `True`, bit `P/V` is set for even parity. Otherwise, the method
-calculates arithmetic overflow, using subtraction rules when `N` is `True`
-and addition rules otherwise. The `N` parameter also controls the subtract
+When P is True, bit P/V is set for even parity. Otherwise, the method
+calculates arithmetic overflow, using subtraction rules when N is True
+and addition rules otherwise. The N parameter also controls the subtract
 flag.
 
 ### Interrupt handling
@@ -113,13 +107,13 @@ the mode argument. Only one interrupt is accepted per check.
 interrupt it clears both `FInterruptEnabled` and `FInterruptEnabled2`, then
 pushes the current `PC` onto the stack, high byte first and low byte second.
 
-- **NMI:** sets `PC` to `$0066`, adds 11 cycles and returns.
+- **NMI:** sets PC to $0066, adds 11 cycles and returns.
 - **IM 0:** accepts the supplied vector only when it has the RST encoding
-  (`FIRQVector[AMode] >= $C0` and its low three bits are `$07`). The restart
+  (`FIRQVector[AMode] >= $C0` and its low three bits are $07). The restart
   address is `((FIRQVector[AMode] shr 3) and $07) * 8`; 13 cycles are added.
-- **IM 1:** sets `PC` to `$0038` and adds 13 cycles.
-- **IM 2:** forms the vector-table address from `I` as the high byte and the
-  supplied interrupt vector as the low byte. It reads the new `PC` as a
+- **IM 1:** sets PC to $0038 and adds 13 cycles.
+- **IM 2:** forms the vector-table address from I as the high byte and the
+  supplied interrupt vector as the low byte. It reads the new PC as a
   little-endian word from that address and adds 19 cycles.
 
 The interrupt mode is held in `FInterruptMode`. The source declares the
@@ -154,54 +148,54 @@ The exact mnemonic and operand contents depend on the included microcode.
 `GetRegister` and `SetRegister` compare register names case-insensitively
 using `UpperCase`.
 
-|register|width |readable|writable|
+|Register|Width |Readable|Writable|
 |--------|------|--------|--------|
-|`A`     |8 bit |Yes     |Yes     |
-|`B`     |8 bit |Yes     |Yes     |
-|`C`     |8 bit |Yes     |Yes     |
-|`D`     |8 bit |Yes     |Yes     |
-|`E`     |8 bit |Yes     |Yes     |
-|`H`     |8 bit |Yes     |Yes     |
-|`L`     |8 bit |Yes     |Yes     |
-|`F`     |8 bit |Yes     |Yes     |
-|`PC`    |16 bit|Yes     |Yes     |
-|`SP`    |16 bit|Yes     |Yes     |
-|`IX`    |16 bit|Yes     |Yes     |
-|`IY`    |16 bit|Yes     |Yes     |
-|`I`     |8 bit |Yes     |Yes     |
-|`R`     |8 bit |Yes     |Yes     |
+| A      |8 bit |Yes     |Yes     |
+| B      |8 bit |Yes     |Yes     |
+| C      |8 bit |Yes     |Yes     |
+| D      |8 bit |Yes     |Yes     |
+| E      |8 bit |Yes     |Yes     |
+| H      |8 bit |Yes     |Yes     |
+| L      |8 bit |Yes     |Yes     |
+| F      |8 bit |Yes     |Yes     |
+| PC     |16 bit|Yes     |Yes     |
+| SP     |16 bit|Yes     |Yes     |
+| IX     |16 bit|Yes     |Yes     |
+| IY     |16 bit|Yes     |Yes     |
+| I      |8 bit |Yes     |Yes     |
+| R      |8 bit |Yes     |Yes     |
 
-Eight-bit registers are masked with `$FF`; 16-bit registers are masked with
-`$FFFF`.
+Eight-bit registers are masked with $FF; 16-bit registers are masked with
+$FFFF.
 
 Unrecognized names do not change any register in `SetRegister`, and
-`GetRegister` returns `0`.
+`GetRegister` returns 0.
 
 ### Public register enumeration
 
 The public register enumeration contains fourteen entries:
 
-|index|name|size     |
+|Index|Name|Size     |
 |-----|----|---------|
-|0    |`A` |2 nibbles|
-|1    |`B` |2 nibbles|
-|2    |`C` |2 nibbles|
-|3    |`D` |2 nibbles|
-|4    |`E` |2 nibbles|
-|5    |`H` |2 nibbles|
-|6    |`L` |2 nibbles|
-|7    |`F` |2 nibbles|
-|8    |`PC`|4 nibbles|
-|9    |`SP`|4 nibbles|
-|10   |`IX`|4 nibbles|
-|11   |`IY`|4 nibbles|
-|12   |`I` |2 nibbles|
-|13   |`R` |2 nibbles|
+|0    | A  |2 nibbles|
+|1    | B  |2 nibbles|
+|2    | C  |2 nibbles|
+|3    | D  |2 nibbles|
+|4    | E  |2 nibbles|
+|5    | H  |2 nibbles|
+|6    | L  |2 nibbles|
+|7    | F  |2 nibbles|
+|8    | PC |4 nibbles|
+|9    | SP |4 nibbles|
+|10   | IX |4 nibbles|
+|11   | IY |4 nibbles|
+|12   | I  |2 nibbles|
+|13   | R  |2 nibbles|
 
 `GetRegisterCount` returns the number of entries in `PubRegNames`.
-`GetRegisterName` returns the register name for a valid index and `nil`
+`GetRegisterName` returns the register name for a valid index and nil
 otherwise. `GetRegisterSize` returns the corresponding size in nibbles and
-`0` for an invalid index.
+0 for an invalid index.
 
 ### TZ80Registers
 
@@ -210,21 +204,21 @@ pairs and their individual 8-bit components.
 
 |16-bit register|8-bit representation|
 |---------------|--------------------|
-|`BC`           |`B`, `C`            |
-|`DE`           |`D`, `E`            |
-|`HL`           |`H`, `L`            |
-|`AF`           |`A`, `F`            |
-|`BC_`          |`B_`, `C_`          |
-|`DE_`          |`D_`, `E_`          |
-|`HL_`          |`H_`, `L_`          |
-|`AF_`          |`A_`, `F_`          |
-|`PC`           |`PCH`, `PCL`        |
-|`SP`           |`SPH`, `SPL`        |
-|`IX`           |`IXH`, `IXL`        |
-|`IY`           |`IYH`, `IYL`        |
+| BC            | B, C               |
+| DE            | D, E               |
+| HL            | H, L               |
+| AF            | A, F               |
+| BC_           | B_, C_             |
+| DE_           | D_, E_             |
+| HL_           | H_, L_             |
+| AF_           | A_, F_             |
+| PC            | PCH, PCL           |
+| SP            | SPH, SPL           |
+| IX            | IXH, IXL           |
+| IY            | IYH, IYL           |
 
-The record also contains the 8-bit interrupt vector register `I` and refresh
-register `R`. The alternate register set is represented by the suffixed
+The record also contains the 8-bit interrupt vector register I and refresh
+register R. The alternate register set is represented by the suffixed
 register pairs and bytes.
 
 ### Internal register names and opcode prefixes
@@ -232,32 +226,32 @@ register pairs and bytes.
 The internal register-name tables define the following indexed register
 operands:
 
-|index|`RegNames`|`XRegNames`|`YRegNames`|
+|Index|`RegNames`|`XRegNames`|`YRegNames`|
 |-----|----------|-----------|-----------|
-|0    |`B`       |`B`        |`B`        |
-|1    |`C`       |`C`        |`C`        |
-|2    |`D`       |`D`        |`D`        |
-|3    |`E`       |`E`        |`E`        |
-|4    |`H`       |`IXH`      |`IYH`      |
-|5    |`L`       |`IXL`      |`IYL`      |
-|6    |`(HL)`    |`(IX)`     |`(IY)`     |
-|7    |`A`       |`A`        |`A`        |
+|0    | B        | B         | B         |
+|1    | C        | C         | C         |
+|2    | D        | D         | D         |
+|3    | E        | E         | E         |
+|4    | H        | IXH       | IYH       |
+|5    | L        | IXL       | IYL       |
+|6    | (HL)     | (IX)      | (IY)      |
+|7    | A        | A         | A         |
 
 The prefix constants select the microcode source:
 
-|constant|value|purpose                |
-|--------|-----|-----------------------|
-|`prNone`|0    |Unprefixed opcode      |
-|`prCB`  |1    |`CB` prefix            |
-|`prDD`  |2    |`DD` prefix            |
-|`prED`  |3    |`ED` prefix            |
-|`prFD`  |4    |`FD` prefix            |
-|`prDDCB`|5    |`DD CB` prefix sequence|
-|`prFDCB`|6    |`FD CB` prefix sequence|
+|Constant|Value|Purpose              |
+|--------|-----|---------------------|
+|`prNone`|0    |Unprefixed opcode    |
+|`prCB`  |1    |CB prefix            |
+|`prDD`  |2    |DD prefix            |
+|`prED`  |3    |ED prefix            |
+|`prFD`  |4    |FD prefix            |
+|`prDDCB`|5    |DD CB prefix sequence|
+|`prFDCB`|6    |FD CB prefix sequence|
 
 ### Protected fields and methods
 
-|name                |type                  |description                                                                     |
+|Name                |Type                  |Description                                                                     |
 |--------------------|----------------------|--------------------------------------------------------------------------------|
 |`RegPointers`       |`array[0..7] of PByte`|Pointers to the 8-bit register variables used by the instruction implementation.|
 |`FBus`              |`IStandardBus`        |Connected external system bus.                                                  |
@@ -265,7 +259,7 @@ The prefix constants select the microcode source:
 |`FInterruptMode`    |`Byte`                |Selected maskable interrupt mode.                                               |
 |`FInterruptEnabled2`|`Boolean`             |Secondary interrupt-enable state (`IFF2`).                                      |
 
-|method                                                                                                     |flags     |description                                                                        |
+|Method                                                                                                     |Flags     |Description                                                                        |
 |-----------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------------------------------------------|
 |`procedure UpdateFlags(Value16: Word; OldValue, ValueToAdd: Byte; N: Boolean = False; P: Boolean = False);`|          |Updates the Z80 flag register, including parity/overflow and add/subtract handling.|
 |`procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0); override;`                                     |`override`|Handles NMI and maskable interrupt processing for the selected interrupt mode.     |
@@ -275,7 +269,7 @@ The prefix constants select the microcode source:
 
 `LoadState` reads the following data in order:
 
-|order|data                |
+|Order|Data                |
 |-----|--------------------|
 |1    |`FEnabled`          |
 |2    |`FRegs`             |
@@ -290,15 +284,15 @@ The prefix constants select the microcode source:
 |11   |`FTotalCycles`      |
 |12   |`FTotalInstructions`|
 
-If a stream exception occurs, `LoadState` returns `False`; otherwise it returns
-`True`.
+If a stream exception occurs, `LoadState` returns False; otherwise it returns
+True.
 
-`SaveState` writes the same fields in the same order and returns `True` after
+`SaveState` writes the same fields in the same order and returns True after
 the write operations complete.
 
 ### Public methods
 
-|name                                                          |flags     |description                                                                                                                                                             |
+|Name                                                          |Flags     |Description                                                                                                                                                             |
 |--------------------------------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                                         |`override`|Creates a Zilog Z80 CPU, configures its architecture parameters and register pointers, and performs a reset.                                                            |
 |`function CheckInterrupts: Boolean;`                          |`override`|Checks pending NMI and maskable interrupt requests and accepts at most one request per call.                                                                            |
@@ -321,7 +315,7 @@ the write operations complete.
 The unit is compiled as the `cpu_z80` dynamic library and exports four plugin
 entry points:
 
-|exported name  |function    |description                                                                                    |
+|Exported Name  |Function    |Description                                                                                    |
 |---------------|------------|-----------------------------------------------------------------------------------------------|
 |`cpu_create`   |`CreateCPU` |Creates and returns a new `TZ80CPU` instance as `TCPU`.                                        |
 |`cpu_destroy`  |`DestroyCPU`|Destroys the supplied CPU instance when it is assigned.                                        |

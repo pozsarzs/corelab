@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Moduláris processzorszimulációs keretrendszer**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TLEDYellow4 a TGIOPort osztályból, a ioport_ledyellow4 modul
 
 Ez egy sárga LED-ekből álló kimenet; minden bit egy adott LED-et vezérel egy nibble-n belül.

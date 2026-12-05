@@ -1,50 +1,31 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TButton16MUX from TGIOPort class in ioport_button16mux unit
 
 Select the column and read the row status.
 
 ### I/O behaviour
 
-|port|description                                                                                                                               |
+|Port|Description                                                                                                                               |
 |----|------------------------------------------------------------------------------------------------------------------------------------------|
 |0   |Returns the bit pattern of the currently selected column and releases the read buttons; `FDataInNegation` may invert the result.          |
 |1   |Selects a column according to `FSelMode`: direct mode selects the most-significant set bit after optional negation; BCD mode accepts 0..3.|
 
-### Abbreviations
-
-- _Ab_: means 'abstract',
-- _Co_: means 'constant',
-- _Il_: means 'inline',
-- _Ol_: means 'overload',
-- _Or_: means 'override',
-- _Re_: means 'read',
-- _Ri_: means 'reintroduce',
-- _St_: means 'static',
-- _Vi_: means 'virtual',
-- _Wr_: means 'write'.
-
 ### Protected fields
 
-|name     |type                                   |description                        |default|
-|---------|---------------------------------------|-----------------------------------|-------|
-|`FSB`    |array[0..MAXX, 0..MAXY] of TSpeedButton|Buttons                            |       |
-|`SelLine`|Integer                                |Device-specific state or GUI object|0      |
+|Name     |Type                                     |Description                        |Default|
+|---------|-----------------------------------------|-----------------------------------|-------|
+|`FSB`    |`array[0..MAXX, 0..MAXY] of TSpeedButton`|Buttons                            |       |
+|`SelLine`|`Integer`                                |Device-specific state or GUI object|0      |
 
 ### Protected methods
 
-|name                                    |flags|description                                                |
+|Name                                    |Flags|Description                                                |
 |----------------------------------------|-----|-----------------------------------------------------------|
 |`procedure AllRelease(Amx, Amy: Byte);` |     |Releases all buttons or switches in the specified range.   |
 |`procedure FSBOnClick(Sender: TObject);`|     |Handles a button or switch click and requests an interrupt.|
 
 ### Public methods
 
-|name                                                       |flags|description                                          |
+|Name                                                       |Flags|Description                                          |
 |-----------------------------------------------------------|-----|-----------------------------------------------------|
 |`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
 |`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
@@ -60,7 +41,7 @@ Select the column and read the row status.
 - on Windows: `stdcall`,
 - on Unix-like OS: `cdecl`.
 
-|name                                                                                    |exported name       |description                                     |
+|Name                                                                                    |Exported Name       |Description                                     |
 |----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
 |`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
 |`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |

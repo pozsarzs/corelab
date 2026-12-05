@@ -1,44 +1,25 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TConsole from TGIOPort class in ioport_console unit
 
 Minimalist character I/O console with buffered input.
 
 ### I/O behaviour
 
-|port|description                                                                                                                                       |
+|Port|Description                                                                                                                                       |
 |----|--------------------------------------------------------------------------------------------------------------------------------------------------|
 |0   |Read returns and removes the oldest character from the receive buffer; write appends a character to the console display. Other ports return `FFh`.|
 
-### Abbreviations
-
-- _Ab_: means 'abstract',
-- _Co_: means 'constant',
-- _Il_: means 'inline',
-- _Ol_: means 'overload',
-- _Or_: means 'override',
-- _Re_: means 'read',
-- _Ri_: means 'reintroduce',
-- _St_: means 'static',
-- _Vi_: means 'virtual',
-- _Wr_: means 'write'.
-
 ### Protected fields
 
-|name        |type      |description                        |default|
-|------------|----------|-----------------------------------|-------|
-|`FConFace`  |TMemo     |Device-specific state or GUI object|nil    |
-|`FRxBuffer` |string    |Device-specific state or GUI object|''     |
-|`FStatusBar`|TStatusBar|Device-specific state or GUI object|nil    |
-|`FTimer`    |TTimer    |Device-specific state or GUI object|nil    |
+|Name        |Type        |Description                        |Default|
+|------------|------------|-----------------------------------|-------|
+|`FConFace`  |`TMemo`     |Device-specific state or GUI object|nil    |
+|`FRxBuffer` |`string`    |Device-specific state or GUI object|''     |
+|`FStatusBar`|`TStatusBar`|Device-specific state or GUI object|nil    |
+|`FTimer`    |`TTimer`    |Device-specific state or GUI object|nil    |
 
 ### Protected methods
 
-|name                                                         |flags|description                                                    |
+|Name                                                         |Flags|Description                                                    |
 |-------------------------------------------------------------|-----|---------------------------------------------------------------|
 |`procedure FConFaceKeyPress(Sender: TObject; var Key: char);`|     |Buffers a received console character and requests an interrupt.|
 |`procedure FTimerOnTime(Sender: TObject);`                   |     |Clears the temporary console status indicators.                |
@@ -47,7 +28,7 @@ Minimalist character I/O console with buffered input.
 
 ### Public methods
 
-|name                                                       |flags|description                                          |
+|Name                                                       |Flags|Description                                          |
 |-----------------------------------------------------------|-----|-----------------------------------------------------|
 |`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
 |`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
@@ -63,7 +44,7 @@ Minimalist character I/O console with buffered input.
 - on Windows: `stdcall`,
 - on Unix-like OS: `cdecl`.
 
-|name                                                                                    |exported name       |description                                     |
+|Name                                                                                    |Exported Name       |Description                                     |
 |----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
 |`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
 |`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |

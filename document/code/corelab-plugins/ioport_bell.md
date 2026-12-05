@@ -1,35 +1,16 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TBELLPort from TIOPort class in ioport_bell unit
 
 It rings at a value greater than zero.
 
 ### I/O behaviour
 
-|port|description                                                                                  |
+|Port|Description                                                                                  |
 |----|---------------------------------------------------------------------------------------------|
 |0   |Read returns `00h`; writing a value greater than zero calls `Beep`. Other ports return `FFh`.|
 
-### Abbreviations
-
-- _Ab_: means 'abstract',
-- _Co_: means 'constant',
-- _Il_: means 'inline',
-- _Ol_: means 'overload',
-- _Or_: means 'override',
-- _Re_: means 'read',
-- _Ri_: means 'reintroduce',
-- _St_: means 'static',
-- _Vi_: means 'virtual',
-- _Wr_: means 'write'.
-
 ### Public methods
 
-|name                                                       |flags|description                                          |
+|Name                                                       |Flags|Description                                          |
 |-----------------------------------------------------------|-----|-----------------------------------------------------|
 |`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
 |`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
@@ -44,7 +25,7 @@ It rings at a value greater than zero.
 - on Windows: `stdcall`,
 - on Unix-like OS: `cdecl`.
 
-|name                                                                                    |exported name       |description                                     |
+|Name                                                                                    |Exported Name       |Description                                     |
 |----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
 |`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
 |`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |

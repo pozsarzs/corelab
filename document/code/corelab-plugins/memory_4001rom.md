@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## T4001ROM from TMemory class in memory_4001rom unit
 
 `T4001ROM` is the Intel 4001 ROM and I/O chip plugin of the CoreLAB framework.
@@ -12,7 +6,7 @@ component provides a 256-byte ROM area and access to a 4-bit I/O port.
 
 ### Private and protected fields
 
-|name            |visibility|description                                                    |
+|Name            |Visibility|Description                                                    |
 |----------------|----------|---------------------------------------------------------------|
 |`FChipID`       |Private   |Chip identifier derived from the configured base address.      |
 |`FSelected`     |Private   |Indicates whether the chip is selected by the last SRC command.|
@@ -21,18 +15,18 @@ component provides a 256-byte ROM area and access to a 4-bit I/O port.
 
 ### Protected methods
 
-|name                                                    |description                                                                                                                                          |
+|Name                                                    |Description                                                                                                                                          |
 |--------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
 |`SetFAddressRangeSize(AAddressRangeSize: DWord);`       |Overrides the inherited setter and fixes the memory size at 256 bytes, resizing `FMemCells`.                                                         |
-|`SetFBaseAddress(ABaseAddress: DWord);`                 |For base addresses up to `$0F00`, derives the chip ID by dividing the address by 256 and aligns the base address to the corresponding 256-byte block.|
+|`SetFBaseAddress(ABaseAddress: DWord);`                 |For base addresses up to $0F00, derives the chip ID by dividing the address by 256 and aligns the base address to the corresponding 256-byte block.  |
 |`SetFMemoryMode(AMemoryMode: TMemoryMode);`             |Overrides the inherited setter and forces ROM mode.                                                                                                  |
 |`QueryInterface(constref iid: TGuid; out obj): LongInt;`|Provides the `IMCS4Bus` interface when the requested interface identifier matches it.                                                                |
-|`_AddRef: LongInt;`                                     |Returns `-1`; reference counting is disabled for this interface implementation.                                                                      |
-|`_Release: LongInt;`                                    |Returns `-1`; reference counting is disabled for this interface implementation.                                                                      |
+|`\_AddRef: LongInt;`                                    |Returns -1; reference counting is disabled for this interface implementation.                                                                        |
+|`\_Release: LongInt;`                                   |Returns -1; reference counting is disabled for this interface implementation.                                                                        |
 
 ### Public methods
 
-|name                                        |flags|description                                                                                                                                                                              |
+|Name                                        |Flags|Description                                                                                                                                                                              |
 |--------------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                       |Or   |Calls the inherited constructor, sets the address range to 256 bytes, selects the MCS-4 bus type and ROM mode, and initializes the module information and internal selection/port fields.|
 |`SendSRC(AAddress: Byte);`                  |     |Receives an 8-bit SRC control value and updates the chip-selection state by comparing `AAddress shr 4` with the chip ID.                                                                 |
@@ -47,7 +41,7 @@ component provides a 256-byte ROM area and access to a 4-bit I/O port.
 
 ### Public properties
 
-|property       |access    |description                                       |
+|Property       |Access    |Description                                       |
 |---------------|----------|--------------------------------------------------|
 |`ChipID`       |Read-only |Chip identifier calculated from the base address. |
 |`TargetAddress`|Read/write|Address used for access to the target I/O port.   |
@@ -57,7 +51,7 @@ component provides a 256-byte ROM area and access to a 4-bit I/O port.
 
 The class inherits the memory interface from `TMemory`, including:
 
-|member            |description                                                                     |
+|Member            |Description                                                                     |
 |------------------|--------------------------------------------------------------------------------|
 |`AddressRangeSize`|Memory address-space size; this implementation fixes it at 256 bytes.           |
 |`DataWidth`       |Memory data width.                                                              |
@@ -76,12 +70,12 @@ The class inherits the memory interface from `TMemory`, including:
 |`SaveToStream`    |Saves a block of memory data to a stream.                                       |
 
 `T4001ROM` also implements `IMCS4Bus` for connection to the MCS-4 bus. The
-interface methods are supplied by the class's `QueryInterface`, `_AddRef`, and
-`_Release` implementations.
+interface methods are supplied by the class's `QueryInterface`, `\_AddRef`, and
+`\_Release` implementations.
 
 ### Exported functions and procedures
 
-|exported name             |function/procedure|description                                                                                                  |
+|Exported Name             |Function/Procedure|Description                                                                                                  |
 |--------------------------|------------------|-------------------------------------------------------------------------------------------------------------|
 |`memory_create`           |`CreateMemory`    |Creates and returns a new `T4001ROM` instance as a `TMemory` reference.                                      |
 |`memory_destroy`          |`DestroyMemory`   |Destroys the supplied memory object when it is assigned.                                                     |

@@ -1,48 +1,29 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TSwitch16BCD from TGIOPort class in ioport_switch16bcd unit
 
 One switch can be pressed at a time, the value of which can be read in BCD format.
 
 ### I/O behaviour
 
-|port|description                                                                    |
+|Port|Description                                                                    |
 |----|-------------------------------------------------------------------------------|
 |0   |Returns the index of a pressed switch as `y * 4 + x`. Other ports return `FFh`.|
 
-### Abbreviations
-
-- _Ab_: means 'abstract',
-- _Co_: means 'constant',
-- _Il_: means 'inline',
-- _Ol_: means 'overload',
-- _Or_: means 'override',
-- _Re_: means 'read',
-- _Ri_: means 'reintroduce',
-- _St_: means 'static',
-- _Vi_: means 'virtual',
-- _Wr_: means 'write'.
-
 ### Protected fields
 
-|name |type                                   |description|default|
-|-----|---------------------------------------|-----------|-------|
-|`FSB`|array[0..MAXX, 0..MAXY] of TSpeedButton|switches   |       |
+|Name |Type                                     |Description|Default|
+|-----|-----------------------------------------|-----------|-------|
+|`FSB`|`array[0..MAXX, 0..MAXY] of TSpeedButton`|switches   |       |
 
 ### Protected methods
 
-|name                                    |flags|description                                                |
+|Name                                    |Flags|Description                                                |
 |----------------------------------------|-----|-----------------------------------------------------------|
 |`procedure AllRelease(Amx, Amy: Byte);` |     |Releases all buttons or switches in the specified range.   |
 |`procedure FSBOnClick(Sender: TObject);`|     |Handles a button or switch click and requests an interrupt.|
 
 ### Public methods
 
-|name                                                       |flags|description                                          |
+|Name                                                       |Flags|Description                                          |
 |-----------------------------------------------------------|-----|-----------------------------------------------------|
 |`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
 |`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
@@ -60,7 +41,7 @@ One switch can be pressed at a time, the value of which can be read in BCD forma
 - on Windows: `stdcall`,
 - on Unix-like OS: `cdecl`.
 
-|name                                                                                    |exported name       |description                                     |
+|Name                                                                                    |Exported Name       |Description                                     |
 |----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
 |`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
 |`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |

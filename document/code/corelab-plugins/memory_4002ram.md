@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## T4002RAM from TMemory class in memory_4002ram unit
 
 `T4002RAM` is the Intel 4002 RAM and I/O chip plugin of the CoreLAB framework.
@@ -13,7 +7,7 @@ status characters per register. It also provides a four-bit output port.
 
 ### Private fields
 
-|name            |type     |description                                                                    |
+|Name            |Type     |Description                                                                    |
 |----------------|---------|-------------------------------------------------------------------------------|
 |`FChipID`       |`Byte`   |Chip identifier used to select the device through SRC control data.            |
 |`FActiveReg`    |`Byte`   |Currently selected one of the four RAM registers.                              |
@@ -24,18 +18,18 @@ status characters per register. It also provides a four-bit output port.
 
 ### Protected methods
 
-|name                                                    |flags|description                                                                                                                                                                                     |
+|Name                                                    |Flags|Description                                                                                                                                                                                     |
 |--------------------------------------------------------|-----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`SetFAddressRangeSize(AAddressRangeSize: DWord);`       |Or   |Overrides the memory-size setter. The memory size is fixed at 80 cells, and the memory-cell array is resized accordingly. The supplied argument does not determine the resulting size.          |
 |`SetFBaseAddress(ABaseAddress: DWord);`                 |Or   |Overrides the base-address setter. For base addresses up to `$0F00`, it derives the chip identifier by dividing the address by 80 and sets the base address to the corresponding multiple of 80.|
 |`SetFMemoryMode(AMemoryMode: TMemoryMode);`             |Or   |Overrides the memory-mode setter and forces `mmRAM`.                                                                                                                                            |
 |`QueryInterface(constref iid: TGuid; out obj): LongInt;`|     |Implements interface querying for `IMCS4Bus`.                                                                                                                                                   |
-|`_AddRef: LongInt;`                                     |     |Returns `-1`; reference counting is disabled.                                                                                                                                                   |
-|`_Release: LongInt;`                                    |     |Returns `-1`; reference counting is disabled.                                                                                                                                                   |
+|`\_AddRef: LongInt;`                                    |     |Returns -1; reference counting is disabled.                                                                                                                                                     |
+|`\_Release: LongInt;`                                   |     |Returns -1; reference counting is disabled.                                                                                                                                                     |
 
 ### Public methods
 
-|name                                        |flags|description                                                                                                                                                                                     |
+|Name                                        |Flags|Description                                                                                                                                                                                     |
 |--------------------------------------------|-----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                       |Or   |Creates the 4002 RAM object, sets the memory size to 80 cells, selects the MCS-4 bus type and RAM mode, initializes the module metadata, and clears the chip-selection and target-port settings.|
 |`SendSRC(AAddress: Byte);`                  |     |Receives the 8-bit SRC control value. Bits 7–6 select the chip ID, bits 5–4 select the RAM register, and bits 3–0 select the character.                                                         |
@@ -50,7 +44,7 @@ status characters per register. It also provides a four-bit output port.
 
 ### Public properties
 
-|name           |type     |access    |description                                                     |
+|Name           |Type     |Access    |Description                                                     |
 |---------------|---------|----------|----------------------------------------------------------------|
 |`ChipID`       |`Byte`   |read-only |Returns the chip identifier.                                    |
 |`TargetAddress`|`Word`   |read/write|Gets or sets the address used for writes to the target I/O port.|
@@ -60,7 +54,7 @@ status characters per register. It also provides a four-bit output port.
 
 The class inherits the memory interface from `TMemory`, including:
 
-|member            |description                                                                      |
+|Member            |Description                                                                      |
 |------------------|---------------------------------------------------------------------------------|
 |`AddressRangeSize`|Configurable memory address-space size; this implementation fixes it at 80 cells.|
 |`DataWidth`       |Configurable memory data width.                                                  |
@@ -80,7 +74,7 @@ The class inherits the memory interface from `TMemory`, including:
 
 ### Exported functions
 
-|exported name           |function       |description                                                                                                  |
+|Exported Name           |Function       |Description                                                                                                  |
 |------------------------|---------------|-------------------------------------------------------------------------------------------------------------|
 |`memory_create`         |`CreateMemory` |Creates and returns a new `T4002RAM` instance as a `TMemory` object.                                         |
 |`memory_destroy`        |`DestroyMemory`|Destroys the supplied memory object when it is assigned.                                                     |

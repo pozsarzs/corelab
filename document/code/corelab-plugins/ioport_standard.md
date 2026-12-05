@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TStandardPort from TGIOPort class in ioport_standard unit
 
 It reads the entered value and displays the output value.
@@ -14,29 +8,16 @@ It reads the entered value and displays the output value.
 |----|-------------------------------------------------------------------------------------------------------------------------------------------------------|
 |0   |Read parses the hexadecimal text entered in the receive field and clears it after a successful read; write displays the byte as two hexadecimal digits.|
 
-### Abbreviations
-
-- _Ab_: means 'abstract',
-- _Co_: means 'constant',
-- _Il_: means 'inline',
-- _Ol_: means 'overload',
-- _Or_: means 'override',
-- _Re_: means 'read',
-- _Ri_: means 'reintroduce',
-- _St_: means 'static',
-- _Vi_: means 'virtual',
-- _Wr_: means 'write'.
-
 ### Protected fields
 
-|name     |type |description                        |default|
-|---------|-----|-----------------------------------|-------|
-|`FEditRx`|TEdit|Device-specific state or GUI object|       |
-|`FEditTx`|TEdit|Device-specific state or GUI object|       |
+|Name     |Type   |Description                        |Default|
+|---------|-------|-----------------------------------|-------|
+|`FEditRx`|`TEdit`|Device-specific state or GUI object|       |
+|`FEditTx`|`TEdit`|Device-specific state or GUI object|       |
 
 ### Public methods
 
-|name                                                       |flags|description                                          |
+|Name                                                       |Flags|Description                                          |
 |-----------------------------------------------------------|-----|-----------------------------------------------------|
 |`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
 |`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
@@ -52,7 +33,7 @@ It reads the entered value and displays the output value.
 - on Windows: `stdcall`,
 - on Unix-like OS: `cdecl`.
 
-|name                                                                                    |exported name       |description                                     |
+|Name                                                                                    |Exported Name       |Description                                     |
 |----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
 |`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
 |`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |
