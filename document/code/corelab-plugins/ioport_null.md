@@ -10,13 +10,13 @@ It absorbs everything and returns 00h.
 
 ### Public methods
 
-|Name                                                       |Flags|Description                                          |
-|-----------------------------------------------------------|-----|-----------------------------------------------------|
-|`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
-|`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
-|`procedure Reset; override;`                               |Or   |Resets the device state.                             |
-|`function ReadPort(APort: Word): Byte; override;`          |Or   |Reads the selected virtual I/O port.                 |
-|`procedure WritePort(APort: Word; AValue: Byte); override;`|Or   |Writes the selected virtual I/O port.                |
+|Name                                             |Flags|Description                                          |
+|-------------------------------------------------|-----|-----------------------------------------------------|
+|`constructor Create;`                            |Or   |Initialises the object and its device-specific state.|
+|`destructor Destroy;`                            |Or   |Releases the object and its allocated resources.     |
+|`procedure Reset;`                               |Or   |Resets the device state.                             |
+|`function ReadPort(APort: Word): Byte;`          |Or   |Reads the selected virtual I/O port.                 |
+|`procedure WritePort(APort: Word; AValue: Byte);`|Or   |Writes the selected virtual I/O port.                |
 
 ### Exported functions and procedures
 

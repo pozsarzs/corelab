@@ -24,18 +24,18 @@ Minimalist character I/O console with buffered input.
 |`procedure FConFaceKeyPress(Sender: TObject; var Key: char);`|     |Buffers a received console character and requests an interrupt.|
 |`procedure FTimerOnTime(Sender: TObject);`                   |     |Clears the temporary console status indicators.                |
 |`procedure UpdateGauge;`                                     |     |Updates the console receive-buffer usage indicator.            |
-|`procedure RequestInterrupt; override;`                      |Or   |Requests the configured interrupt callback.                    |
+|`procedure RequestInterrupt;`                                |Or   |Requests the configured interrupt callback.                    |
 
 ### Public methods
 
-|Name                                                       |Flags|Description                                          |
-|-----------------------------------------------------------|-----|-----------------------------------------------------|
-|`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
-|`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
-|`procedure Reset; override;`                               |Or   |Resets the device state.                             |
-|`function ReadPort(APort: Word): Byte; override;`          |Or   |Reads the selected virtual I/O port.                 |
-|`procedure WritePort(APort: Word; AValue: Byte); override;`|Or   |Writes the selected virtual I/O port.                |
-|`procedure CreatePanel; override;`                         |Or   |Creates the graphical user-interface panel.          |
+|Name                                             |Flags|Description                                          |
+|-------------------------------------------------|-----|-----------------------------------------------------|
+|`constructor Create;`                            |Or   |Initialises the object and its device-specific state.|
+|`destructor Destroy;`                            |Or   |Releases the object and its allocated resources.     |
+|`procedure Reset;`                               |Or   |Resets the device state.                             |
+|`function ReadPort(APort: Word): Byte;`          |Or   |Reads the selected virtual I/O port.                 |
+|`procedure WritePort(APort: Word; AValue: Byte);`|Or   |Writes the selected virtual I/O port.                |
+|`procedure CreatePanel;`                         |Or   |Creates the graphical user-interface panel.          |
 
 ### Exported functions and procedures
 

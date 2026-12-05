@@ -23,16 +23,16 @@ This is an 8-switch input, each switch controls a specific bit within a Byte.
 
 ### Public methods
 
-|Name                                                       |Flags|Description                                          |
-|-----------------------------------------------------------|-----|-----------------------------------------------------|
-|`constructor Create; override;`                            |Or   |Initialises the object and its device-specific state.|
-|`destructor Destroy; override;`                            |Or   |Releases the object and its allocated resources.     |
-|`procedure Reset; override;`                               |Or   |Resets the device state.                             |
-|`function ReadPort(APort: Word): Byte; override;`          |Or   |Reads the selected virtual I/O port.                 |
-|`procedure WritePort(APort: Word; AValue: Byte); override;`|Or   |Writes the selected virtual I/O port.                |
-|`function LoadState(AStream: TStream): Boolean; override;` |Or   |Loads the device state from a stream.                |
-|`function SaveState(AStream: TStream): Boolean; override;` |Or   |Saves the device state to a stream.                  |
-|`procedure CreatePanel; override;`                         |Or   |Creates the graphical user-interface panel.          |
+|Name                                             |Flags|Description                                          |
+|-------------------------------------------------|-----|-----------------------------------------------------|
+|`constructor Create;`                            |Or   |Initialises the object and its device-specific state.|
+|`destructor Destroy;`                            |Or   |Releases the object and its allocated resources.     |
+|`procedure Reset;`                               |Or   |Resets the device state.                             |
+|`function ReadPort(APort: Word): Byte;`          |Or   |Reads the selected virtual I/O port.                 |
+|`procedure WritePort(APort: Word; AValue: Byte);`|Or   |Writes the selected virtual I/O port.                |
+|`function LoadState(AStream: TStream): Boolean;` |Or   |Loads the device state from a stream.                |
+|`function SaveState(AStream: TStream): Boolean;` |Or   |Saves the device state to a stream.                  |
+|`procedure CreatePanel;`                         |Or   |Creates the graphical user-interface panel.          |
 
 ### Exported functions and procedures
 

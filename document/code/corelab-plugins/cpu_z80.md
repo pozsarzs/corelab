@@ -259,11 +259,11 @@ The prefix constants select the microcode source:
 |`FInterruptMode`    |`Byte`                |Selected maskable interrupt mode.                                               |
 |`FInterruptEnabled2`|`Boolean`             |Secondary interrupt-enable state (`IFF2`).                                      |
 
-|Method                                                                                                     |Flags     |Description                                                                        |
-|-----------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------------------------------------------|
-|`procedure UpdateFlags(Value16: Word; OldValue, ValueToAdd: Byte; N: Boolean = False; P: Boolean = False);`|          |Updates the Z80 flag register, including parity/overflow and add/subtract handling.|
-|`procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0); override;`                                     |`override`|Handles NMI and maskable interrupt processing for the selected interrupt mode.     |
-|`procedure RunOpCode(AOC: Byte; APrefix: Byte = 0);`                                                       |          |Dispatches the opcode to the corresponding included microcode source.              |
+|Method                                                                                                     |Flags|Description                                                                        |
+|-----------------------------------------------------------------------------------------------------------|-----|-----------------------------------------------------------------------------------|
+|`procedure UpdateFlags(Value16: Word; OldValue, ValueToAdd: Byte; N: Boolean = False; P: Boolean = False);`|     |Updates the Z80 flag register, including parity/overflow and add/subtract handling.|
+|`procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0);`                                               |Or   |Handles NMI and maskable interrupt processing for the selected interrupt mode.     |
+|`procedure RunOpCode(AOC: Byte; APrefix: Byte = 0);`                                                       |     |Dispatches the opcode to the corresponding included microcode source.              |
 
 ### State persistence
 
@@ -292,32 +292,32 @@ the write operations complete.
 
 ### Public methods
 
-|Name                                                          |Flags     |Description                                                                                                                                                             |
-|--------------------------------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|`constructor Create;`                                         |`override`|Creates a Zilog Z80 CPU, configures its architecture parameters and register pointers, and performs a reset.                                                            |
-|`function CheckInterrupts: Boolean;`                          |`override`|Checks pending NMI and maskable interrupt requests and accepts at most one request per call.                                                                            |
-|`procedure Reset;`                                            |`override`|Clears the register set, execution and pending-interrupt state, resets counters, sets `PC` to `0` and `SP` to `$FFFF`, and emits `ceReset`.                             |
-|`function ConnectBus(const ABus: IInterface): Boolean;`       |`override`|Connects the supplied interface when it supports `IStandardBus`.                                                                                                        |
-|`function LoadState(AStream: TStream): Boolean;`              |`override`|Loads the enabled state, register set, last-instruction record, execution state, interrupt state and counters from a stream.                                            |
-|`function SaveState(AStream: TStream): Boolean;`              |`override`|Saves the enabled state, register set, last-instruction record, execution state, interrupt state and counters to a stream.                                              |
-|`procedure NMI;`                                              |`override`|Queues a non-maskable interrupt, saves the current maskable-interrupt enable state in `IFF2`, disables maskable interrupts and emits `ceInterrupt`.                     |
-|`procedure Step;`                                             |`override`|Fetches and executes an instruction, handles the `DD`/`FD` prefix bytes, accounts for cycles, emits the instruction-boundary event and increments the instruction count.|
-|`function GetCurrentInstruction: TLogRec;`                    |`override`|Returns structured information about the most recently executed instruction.                                                                                            |
-|`function GetCurrentInterrupt(AMode: Byte = 0): TIntLogRec;`  |`override`|Returns the selected interrupt vector, interrupt-enable state and pending status.                                                                                       |
-|`function GetRegister(const RegName: PChar): Word;`           |`override`|Returns the value of the named public register.                                                                                                                         |
-|`procedure SetRegister(const RegName: PChar; Value: Word);`   |`override`|Sets the named public register, masking the value to the register width.                                                                                                |
-|`function GetRegisterCount: Byte;`                            |`override`|Returns the number of publicly enumerated registers.                                                                                                                    |
-|`function GetRegisterName(AIndex: Byte): PChar;`              |`override`|Returns the public register name for a valid index.                                                                                                                     |
-|`function GetRegisterSize(AIndex: Byte): Byte;`               |`override`|Returns the public register size in nibbles for a valid index.                                                                                                          |
+|Name                                                        |Flags|Description                                                                                                                                                             |
+|------------------------------------------------------------|-----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|`constructor Create;`                                       |Or   |Creates a Zilog Z80 CPU, configures its architecture parameters and register pointers, and performs a reset.                                                            |
+|`function CheckInterrupts: Boolean;`                        |Or   |Checks pending NMI and maskable interrupt requests and accepts at most one request per call.                                                                            |
+|`procedure Reset;`                                          |Or   |Clears the register set, execution and pending-interrupt state, resets counters, sets `PC` to `0` and `SP` to `$FFFF`, and emits `ceReset`.                             |
+|`function ConnectBus(const ABus: IInterface): Boolean;`     |Or   |Connects the supplied interface when it supports `IStandardBus`.                                                                                                        |
+|`function LoadState(AStream: TStream): Boolean;`            |Or   |Loads the enabled state, register set, last-instruction record, execution state, interrupt state and counters from a stream.                                            |
+|`function SaveState(AStream: TStream): Boolean;`            |Or   |Saves the enabled state, register set, last-instruction record, execution state, interrupt state and counters to a stream.                                              |
+|`procedure NMI;`                                            |Or   |Queues a non-maskable interrupt, saves the current maskable-interrupt enable state in `IFF2`, disables maskable interrupts and emits `ceInterrupt`.                     |
+|`procedure Step;`                                           |Or   |Fetches and executes an instruction, handles the `DD`/`FD` prefix bytes, accounts for cycles, emits the instruction-boundary event and increments the instruction count.|
+|`function GetCurrentInstruction: TLogRec;`                  |Or   |Returns structured information about the most recently executed instruction.                                                                                            |
+|`function GetCurrentInterrupt(AMode: Byte = 0): TIntLogRec;`|Or   |Returns the selected interrupt vector, interrupt-enable state and pending status.                                                                                       |
+|`function GetRegister(const RegName: PChar): Word;`         |Or   |Returns the value of the named public register.                                                                                                                         |
+|`procedure SetRegister(const RegName: PChar; Value: Word);` |Or   |Sets the named public register, masking the value to the register width.                                                                                                |
+|`function GetRegisterCount: Byte;`                          |Or   |Returns the number of publicly enumerated registers.                                                                                                                    |
+|`function GetRegisterName(AIndex: Byte): PChar;`            |Or   |Returns the public register name for a valid index.                                                                                                                     |
+|`function GetRegisterSize(AIndex: Byte): Byte;`             |Or   |Returns the public register size in nibbles for a valid index.                                                                                                          |
 
 ### Exported plugin interface
 
 The unit is compiled as the `cpu_z80` dynamic library and exports four plugin
 entry points:
 
-|Exported Name  |Function    |Description                                                                                    |
-|---------------|------------|-----------------------------------------------------------------------------------------------|
-|`cpu_create`   |`CreateCPU` |Creates and returns a new `TZ80CPU` instance as `TCPU`.                                        |
-|`cpu_destroy`  |`DestroyCPU`|Destroys the supplied CPU instance when it is assigned.                                        |
-|`cpu_loadstate`|`LoadState` |Loads state through the supplied `TCPU` reference. Returns `False` when the reference is `nil`.|
-|`cpu_savestate`|`SaveState` |Saves state through the supplied `TCPU` reference. Returns `False` when the reference is `nil`.|
+|Exported Name  |Function    |Description                                                                                |
+|---------------|------------|-------------------------------------------------------------------------------------------|
+|`cpu_create`   |`CreateCPU` |Creates and returns a new `TZ80CPU` instance as `TCPU`.                                    |
+|`cpu_destroy`  |`DestroyCPU`|Destroys the supplied CPU instance when it is assigned.                                    |
+|`cpu_loadstate`|`LoadState` |Loads state through the supplied `TCPU` reference. Returns False when the reference is nil.|
+|`cpu_savestate`|`SaveState` |Saves state through the supplied `TCPU` reference. Returns False when the reference is nil.|
