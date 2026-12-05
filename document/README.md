@@ -16,13 +16,13 @@ processor architectures and low-level programming.
 
 **Key features:**
 
-* **Modular architecture:** Build a custom virtual hardware environment with
+- **Modular architecture:** Build a custom virtual hardware environment with
   dynamically loadable CPUs, memories, and peripherals.
-* **Custom module development:** Create processor or device modules, including
+- **Custom module development:** Create processor or device modules, including
   custom virtual CPUs.
-* **Scripting and automation:** Control the simulation from the command line, write
+- **Scripting and automation:** Control the simulation from the command line, write
   tests, and automate using the built-in scripting language.
-* **Built-in diagnostics:** Real-time register and memory inspection,
+- **Built-in diagnostics:** Real-time register and memory inspection,
   step-by-step execution, and bus logging.
 
 The full documentation, module descriptions, and source code are available on

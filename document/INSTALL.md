@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## Building and installing from the source package
 
 This document describes how to build CoreLAB from the source package on
@@ -78,13 +72,13 @@ The following tools and components are required:
 - Lazarus and its LCL components.
 - GNU Make.
 
-The Free Pascal `bin` directory must be included in the system `PATH`. It
-contains the compiler and additional build tools, including `make` and
-`rstconv`.
+The Free Pascal *bin* directory must be included in the system PATH. It
+contains the compiler and additional build tools, including *make.exe* and
+*rstconv.exe*.
 
-The Windows Makefiles expect the Lazarus LCL directory at
-`C:\\lazarus\\lcl`. If Lazarus is installed elsewhere, update the `lcldir`
-setting in the corresponding Makefile.
+The Windows Makefiles expect the Lazarus LCL directory at *C:\\lazarus\\lcl*.
+If Lazarus is installed elsewhere, update the `lcldir` setting in the
+corresponding Makefile.
 
 ### Build
 
