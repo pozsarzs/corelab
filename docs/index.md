@@ -19,8 +19,7 @@ or translate the assembly instructions into machine code yourself.
 * **Modular architecture:** Build custom virtual hardware environments using
   dynamically loadable processor, memory, and peripheral modules.
 * **Custom module development:** Create processor or device modules, including
-  custom virtual CPUs. Modules can be written in any programming language that
-  can produce `.so` or `.dll` files.
+  custom virtual CPUs.
 * **Scripting and automation:** Control simulations from the command line,
   write test scripts, and automate repeatable tasks using the built-in
   scripting language.

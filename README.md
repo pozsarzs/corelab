@@ -192,7 +192,7 @@ building and packaging CoreLAB for different operating systems.
 
 Packaging targets:
 
-|Operating system|Archive| SXF |Package / installer|
+|Operating system|Archive| SFX |Package / installer|
 |----------------|-------|-------------------------|
 |FreeBSD         |  ZIP  | BIN |TXZ                |
 |Linux           |  ZIP  | BIN |DEB, RPM, TXZ      |

@@ -6,9 +6,9 @@ Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
 
 ## Syntax files
 
-|name                     |text editor                |
+|name                     |text editor / IDE          |
 |-------------------------|---------------------------|
-|corelab.lang             |Editors using GTKSourceView|      
+|corelab.lang             |Editors using GtkSourceView|      
 |corelab.nanorc           |Nano                       |
 |corelab.syntax           |MCEdit                     |
 |corelab.vim              |(Neo)Vim                   |
