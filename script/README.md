@@ -6,7 +6,7 @@ Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
 
 ## Command line utilities
 
-|file   |description                       |dependency|
+|File   |Description                       |Dependency|
 |-------|----------------------------------|----------|
 |bin2hex|convert binary file to Intel hexa |objcopy   |
 |hex2bin|convert Intel hexa file to binary |objcopy   |

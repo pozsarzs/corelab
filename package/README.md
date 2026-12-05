@@ -6,7 +6,7 @@ Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
 
 ## Packaging tools
 
-|name               |OS     |description                       |
+|Name               |Os     |Description                       |
 |-------------------|-------|----------------------------------|
 |freebsd_bin-zip    |FreeBSD|SFX installer and ZIP archive     |
 |freebsd_txz        |FreeBSD|binary package                    |

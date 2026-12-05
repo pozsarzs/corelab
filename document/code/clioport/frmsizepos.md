@@ -12,7 +12,7 @@ controls.
 
 ### Private methods
 
-|name                                       |description                                                      |
+|Name                                       |Description                                                      |
 |-------------------------------------------|-----------------------------------------------------------------|
 |`function GetHeightValue: integer;`        |Returns the panel height from the first spin-edit control.       |
 |`function GetWidthValue: integer;`         |Returns the panel width from the second spin-edit control.       |
@@ -25,7 +25,7 @@ controls.
 
 ### Public properties
 
-|name         |type     |description                             |
+|Name         |Type     |Description                             |
 |-------------|---------|----------------------------------------|
 |`PanelLeft`  |`integer`|Reads or writes the panel left position.|
 |`PanelHeight`|`integer`|Reads or writes the panel height.       |
@@ -34,6 +34,6 @@ controls.
 
 ### Global variable
 
-|name   |type    |description                                         |
+|Name   |Type    |Description                                         |
 |-------|--------|----------------------------------------------------|
 |`Form4`|`TForm4`|Global instance of the panel size and position form.|

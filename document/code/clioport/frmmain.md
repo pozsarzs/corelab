@@ -14,7 +14,7 @@ GUI panels, handles port I/O, interrupts and plugin state files.
 
 #### `TPluginAttributes`
 
-|name               |type       |description                    |
+|Name               |Type       |Description                    |
 |-------------------|-----------|-------------------------------|
 |`PFilename`        |`string`   |Plugin module filename.        |
 |`PAddressRangeSize`|`DWord`    |Port address range size.       |
@@ -35,7 +35,7 @@ GUI panels, handles port I/O, interrupts and plugin state files.
 
 #### `TOpDirection`
 
-|value         |description                            |
+|Value         |Description                            |
 |--------------|---------------------------------------|
 |`opPlugin2Var`|Plugin properties → internal variables.|
 |`opVar2List`  |Internal variables → property editor.  |
@@ -44,7 +44,7 @@ GUI panels, handles port I/O, interrupts and plugin state files.
 
 ### Plugin entry-point procedural types
 
-|name              |signature                                                                         |description                            |
+|Name              |Signature                                                                         |Description                            |
 |------------------|----------------------------------------------------------------------------------|---------------------------------------|
 |`TCreatePortFunc` |`function: TIOPort; CALLTYPE`                                                     |Creates the plugin port.               |
 |`TDestroyPortProc`|`procedure(Port: TIOPort); CALLTYPE`                                              |Destroys the plugin port.              |
@@ -63,7 +63,7 @@ GUI panels, handles port I/O, interrupts and plugin state files.
 
 The form contains the following published controls and actions.
 
-|name                         |type              |description                     |
+|Name                         |Type              |Description                     |
 |-----------------------------|------------------|--------------------------------|
 |`About`                      |`TAction`         |About command.                  |
 |`LoadStatus`                 |`TAction`         |Load plugin state command.      |
@@ -99,7 +99,7 @@ The form contains the following published controls and actions.
 
 ### Private fields
 
-|name              |type               |description                          |
+|Name              |Type               |Description                          |
 |------------------|-------------------|-------------------------------------|
 |`CurrentPort`     |`TIOPort`          |Currently instantiated plugin object.|
 |`LibHandle`       |`TLibHandle`       |Handle of the loaded module.         |
@@ -125,7 +125,7 @@ The form contains the following published controls and actions.
 
 ### Private methods
 
-|name                                             |description                                                    |
+|Name                                             |Description                                                    |
 |-------------------------------------------------|---------------------------------------------------------------|
 |`ImpExpProperties(Direction: TOpDirection)`      |Imports plugin properties or exports writable properties.      |
 |`InterruptHandler(Sender: TIOPort; Vector: Byte)`|Displays the received interrupt vector in the status bar.      |
@@ -135,7 +135,7 @@ The form contains the following published controls and actions.
 
 ### Public properties
 
-|name             |type                                                   |description                       |
+|Name             |Type                                                   |Description                       |
 |-----------------|-------------------------------------------------------|----------------------------------|
 |`IgnoreHelp`     |`Boolean read FIgnoreHelp write SetIgnoreHelp`         |Controls help suppression.        |
 |`EXEDirectory`   |`string read FEXEDirectory`                            |Application executable directory. |
@@ -145,7 +145,7 @@ The form contains the following published controls and actions.
 
 ### Event handler methods
 
-|name                                |description                                                                                   |
+|Name                                |Description                                                                                   |
 |------------------------------------|----------------------------------------------------------------------------------------------|
 |`AboutExecute`                      |Shows the About dialog.                                                                       |
 |`FormCreate`                        |Initializes plugin state, directories, controls and the plugin list.                          |
@@ -176,7 +176,7 @@ The form contains the following published controls and actions.
 
 ### Global variable
 
-|name   |type    |description                      |
+|Name   |Type    |Description                      |
 |-------|--------|---------------------------------|
 |`Form1`|`TForm1`|Global instance of the main form.|
 
@@ -185,7 +185,7 @@ The form contains the following published controls and actions.
 The main form resolves the following exported plugin entry points from the
 loaded shared library:
 
-|exported name         |purpose                                      |
+|Exported Name         |Purpose                                      |
 |----------------------|---------------------------------------------|
 |`ioport_create`       |Create the plugin port object.               |
 |`ioport_destroy`      |Destroy the plugin port object.              |

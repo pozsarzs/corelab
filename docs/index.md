@@ -58,4 +58,4 @@ project information are available on the
 Download the latest precompiled binaries and installers from
 [GitHub Releases](https://github.com/pozsarzs/corelab/releases).
 
-Copyright (C) 2026 Zsolt Pozsár · License: EUPL-1.2
+Copyright (C) 2026 Pozsár Zsolt, license: EUPL-1.2

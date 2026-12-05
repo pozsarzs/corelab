@@ -6,7 +6,7 @@ Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
 
 ## Documentation of source code
 
-|name           |description                        |
+|Name           |Description                        |
 |---------------|-----------------------------------|
 |clioport       |I/O port plugin tester applications|
 |clmemory       |Memory plugin tester applications  |

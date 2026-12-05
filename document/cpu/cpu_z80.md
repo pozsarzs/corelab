@@ -39,7 +39,7 @@
 - `a16`: 16-bit memory address.
 - `r8`: 8 bit signed data, added to PC, IX or IY.
 
-|opcode |mnemonic     |size|cycles|flags   |
+|Opcode |Mnemonic     |Size|Cycles|Flags   |
 |:-----:|:------------|---:|-----:|:-------|
 |00     |NOP          |1   |4     |--------|
 |01     |LD BC,d16    |3   |10    |--------|

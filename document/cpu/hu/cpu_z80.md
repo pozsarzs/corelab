@@ -41,5 +41,5 @@
 
 ### Műveleti kódok
 
-|műv. kód|mnemonik |méret|ciklus|jelző|
-|:------:|:--------|----:|-----:|-----|
+|Műv. kód|Mnemonik|Méret|Ciklus|Jelző|
+|:------:|:-------|----:|-----:|-----|

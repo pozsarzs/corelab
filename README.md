@@ -18,29 +18,29 @@ microcontrollers, with a focus on 8-bit processors. It brings together academic
 work, an interest in early computing, and the goal of making classic processor
 architectures easier to explore. The project has several main objectives:
 
-* **Preserving early computing:** CoreLAB pays tribute to the hardware
+- **Preserving early computing:** CoreLAB pays tribute to the hardware
     designers and engineers who shaped the early days of computing. By keeping
     these processor architectures usable in a software environment, the project
     helps preserve an important part of computing history.
-* **Learning machine-code programming:** CoreLAB provides a practical way to
+- **Learning machine-code programming:** CoreLAB provides a practical way to
     explore low-level programming on classic architectures, including the Intel
     4000 and 8000 families. Some of these chips are now rare, expensive, or
     obsolete, so simulation can be a convenient alternative to working with the
     original hardware.
-* **Academic work:** The simulator and its modular plugin system are also part
+- **Academic work:** The simulator and its modular plugin system are also part
     of my university thesis. The work explores dynamic software architectures
     and the use of simulation in education.
-* **Instruction execution rather than full-system emulation:** CoreLAB is not
+- **Instruction execution rather than full-system emulation:** CoreLAB is not
     intended to recreate complete vintage computer systems, run historical
     operating systems, or reproduce cycle-accurate hardware behavior. Its focus
     is on executing processor instructions and making their operation easy to
     observe and understand.
-* **Exploring system design and modeling:** CoreLAB is also a practical
+- **Exploring system design and modeling:** CoreLAB is also a practical
     environment for exploring system design and hardware modeling. It shows
     how components such as buses, registers, memory maps, and I/O lines can be
     represented as separate software modules and reconfigured while the
     simulation is running.
-* **Combining classic processors with modern tools:** Classic processor
+- **Combining classic processors with modern tools:** Classic processor
     architectures are integrated into a scriptable environment. Users can build
     hardware configurations, inspect and modify registers, and automate tests
     from the command line.
@@ -49,6 +49,7 @@ architectures easier to explore. The project has several main objectives:
 
 _0.2.0_
 The second release is planned to include the following changes:
+ - [ ] Support for plugins written in C++. (See cpp-dll-integration branch).
  - [ ] Saving and restoring the current state of the program and the simulation;  
  - [ ] Calculating virtual processor time from cycle time for more precise timing.
  - [ ] AMD 2900 bit-slice microprocessor family plugin.
@@ -70,20 +71,20 @@ The second release is planned to include the following changes:
 
 |Features                  |Specification / Description                                                          |
 |--------------------------|-------------------------------------------------------------------------------------|
-|**project type**          |Functional processor simulator                                                       |
-|**current version**       |v0.1                                                                                 |
-|**license**               |EUPL v1.2                                                                            |
-|**language**              |en, hu                                                                               |
-|**architecture**          |i586, amd64, armhf                                                                   |
-|**operating system**      |FreeBSD, Linux, Windows                                                              |
-|**user interface**        |Graphical User Interface (GUI) with scriptable command-line control                  |
-|**running modes**         |Normal mode or interpreter mode                                                      |
-|**simulation type**       |Instruction-level operation (not cycle-accurate)                                     |
-|**supported architecture**|Von Neumann and Harvard architectures                                                |
-|**supported processors**  |4-bit and 8-bit microprocessors and simple microcontrollers                          |
-|**simulation environment**|Configurable memory space and virtual I/O ports or devices                           |
-|**modular architecture**  |Dynamically loadable CPUs and peripherals                                            |
-|**script syntax plugins** |For editors using GtkSourceView, MCEdit, Micro, Nano, Notepad++, (Neo)Vim and VS Code|
+|**Project type**          |Functional processor simulator                                                       |
+|**Current version**       |v0.1                                                                                 |
+|**License**               |EUPL v1.2                                                                            |
+|**Language**              |en, hu                                                                               |
+|**Architecture**          |i586, amd64, armhf                                                                   |
+|**Operating system**      |FreeBSD, Linux, Windows                                                              |
+|**User interface**        |Graphical User Interface (GUI) with scriptable command-line control                  |
+|**Running modes**         |Normal mode or interpreter mode                                                      |
+|**Simulation type**       |Instruction-level operation (not cycle-accurate)                                     |
+|**Supported architecture**|Von Neumann and Harvard architectures                                                |
+|**Supported processors**  |4-bit and 8-bit microprocessors and simple microcontrollers                          |
+|**Simulation environment**|Configurable memory space and virtual I/O ports or devices                           |
+|**Modular architecture**  |Dynamically loadable CPUs and peripherals                                            |
+|**Script syntax plugins** |For editors using GtkSourceView, MCEdit, Micro, Nano, Notepad++, (Neo)Vim and VS Code|
 
 ### Applications
 
@@ -192,14 +193,14 @@ building and packaging CoreLAB for different operating systems.
 
 Packaging targets:
 
-|Operating system|Archive| SFX |Package / installer|
-|----------------|-------|-------------------------|
-|FreeBSD         |  ZIP  | BIN |TXZ                |
-|Linux           |  ZIP  | BIN |DEB, RPM, TXZ      |
-|Windows         |  ZIP  |     |EXE, MSI           |
+|Operating system|Archive|SFX|Package / installer|
+|----------------|-------|---|-------------------|
+|FreeBSD         |ZIP    |BIN|TXZ                |
+|Linux           |ZIP    |BIN|DEB, RPM, TXZ      |
+|Windows         |ZIP    |   |EXE, MSI           |
 
-The source package is intended to provide a starting point for
-creating platform-specific packages.
+The source package is intended to provide a starting point for creating
+platform-specific packages.
 
 ## VI. About the program
 
@@ -266,17 +267,17 @@ used with other development tools or transferred to physical hardware.
 
 #### Used filetypes
 
-|extension|type                        |application                    |
-|:-------:|:---------------------------|:------------------------------|
-|*.bin    |General-purpose binary file.|CoreLAB, CLProcessor           |
-|*.clprj  |CoreLAB project.            |CoreLAB                        |
-|*.clpst  |CoreLAB plugin status.      |CLIOPort, CLMemory, CLProcessor|
-|*.clsce  |CoreLAB scriptembly file.   |CoreLAB                        |
-|*.clsht  |CoreLAB snapshot.           |CoreLAB                        |
-|*.hex    |Intel HEX file.             |CoreLAB, CLProcessor           |
-|*.log    |General-purpose log file.   |CoreLAB, CLProcessor           |
+|Extension|Type                       |Application                    |
+|:-------:|:--------------------------|:------------------------------|
+|*.bin    |General-purpose binary file|CoreLAB, CLProcessor           |
+|*.clprj  |CoreLAB project            |CoreLAB                        |
+|*.clpst  |CoreLAB plugin status      |CLIOPort, CLMemory, CLProcessor|
+|*.clsce  |CoreLAB scriptembly file   |CoreLAB                        |
+|*.clsht  |CoreLAB snapshot           |CoreLAB                        |
+|*.hex    |Intel HEX file             |CoreLAB, CLProcessor           |
+|*.log    |General-purpose log file   |CoreLAB, CLProcessor           |
 
-## VI. Internal registers
+## VII. Internal registers
 
 The scripting environment does not provide user-defined constants or variables.
 Instead, it provides 16 built-in registers for temporary data and access to
@@ -285,24 +286,24 @@ RB–RF provide system information.
 
 Registers can store strings and double-word values.
 
-|registers|description                 |access|
-|:-------:|:---------------------------|:----:|
-|R0-9     |General register.           | R/W  | 
-|RA       |Work register (accumulator).| R/W  | 
-|RB       |Working directory.          | RO   | 
-|RC       |Script instruction counter. | RO   | 
-|RD       |CPU instruction counter.    | RO   | 
-|RE       |Random byte.                | RO   | 
-|RF       |Flags (000000CZ).           | RO   |
+|Register|Description                |Access|
+|:------:|:--------------------------|:----:|
+|R0-9    |General register           |R/W   | 
+|RA      |Work register (accumulator)|R/W   | 
+|RB      |Working directory          |RO    | 
+|RC      |Script instruction counter |RO    | 
+|RD      |CPU instruction counter    |RO    | 
+|RE      |Random byte                |RO    | 
+|RF      |Flags (000000CZ)           |RO    |
 
-|flag|name    |description                |
-|:--:|--------|---------------------------|
-|C   |Carry   |Carry or unsigned overflow.|
-|Z   |Zero    |The result is zero.        |
+|Flag|Name    |Description               |
+|:--:|--------|--------------------------|
+|C   |Carry   |Carry or unsigned overflow|
+|Z   |Zero    |The result is zero.       |
 
 ## VIII. Implemented commands
 
-|instruction|description                                           |command scope            |operation mode           |
+|Instruction|Description                                           |Command Scope            |Operation Mode           |
 |:---------:|------------------------------------------------------|-------------------------|-------------------------|
 |ADD        |Add value to RA in-place.                             |[csScript]               |[omScript]               |
 |AND        |Bitwise/logical AND in-place.                         |[csScript]               |[omScript]               |
@@ -439,7 +440,8 @@ AI tools responsibly and effectively.
 
 If you find a bug, please report it. Contributions and pull requests are also
 welcome. Use the GitHub issue tracker to report problems, ask questions, or
-suggest new features. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for details.  
+suggest new features. See [CONTRIBUTING.md](CONTRIBUTING.md) and 
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for details.  
 
 ## XII. Links  
 

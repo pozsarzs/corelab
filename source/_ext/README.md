@@ -6,7 +6,7 @@ Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
 
 ## External and modificated Lazarus components
 
-|directory            |description           |copyright                                         |licence                      |
+|Directory            |Description           |Copyright                                         |Licence                      |
 |---------------------|----------------------|--------------------------------------------------|-----------------------------|
 |convert*             |Number converter unit |(C) 1993 by Tom Wellige                           |Public Domain                |
 |fugue-icons          |Fugue Icons           |(C) 2013 Yusuke Kamiyamane                        |CCA v3.0                     |

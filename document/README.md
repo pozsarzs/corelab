@@ -18,8 +18,8 @@ processor architectures and low-level programming.
 
 * **Modular architecture:** Build a custom virtual hardware environment with
   dynamically loadable CPUs, memories, and peripherals.
-* **Custom module development:** Modules can be written in any programming
-  language that can produce compatible shared libraries (.so or .dll).
+* **Custom module development:** Create processor or device modules, including
+  custom virtual CPUs.
 * **Scripting and automation:** Control the simulation from the command line, write
   tests, and automate using the built-in scripting language.
 * **Built-in diagnostics:** Real-time register and memory inspection,
