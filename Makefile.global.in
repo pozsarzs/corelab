@@ -29,6 +29,7 @@ txtmode		= 0644
 
 chmcmd		= @chmcmd@
 fpc		= @fpc@
+gpp		= @gpp@
 iconv		= @iconv@
 install		= @install@
 ln		= @ln@ -s -f
@@ -78,7 +79,12 @@ fpcargs		= -T@os@ \
                   -dLCL \
                   -dLCLgtk2
 
-logfile = @abs_top_srcdir@/build.log
+gppargs		= -Wl,--no-undefined \
+		  -shared \
+		  -fPIC \
+		  -I../cpp-corelab-core
+
+logfile		= @abs_top_srcdir@/build.log
 
 define addtobuildlog
 	STATUS=$(2); \

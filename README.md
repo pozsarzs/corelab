@@ -1,4 +1,13 @@
 > [!WARNING]
+> **THIS IS AN EXPERIMENTAL BRANCH; FEATURES HERE MAY BE UNSTABLE OR SUBJECT TO CHANGE.**
+>
+> This branch was created to implement and test the integration of C++ shared
+> libraries (`.dll`/`.so`). For the stable version, refer to the default
+> `CoreLAB8` branch.
+>
+> 05/12/2026
+
+> [!WARNING]
 > CoreLAB is still under development and is not yet ready for general use.  
 >
 

@@ -41,6 +41,57 @@ if test "$iconv" == "no"; then AC_MSG_WARN(Iconv text encoding converter tool no
 AC_PATH_PROG(fpc, fpc, no)
 if test "$fpc" == "no"; then AC_MSG_ERROR(Free Pascal compiler not found!); fi
 
+dnl -- C++ COMPILER AND ENVIRONMENT CHECKS --
+
+dnl C++ fordito keresese (g++, FreeBSD miatt clang++/c++) es mukodokepesseg tesztelese
+AC_PROG_CXX([g++ clang++ c++])
+gpp="$CXX"
+
+dnl A kovetkezo tesztek C++ modban fussanak
+AC_LANG([C++])
+
+dnl C++17 szabvany tamogatasanak ellenorzese (kulso makro nelkul)
+AC_MSG_CHECKING([whether $CXX supports C++17])
+saved_CXXFLAGS="$CXXFLAGS"
+CXXFLAGS="$CXXFLAGS -std=c++17"
+AC_COMPILE_IFELSE(
+  [AC_LANG_PROGRAM([], [[
+    #if __cplusplus < 201703L
+    #error "C++17 required"
+    #endif
+  ]])],
+  [AC_MSG_RESULT([yes])],
+  [AC_MSG_RESULT([no])
+   AC_MSG_ERROR([C++17 support is required!])]
+)
+CXXFLAGS="$saved_CXXFLAGS"
+
+dnl Standard C++ headerek (libstdc++/libc++) ellenorzese
+AC_CHECK_HEADERS([cstdint], [], [
+  AC_MSG_ERROR([C++ standard header <cstdint> not found!])
+])
+
+dnl Shared library forditasi es linkelesi kapcsolok tesztelese
+AC_MSG_CHECKING([whether $CXX supports shared library flags])
+saved_CXXFLAGS="$CXXFLAGS"
+saved_LDFLAGS="$LDFLAGS"
+CXXFLAGS="$CXXFLAGS -fPIC"
+LDFLAGS="$LDFLAGS -shared -Wl,--no-undefined"
+AC_LINK_IFELSE(
+  [AC_LANG_PROGRAM([], [])],
+  [AC_MSG_RESULT([yes])],
+  [AC_MSG_RESULT([no])
+   AC_MSG_ERROR([Compiler does not support -fPIC, -shared, or -Wl,--no-undefined!])]
+)
+CXXFLAGS="$saved_CXXFLAGS"
+LDFLAGS="$saved_LDFLAGS"
+
+
+
+
+dnl AC_PATH_PROG(gpp, g++, no)
+dnl if test "$gpp" == "no"; then AC_MSG_ERROR(GNU C++ compiler not found!); fi
+
 AC_PATH_PROG(chmcmd, chmcmd, no)
 if test "$chmcmd" == "no"; then AC_MSG_WARN(CHM compiler not found!); fi
 
@@ -89,6 +140,8 @@ AC_SUBST(datarootdir)
 AC_SUBST(outdir)
 AC_SUBST(fpc)
 AC_SUBST(fpcargs)
+AC_SUBST(gpp)
+AC_SUBST(gppargs)
 AC_SUBST(iconv)
 AC_SUBST(install)
 AC_SUBST(lcldir)

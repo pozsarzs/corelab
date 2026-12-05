@@ -1,0 +1,28 @@
+# +----------------------------------------------------------------------------+
+# | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
+# | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
+# | Makefile.w64                                                               |
+# | Makefile for 64 bit Windows (C++ source code)                              |
+# +----------------------------------------------------------------------------+
+
+name = $(shell cmd /c dir /B /A:-D *.cpp)
+architecture = x86_64
+os = win64
+gpp = g++
+outdir = .\lib\$(architecture)-$(os)
+gppargs = -Wl,--no-undefined \
+          -shared \
+          -I../cpp-corelab-core
+
+all:
+	@if not exist $(outdir)\nul md $(outdir)
+	@del /q $(outdir)\*.* 2>nul
+	@$(gpp) -c ../cpp-corelab-core/*.cpp
+	@move /y *.o $(outdir)\ >nul
+	@for %%x in ($(name)) do ( \
+	  $(gpp) $(gppargs) -o $(outdir)\%%~nx.dll %%x $(outdir)\*.o \
+	)
+	@copy /y $(outdir)\*.dll ..\..\library
+
+clean:
+	@del /q $(outdir)\*.* 2>nul
