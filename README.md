@@ -1,4 +1,5 @@
-> [!WARNING]**THIS IS AN ABANDONED, ARCHIVED BRANCH; IT IS NO LONGER BEING DEVELOPED.**
+> [!WARNING]
+> THIS IS AN ABANDONED, ARCHIVED BRANCH; IT IS NO LONGER BEING DEVELOPED.
 > 
 > The project originally included the simulation of legacy word-based processor
 > modules, but this concept was discarded due to time constraints. Development
