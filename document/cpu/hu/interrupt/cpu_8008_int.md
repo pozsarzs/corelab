@@ -1,5 +1,3 @@
-# CoreLAB
-
 ## Intel 8008 mikroprocesszor
 
 ### Megszakításkezelés

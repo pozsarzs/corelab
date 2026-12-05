@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TCPU from core_cpu unit
 
 `TCPU` is an abstract base class for processor implementations. It defines common
@@ -17,7 +11,7 @@ abstract and is implemented by the derived class.
 
 ### Related types
 
-|name                    |type          |description                                       |
+|Name                    |Type          |Description                                       |
 |------------------------|--------------|--------------------------------------------------|
 |`TProcessorDestroyEvent`|procedure type|Callback invoked when a CPU instance is destroyed.|
 |`TArchitecture`         |enumeration   |CPU memory architecture.                          |
@@ -34,7 +28,7 @@ abstract and is implemented by the derived class.
 
 #### TSemanticVersion
 
-|field  |type     |description          |
+|Field  |Type     |Description          |
 |-------|---------|---------------------|
 |`Major`|`Integer`|Major version number.|
 |`Minor`|`Integer`|Minor version number.|
@@ -42,7 +36,7 @@ abstract and is implemented by the derived class.
 
 #### TLastInstruction
 
-|field       |type                 |description                     |
+|Field       |Type                 |Description                     |
 |------------|---------------------|--------------------------------|
 |`Address`   |`Word`               |Instruction address.            |
 |`Opcode`    |`Byte`               |Opcode byte.                    |
@@ -55,7 +49,7 @@ abstract and is implemented by the derived class.
 
 #### TLogRec
 
-|field        |type        |description                 |
+|Field        |Type        |Description                 |
 |-------------|------------|----------------------------|
 |`InstCount`  |`Integer`   |Instruction count.          |
 |`Address`    |`string[32]`|Instruction address as text.|
@@ -66,7 +60,7 @@ abstract and is implemented by the derived class.
 
 #### TIntLogRec
 
-|field   |type        |description                |
+|Field   |Type        |Description                |
 |--------|------------|---------------------------|
 |`Sender`|`string[32]`|Interrupt source.          |
 |`Vector`|`string[32]`|Interrupt vector as text.  |
@@ -77,21 +71,21 @@ abstract and is implemented by the derived class.
 
 #### TArchitecture
 
-|value      |description          |
+|Value      |Description          |
 |-----------|---------------------|
 |`arHarvard`|Harvard architecture.|
 |`arNeumann`|Neumann architecture.|
 
 #### TEndianness
 
-|value     |description              |
+|Value     |Description              |
 |----------|-------------------------|
 |`enLittle`|Little-endian byte order.|
 |`enBig`   |Big-endian byte order.   |
 
 #### TCPUEvent
 
-|value                  |description                |
+|Value                  |Description                |
 |-----------------------|---------------------------|
 |`ceInstructionBoundary`|Instruction boundary event.|
 |`ceInterrupt`          |Interrupt event.           |
@@ -103,7 +97,7 @@ abstract and is implemented by the derived class.
 
 ### Type helpers
 
-|name                             |description                                            |
+|Name                             |Description                                            |
 |---------------------------------|-------------------------------------------------------|
 |`TArchitectureHelper.ToString`   |Converts an architecture value to its enumeration name.|
 |`TArchitectureHelper.FromString` |Converts a name to `TArchitecture` using RTTI.         |
@@ -116,7 +110,7 @@ abstract and is implemented by the derived class.
 
 ### Protected fields
 
-|name                |type                    |description                                  |initial value|
+|Name                |Type                    |Description                                  |Initial Value|
 |--------------------|------------------------|---------------------------------------------|-------------|
 |`FOnEvent`          |`TCPUEventHandler`      |CPU event callback.                          |`nil`        |
 |`FModname`          |`PChar`                 |Module name.                                 |not set here |
@@ -146,14 +140,14 @@ abstract and is implemented by the derived class.
 
 ### Protected methods
 
-|name                                                        |flags|description                                       |
+|Name                                                        |Flags|Description                                       |
 |------------------------------------------------------------|-----|--------------------------------------------------|
 |`procedure EmitEvent(AEvent: TCPUEvent);`                   |Vi   |Sends an event to the registered callback.        |
 |`procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0);`|Vi   |Dispatches an interrupt event through `EmitEvent`.|
 
 ### Public methods
 
-|name                                                        |flags|description                                                                                  |
+|Name                                                        |Flags|Description                                                                                  |
 |------------------------------------------------------------|-----|---------------------------------------------------------------------------------------------|
 |`function ConnectBus(const ABus: IInterface): Boolean;`     |Ab,Vi|Abstract bus connection implemented by derived classes.                                      |
 |`constructor Create;`                                       |Vi   |Initializes runtime flags, interrupt arrays, counters, bus type, clock frequency and version.|
@@ -191,7 +185,7 @@ otherwise used there.
 
 ### Public properties
 
-|name               |type                    |access|description                               |
+|Name               |Type                    |Access|Description                               |
 |-------------------|------------------------|------|------------------------------------------|
 |`AddressWidth`     |`Byte`                  |Re    |Address bus width in bits.                |
 |`Architecture`     |`TArchitecture`         |Re    |CPU architecture.                         |

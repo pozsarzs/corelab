@@ -1,5 +1,3 @@
-# CoreLAB
-
 ## Zilog Z80 microprocessor
 
 ### Technical Parameters

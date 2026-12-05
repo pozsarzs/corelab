@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm7 Load/save memory parameter form in frmloadsavememory unit
 
 `TForm7` selects the memory range and bank used by the memory-content load and
@@ -12,7 +6,7 @@ the end address from the start address and selected range length.
 
 ### Private fields
 
-|name           |type         |description                         |
+|Name           |Type         |Description                         |
 |---------------|-------------|------------------------------------|
 |`FAddressFrom` |DWord        |Start address of the selected range.|
 |`FAddressTo`   |DWord        |End address of the selected range.  |
@@ -23,7 +17,7 @@ the end address from the start address and selected range length.
 
 ### Private methods
 
-|name              |description                                                          |
+|Name              |Description                                                          |
 |------------------|---------------------------------------------------------------------|
 |`SetFArchitecture`|Sets the architecture and enables the bank selector for Harvard mode.|
 |`SetFMemSize`     |Sets the memory size when greater than zero.                         |
@@ -32,7 +26,7 @@ the end address from the start address and selected range length.
 
 ### Public properties
 
-|name          |type         |description                          |
+|Name          |Type         |Description                          |
 |--------------|-------------|-------------------------------------|
 |`AddressFrom` |DWord        |Selected start address.              |
 |`AddressTo`   |DWord        |Selected end address.                |
@@ -43,7 +37,7 @@ the end address from the start address and selected range length.
 
 ### Event handler methods
 
-|name                    |description                                                        |
+|Name                    |Description                                                        |
 |------------------------|-------------------------------------------------------------------|
 |`Button1Click`          |Cancels the operation without setting the public range fields.     |
 |`Button5Click`          |Validates the selected range, selects the bank and closes the form.|
@@ -56,6 +50,6 @@ the end address from the start address and selected range length.
 
 ### Global variable
 
-|name   |type  |description                                     |
+|Name   |Type  |Description                                     |
 |-------|------|------------------------------------------------|
 |`Form7`|TForm7|Global instance of the load/save parameter form.|

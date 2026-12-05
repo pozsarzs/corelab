@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## Bus interfaces and types from core_bus unit
 
 The `core_bus` unit declares the bus types and interfaces used by the CoreLAB
@@ -13,7 +7,7 @@ interfaces: `IStandardBus` for standard memory and I/O-port access, and
 
 ### Record types
 
-|name        |fields                  |description                                          |
+|Name        |Fields                  |Description                                          |
 |------------|------------------------|-----------------------------------------------------|
 |`TBusLogRec`|`Operation: string[31]` |Name of the bus operation recorded by the bus logger.|
 |            |`Device: string[31]`    |Device involved in the operation.                    |
@@ -29,7 +23,7 @@ operation used by `BusLogger`.
 
 `TBusType` identifies the system-bus type:
 
-|value       |description         |
+|Value       |Description         |
 |------------|--------------------|
 |`btStandard`|Standard system bus.|
 |`btMCS4`    |Intel MCS-4 bus.    |
@@ -38,7 +32,7 @@ operation used by `BusLogger`.
 
 The `TBusTypeHelper` type helper adds string conversion methods to `TBusType`.
 
-|name                                                 |description                                                                                                                                                                                                      |
+|Name                                                 |Description                                                                                                                                                                                                      |
 |-----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`function ToString: string;`                         |Converts the current enumeration value to its string representation using `WriteStr`.                                                                                                                            |
 |`function FromString(const Value: string): TBusType;`|Converts the supplied string to a `TBusType` value using `GetEnumValue` and `TypeInfo(TBusType)`. This is declared as an instance helper method; the implementation uses the supplied `Value` for the conversion.|
@@ -47,7 +41,7 @@ The `TBusTypeHelper` type helper adds string conversion methods to `TBusType`.
 
 `IStandardBus` defines byte-wide memory and I/O-port access for the standard bus.
 
-|name                                                   |description                                        |
+|Name                                                   |Description                                        |
 |-------------------------------------------------------|---------------------------------------------------|
 |`function ReadMemory(AAddress: DWord): Byte;`          |Reads one byte from the specified memory address.  |
 |`procedure WriteMemory(AAddress: DWord; AValue: Byte);`|Writes one byte to the specified memory address.   |
@@ -62,7 +56,7 @@ Interface GUID:
 
 `IMCS4Bus` defines the operations required by Intel MCS-4-family memory and I/O devices.
 
-|name                                                  |description                                        |
+|Name                                                  |Description                                        |
 |------------------------------------------------------|---------------------------------------------------|
 |`procedure SendSRC(AAddress: Byte);`                  |Sends the common SRC addressing/control value.     |
 |`function ReadRAM: Byte;`                             |Reads data from the selected RAM location.         |

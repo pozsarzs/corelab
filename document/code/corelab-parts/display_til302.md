@@ -1,18 +1,16 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TDisplayTIL302 from TDisplay class in display_til302 unit
 
-TDisplayTIL302 is a virtual display component derived from the TDisplay base class. It simulates the Texas Instruments TIL302 seven-segment LED display introduced in 1971. The component renders seven segments and two decimal points into an internal bitmap buffer using the retro-red display colors defined by the base class.
+TDisplayTIL302 is a virtual display component derived from the TDisplay base
+class. It simulates the Texas Instruments TIL302 seven-segment LED display
+introduced in 1971. The component renders seven segments and two decimal points
+into an internal bitmap buffer using the retro-red display colors defined by
+the base class.
 
 ### Display layout
 
 The seven segment bits are assigned as follows:
 
-|bit|segment|coordinates  |
+|Bit|Segment|Coordinates  |
 |---|-------|-------------|
 |0  |A      |43,05 - 85,05|
 |1  |B      |85,05 - 79,47|
@@ -27,14 +25,14 @@ The left decimal point is drawn at `(3,91)` and the right decimal point at `(101
 
 ### Protected methods
 
-|name                                                             |flags|description                                                                                                                                                                            |
+|Name                                                             |Flags|Description                                                                                                                                                                            |
 |-----------------------------------------------------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`procedure DrawDot(AStatus: Boolean; Ax, Ay: Byte);`             |     |Draws a decimal-point LED into the internal buffer.                                                                                                                                    |
 |`procedure DrawLine(AStatus: Boolean; Ax1, Ay1, Ax2, Ay2: Byte);`|     |Draws an active seven-segment line. Active segments are rendered as dashed lines; horizontal segments use four dashes and vertical segments use three. Inactive segments are not drawn.|
 
 ### Public methods
 
-|name                                                          |flags|description                                                                                                |
+|Name                                                          |Flags|Description                                                                                                |
 |--------------------------------------------------------------|-----|-----------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                                         |Or   |Initializes the TIL302 display, its module information and bitmap buffer.                                  |
 |`destructor Destroy;`                                         |Or   |Destroys the display object.                                                                               |
@@ -43,11 +41,13 @@ The left decimal point is drawn at `(3,91)` and the right decimal point at `(101
 
 ### Object properties and inherited interface
 
-The class inherits the display state, properties and control methods from `TDisplay`, including `ModName`, `Description`, `Enabled`, `SetBlank`, `SetLeftDot`, `SetRightDot`, `SetSegments` and `SetValue`.
+The class inherits the display state, properties and control methods from
+`TDisplay`, including `ModName`, `Description`, `Enabled`, `SetBlank`,
+`SetLeftDot`, `SetRightDot`, `SetSegments` and `SetValue`.
 
 ### Module information
 
-|item         |value                                        |
+|Item         |Value                                        |
 |-------------|---------------------------------------------|
 |Module name  |`TIL302`                                     |
 |Description  |`Texas Instruments TIL302 LED display (1971)`|

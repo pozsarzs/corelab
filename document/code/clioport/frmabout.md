@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm2 About Form in frmabout unit
 
 `TForm2` is an About dialog form. It displays application identification data

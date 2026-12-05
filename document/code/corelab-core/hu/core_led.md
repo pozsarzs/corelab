@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TLED a core_led modulból
 
 A `TLED` absztrakt alaposztály grafikus LED-megvalósításokhoz. Tárolja
@@ -13,14 +7,14 @@ célvászonra történő megjelenítését.
 
 ### Kapcsolódó típusok
 
-|név          |típus      |leírás                                                                |
+|Név          |Típus      |Leírás                                                                |
 |-------------|-----------|----------------------------------------------------------------------|
 |`TColorGroup`|enumeration|Retró LED-színcsoportok: `clRetroGreen`, `clRetroRed`, `clRetroYellow`|
 |`TLEDColors` |record     |A fényudvar, valamint az aktív és inaktív LED színeit tartalmazza     |
 
 ### `TLEDColors` rekord
 
-|mező      |típus   |leírás              |
+|Mező      |Típus   |Leírás              |
 |----------|--------|--------------------|
 |`Glow`    |`TColor`|Fényudvar színe     |
 |`OnColor` |`TColor`|Bekapcsolt LED színe|
@@ -30,7 +24,7 @@ célvászonra történő megjelenítését.
 
 A `RETRO_COLORS` előre meghatározott `TLEDColors` értékeket biztosít a `TColorGroup` három eleméhez.
 
-|csoport        |Glow       |OnColor    |OffColor   |
+|Csoport        |Glow       |Oncolor    |Offcolor   |
 |---------------|-----------|-----------|-----------|
 |`clRetroGreen` |`$0088FF88`|`$0000D000`|`$00156515`|
 |`clRetroRed`   |`$008888FF`|`$000000D0`|`$00000075`|
@@ -38,7 +32,7 @@ A `RETRO_COLORS` előre meghatározott `TLEDColors` értékeket biztosít a `TCo
 
 ### Védett mezők
 
-|név           |típus       |leírás                      |
+|Név           |Típus       |Leírás                      |
 |--------------|------------|----------------------------|
 |`FModname`    |`PChar`     |Module név                  |
 |`FDescription`|`PChar`     |Rövid leírás                |
@@ -50,7 +44,7 @@ A `RETRO_COLORS` előre meghatározott `TLEDColors` értékeket biztosít a `TCo
 
 ### Nyilvános metódusok
 
-|név                                                                            |jelző|leírás                                                                                 |
+|Név                                                                            |Jelző|Leírás                                                                                 |
 |-------------------------------------------------------------------------------|-----|---------------------------------------------------------------------------------------|
 |`constructor Create;`                                                          |Vi   |Létrehozza a belső bitképpuffert                                                       |
 |`destructor Destroy;`                                                          |Vi   |Felszabadítja a belső bitképpuffert                                                    |
@@ -63,7 +57,7 @@ A `RETRO_COLORS` előre meghatározott `TLEDColors` értékeket biztosít a `TCo
 
 ### Nyilvános tulajdonságok
 
-|név          |típus       |elérés|leírás                                                    |
+|Név          |Típus       |Elérés|Leírás                                                    |
 |-------------|------------|------|----------------------------------------------------------|
 |`Modname `   |`PChar`     |Re    |Module név                                                |
 |`Description`|`PChar`     |Re    |Short leírás                                              |

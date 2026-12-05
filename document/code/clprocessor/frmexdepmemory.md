@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm5 Examine/deposit form in frmexdepmemory unit
 
 `TForm5` provides direct examination and modification of the emulated memory. It
@@ -12,27 +6,27 @@ memory architectures. In Harvard mode, the memory bank can be selected.
 
 ### Private fields
 
-|name           |type         |description               |
+|Name           |Type         |Description               |
 |---------------|-------------|--------------------------|
 |`FArchitecture`|TArchitecture|Selected CPU architecture.|
 |`FMemSize`     |DWord        |Size of emulated memory.  |
 
 ### Protected methods
 
-|name              |description                                                          |
+|Name              |Description                                                          |
 |------------------|---------------------------------------------------------------------|
 |`SetFArchitecture`|Sets the architecture and enables the bank selector for Harvard mode.|
 
 ### Public properties
 
-|name          |type         |description               |
+|Name          |Type         |Description               |
 |--------------|-------------|--------------------------|
 |`Architecture`|TArchitecture|Selected CPU architecture.|
 |`MemSize`     |DWord        |Size of emulated memory.  |
 
 ### Event handler methods
 
-|name                    |description                                             |
+|Name                    |Description                                             |
 |------------------------|--------------------------------------------------------|
 |`Button3Click`          |Reads a byte from the selected memory address.          |
 |`Button4Click`          |Writes a byte to the selected memory address.           |
@@ -45,6 +39,6 @@ memory architectures. In Harvard mode, the memory bank can be selected.
 
 ### Global variable
 
-|name   |type  |description                                 |
+|Name   |Type  |Description                                 |
 |-------|------|--------------------------------------------|
 |`Form5`|TForm5|Global instance of the examine/deposit form.|

@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TCommandEngine from commandengine unit
 
 `TCommandEngine` is the command execution engine. It tokenizes command lines,
@@ -13,7 +7,7 @@ stores the resulting exit code.
 
 ### Protected fields
 
-|name            |type              |description                                                             |
+|Name            |Type              |Description                                                             |
 |----------------|------------------|------------------------------------------------------------------------|
 |`FActionList`   |`TActionList`     |Optional action list used by `ExecuteAction`.                           |
 |`FExitRequested`|`Boolean`         |Exit state received from the most recently executed command.            |
@@ -24,7 +18,7 @@ stores the resulting exit code.
 
 ### Public methods
 
-|name                                                   |flags|description                                                                             |
+|Name                                                   |Flags|Description                                                                             |
 |-------------------------------------------------------|:---:|----------------------------------------------------------------------------------------|
 |`constructor Create;`                                  |Vi   |Creates the command context and command parser.                                         |
 |`destructor Destroy;`                                  |Or   |Frees the command context and parser.                                                   |
@@ -33,7 +27,7 @@ stores the resulting exit code.
 
 ### Public properties
 
-|name           |type              |access    |description                               |
+|Name           |Type              |Access    |Description                               |
 |---------------|------------------|----------|------------------------------------------|
 |`ExitRequested`|`Boolean`         |read      |Exit state set by the executed command.   |
 |`ActionList`   |`TActionList`     |read/write|Action list used for post-command actions.|
@@ -43,7 +37,7 @@ stores the resulting exit code.
 
 ### ExecuteLine result codes
 
-|code |condition                                                |
+|Code |Condition                                                |
 |----:|---------------------------------------------------------|
 |`0`  |Empty/comment line or successful command execution.      |
 |`-1` |Command name is not registered.                          |

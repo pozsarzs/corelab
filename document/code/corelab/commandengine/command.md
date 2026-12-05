@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TCommand from command unit
 
 `TCommand` is the abstract base class for commands executed by the command
@@ -13,7 +7,7 @@ method.
 
 ### Command scope
 
-|value              |description                                       |
+|Value              |Description                                       |
 |-------------------|--------------------------------------------------|
 |`csEverywhere`     |The command can be executed in any running mode.  |
 |`csScriptOnly`     |The command is intended for script execution.     |
@@ -21,7 +15,7 @@ method.
 
 ### Protected fields
 
-|name            |type           |description                                              |default       |
+|Name            |Type           |Description                                              |Default       |
 |----------------|---------------|---------------------------------------------------------|--------------|
 |`FActionName`   |`string`       |Name of the action executed after the command.           |`''`          |
 |`FExitRequested`|`Boolean`      |Indicates whether command execution requests termination.|`False`       |
@@ -32,7 +26,7 @@ method.
 
 ### Public methods
 
-|name                                                                       |flags|description                                                                |
+|Name                                                                       |Flags|Description                                                                |
 |---------------------------------------------------------------------------|:---:|---------------------------------------------------------------------------|
 |`constructor Create;`                                                      |Vi   |Initializes the command state and sets the default scope to `csEverywhere`.|
 |`destructor Destroy;`                                                      |Or   |Destroys the command object.                                               |
@@ -41,7 +35,7 @@ method.
 
 ### Public properties
 
-|name           |type           |access    |description                                                               |
+|Name           |Type           |Access    |Description                                                               |
 |---------------|---------------|----------|--------------------------------------------------------------------------|
 |`ActionName`   |`string`       |read      |Action name associated with the command.                                  |
 |`ExitRequested`|`Boolean`      |read      |Indicates whether execution requested an exit.                            |

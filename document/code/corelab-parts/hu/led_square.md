@@ -1,12 +1,8 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TLEDSquare osztály a TLED osztályból, a led_square modulban
 
-A TLEDSquare a TLED alaposztályból származó virtuális négyzet alakú LED-komponens. Az örökölt `TLEDColors` struktúrában megadott színcsoportnak megfelelően vörös, zöld vagy sárga négyzet alakú LED-et jelenít meg.
+A TLEDSquare a TLED alaposztályból származó virtuális négyzet alakú
+LED-komponens. Az örökölt `TLEDColors` struktúrában megadott színcsoportnak
+megfelelően vörös, zöld vagy sárga négyzet alakú LED-et jelenít meg.
 
 ### Védett mezők
 
@@ -14,7 +10,7 @@ A `TLEDSquare` nem deklarál további védett mezőket.
 
 ### Nyilvános metódusok
 
-|name                                                                           |flags|description                                                                                             |
+|Név                                                                            |jelző|Leírás                                                                                                  |
 |-------------------------------------------------------------------------------|-----|--------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                                                          |Or   |Initializes the square LED, its module information and bitmap buffer.                                   |
 |`procedure DrawToBuffer(AIsOn: Boolean; AColor: TLEDColors; ABGColor: TColor);`|Or   |Clears the background and renders the LED in its on or off state, including glow and reflection effects.|
@@ -22,9 +18,12 @@ A `TLEDSquare` nem deklarál további védett mezőket.
 
 ### Objektumtulajdonságok és örökölt interfész
 
-Az osztály a `TLED` osztályból örökli a LED állapotát, szín- és háttértulajdonságait, többek között a `ModName`, `Description`, `Enabled`, `Color`, `BGColor` és `IsOn` elemeket.
+Az osztály a `TLED` osztályból örökli a LED állapotát, szín- és
+háttértulajdonságait, többek között a `ModName`, `Description`, `Enabled`,
+`Color`, `BGColor` és `IsOn` elemeket.
 
-Az örökölt `RETRO_COLORS` konstans biztosítja az előre meghatározott vörös, zöld és sárga színcsoportokat.
+Az örökölt `RETRO_COLORS` konstans biztosítja az előre meghatározott vörös,
+zöld és sárga színcsoportokat.
 
 ### Megjelenítés
 

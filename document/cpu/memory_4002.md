@@ -1,5 +1,3 @@
-# CoreLAB
-
 ## Intel 4002 RAM
 
 ### Technical Parameters
@@ -22,8 +20,21 @@
 
 ### Description
 
-The Intel 4002 is a 320-bit RAM designed for the MCS-4 microcomputer system. The memory is organized as four registers, each containing twenty 4-bit characters: sixteen main-memory characters and four status characters. The main-memory characters are addressed through an SRC instruction, while the status characters are selected by the OPA field of an I/O or RAM instruction.
+The Intel 4002 is a 320-bit RAM designed for the MCS-4 microcomputer system. The
+memory is organized as four registers, each containing twenty 4-bit characters:
+sixteen main-memory characters and four status characters. The main-memory
+characters are addressed through an SRC instruction, while the status characters
+are selected by the OPA field of an I/O or RAM instruction.
 
-In addition to the RAM array, the 4002 contains a four-bit output port with buffered output lines O0–O3. Data written from the processor is held by the output registers, so the output remains stable after the port has been loaded. The port is used to transfer data from the CPU to external devices; it is an output-only port.
+In addition to the RAM array, the 4002 contains a four-bit output port with
+buffered output lines O0–O3. Data written from the processor is held by the
+output registers, so the output remains stable after the port has been loaded.
+The port is used to transfer data from the CPU to external devices; it is an
+output-only port.
 
-The device communicates with the processor through the system's four-bit bidirectional, multiplexed data bus. Its internal refresh circuitry maintains the RAM cell data. Two metal-mask versions, 4002-1 and 4002-2, together with the external P0 pin, provide four chip-selection combinations within the selected RAM bank. The 4002 is housed in a 16-pin DIP package and uses the system's two-phase clock and SYNC signal.
+The device communicates with the processor through the system's four-bit
+bidirectional, multiplexed data bus. Its internal refresh circuitry maintains the
+RAM cell data. Two metal-mask versions, 4002-1 and 4002-2, together with the
+external P0 pin, provide four chip-selection combinations within the selected RAM
+bank. The 4002 is housed in a 16-pin DIP package and uses the system's two-phase
+clock and SYNC signal.

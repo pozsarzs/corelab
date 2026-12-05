@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Moduláris processzorszimulációs keretrendszer**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## Buszinterfészek és típusok a core_bus modulból
 
 A `core_bus` modul a CoreLAB keretrendszerben a CPU-k, a memóriák és az I/O-
@@ -14,7 +8,7 @@ MCS-4 család RAM- és ROM-eszközeihez.
 
 ### Rekordtípusok
 
-|név         |mezők                   |leírás                                     |
+|Név         |Mezők                   |Leírás                                     |
 |------------|------------------------|-------------------------------------------|
 |`TBusLogRec`|`Operation: string[31]` |A busznaplózó által rögzített művelet neve.|
 |            |`Device: string[31]`    |A műveletben részt vevő eszköz.            |
@@ -30,7 +24,7 @@ utolsó buszműveletet tároló rekord.
 
 A `TBusType` a rendszersín típusát azonosítja:
 
-|érték       |leírás                 |
+|Érték       |Leírás                 |
 |------------|-----------------------|
 |`btStandard`|Szabványos rendszersín.|
 |`btMCS4`    |Intel MCS-4 busz.      |
@@ -40,7 +34,7 @@ A `TBusType` a rendszersín típusát azonosítja:
 A `TBusTypeHelper` típussegéd a `TBusType` felsoroláshoz ad szöveges
 konverziós metódusokat.
 
-|név                                                  |leírás                                                                                                                                                                                                    |
+|Név                                                  |Leírás                                                                                                                                                                                                    |
 |-----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`function ToString: string;`                         |Az aktuális felsorolási értéket szöveges alakra alakítja a `WriteStr` segítségével.                                                                                                                       |
 |`function FromString(const Value: string): TBusType;`|A megadott szöveget `TBusType` értékké alakítja a `GetEnumValue` és a `TypeInfo(TBusType)` használatával. Példánymetódusként van deklarálva; a megvalósítás a konverzióhoz a `Value` paramétert használja.|
@@ -50,7 +44,7 @@ konverziós metódusokat.
 Az `IStandardBus` a szabványos busz bájtszélességű memória- és I/O-port-elérési
 műveleteit határozza meg.
 
-|név                                                    |leírás                                       |
+|Név                                                    |Leírás                                       |
 |-------------------------------------------------------|---------------------------------------------|
 |`function ReadMemory(AAddress: DWord): Byte;`          |Egy bájtot olvas a megadott memóriacímről.   |
 |`procedure WriteMemory(AAddress: DWord; AValue: Byte);`|Egy bájtot ír a megadott memóriacímre.       |
@@ -66,7 +60,7 @@ Interfész-GUID:
 Az `IMCS4Bus` az Intel MCS-4 család memóriáihoz és I/O-eszközeihez szükséges
 műveleteket határozza meg.
 
-|név                                                   |leírás                                                        |
+|Név                                                   |Leírás                                                        |
 |------------------------------------------------------|--------------------------------------------------------------|
 |`procedure SendSRC(AAddress: Byte);`                  |Elküldi a közös SRC címzési/vezérlőértéket.                   |
 |`function ReadRAM: Byte;`                             |Adatot olvas a kiválasztott RAM-helyről.                      |

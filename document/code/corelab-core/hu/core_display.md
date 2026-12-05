@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TDisplay a core_display modulból
 
 A `TDisplay` absztrakt alaposztály grafikus kijelzők megvalósításához.
@@ -13,7 +7,7 @@ osztályok valósítják meg.
 
 ### `TDisplayedData` rekord
 
-|mező      |típus    |leírás                                        |
+|Mező      |Típus    |Leírás                                        |
 |----------|---------|----------------------------------------------|
 |`Blank`   |`Boolean`|Üres kijelző állapota                         |
 |`LeftDot` |`Boolean`|Bal oldali tizedespont állapota               |
@@ -23,7 +17,7 @@ osztályok valósítják meg.
 
 ### Védett mezők
 
-|név             |típus           |leírás                      |
+|Név             |Típus           |Leírás                      |
 |----------------|----------------|----------------------------|
 |`FModname`      |`PChar`         |Modulnév                    |
 |`FDescription`  |`PChar`         |Rövid leírás                |
@@ -33,7 +27,7 @@ osztályok valósítják meg.
 
 ### Védett konstansok
 
-|név             |típus   |érték      |leírás                             |
+|Név             |Típus   |Érték      |Leírás                             |
 |----------------|--------|-----------|-----------------------------------|
 |`RETRO_RED_GLOW`|`TColor`|`$003333FF`|Retró vörös LED fényudvarának színe|
 |`RETRO_RED_ON`  |`TColor`|`$000000FF`|Retró vörös aktív színe            |
@@ -42,7 +36,7 @@ osztályok valósítják meg.
 
 ### Nyilvános metódusok
 
-|név                                                           |jelző|leírás                                                                                                         |
+|Név                                                           |Jelző|Leírás                                                                                                         |
 |--------------------------------------------------------------|-----|---------------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                                         |Vi   |Létrehozza a kijelzőt és a belső bitképpufferét                                                                |
 |`destructor Destroy;`                                         |Vi   |Felszabadítja a belső bitképpuffert                                                                            |
@@ -57,7 +51,7 @@ osztályok valósítják meg.
 
 ### Nyilvános tulajdonságok
 
-|név          |típus    |elérés|leírás                      |
+|Név          |Típus    |Elérés|Leírás                      |
 |-------------|---------|------|----------------------------|
 |`Modname`    |`PChar`  |Re    |Modulnév                    |
 |`Description`|`PChar`  |Re    |Rövid leírás                |

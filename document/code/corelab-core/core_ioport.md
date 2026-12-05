@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TIOPort from core_ioport unit
 
 `TIOPort` is an abstract base class for I/O-port device implementations. It
@@ -13,7 +7,7 @@ port read, and port write operations.
 
 ### Related types
 
-|name                |type          |description                                                      |
+|Name                |Type          |Description                                                      |
 |--------------------|--------------|-----------------------------------------------------------------|
 |`TLineMode`         |enumeration   |Data-line decoding mode: `lmDirect` or `lmBCD`                   |
 |`TInterruptCallback`|procedure type|Interrupt callback receiving the source port and interrupt vector|
@@ -21,7 +15,7 @@ port read, and port write operations.
 
 ### Type helpers
 
-|name                             |description                                              |
+|Name                             |Description                                              |
 |---------------------------------|---------------------------------------------------------|
 |`TLineModeHelper.ToString`       |Converts a line mode to its enumeration name             |
 |`TLineModeHelper.FromString`     |Converts an enumeration name to `TLineMode`              |
@@ -30,7 +24,7 @@ port read, and port write operations.
 
 ### Protected fields
 
-|name               |type                |description                                         |initial value       |
+|Name               |Type                |Description                                         |Initial Value       |
 |-------------------|--------------------|----------------------------------------------------|--------------------|
 |`FAddressRangeSize`|`DWord`             |Address range size                                  |`1`                 |
 |`FBaseAddress`     |`DWord`             |Base address.                                       |`0`                 |
@@ -53,7 +47,7 @@ port read, and port write operations.
 
 ### Protected methods
 
-|name                         |flags|description                                                                    |
+|Name                         |Flags|Description                                                                    |
 |-----------------------------|-----|-------------------------------------------------------------------------------|
 |`procedure RequestInterrupt;`|Vi   |Call the interrupt callback with the configured vector when the port is enabled|
 
@@ -61,7 +55,7 @@ port read, and port write operations.
 
 ### Public methods
 
-|name                                             |flags|description                                                                 |
+|Name                                             |Flags|Description                                                                 |
 |-------------------------------------------------|-----|----------------------------------------------------------------------------|
 |`constructor Create;`                            |Vi   |Initialize common I/O-port settings                                         |
 |`destructor Destroy;`                            |Or   |Destroy the I/O-port object                                                 |
@@ -73,7 +67,7 @@ port read, and port write operations.
 
 ### Public properties
 
-|name              |type                |access|description                               |
+|Name              |Type                |Access|Description                               |
 |------------------|--------------------|------|------------------------------------------|
 |`AddressRangeSize`|`DWord`             |Re    |Address range size                        |
 |`BaseAddress`     |`DWord`             |Re/Wr |Global start address                      |

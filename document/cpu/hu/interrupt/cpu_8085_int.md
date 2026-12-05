@@ -1,5 +1,3 @@
-# CoreLAB
-
 ## Intel 8085 mikroprocesszor
 
 ### Megszakításkezelés

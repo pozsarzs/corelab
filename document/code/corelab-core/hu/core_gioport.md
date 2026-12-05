@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TGIOPort a core_gioport modulból
 
 A `TGIOPort` a `TIOPort` osztályból származó absztrakt grafikus I/O-port osztály. 
@@ -14,13 +8,13 @@ A leszármazott osztályoknak meg kell valósítaniuk a `CreatePanel` metódust.
 
 ### Privát mezők
 
-|név            |típus   |leírás                            |
+|Név            |Típus   |Leírás                            |
 |---------------|--------|----------------------------------|
 |`SPanelCaption`|`String`|A panel feliratának belső tárolója|
 
 ### Védett mezők
 
-|név            |típus    |leírás                    |alapérték|
+|Név            |Típus    |Leírás                    |Alapérték|
 |---------------|---------|--------------------------|---------|
 |`FPanelForm`   |`TForm`  |Grafikus panelűrlap       |`nil`    |
 |`FPanelCaption`|`PChar`  |Panel felirata            |`MyIO`   |
@@ -31,7 +25,7 @@ A leszármazott osztályoknak meg kell valósítaniuk a `CreatePanel` metódust.
 
 ### Nyilvános metódusok
 
-|név                                                       |jelző|leírás                                                                                 |
+|Név                                                       |Jelző|Leírás                                                                                 |
 |----------------------------------------------------------|-----|---------------------------------------------------------------------------------------|
 |`constructor Create;`                                     |Or   |Inicializálja a panel feliratát, pozícióját és méretét                                 |
 |`destructor Destroy;`                                     |     |Felszabadítja a panelt, és megsemmisíti az objektumot                                  |
@@ -47,7 +41,7 @@ A leszármazott osztályoknak meg kell valósítaniuk a `CreatePanel` metódust.
 
 ### Nyilvános tulajdonságok
 
-|név           |típus    |elérés|leírás                               |
+|Név           |Típus    |Elérés|Leírás                               |
 |--------------|---------|------|-------------------------------------|
 |`PanelCaption`|`PChar`  |Re    |A panel aktuális felirata            |
 |`PanelHeight` |`Integer`|Re    |A panel aktuális magassága           |

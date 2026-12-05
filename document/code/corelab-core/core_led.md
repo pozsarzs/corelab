@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TLED from core_led unit
 
 `TLED` is an abstract base class for graphical LED implementations. It stores
@@ -13,14 +7,14 @@ a target canvas.
 
 ### Related types
 
-|name         |type       |description                                                          |
+|Name         |Type       |Description                                                          |
 |-------------|-----------|---------------------------------------------------------------------|
 |`TColorGroup`|enumeration|Retro LED color groups: `clRetroGreen`, `clRetroRed`, `clRetroYellow`|
 |`TLEDColors` |record     |Contains glow, active, and inactive LED colors                       |
 
 ### `TLEDColors` record
 
-|field     |type    |description  |
+|Field     |Type    |Description  |
 |----------|--------|-------------|
 |`Glow`    |`TColor`|Glow color   |
 |`OnColor` |`TColor`|LED-on color |
@@ -30,7 +24,7 @@ a target canvas.
 
 `RETRO_COLORS` supplies predefined `TLEDColors` values for the three `TColorGroup` members.
 
-|group          |Glow       |OnColor    |OffColor   |
+|Group          |Glow       |Oncolor    |Offcolor   |
 |---------------|-----------|-----------|-----------|
 |`clRetroGreen` |`$0088FF88`|`$0000D000`|`$00156515`|
 |`clRetroRed`   |`$008888FF`|`$000000D0`|`$00000075`|
@@ -38,7 +32,7 @@ a target canvas.
 
 ### Protected fields
 
-|name          |type        |description                    |
+|Name          |Type        |Description                    |
 |--------------|------------|-------------------------------|
 |`FModname`    |`PChar`     |Module name                    |
 |`FDescription`|`PChar`     |Short description              |
@@ -50,7 +44,7 @@ a target canvas.
 
 ### Public methods
 
-|name                                                                           |flags|description                                                                         |
+|Name                                                                           |Flags|Description                                                                         |
 |-------------------------------------------------------------------------------|-----|------------------------------------------------------------------------------------|
 |`constructor Create;`                                                          |Vi   |Create the internal bitmap buffer                                                   |
 |`destructor Destroy;`                                                          |Vi   |Free the internal bitmap buffer                                                     |
@@ -63,7 +57,7 @@ a target canvas.
 
 ### Public properties
 
-|name         |type        |access|description                                      |
+|Name         |Type        |Access|Description                                      |
 |-------------|------------|------|-------------------------------------------------|
 |`ModName`    |`PChar`     |Re    |Module name                                      |
 |`Description`|`PChar`     |Re    |Short description                                |

@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm3 Panel Caption Form in frmcaption unit
 
 `TForm3` is a dialog form used to enter or edit the caption of a plugin GUI

@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TToken from token unit
 
 `TToken` represents one lexical token produced by `TCommandParser`. It stores
@@ -11,19 +5,19 @@ the original token text without further interpretation.
 
 ### Protected fields
 
-|name      |type    |description                      |
+|Name      |Type    |Description                      |
 |----------|--------|---------------------------------|
 |`FRawText`|`string`|Raw textual content of the token.|
 
 ### Public methods
 
-|name                                         |flags|description                                      |
+|Name                                         |Flags|Description                                      |
 |---------------------------------------------|:---:|-------------------------------------------------|
 |`constructor Create(const ARawText: string);`|Ri,Vi|Creates a token and stores the supplied raw text.|
 |`destructor Destroy;`                        |Or   |Destroys the token object.                       |
 
 ### Public properties
 
-|name     |type    |access|description              |
+|Name     |Type    |Access|Description              |
 |---------|--------|------|-------------------------|
 |`RawText`|`string`|read  |Text stored in the token.|

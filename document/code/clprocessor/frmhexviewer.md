@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm3 HexViewer form in frmhexviewer unit
 
 `TForm3` displays the emulated memory as a hexadecimal dump. Sixteen data bytes
@@ -12,7 +6,7 @@ memory bank can be selected. The viewer also provides text search.
 
 ### Private fields
 
-|name                |type         |description                   |
+|Name                |Type         |Description                   |
 |--------------------|-------------|------------------------------|
 |`FAddressColor`     |TColor       |Color of the address column.  |
 |`FDataColor`        |TColor       |Color of the data columns.    |
@@ -24,7 +18,7 @@ memory bank can be selected. The viewer also provides text search.
 
 ### Protected methods
 
-|name                  |description                                             |
+|Name                  |Description                                             |
 |----------------------|--------------------------------------------------------|
 |`SetAddressColor`     |Sets the address-column color and redraws the grid.     |
 |`SetDataColor`        |Sets the data-column color and redraws the grid.        |
@@ -36,7 +30,7 @@ memory bank can be selected. The viewer also provides text search.
 
 ### Public properties
 
-|name               |type         |description               |
+|Name               |Type         |Description               |
 |-------------------|-------------|--------------------------|
 |`Architecture`     |TArchitecture|Selected CPU architecture.|
 |`AddressColor`     |TColor       |Address-column color.     |
@@ -48,7 +42,7 @@ memory bank can be selected. The viewer also provides text search.
 
 ### Event handler methods
 
-|name                    |description                                                   |
+|Name                    |Description                                                   |
 |------------------------|--------------------------------------------------------------|
 |`Button1Click`          |Hides the HexViewer window.                                   |
 |`DrawGrid1DrawCell`     |Draws memory addresses and byte values in the grid.           |
@@ -58,6 +52,6 @@ memory bank can be selected. The viewer also provides text search.
 
 ### Global variable
 
-|name   |type  |description                           |
+|Name   |Type  |Description                           |
 |-------|------|--------------------------------------|
 |`Form3`|TForm3|Global instance of the HexViewer form.|

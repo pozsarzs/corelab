@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TDisplayTIL302 osztály a TDisplay osztályból, a display_til302 modulban
 
 A TDisplayTIL302 a TDisplay alaposztályból származó virtuális kijelzőkomponens. Az 1971-ben bemutatott Texas Instruments TIL302 hét szegmenses LED-kijelzőt szimulálja. A komponens a hét szegmenst és a két tizedespontot egy belső bitképpufferbe rajzolja, az alaposztályban meghatározott retró vörös kijelzőszínekkel.

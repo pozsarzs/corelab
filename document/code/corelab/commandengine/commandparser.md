@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TCommandParser from commandparser unit
 
 `TCommandParser` is the command-line tokenizer used by the command engine. It
@@ -12,7 +6,7 @@ while preserving text enclosed in matching single or double quotes as one token.
 
 ### Public methods
 
-|name                                                 |flags|description                               |
+|Name                                                 |Flags|Description                               |
 |-----------------------------------------------------|:---:|------------------------------------------|
 |`constructor Create;`                                |Vi   |Creates the parser object.                |
 |`destructor Destroy;`                                |Or   |Destroys the parser object.               |

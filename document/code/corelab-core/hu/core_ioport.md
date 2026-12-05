@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TIOPort a core_ioport modulból
 
 A `TIOPort` absztrakt alaposztály az I/O-port eszközök megvalósításához. 
@@ -13,7 +7,7 @@ a port olvasását és a port írását.
 
 ### Kapcsolódó típusok
 
-|név                 |típus         |leírás                                                                          |
+|Név                 |Típus         |Leírás                                                                          |
 |--------------------|--------------|--------------------------------------------------------------------------------|
 |`TLineMode`         |enumeration   |Adatvonal-dekódolási mód: `lmDirect` vagy `lmBCD`                               |
 |`TInterruptCallback`|procedure type|Megszakítási visszahívás, amely a forrásportot és a megszakításvektort kapja meg|
@@ -21,7 +15,7 @@ a port olvasását és a port írását.
 
 ### Típussegédek
 
-|név                              |leírás                                                                     |
+|Név                              |Leírás                                                                     |
 |---------------------------------|---------------------------------------------------------------------------|
 |`TLineModeHelper.ToString`       |A vonalmódot a felsorolás nevévé alakítja                                  |
 |`TLineModeHelper.FromString`     |A felsorolás nevét `TLineMode` értékké alakítja                            |
@@ -30,7 +24,7 @@ a port olvasását és a port írását.
 
 ### Védett mezők
 
-|név                |típus               |leírás                                                    |alapérték|
+|Név                |Típus               |Leírás                                                    |Alapérték|
 |-------------------|--------------------|----------------------------------------------------------|---------|
 |`FAddressRangeSize`|`DWord`             |Címtartomány mérete                                       |`1`      |
 |`FBaseAddress`     |`DWord`             |Báziscím.                                                 |`0`      |
@@ -52,7 +46,7 @@ a port olvasását és a port írását.
 
 ### Védett metódusok
 
-|név                          |jelző|leírás                                                                               |
+|Név                          |Jelző|Leírás                                                                               |
 |-----------------------------|-----|-------------------------------------------------------------------------------------|
 |`procedure RequestInterrupt;`|Vi   |Engedélyezett port esetén meghívja a megszakítási visszahívást a beállított vektorral|
 
@@ -60,7 +54,7 @@ A `RequestInterrupt` nem végez műveletet, ha az `Enabled` értéke nem `true`,
 
 ### Nyilvános metódusok
 
-|név                                              |jelző|leírás                                                                                          |
+|Név                                              |Jelző|Leírás                                                                                          |
 |-------------------------------------------------|-----|------------------------------------------------------------------------------------------------|
 |`constructor Create;`                            |Vi   |Inicializálja az általános I/O-portbeállításokat                                                |
 |`destructor Destroy;`                            |Or   |Megsemmisíti az I/O-port objektumot                                                             |
@@ -72,7 +66,7 @@ A `RequestInterrupt` nem végez műveletet, ha az `Enabled` értéke nem `true`,
 
 ### Nyilvános tulajdonságok
 
-|név               |típus               |elérés|leírás                                                    |
+|Név               |Típus               |Elérés|Leírás                                                    |
 |------------------|--------------------|------|----------------------------------------------------------|
 |`AddressRangeSize`|`DWord`             |Re    |Címtartomány mérete                                       |
 |`BaseAddress`     |`DWord`             |Re/Wr |Globális kezdőcím                                         |

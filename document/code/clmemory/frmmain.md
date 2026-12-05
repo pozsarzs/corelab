@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## TForm1 from TForm class in frmmain unit
 
 `TForm1` is the main form of the CoreLAB standard-memory plugin manager.
@@ -17,7 +11,7 @@ read/write operations, and saves or restores plugin state.
 
 `TPluginAttributes` stores the properties of the loaded memory plugin.
 
-|field              |type       |description                            |
+|Field              |Type       |Description                            |
 |-------------------|-----------|---------------------------------------|
 |`PFilename`        |string     |Filename of the module.                |
 |`PAddressRangeSize`|DWord      |Configured memory address range.       |
@@ -29,7 +23,7 @@ read/write operations, and saves or restores plugin state.
 
 #### TOpDirection
 
-|value         |description                                         |
+|Value         |Description                                         |
 |--------------|----------------------------------------------------|
 |`opPlugin2Var`|Imports plugin properties into `LoadedPlugin`.      |
 |`opVar2List`  |Copies `LoadedPlugin` values to the property editor.|
@@ -38,7 +32,7 @@ read/write operations, and saves or restores plugin state.
 
 ### Plugin entry-point types
 
-|type                |signature                                                       |purpose                           |
+|Type                |Signature                                                       |Purpose                           |
 |--------------------|----------------------------------------------------------------|----------------------------------|
 |`TCreateMemoryFunc` |`function: TMemory; CALLTYPE`                                   |Creates a memory-plugin instance. |
 |`TDestroyMemoryProc`|`procedure(Memory: TMemory); CALLTYPE`                          |Destroys a memory-plugin instance.|
@@ -49,7 +43,7 @@ read/write operations, and saves or restores plugin state.
 
 The form contains the following published controls and actions.
 
-|name              |type            |role                                 |
+|Name              |Type            |Role                                 |
 |------------------|----------------|-------------------------------------|
 |`ActionList1`     |TActionList     |Stores application actions.          |
 |`MainMenu1`       |TMainMenu       |Main application menu.               |
@@ -67,7 +61,7 @@ The form contains the following published controls and actions.
 
 ### Private fields
 
-|name              |type              |description                                  |
+|Name              |Type              |Description                                  |
 |------------------|------------------|---------------------------------------------|
 |`CurrentMemory`   |TMemory           |Currently instantiated memory plugin.        |
 |`LibHandle`       |TLibHandle        |Handle of the loaded shared library.         |
@@ -85,7 +79,7 @@ The form contains the following published controls and actions.
 
 ### Public properties
 
-|name             |type   |access    |description                                         |
+|Name             |Type   |Access    |Description                                         |
 |-----------------|-------|----------|----------------------------------------------------|
 |`IgnoreHelp`     |Boolean|read/write|Controls help-system configuration.                 |
 |`EXEDirectory`   |string |read      |Application executable directory.                   |
@@ -95,7 +89,7 @@ The form contains the following published controls and actions.
 
 ### Private methods
 
-|name                |description                                                         |
+|Name                |Description                                                         |
 |--------------------|--------------------------------------------------------------------|
 |`ImpExpProperties`  |Transfers properties between the plugin, internal record and editor.|
 |`RefreshProperties` |Synchronizes the property record and property editor.               |
@@ -104,7 +98,7 @@ The form contains the following published controls and actions.
 
 ### Event handlers
 
-|name                           |description                                                                          |
+|Name                           |Description                                                                          |
 |-------------------------------|-------------------------------------------------------------------------------------|
 |`AboutExecute`                 |Shows the About dialog.                                                              |
 |`FormCreate`                   |Initializes state, controls, directories and the plugin list.                        |
@@ -132,7 +126,7 @@ The form contains the following published controls and actions.
 
 ### Global variable
 
-|name   |type  |description                      |
+|Name   |Type  |Description                      |
 |-------|------|---------------------------------|
 |`Form1`|TForm1|Global instance of the main form.|
 
@@ -141,7 +135,7 @@ The form contains the following published controls and actions.
 The main form resolves the following exported plugin entry points from the
 loaded shared library:
 
-|exported name     |purpose                            |
+|Exported Name     |Purpose                            |
 |------------------|-----------------------------------|
 |`memory_create`   |Create the `TMemory` plugin object.|
 |`memory_destroy`  |Destroy the plugin object.         |

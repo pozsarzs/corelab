@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm4 Panel Size and Position Form in frmsizepos unit
 
 `TForm4` is a dialog form used to enter the size and position of a plugin GUI

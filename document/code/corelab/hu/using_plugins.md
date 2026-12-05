@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>  
-
 ## A pluginok használata
 
 A plugin metódusainak elérése egy szigorúan strukturált folyamaton megy
@@ -11,19 +5,19 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
 
 ### A rendszer elemei
 
-|Rendszerelem     |Szerepkör               |Folyamatbeli feladat                                                                                       |
-|-----------------|------------------------|-----------------------------------------------------------------------------------------------------------|
-|Plugin (DLL/SO)  |Külső modul             |A funkciók fizikai tárolása és az operációs rendszer felé történő publikálása.                             |
-|TMemPluginItem   |Memóriabeli leíró       |Tárolja egy betöltött könyvtár azonosítóját (TLibHandle) és a memóriacímeket (pl. FCreate).                |
-|FMemPluginDict   |Elérhető modulok szótára|Fájlnév alapján (kulcs) tárolja az összes betöltött TMemPluginItem leírót.                                 |
-|Form16.PluginList|Vizuális választó       |A _FMemPluginDict_ kulcsaiból feltöltött vizuális lista, amiből a felhasználó választ.                     |
-|FMemInstanceDict |Aktív példányok szótára |A ténylegesen futó, már példányosított memóriamodulokat tárolja a felhasználó által megadott egyedi névvel.|
-|Form17.ModuleList|Vizuális választó       |A _FMemInstanceDict_ kulcsaiból feltöltött vizuális lista, amiből a felhasználó választ.                   |
+|Rendszerelem       |Szerepkör               |Folyamatbeli feladat                                                                                       |
+|-------------------|------------------------|-----------------------------------------------------------------------------------------------------------|
+|Plugin (DLL/SO)    |Külső modul             |A funkciók fizikai tárolása és az operációs rendszer felé történő publikálása.                             |
+|`TMemPluginItem`   |Memóriabeli leíró       |Tárolja egy betöltött könyvtár azonosítóját (`TLibHandle`) és a memóriacímeket (pl. `FCreate`).            |
+|`FMemPluginDict`   |Elérhető modulok szótára|Fájlnév alapján (kulcs) tárolja az összes betöltött `TMemPluginItem` leírót.                               |
+|`Form16.PluginList`|Vizuális választó       |A `FMemPluginDict` kulcsaiból feltöltött vizuális lista, amiből a felhasználó választ.                     |
+|`FMemInstanceDict` |Aktív példányok szótára |A ténylegesen futó, már példányosított memóriamodulokat tárolja a felhasználó által megadott egyedi névvel.|
+|`Form17.ModuleList`|Vizuális választó       |A `FMemInstanceDict` kulcsaiból feltöltött vizuális lista, amiből a felhasználó választ.                   |
 
 ### A végrehajtás lépései
 
 1. **Exportálás** (Plugin oldal): A modulban megírt metódust kifejezetten
-   publikálni kell egy egyedi névvel (például 'memory_create'), hogy a
+   publikálni kell egy egyedi névvel (például `memory_create`), hogy a
    keretrendszer számára hívható, exportált címként jelenjen meg.  
 
 ```pascal
@@ -36,8 +30,8 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
 ```   
 
 2. **Keresés** (Főprogram): A betöltő rutin végignézi a mappát a megfelelő
-   előtaggal rendelkező (pl. memory_*.dll) fájlok után, a találatokat egy
-   *TStringList* példányban tárolja.
+   előtaggal rendelkező (pl. *memory\_\*.dll*) fájlok után, a találatokat egy
+   `TStringList` példányban tárolja.
 
 ```pascal
   var LibList: TStringList;
@@ -47,9 +41,9 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   LibList := FindAllFiles(ADirectory, 'memory_*.dll;memory_*.so', False);
 ```
 
-3. **Csatolás:** A LoadLibrary paranccsal a program a memóriába tölti a külső
+3. **Csatolás:** A `LoadLibrary` metódussal a program a memóriába tölti a külső
    fájlt, ami egy egyedi azonosítót ad vissza. Ezt a program eltárolja egy új
-   *TMemPluginItem* példány *FHandle* mezőjében.  
+   `TMemPluginItem` példány `FHandle` mezőjében.  
 
 ```pascal
   type
@@ -68,12 +62,12 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
   MemPluginItem.FHandle := LoadLibrary(LibList.Strings[i]);
 ```
 
-4. **Címek kinyerése és a hozzárendelés**: A *GetProcedureAddress* függvény a
+4. **Címek kinyerése és a hozzárendelés**: A `GetProcedureAddress` függvény a
    kapott könyvtárazonosító és az exportált név alapján megkeresi a metódus
    pontos fizikai memóriacímét a betöltött modulban. A kapott memóriacímet a
    főprogram típuskényszerítéssel hozzárendeli a leíró eljárásmutató mezőjéhez
-   (a *TMemPluginItem.FCreate* változóhoz). A kész leíró objektum bekerül az
-   *FMemPluginDict* szótárba, így az a későbbiekben a plugin modul neve alapján
+   (a `TMemPluginItem.FCreate` változóhoz). A kész leíró objektum bekerül az
+   `FMemPluginDict` szótárba, így az a későbbiekben a plugin modul neve alapján
    kikereshető.    
 
 ```pascal
@@ -95,7 +89,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
 
 5. **Hívás és példányosítás**: Amikor a kiválasztó ablakban megtörténik a
    döntés, a program kiveszi a névhez tartozó leírót a szótárból, leellenőrzi a
-   cím meglétét, majd lefuttatja a benne lévő mutatót (pl. *FCreate()*).
+   cím meglétét, majd lefuttatja a benne lévő mutatót (pl. `FCreate()`).
 
 ```pascal
   type
@@ -118,7 +112,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
 ```
 
 6. **Regisztráció**: A függvény visszatérési értékeként létrejött új
-   memóriapéldány bekerül a *FMemInstanceDict* szótárba, ezzel elérhetővé válik
+   memóriapéldány bekerül a `FMemInstanceDict` szótárba, ezzel elérhetővé válik
    a szimuláció többi része számára.
 
 ```pascal
@@ -136,7 +130,7 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
 
 7. **Használat**: A futásidejű műveletek (például a Reset funkció)
    végrehajtásához a program az aktív példányokat tartalmazó szótár
-   (*FMemInstanceDict*) kulcsaiból épít listát a kiválasztó ablak (Form17)
+   (`FMemInstanceDict`) kulcsaiból épít listát a kiválasztó ablak (`Form17`)
    számára. A kiválasztás után a kulcs alapján lekéri a tárolt rekordot, majd a
    kívánt metódust közvetlenül a rekordban lévő objektumpéldányon hajtja végre.
 
@@ -153,13 +147,13 @@ keresztül az exportálástól a tényleges memóriabeli hívásig.
 
 8. **Megszüntetés**: A példány eltávolításakor az objektumot a létrehozó
     pluginnak kell memóriaszinten felszabadítania. A program a lekérdezett
-    *MemInfo* rekordban tárolt modulnév (ModuleName) alapján kikeresi a
-    *FMemPluginDict* szótárból a vonatkozó plugin leírót. Meghívja annak
-    *FDestroy* eljárását a memóriapéldány átadásával, majd a *Remove*
+    `MemInfo` rekordban tárolt modulnév (ModuleName) alapján kikeresi a
+    `FMemPluginDict` szótárból a vonatkozó plugin leírót. Meghívja annak
+    `FDestroy` eljárását a memóriapéldány átadásával, majd a `Remove`
     metódussal véglegesen törli a hivatkozást az aktív példányok szótárából.
 
 ```pascal
-  var
+  varparanccsal
     MemInfo:     TMemInfo;
     SelectedKey: string;
     

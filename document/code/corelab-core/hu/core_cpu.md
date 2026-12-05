@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Moduláris processzorszimulációs keretrendszer**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TCPU a core_cpu modulból
 
 A `TCPU` absztrakt alaposztály a processzormegvalósítások számára. Meghatározza a közös
@@ -17,7 +11,7 @@ osztálynak kell megvalósítania.
 
 ### Kapcsolódó típusok
 
-|név                     |típus         |leírás                                            |
+|Név                     |Típus         |Leírás                                            |
 |------------------------|--------------|--------------------------------------------------|
 |`TProcessorDestroyEvent`|procedure type|Visszahívás a CPU-példány megsemmisítésekor.      |
 |`TArchitecture`         |enumeration   |CPU-memóriaarchitektúra.                          |
@@ -34,7 +28,7 @@ osztálynak kell megvalósítania.
 
 #### TSemanticVersion
 
-|mező    |típus    |leírás           |
+|Mező    |Típus    |Leírás           |
 |--------|---------|-----------------|
 |`Major` |`Integer`|Főverziószám.    |
 |`Minor` |`Integer`|Alverziószám.    |
@@ -42,7 +36,7 @@ osztálynak kell megvalósítania.
 
 #### TLastInstruction
 
-|mező        |típus                |leírás                  |
+|Mező        |Típus                |Leírás                  |
 |------------|---------------------|------------------------|
 |`Address`   |`Word`               |Az utasítás címe.       |
 |`Opcode`    |`Byte`               |Az opkód bájtja.        |
@@ -55,7 +49,7 @@ osztálynak kell megvalósítania.
 
 #### TLogRec
 
-|mező         |típus       |leírás                      |
+|Mező         |Típus       |Leírás                      |
 |-------------|------------|----------------------------|
 |`InstCount`  |`Integer`   |Utasításszámláló.           |
 |`Address`    |`string[32]`|Az utasítás címe szövegként.|
@@ -66,7 +60,7 @@ osztálynak kell megvalósítania.
 
 #### TIntLogRec
 
-|mező    |típus       |leírás                            |
+|Mező    |Típus       |Leírás                            |
 |--------|------------|----------------------------------|
 |`Sender`|`string[32]`|A megszakítás forrása.            |
 |`Vector`|`string[32]`|A megszakításvektor szövegként.   |
@@ -77,21 +71,21 @@ osztálynak kell megvalósítania.
 
 #### TArchitecture
 
-|érték      |leírás               |
+|Érték      |Leírás               |
 |-----------|---------------------|
 |`arHarvard`|Harvard-architektúra.|
 |`arNeumann`|Neumann-architektúra.|
 
 #### TEndianness
 
-|érték     |leírás                    |
+|Érték     |Leírás                    |
 |----------|--------------------------|
 |`enLittle`|Little-endian bájtsorrend.|
 |`enBig`   |Big-endian bájtsorrend.   |
 
 #### TCPUEvent
 
-|érték                  |leírás                              |
+|Érték                  |Leírás                              |
 |-----------------------|------------------------------------|
 |`ceInstructionBoundary`|Utasításhatár-esemény.              |
 |`ceInterrupt`          |Megszakítási esemény.               |
@@ -103,7 +97,7 @@ A `TBusType` a `core_bus` modulban van deklarálva. A keretrendszerben használt
 
 ### Típussegédek
 
-|név                              |leírás                                                             |
+|Név                              |Leírás                                                             |
 |---------------------------------|-------------------------------------------------------------------|
 |`TArchitectureHelper.ToString`   |Az architektúraértéket a felsorolás nevévé alakítja.               |
 |`TArchitectureHelper.FromString` |A nevet RTTI segítségével `TArchitecture` értékké alakítja.        |
@@ -116,7 +110,7 @@ A `TBusType` a `core_bus` modulban van deklarálva. A keretrendszerben használt
 
 ### Védett mezők
 
-|név                 |típus                   |leírás                                             |alapérték          |
+|Név                 |Típus                   |Leírás                                             |Alapérték          |
 |--------------------|------------------------|---------------------------------------------------|-------------------|
 |`FOnEvent`          |`TCPUEventHandler`      |CPU-esemény visszahívási eljárása.                 |`nil`              |
 |`FModname`          |`PChar`                 |Modulnév.                                          |itt nincs beállítva|
@@ -146,14 +140,14 @@ A `TBusType` a `core_bus` modulban van deklarálva. A keretrendszerben használt
 
 ### Védett metódusok
 
-|név                                                         |jelző|leírás                                                         |
+|Név                                                         |Jelző|Leírás                                                         |
 |------------------------------------------------------------|-----|---------------------------------------------------------------|
 |`procedure EmitEvent(AEvent: TCPUEvent);`                   |Vi   |Eseményt küld a regisztrált visszahívási eljárásnak.           |
 |`procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0);`|Vi   |Az `EmitEvent` segítségével továbbítja a megszakítási eseményt.|
 
 ### Nyilvános metódusok
 
-|név                                                         |jelző |leírás                                                                                                             |
+|Név                                                         |Jelző |Leírás                                                                                                             |
 |------------------------------------------------------------|------|-------------------------------------------------------------------------------------------------------------------|
 |`function ConnectBus(const ABus: IInterface): Boolean;`     |Ab,Vi |Absztrakt síncsatlakoztatás; a leszármazott osztály valósítja meg.                                                 |
 |`constructor Create;`                                       |Vi    |Inicializálja a futásidejű jelzőket, a megszakítási tömböket, a számlálókat, a síntípust, az órajelet és a verziót.|
@@ -192,7 +186,7 @@ paramétert ott más célra nem használja.
 
 ### Nyilvános tulajdonságok
 
-|név                |típus                   |elérés|leírás                                            |
+|Név                |Típus                   |Elérés|Leírás                                            |
 |-------------------|------------------------|------|--------------------------------------------------|
 |`AddressWidth`     |`Byte`                  |Re    |A címsín szélessége bitekben.                     |
 |`Architecture`     |`TArchitecture`         |Re    |CPU-architektúra.                                 |

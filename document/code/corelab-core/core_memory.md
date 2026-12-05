@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## TMemory from core_memory unit
 
 `TMemory` is the base memory component of the CoreLAB framework. It provides
@@ -15,14 +9,14 @@ persistence.
 
 `TMemoryMode` defines the memory operation mode:
 
-|value  |description                                               |
+|Value  |Description                                               |
 |-------|----------------------------------------------------------|
 |`mmRAM`|Memory contents can be written when the memory is enabled.|
 |`mmROM`|Memory contents are read-only through `WriteMemory`.      |
 
 ### TMemoryModeHelper
 
-|name                             |description                                                      |
+|Name                             |Description                                                      |
 |---------------------------------|-----------------------------------------------------------------|
 |`ToString`                       |Converts the current `TMemoryMode` value to its enumeration name.|
 |`FromString(const Value: string)`|Converts an enumeration name to a `TMemoryMode` value using RTTI.|
@@ -31,7 +25,7 @@ persistence.
 
 `TSemanticVersion` stores the module version as three integer components.
 
-|field  |type     |description          |
+|Field  |Type     |Description          |
 |-------|---------|---------------------|
 |`Major`|`Integer`|Major version number.|
 |`Minor`|`Integer`|Minor version number.|
@@ -39,14 +33,14 @@ persistence.
 
 ### TSemanticVersionHelper
 
-|name                               |description                                                                                             |
+|Name                               |Description                                                                                             |
 |-----------------------------------|--------------------------------------------------------------------------------------------------------|
 |`ToString`                         |Formats the version as `Major.Minor.Patch`.                                                             |
 |`Compare(AOther: TSemanticVersion)`|Compares the other version with the current version. Returns `-1`, `0` or `1` for newer, equal or older.|
 
 ### Protected fields
 
-|name               |type              |description                                  |default                                 |
+|Name               |Type              |Description                                  |Default                                 |
 |-------------------|------------------|---------------------------------------------|----------------------------------------|
 |`FAddressRangeSize`|`DWord`           |Number of addressable memory cells.          |`1024`                                  |
 |`FBaseAddress`     |`DWord`           |Base address.                                |`0`                                     |
@@ -60,13 +54,13 @@ persistence.
 
 ### Protected methods
 
-|name                                                       |description                                                                                                               |
+|Name                                                       |Description                                                                                                               |
 |-----------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
 |`procedure SetFAddressRangeSize(AAddressRangeSize: DWord);`|Sets the address-space size and resizes the memory array. Values below `16` are ignored; the maximum size is `2^24` bytes.|
 
 ### Public methods
 
-|name                                                                  |flags|description                                                                                                                        |
+|Name                                                                  |Flags|Description                                                                                                                        |
 |----------------------------------------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                                                 |Vi   |Initializes a 1024-byte RAM memory module, disables it, sets its module information and clears its memory contents.                |
 |`destructor Destroy;`                                                 |Or   |Destroys the memory object.                                                                                                        |
@@ -80,7 +74,7 @@ persistence.
 
 ### Public properties
 
-|name              |type              |access|description                          |
+|Name              |Type              |Access|Description                          |
 |------------------|------------------|------|-------------------------------------|
 |`AddressRangeSize`|`DWord`           |Re/Wr |Configured memory address-space size.|
 |`BaseAddress`     |`DWord`           |Re/Wr |Global start address.                |

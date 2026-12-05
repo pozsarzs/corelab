@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TDisplay from core_display unit
 
 `TDisplay` is an abstract base class for graphical display implementations.
@@ -13,7 +7,7 @@ operations.
 
 ### `TDisplayedData` record
 
-|field     |type     |description                          |
+|Field     |Type     |Description                          |
 |----------|---------|-------------------------------------|
 |`Blank`   |`Boolean`|Blank-display state                  |
 |`LeftDot` |`Boolean`|Left decimal-point state             |
@@ -23,7 +17,7 @@ operations.
 
 ### Protected fields
 
-|name            |type            |description            |
+|Name            |Type            |Description            |
 |----------------|----------------|-----------------------|
 |`FModname`      |`PChar`         |Module name            |
 |`FDescription`  |`PChar`         |Short description      |
@@ -33,7 +27,7 @@ operations.
 
 ### Protected constants
 
-|name            |type    |value      |description                       |
+|Name            |Type    |Value      |Description                       |
 |----------------|--------|-----------|----------------------------------|
 |`RETRO_RED_GLOW`|`TColor`|`$003333FF`|Retro-red LED glow color          |
 |`RETRO_RED_ON`  |`TColor`|`$000000FF`|Retro-red active color            |
@@ -42,7 +36,7 @@ operations.
 
 ### Public methods
 
-|name                                                          |flags|description                                                                            |
+|Name                                                          |Flags|Description                                                                            |
 |--------------------------------------------------------------|-----|---------------------------------------------------------------------------------------|
 |`constructor Create;`                                         |Vi   |Create the display and its internal bitmap buffer                                      |
 |`destructor Destroy;`                                         |Vi   |Free the internal bitmap buffer                                                        |
@@ -57,7 +51,7 @@ operations.
 
 ### Public properties
 
-|name         |type     |access|description      |
+|Name         |Type     |Access|Description      |
 |-------------|---------|------|-----------------|
 |`ModName`    |`PChar`  |Re    |Module name      |
 |`Description`|`PChar`  |Re    |Short description|

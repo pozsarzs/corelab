@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm2 About Form in frmabout unit
 
 `TForm2` is an About dialog form. It displays application identification data
@@ -12,19 +6,19 @@ e-mail links.
 
 ### Types
 
-|name          |description                                                                                      |
+|Name          |Description                                                                                      |
 |--------------|-------------------------------------------------------------------------------------------------|
 |`TAboutLabels`|Record containing application name, version, description, copyright, homepage and e-mail address.|
 
 ### Public methods
 
-|name                                             |description                                                    |
+|Name                                             |Description                                                    |
 |-------------------------------------------------|---------------------------------------------------------------|
 |`procedure SetAboutLabels(Labels: TAboutLabels);`|Sets the captions of the About dialog from the supplied record.|
 
 ### Event handler methods
 
-|name                                          |description|
+|Name                                          |Description                                                |
 |----------------------------------------------|-----------------------------------------------------------|
 |`procedure Label5Click(Sender: TObject);`     |Opens the homepage URL.                                    |
 |`procedure Label5MouseEnter(Sender: TObject);`|Underlines the homepage label while the pointer is over it.|
@@ -35,6 +29,6 @@ e-mail links.
 
 ### Global variable
 
-|name   |type    |description                       |
+|Name   |Type    |Description                       |
 |-------|--------|----------------------------------|
 |`Form2`|`TForm2`|Global instance of the About form.|

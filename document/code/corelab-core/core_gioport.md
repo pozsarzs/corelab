@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TGIOPort from core_gioport unit
 
 `TGIOPort` is an abstract graphical I/O-port class derived from `TIOPort`. It
@@ -14,13 +8,13 @@ Derived classes must implement `CreatePanel`.
 
 ### Private fields
 
-|name           |type    |description                           |
+|Name           |Type    |Description                           |
 |---------------|--------|--------------------------------------|
 |`SPanelCaption`|`String`|Internal storage for the panel caption|
 
 ### Protected fields
 
-|name           |type     |description         |initial value|
+|Name           |Type     |Description         |Initial Value|
 |---------------|---------|--------------------|-------------|
 |`FPanelForm`   |`TForm`  |Graphical panel form|`nil`        |
 |`FPanelCaption`|`PChar`  |Panel caption       |`MyIO`       |
@@ -31,7 +25,7 @@ Derived classes must implement `CreatePanel`.
 
 ### Public methods
 
-|name                                                      |flags|description                                                        |
+|Name                                                      |Flags|Description                                                        |
 |----------------------------------------------------------|-----|-------------------------------------------------------------------|
 |`constructor Create;`                                     |Or   |Initialize panel caption, position, and size                       |
 |`destructor Destroy;`                                     |     |Free the panel and destroy the object                              |
@@ -47,7 +41,7 @@ Derived classes must implement `CreatePanel`.
 
 ### Public properties
 
-|name          |type     |access|description                |
+|Name          |Type     |Access|Description                |
 |--------------|---------|------|---------------------------|
 |`PanelCaption`|`PChar`  |Re    |Current panel caption      |
 |`PanelHeight` |`Integer`|Re    |Current panel height       |

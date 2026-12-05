@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TForm1 Main Form in frmmain unit
 
 `TForm1` is the main CoreLAB application form. It selects the plugin directory,

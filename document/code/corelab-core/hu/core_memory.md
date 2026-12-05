@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>
-
 ## TMemory a core_memory modulból
 
 A `TMemory` a CoreLAB keretrendszer alapmemória-komponense. Bájt címezhető memóriatárolást biztosít
@@ -15,14 +9,14 @@ mentéssel.
 
 A `TMemoryMode` a memória működési módját határozza meg:
 
-|érték  |leírás                                                                |
+|Érték  |Leírás                                                                |
 |-------|----------------------------------------------------------------------|
 |`mmRAM`|A memória tartalma akkor írható, ha a memória engedélyezett.          |
 |`mmROM`|A memória tartalma a `WriteMemory` metóduson keresztül csak olvasható.|
 
 ### TMemoryModeHelper
 
-|név                              |leírás                                                              |
+|Név                              |Leírás                                                              |
 |---------------------------------|--------------------------------------------------------------------|
 |`ToString`                       |Az aktuális `TMemoryMode` értéket a felsorolás nevévé alakítja.     |
 |`FromString(const Value: string)`|A felsorolás nevét RTTI segítségével `TMemoryMode` értékké alakítja.|
@@ -31,7 +25,7 @@ A `TMemoryMode` a memória működési módját határozza meg:
 
 A `TSemanticVersion` a modul verzióját három egész számú összetevőként tárolja.
 
-|mező   |típus    |leírás               |
+|Mező   |Típus    |Leírás               |
 |-------|---------|---------------------|
 |`Major`|`Integer`|Főverziószám.        |
 |`Minor`|`Integer`|Alverziószám.        |
@@ -39,14 +33,14 @@ A `TSemanticVersion` a modul verzióját három egész számú összetevőként 
 
 ### TSemanticVersionHelper
 
-|név                                |leírás                                                                                                                                   |
+|Név                                |Leírás                                                                                                                                   |
 |-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
 |`ToString`                         |A verziót `Major.Minor.Patch` formátumban jeleníti meg.                                                                                  |
 |`Compare(AOther: TSemanticVersion)`|Összehasonlítja a másik verziót az aktuális verzióval. Újabb, azonos vagy régebbi verzió esetén `-1`, `0`, illetve `1` értéket ad vissza.|
 
 ### Védett mezők
 
-|név                |típus             |leírás                                    |alapérték                               |
+|Név                |Típus             |Leírás                                    |Alapérték                               |
 |-------------------|------------------|------------------------------------------|----------------------------------------|
 |`FAddressRangeSize`|`DWord`           |A címezhető memóriacellák száma.          |`1024`                                  |
 |`FBaseAddress`     |`DWord`           |Báziscím.                                 |`0`                                     |
@@ -59,13 +53,13 @@ A `TSemanticVersion` a modul verzióját három egész számú összetevőként 
 
 ### Védett metódusok
 
-|név                                                        |leírás                                                                                                                                   |
+|Név                                                        |Leírás                                                                                                                                   |
 |-----------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
 |`procedure SetFAddressRangeSize(AAddressRangeSize: DWord);`|Beállítja a címtér méretét, és átméretezi a memóriatömböt. A `16` alatti értékeket figyelmen kívül hagyja; a maximális méret `2^24` bájt.|
 
 ### Nyilvános metódusok
 
-|név                                                                   |jelző|leírás                                                                                                                                                                 |
+|Név                                                                   |Jelző|Leírás                                                                                                                                                                 |
 |----------------------------------------------------------------------|-----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |`constructor Create;`                                                 |Vi   |Inicializál egy 1024 bájtos RAM-modult, letiltja, beállítja a moduladatait, és törli a memória tartalmát.                                                              |
 |`destructor Destroy;`                                                 |Or   |Megsemmisíti a memóriaobjektumot.                                                                                                                                      |
@@ -79,7 +73,7 @@ A `TSemanticVersion` a modul verzióját három egész számú összetevőként 
 
 ### Nyilvános tulajdonságok
 
-|név               |típus             |elérés|leírás                                     |
+|Név               |Típus             |Elérés|Leírás                                     |
 |------------------|------------------|------|-------------------------------------------|
 |`AddressRangeSize`|`DWord`           |Re/Wr |A beállított memóriacímtér mérete.         |
 |`BaseAddress`     |`DWord`           |Re/Wr |Globális kezdőcím.                         |
