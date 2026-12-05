@@ -1,22 +1,16 @@
-# CoreLAB
+## Script engine for script handler
 
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>  
-
-## Script engine class for script handler
-
-|filename          |base, parent  |class         |description                |
-|------------------|--------------|--------------|---------------------------|
-|cmd-access.pas    |              |(include file)|Data access commands       |
-|cmd-arithmetic.pas|              |(include file)|Arithmetic commands        |
-|cmd-control.pas   |              |(include file)|Control commands           |
-|cmd-logic.pas     |              |(include file)|Logic commands             |
-|cmd-other.pas     |              |(include file)|Other commands             |
-|reg-access.pas    |              |(include file)|Data access commands       |
-|reg-arithmetic.pas|              |(include file)|Arithmetic commands        |
-|reg-control.pas   |              |(include file)|Control commands           |
-|reg-logic.pas     |              |(include file)|Logic commands             |
-|reg-other.pas     |              |(include file)|Other commands             |
-|scriptengine.pas  |TCommandEngine|TScriptEngine |Script handler engine class|
-|scriptruntime.pas |              |TScriptRuntime|Runtime environment class  |
+|Filename            |Base, parent    |Class           |Description                      |
+|--------------------|----------------|----------------|---------------------------------|
+|*cmd-access.pas*    |                |                |Data access commands include file|
+|*cmd-arithmetic.pas*|                |                |Arithmetic commands include file |
+|*cmd-control.pas*   |                |                |Control commands include file    |
+|*cmd-logic.pas*     |                |                |Logic commands include file      |
+|*cmd-other.pas*     |                |                |Other commands include file      |
+|*reg-access.pas*    |                |                |Data access commands include file|
+|*reg-arithmetic.pas*|                |                |Arithmetic commands include file |
+|*reg-control.pas*   |                |                |Control commands include file    |
+|*reg-logic.pas*     |                |                |Logic commands include file      |
+|*reg-other.pas*     |                |                |Other commands include file      |
+|*scriptengine.pas*  |`TCommandEngine`|`TScriptEngine` |Script handler engine class      |
+|*scriptruntime.pas* |                |`TScriptRuntime`|Runtime environment class        |

@@ -58,14 +58,15 @@ end;
 // DRAW LINE
 procedure TDisplayTIL302.DrawLine(AStatus: Boolean; Ax1, Ay1, Ax2, Ay2: Byte);
 var
-  cx, cy: Double;
-  d: Double;                                                // length of segment
-  dx, dy: Integer;                // different between segment's end coordinates
-  dx_seg, dy_seg, dx_gap, dy_gap: Double;                        // x, y movings 
-  i: Integer;
-  l1: Double;                                                     // size of gap
-  l2: Double;                                                   // size of stick
-  n: Integer;                                                  // number of gaps
+  cx, cy:         Double;
+  d:              Double;                                   // length of segment
+  dx, dy:         Integer;        // different between segment's end coordinates
+  dx_seg, dy_seg: Double;                                        // x, y movings 
+  dx_gap, dy_gap: Double;                                        // x, y movings 
+  i:              Integer;
+  l1:             Double;                                         // size of gap
+  l2:             Double;                                       // size of stick
+  n:              Integer;                                     // number of gaps
 begin
   Ax1 := Ax1 + FrameX div 2;
   Ay1 := Ay1 + FrameY div 2;
