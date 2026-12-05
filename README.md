@@ -136,12 +136,12 @@ The second release is planned to include the following changes:
 
 ### Supported processors
 
- - Intel 4004: 4-bit Harvard-architecture microprocessor (1971), used with the 4001 and 4002 chips.
- - Intel 4040: 4-bit Harvard-architecture microprocessor (1974).
- - Intel 8008: 8-bit Von Neumann-architecture microprocessor (1972).
- - Intel 8080: 8-bit Von Neumann-architecture microprocessor (1974).
- - Intel 8085: 8-bit Von Neumann-architecture microprocessor (1976).
- - Zilog Z80: 8-bit Von Neumann-architecture microprocessor (1976).
+ - **Intel 4004:** 4-bit Harvard-architecture microprocessor (1971), used with the 4001 and 4002 chips.
+ - **Intel 4040:** 4-bit Harvard-architecture microprocessor (1974).
+ - **Intel 8008:** 8-bit Von Neumann-architecture microprocessor (1972).
+ - **Intel 8080:** 8-bit Von Neumann-architecture microprocessor (1974).
+ - **Intel 8085:** 8-bit Von Neumann-architecture microprocessor (1976).
+ - **Zilog Z80:** 8-bit Von Neumann-architecture microprocessor (1976).
 
 ## III. Screenshots
 
@@ -171,18 +171,18 @@ The second release is planned to include the following changes:
 
 ## IV. Used external libraries, programs and others
 
- - _Convert - Bin/Oct/Dec/Hex number converter_  
+ - **Convert - Bin/Oct/Dec/Hex number converter**  
    Unit for Turbo Pascal v3.0  
    Public Domain, Copyright (C) 1993 Tom Wellige  
- - _Fugue Icons_
+ - **Fugue Icons**
    (C) 2013 Yusuke Kamiyamane
    CCA v3.0
- - _InpOut32 v1.0.07 Driver Interface DLL_ [^1]  
+ - **InpOut32 v1.0.07 Driver Interface DLL** [^1]  
    Windows Dynamic Link Library (DLL)  
    (C) 2003-2015 Phil Gibbons  
    (C) 2000 <logix4u.net>  
    Open source/freeware  
- - _LHelp v2021-02-12 CHM help viewer_  
+ - **LHelp v2021-02-12 CHM help viewer**  
    (C) 2005-2014 Andrew Haines, Lazarus contributors  
    GNU GPL v2.0 or later
 
@@ -397,10 +397,6 @@ Registers can store strings and double-word values.
 |WRME       |Write the value in register RA to memory.             |[csScript]               |[omScript]               |
 |XOR        |Bitwise/logical XOR in-place.                         |[csScript]               |[omScript]               |
 
-**Note:**  
-- RA: The instruction uses register _RA_ as both its source and destination.
-- flags: The instruction may modify one or more flag bits in register _RF_.
-
 ## IX. Documentation and help  
 
 CoreLAB includes built-in help and documentation. You can access them in the
@@ -411,16 +407,13 @@ following ways:
   architectures.
 - **Command-line assistance:** Type the help command in the terminal to directly
   access usage guides and command references.
-- Additionally, you can view the manual page from *nix shell (_man corelab_).  
-
+- Additionally, you can view the manual page from *nix shell.  
 - **Source code documentation:** Detailed developer assistance and documentation
-  in the `document` directory of the source package.
-
-- **Opcode reference sheets:** Printable PDF opcode tables are available in the
-  document folder for the supported processors. The PDF files are included in
-  the `docs/opcode-pages` directory of the source package. The original ODS
-  files for all opcode tables are also provided together in a compressed TAR.GZ
-  archive.
+  in the *document* directory of the source package.
+- **Opcode reference sheets:** Printable PDF opcode tables are available for
+  the supported processors. The PDF files are included in the *docs/opcode-pages*
+  directory of the source package. The original ODS files for all opcode tables
+  are also provided together in a compressed TAR.GZ archive.
 
 ## X. Use of AI tools
 

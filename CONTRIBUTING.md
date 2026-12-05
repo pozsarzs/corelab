@@ -5,7 +5,8 @@ guidelines to keep the codebase and documentation consistent.
 
 ## Code of Conduct
 
-All contributors are expected to follow the rules outlined in *CODE_OF_CONDUCT.md*.
+All contributors are expected to follow the rules outlined in
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Reporting Bugs
 
@@ -89,4 +90,4 @@ wherever applicable.
 ## License
 
 By contributing to CoreLAB, you agree that your contributions will be licensed
-under the project license defined in *LICENSE*.
+under the project license defined in [LICENSE.md](LICENSE.md).

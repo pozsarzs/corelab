@@ -13,4 +13,4 @@
 |*scripts.vim*              |(Neo)Vim                   |
 |*Syntax*                   |MCEdit                     |
 
-See document/syntax.md for detailed information.
+See [../document/syntax.md](../document/syntax.md) for detailed information.
