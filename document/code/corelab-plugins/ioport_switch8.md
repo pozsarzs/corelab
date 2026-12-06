@@ -6,7 +6,7 @@ This is an 8-switch input, each switch controls a specific bit within a Byte.
 
 |Port|Description                                                                                                           |
 |----|----------------------------------------------------------------------------------------------------------------------|
-|0   |Returns the eight switch states as individual bits; `FDataOutNegation` may invert the value. Other ports return `FFh`.|
+|0   |Returns the eight switch states as individual bits; `FDataOutNegation` may invert the value. Other ports return FFh.  |
 
 ### Protected fields
 

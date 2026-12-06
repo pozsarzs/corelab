@@ -6,7 +6,7 @@ It absorbs everything and returns 00h.
 
 |Port|Description                                                           |
 |----|----------------------------------------------------------------------|
-|0   |Read returns `00h`; written data is ignored. Other ports return `FFh`.|
+|0   |Read returns `00h`; written data is ignored. Other ports return FFh.  |
 
 ### Public methods
 

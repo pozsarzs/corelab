@@ -4,9 +4,9 @@ One button can be pressed at a time, the value of which can be read in BCD forma
 
 ### I/O behaviour
 
-|Port|Description                                                                                                    |
-|----|---------------------------------------------------------------------------------------------------------------|
-|0   |Returns the index of the pressed button as `y * 4 + x` and then releases all buttons. Other ports return `FFh`.|
+|Port|Description                                                                                                  |
+|----|-------------------------------------------------------------------------------------------------------------|
+|0   |Returns the index of the pressed button as `y * 4 + x` and then releases all buttons. Other ports return FFh.|
 
 ### Protected fields
 

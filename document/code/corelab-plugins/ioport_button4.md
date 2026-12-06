@@ -1,74 +1,54 @@
-# CoreLAB
+## TButton4 from TGIOPort class in ioport_button4 unit
 
-**Moduláris processzorszimulációs keretrendszer**
+This is an 4-button input, each button controls a specific bit within a Byte.
 
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
+### I/O behaviour
 
-## TButton4 a TGIOPort osztályból, a ioport_button4 modul
+|Port|Description                                                                                                                           |
+|----|--------------------------------------------------------------------------------------------------------------------------------------|
+|0   |Returns the pressed-button bit pattern and then releases all buttons; `FDataOutNegation` may invert the value. Other ports return FFh.|
 
-Ez egy 4 gombos bemenet, amelynél minden gomb a nibble egy-egy meghatározott
-bitjét vezérli.
+### Protected fields
 
-### I/O-működés
+|Name |Type                            |Description                        |Default|
+|-----|--------------------------------|-----------------------------------|-------|
+|`FSB`|`array[0..MAXX] of TSpeedButton`|Device-specific state or GUI object|       |
 
-|port|leírás                                                                                                                                                           |
-|----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|0   |Visszaadja a lenyomott gombok bitmintáját, majd felengedi az összes gombot; a `FDataOutNegation` megfordíthatja az értéket. A többi port `FFh` értéket ad vissza.|
+### Protected methods
 
-### Rövidítések
+|Name                              |Flags|Description                                             |
+|----------------------------------|-----|--------------------------------------------------------|
+|`procedure AllRelease(Amx: Byte);`|     |Releases all buttons or switches in the specified range.|
 
-- _Ab_: jelentése: absztrakt,
-- _Co_: jelentése: konstans,
-- _Il_: jelentése: inline,
-- _Ol_: jelentése: túlterhelés,
-- _Or_: jelentése: felüldefiniálás,
-- _Re_: jelentése: olvasás,
-- _Ri_: jelentése: újradefiniálás,
-- _St_: jelentése: statikus,
-- _Vi_: jelentése: virtuális,
-- _Wr_: jelentése: írás.
+### Public methods
 
-### Védett mezők
+|Name                                             |Flags|Description                                          |
+|-------------------------------------------------|-----|-----------------------------------------------------|
+|`constructor Create;`                            |Or   |Initialises the object and its device-specific state.|
+|`destructor Destroy;`                            |Or   |Releases the object and its allocated resources.     |
+|`procedure Reset; `                              |Or   |Resets the device state.                             |
+|`function ReadPort(APort: Word): Byte;`          |Or   |Reads the selected virtual I/O port.                 |
+|`procedure WritePort(APort: Word; AValue: Byte);`|Or   |Writes the selected virtual I/O port.                |
+|`procedure CreatePanel;`                         |Or   |Creates the graphical user-interface panel.          |
 
-|név  |típus                         |leírás                                                  |alapérték|
-|-----|------------------------------|--------------------------------------------------------|---------|
-|`FSB`|array[0..MAXX] of TSpeedButton|Eszközspecifikus állapot vagy grafikus felületi objektum|         |
+### Exported functions and procedures
 
-### Védett metódusok
+**Calling mode:**  
 
-|név                               |flags|leírás                                                         |
-|----------------------------------|-----|---------------------------------------------------------------|
-|`procedure AllRelease(Amx: Byte);`|     |Felengedi a megadott tartomány összes gombját vagy kapcsolóját.|
+- on Windows: `stdcall`,
+- on Unix-like OS: `cdecl`.
 
-### Nyilvános metódusok
-
-|név                                                        |jelzők|leírás                                                       |
-|-----------------------------------------------------------|------|-------------------------------------------------------------|
-|`constructor Create; override;`                            |Or    |Inicializálja az objektumot és az eszközspecifikus állapotát.|
-|`destructor Destroy; override;`                            |Or    |Felszabadítja az objektumot és a lefoglalt erőforrásait.     |
-|`procedure Reset; override;`                               |Or    |Alaphelyzetbe állítja az eszköz állapotát.                   |
-|`function ReadPort(APort: Word): Byte; override;`          |Or    |Kiolvassa a kiválasztott virtuális I/O-port értékét.         |
-|`procedure WritePort(APort: Word; AValue: Byte); override;`|Or    |Kiírja a kiválasztott virtuális I/O-port értékét.            |
-|`procedure CreatePanel; override;`                         |Or    |Létrehozza a grafikus felhasználói felület paneljét.         |
-
-### Exportált függvények és eljárások
-
-**Hívási konvenció:**  
-
-- Windows alatt: `stdcall`,
-- Unix-szerű operációs rendszereken: `cdecl`.
-
-|név                                                                                     |exportált név       |leírás                                                       |
-|----------------------------------------------------------------------------------------|--------------------|-------------------------------------------------------------|
-|`function CreatePort: TIOPort;`                                                         |ioport_create       |Új eszközobjektumot hoz létre.                               |
-|`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Megsemmisíti az eszközobjektumot.                            |
-|`procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte);`|ioport_setinthandler|Beállítja a megszakítás-visszahívást és a megszakításvektort.|
-|`function LoadState(APort: TIOPort; AStream: TStream): Boolean;`                        |ioport_loadstate    |Betölti az eszköz állapotát egy adatfolyamból.               |
-|`function SaveState(APort: TIOPort; AStream: TStream): Boolean;`                        |ioport_savestate    |Elmenti az eszköz állapotát egy adatfolyamba.                |
-|`procedure CreatePanel(APort: TIOPort);`                                                |ioport_createpanel  |Létrehozza a grafikus felhasználói felület paneljét.         |
-|`procedure FreePanel(APort: TIOPort);`                                                  |ioport_freepanel    |Megsemmisíti a grafikus felhasználói felület paneljét.       |
-|`procedure ShowPanel(APort: TIOPort);`                                                  |ioport_showpanel    |Megjeleníti a grafikus felhasználói felület paneljét.        |
-|`procedure HidePanel(APort: TIOPort);`                                                  |ioport_hidepanel    |Elrejti a grafikus felhasználói felület paneljét.            |
-|`procedure RenamePanel(APort: TIOPort; ACaption: PChar);`                               |ioport_renamepanel  |Módosítja a grafikus panel feliratát.                        |
-|`function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean;`              |ioport_resizepanel  |Átméretezi a grafikus panelt.                                |
-|`function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean;`                    |ioport_movepanel    |Áthelyezi a grafikus panelt.                                 |
+|Name                                                                                    |Exported Name       |Description                                     |
+|----------------------------------------------------------------------------------------|--------------------|------------------------------------------------|
+|`function CreatePort: TIOPort;`                                                         |ioport_create       |Create a new device object.                     |
+|`procedure DestroyPort(APort: TIOPort);`                                                |ioport_destroy      |Destroy the device object.                      |
+|`procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte);`|ioport_setinthandler|Set the interrupt callback and interrupt vector.|
+|`function LoadState(APort: TIOPort; AStream: TStream): Boolean;`                        |ioport_loadstate    |Load the device state from a stream.            |
+|`function SaveState(APort: TIOPort; AStream: TStream): Boolean;`                        |ioport_savestate    |Save the device state to a stream.              |
+|`procedure CreatePanel(APort: TIOPort);`                                                |ioport_createpanel  |Create the graphical user-interface panel.      |
+|`procedure FreePanel(APort: TIOPort);`                                                  |ioport_freepanel    |Destroy the graphical user-interface panel.     |
+|`procedure ShowPanel(APort: TIOPort);`                                                  |ioport_showpanel    |Show the graphical user-interface panel.        |
+|`procedure HidePanel(APort: TIOPort);`                                                  |ioport_hidepanel    |Hide the graphical user-interface panel.        |
+|`procedure RenamePanel(APort: TIOPort; ACaption: PChar);`                               |ioport_renamepanel  |Change the GUI panel caption.                   |
+|`function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean;`              |ioport_resizepanel  |Resize the GUI panel.                           |
+|`function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean;`                    |ioport_movepanel    |Move the GUI panel.                             |

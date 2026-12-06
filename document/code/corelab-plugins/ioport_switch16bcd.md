@@ -6,7 +6,7 @@ One switch can be pressed at a time, the value of which can be read in BCD forma
 
 |Port|Description                                                                    |
 |----|-------------------------------------------------------------------------------|
-|0   |Returns the index of a pressed switch as `y * 4 + x`. Other ports return `FFh`.|
+|0   |Returns the index of a pressed switch as `y * 4 + x`. Other ports return FFh.  |
 
 ### Protected fields
 

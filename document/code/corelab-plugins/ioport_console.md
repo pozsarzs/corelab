@@ -6,7 +6,7 @@ Minimalist character I/O console with buffered input.
 
 |Port|Description                                                                                                                                       |
 |----|--------------------------------------------------------------------------------------------------------------------------------------------------|
-|0   |Read returns and removes the oldest character from the receive buffer; write appends a character to the console display. Other ports return `FFh`.|
+|0   |Read returns and removes the oldest character from the receive buffer; write appends a character to the console display. Other ports return FFh.  |
 
 ### Protected fields
 

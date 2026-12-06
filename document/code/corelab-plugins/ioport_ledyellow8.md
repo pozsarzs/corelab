@@ -6,7 +6,7 @@ This is an output with yellow LEDs, each bit controls a specific LED within a By
 
 |Port|Description                                                                                                                                      |
 |----|-------------------------------------------------------------------------------------------------------------------------------------------------|
-|0   |Each input bit controls the corresponding LED; `FDataInNegation` may invert the input. Read returns `00h` while enabled and `FFh` while disabled.|
+|0   |Each input bit controls the corresponding LED; `FDataInNegation` may invert the input. Read returns `00h` while enabled and  FFh  while disabled.|
 
 ### Private fields
 

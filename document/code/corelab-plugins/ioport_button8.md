@@ -6,7 +6,7 @@ This is an 8-button input, each button controls a specific bit within a Byte.
 
 |Port|Description                                                                                                                             |
 |----|----------------------------------------------------------------------------------------------------------------------------------------|
-|0   |Returns the pressed-button bit pattern and then releases all buttons; `FDataOutNegation` may invert the value. Other ports return `FFh`.|
+|0   |Returns the pressed-button bit pattern and then releases all buttons; `FDataOutNegation` may invert the value. Other ports return FFh.  |
 
 ### Protected fields
 
