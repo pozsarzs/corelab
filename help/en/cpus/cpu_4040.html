@@ -82,11 +82,11 @@
 <table border="1" cellspacing="0" cellpadding="4">
 <thead>
 <tr class="header">
-<th style="text-align: center;">opcode</th>
-<th style="text-align: left;">mnemonic</th>
-<th style="text-align: right;">size</th>
-<th style="text-align: right;">cycles</th>
-<th>flag</th>
+<th style="text-align: center;">Opcode</th>
+<th style="text-align: left;">Mnemonic</th>
+<th style="text-align: right;">Size</th>
+<th style="text-align: right;">Cycles</th>
+<th>Flag</th>
 </tr>
 </thead>
 <tbody>
@@ -1884,16 +1884,31 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Notes:</strong></p>
-<ul>
-<li>11: JNT (jump if TEST = 0)</li>
-<li>12: JC (jump if C = 1)</li>
-<li>14: JZ (jump if A = 0)</li>
-<li>19: JT (jump if TEST = 1)</li>
-<li>1A: JNC (jump if C = 0)</li>
-<li>1C: JNZ (jump if A &lt;&gt; 0)</li>
-<li>40–4F (JUN) és 50–5F (JMS): Second hex digit is part of jump
-address.</li>
-</ul>
+<h3 id="interrupt-handling">Interrupt handling</h3>
+<p><strong>Operating Principle</strong></p>
+<p>The 4040 features a single hardware interrupt input (the
+<strong>INTERRUPT</strong> pin). Interrupts can be enabled via software
+using the <code>ENI</code> (Enable Interrupt) instruction and disabled
+using the <code>DIN</code> (Disable Interrupt) instruction. Upon
+accepting an interrupt, the CPU completes the current instruction and
+then automatically saves the program counter (PC) to an expanded
+(7-level) internal hardware stack.</p>
+<p><strong>Opcode Handling</strong></p>
+<p>During this process, the 4040 does not fetch any opcodes or interrupt
+vectors from the data bus. The procedure is entirely internal and
+hardwired.</p>
+<p><strong>Jump Addresses</strong></p>
+<p>The processor jumps to a fixed address in ROM—specifically
+<code>$003</code>—and begins executing the interrupt routine from that
+location.</p>
+<p><strong>State Preservation</strong></p>
+<p>There is no automatic saving of registers or flags (only the PC is
+saved); therefore, the programmer must ensure these are preserved via
+software. To return from an interrupt routine, the <code>BBS</code>
+instruction—introduced specifically for the 4040—must be used. This
+instruction not only restores the program counter (PC) from the stack
+but also clears the <code>INTA</code> (Interrupt Acknowledge) state at
+the hardware level, thereby enabling the system to accept subsequent
+interrupts.</p>
 </body>
 </html>

@@ -9,7 +9,6 @@
 <h2 id="intel-4040-mikroprocesszor">Intel 4040 mikroprocesszor</h2>
 <h3 id="műszaki-paraméterek">Műszaki paraméterek</h3>
 <table border="1" cellspacing="0" cellpadding="4">
-
 <colgroup>
 <col style="width: 44%" />
 <col style="width: 55%" />
@@ -47,7 +46,7 @@
 </tr>
 <tr class="odd">
 <td><strong>Maximálisan címezhető memória</strong></td>
-<td>8 kB program-ROM; 1 kB adat-RAM</td>
+<td>8 kB program ROM; 1280 × 4-bit adat RAM</td>
 </tr>
 <tr class="even">
 <td><strong>Maximálisan címezhető I/O-terület</strong></td>
@@ -83,11 +82,11 @@
 <table border="1" cellspacing="0" cellpadding="4">
 <thead>
 <tr class="header">
-<th style="text-align: center;">opcode</th>
-<th style="text-align: left;">mnemonic</th>
-<th style="text-align: right;">size</th>
-<th style="text-align: right;">cycles</th>
-<th>flag</th>
+<th style="text-align: center;">Műv. kód</th>
+<th style="text-align: left;">Mnemonik</th>
+<th style="text-align: right;">Méret</th>
+<th style="text-align: right;">Ciklus</th>
+<th>Jelző</th>
 </tr>
 </thead>
 <tbody>
@@ -1893,7 +1892,32 @@
 <li>19: JT (ugrás ha TEST = 1)</li>
 <li>1A: JNC (ugrás ha C = 0)</li>
 <li>1C: JNZ (ugrás ha A &lt;&gt; 0)</li>
-<li>40–4F (JUN) és 50–5F (JMS): a második hexa digit az ugrási cím része.</li>
+<li>40–4F (JUN) és 50–5F (JMS): a második hexa digit az ugrási cím
+része.</li>
 </ul>
+<h3 id="megszakításkezelés">Megszakításkezelés</h3>
+<p><strong>Működési elv</strong></p>
+<p>A 4040 egyetlen hardveres megszakítási bemenettel rendelkezik
+(<strong>INTERRUPT</strong> láb). A megszakítás szoftveresen az
+<code>ENI</code> (Enable Interrupt) utasítással engedélyezhető és a
+<code>DIN</code> (Disable Interrupt) utasítással tiltható. A megszakítás
+elfogadásakor a CPU befejezi a folyó utasítást, majd automatikusan a
+kibővített (7 szintű) belső hardveres verembe menti a programszámlálót
+(PC).</p>
+<p><strong>Átadható opkódok</strong></p>
+<p>A 4040 nem olvas be sem opkódot, sem megszakítási vektort az
+adatbuszról az eljárás során. A folyamat teljesen belső és hardveresen
+“beégetett”.</p>
+<p><strong>Ugrási címek</strong></p>
+<p>A processzor fixen a ROM <code>$003</code> címére ugrik, és innen
+kezdi meg a megszakítási rutin végrehajtását.</p>
+<p><strong>Állapotmentés</strong></p>
+<p>Automatikus regiszter- vagy flagmentés nincs (csak a PC mentődik),
+így ezek szoftveres megőrzéséről a programozónak kell gondoskodnia. A
+megszakítási rutinból való visszatéréshez a 4040-ben újonnan bevezetett
+<code>BBS</code> utasítást kell használni. Ez nemcsak a veremből tölti
+vissza a hívás előtti PC-t, hanem hardveresen törli az <code>INTA</code>
+(Interrupt Acknowledge) állapotot is, amivel újra szabaddá teszi az utat
+a következő megszakítások számára.</p>
 </body>
 </html>

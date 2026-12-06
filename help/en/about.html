@@ -1,277 +1,184 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<title>CoreLAB - Introduction and Project Goals Features III. About the program</title>
+<title>CoreLAB - Introduction, Features and About the Program</title>
 <meta http-equiv="content-language" content="en">
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
 <body>
-<h2 id="introduction-and-project-goals">Introduction and project
-goals</h2>
-<p>The CoreLAB project is a functional 8 bits microprocessor and
-microcontroller simulator born from a fusion of academic research,
-technical passion, and historical preservation. The project was
-initiated with several key objectives in mind:</p>
+<h2 id="introduction-and-project-goals">Introduction and project goals</h2>
+<p>CoreLAB is an instruction-level simulator for classic microprocessors and
+microcontrollers, with a focus on 8-bit processors. It brings together academic
+work, an interest in early computing, and the goal of making classic processor
+architectures easier to explore. The project has several main objectives:</p>
 <ul>
-<li><strong>A tribute to the pioneers (hardware and human):</strong> The
-project serves as a respectful nod to the early eras of computing
-architecture and the brilliant minds who designed them. By keeping the
-logic of these foundational processors alive, it preserves the digital
-heritage that paved the way for modern computing.</li>
-<li><strong>Learning machine code programming:</strong> It provides an
-accessible, hands-on educational platform to study low-level programming
-on classic architectures (such as the i40xx, i80xx, or TMS1000). Many of
-these physical chips are now rare, expensive, or completely obsolete,
-making software simulation the only viable way to experience them.</li>
-<li><strong>Academic research (university thesis):</strong> The
-development of this simulator and its modular plugin system forms the
-core framework of my university thesis, exploring dynamic software
-architectures and instructional simulation methodologies.</li>
-<li><strong>Functional execution over full emulation:</strong> Unlike
-comprehensive emulators, the goal of CoreLAB is <strong>not</strong> to
-replicate entire vintage computer systems, run historical operating
-systems, or simulate cycle-accurate hardware quirks. Instead, it focuses
-strictly on the clean, functional execution of instructions, making the
-code's logic transparent and easy to analyze.</li>
-<li><strong>A playground for system design and modeling:</strong> Beyond
-a simple educational tool, the project serves as a practical application
-of advanced system design and hardware modeling concepts. It provides a
-platform to explore how complex, real-world physical systems - such as
-buses, registers, memory layouts, and I/O lines - can be accurately
-modeled, decoupled, and reconfigured dynamically in software using
-modern software engineering patterns.</li>
-<li><strong>Bridging vintage logic with modern automation:</strong> A
-key innovation of the project is wrapping these classic CPU
-architectures into a modern, scriptable environment. By allowing users
-to dynamically build topologies, manipulate registers, and automate
-tests via a command-line shell, it applies modern DevOps and debugging
-workflows to the foundational hardware of the past.</li>
+<li><strong>Preserving early computing:</strong> CoreLAB pays tribute to the hardware
+designers and engineers who shaped the early days of computing. By keeping
+these processor architectures usable in a software environment, the project
+helps preserve an important part of computing history.</li>
+<li><strong>Learning machine-code programming:</strong> CoreLAB provides a practical way to
+explore low-level programming on classic architectures, including the Intel
+4000 and 8000 families. Some of these chips are now rare, expensive, or
+obsolete, so simulation can be a convenient alternative to working with the
+original hardware.</li>
+<li><strong>Academic work:</strong> The simulator and its modular plugin system are also part
+of my university thesis. The work explores dynamic software architectures
+and the use of simulation in education.</li>
+<li><strong>Instruction execution rather than full-system emulation:</strong> CoreLAB is not
+intended to recreate complete vintage computer systems, run historical
+operating systems, or reproduce cycle-accurate hardware behavior. Its focus
+is on executing processor instructions and making their operation easy to
+observe and understand.</li>
+<li><strong>Exploring system design and modeling:</strong> CoreLAB is also a practical
+environment for exploring system design and hardware modeling. It shows
+how components such as buses, registers, memory maps, and I/O lines can be
+represented as separate software modules and reconfigured while the
+simulation is running.</li>
+<li><strong>Combining classic processors with modern tools:</strong> Classic processor
+architectures are integrated into a scriptable environment. Users can build
+hardware configurations, inspect and modify registers, and automate tests
+from the command line.</li>
 </ul>
 <h2 id="features">Features</h2>
+
 <h3 id="general-features">General features</h3>
 <table border="1" cellspacing="0" cellpadding="4">
-<colgroup>
-<col style="width: 27%" />
-<col style="width: 72%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>features</th>
-<th>specification / description</th>
-</tr>
-</thead>
+<thead><tr><th>Feature</th><th>Specification / description</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td><strong>project type</strong></td>
-<td>Functional processor simulator</td>
-</tr>
-<tr class="even">
-<td><strong>actual version</strong></td>
-<td>v0.1</td>
-</tr>
-<tr class="odd">
-<td><strong>licence</strong></td>
-<td>EUPL v1.2</td>
-</tr>
-<tr class="even">
-<td><strong>language</strong></td>
-<td>en, hu</td>
-</tr>
-<tr class="odd">
-<td><strong>architecture</strong></td>
-<td>amd64, armhf, i386, x86_64</td>
-</tr>
-<tr class="even">
-<td><strong>operation system</strong></td>
-<td>FreeBSD, Linux, Windows</td>
-</tr>
-<tr class="odd">
-<td><strong>user interface</strong></td>
-<td>Graphical User Interface (GUI) with scriptable command-line
-control</td>
-</tr>
-<tr class="even">
-<td><strong>running modes</strong></td>
-<td>Normal or interpreter</td>
-</tr>
-<tr class="odd">
-<td><strong>simulation type</strong></td>
-<td>Instruction-level operation (not cycle-accurate)</td>
-</tr>
-<tr class="even">
-<td><strong>supported architecture</strong></td>
-<td>Neumann and Harvard architectures</td>
-</tr>
-<tr class="odd">
-<td><strong>supported processors</strong></td>
-<td>Byte based uPs and simple MCUs</td>
-</tr>
-<tr class="even">
-<td><strong>simulation environment</strong></td>
-<td>Configurable memory space and virtual I/O ports or devices</td>
-</tr>
-<tr class="odd">
-<td><strong>modular architecture</strong></td>
-<td>Dynamically loadable CPUs and peripherals</td>
-</tr>
+<tr><td><strong>Project type</strong></td><td>Functional processor simulator</td></tr>
+<tr><td><strong>Current version</strong></td><td>v0.1</td></tr>
+<tr><td><strong>License</strong></td><td>EUPL v1.2</td></tr>
+<tr><td><strong>Languages</strong></td><td>English, Hungarian</td></tr>
+<tr><td><strong>Architecture</strong></td><td>i586, amd64, armhf</td></tr>
+<tr><td><strong>Operating systems</strong></td><td>FreeBSD, Linux, Windows</td></tr>
+<tr><td><strong>User interface</strong></td><td>Graphical User Interface (GUI) with scriptable command-line control</td></tr>
+<tr><td><strong>Running modes</strong></td><td>Normal mode or interpreter mode</td></tr>
+<tr><td><strong>Simulation type</strong></td><td>Instruction-level operation (not cycle-accurate)</td></tr>
+<tr><td><strong>Supported architectures</strong></td><td>Von Neumann and Harvard architectures</td></tr>
+<tr><td><strong>Supported processors</strong></td><td>4-bit and 8-bit microprocessors and simple microcontrollers</td></tr>
+<tr><td><strong>Simulation environment</strong></td><td>Configurable memory space and virtual I/O ports or devices</td></tr>
+<tr><td><strong>Modular architecture</strong></td><td>Dynamically loadable CPUs and peripherals</td></tr>
+<tr><td><strong>Script syntax plugins</strong></td><td>For editors using GtkSourceView, MCEdit, Micro, Nano, Notepad++, (Neo)Vim and VS Code</td></tr>
 </tbody>
 </table>
+
+<h3 id="applications">Applications</h3>
+<table border="1" cellspacing="0" cellpadding="4">
+<thead><tr><th>Name</th><th>Specification / description</th></tr></thead>
+<tbody>
+<tr><td><strong>CoreLAB</strong></td><td>Simulation framework</td></tr>
+<tr><td><strong>CLIOPort</strong></td><td>Standard-bus-compatible I/O port and device plugin tester</td></tr>
+<tr><td><strong>CLMemory</strong></td><td>Standard-bus-compatible memory plugin tester</td></tr>
+<tr><td><strong>CLProcessor</strong></td><td>Standard-bus-compatible Von Neumann CPU plugin tester</td></tr>
+</tbody>
+</table>
+
+<h3 id="command-line-utilities">Command-line utilities</h3>
+<table border="1" cellspacing="0" cellpadding="4">
+<thead><tr><th>Name</th><th>Specification / description</th></tr></thead>
+<tbody>
+<tr><td><strong>bin2hex</strong></td><td>Convert a binary file to Intel HEX format</td></tr>
+<tr><td><strong>hex2bin</strong></td><td>Convert an Intel HEX file to binary</td></tr>
+<tr><td><strong>lst2asm</strong></td><td>Convert a list file to assembly</td></tr>
+<tr><td><strong>lst2bin</strong></td><td>Convert a list file to binary</td></tr>
+<tr><td><strong>opdict</strong></td><td>Opcode dictionary</td></tr>
+</tbody>
+</table>
+
 <h3 id="integrated-modules">Integrated modules</h3>
 <table border="1" cellspacing="0" cellpadding="4">
-<colgroup>
-<col style="width: 28%" />
-<col style="width: 71%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>features</th>
-<th>specification / description</th>
-</tr>
-</thead>
+<thead><tr><th>Feature</th><th>Specification / description</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td><strong>Breakpoint Manager</strong></td>
-<td>Managing breakpoints</td>
-</tr>
-<tr class="even">
-<td><strong>BusLogger</strong></td>
-<td>Logging system bus traffic</td>
-</tr>
-<tr class="odd">
-<td><strong>HexViewer</strong></td>
-<td>Memory viewer component</td>
-</tr>
-<tr class="even">
-<td><strong>IntLogger</strong></td>
-<td>Logging interrupt requests</td>
-</tr>
-<tr class="odd">
-<td><strong>Module Explorer</strong></td>
-<td>Managing module instances</td>
-</tr>
-<tr class="even">
-<td><strong>RegViewer</strong></td>
-<td>Real-time inspection of registers</td>
-</tr>
-<tr class="odd">
-<td><strong>RunLogger</strong></td>
-<td>Real-time output of address, machine code, and mnemonic</td>
-</tr>
-<tr class="even">
-<td><strong>ScriptConsole</strong></td>
-<td>Console for show running script output</td>
-</tr>
-<tr class="odd">
-<td><strong>ScriptEditor</strong></td>
-<td>Built-in environment for writing control scripts</td>
-</tr>
-<tr class="even">
-<td><strong>SysConsole</strong></td>
-<td>Console for system messages and command line interface</td>
-</tr>
+<tr><td><strong>Breakpoint Manager</strong></td><td>Manage breakpoints</td></tr>
+<tr><td><strong>BusLogger</strong></td><td>Log system bus traffic</td></tr>
+<tr><td><strong>HexViewer</strong></td><td>Memory viewer component</td></tr>
+<tr><td><strong>IntLogger</strong></td><td>Log interrupt requests</td></tr>
+<tr><td><strong>Module Explorer</strong></td><td>Manage module instances</td></tr>
+<tr><td><strong>RegViewer</strong></td><td>Inspect registers in real time</td></tr>
+<tr><td><strong>RunLogger</strong></td><td>Real-time output of address, machine code, and mnemonic</td></tr>
+<tr><td><strong>ScriptConsole</strong></td><td>Console for script output</td></tr>
+<tr><td><strong>ScriptEditor</strong></td><td>Built-in editor for control scripts</td></tr>
+<tr><td><strong>SysConsole</strong></td><td>Console for system messages and command-line input</td></tr>
 </tbody>
 </table>
-<h3 id="plug-in-modules">Plug-in modules</h3>
+
+<h3 id="plugin-modules">Plugin modules</h3>
 <table border="1" cellspacing="0" cellpadding="4">
-<colgroup>
-<col style="width: 29%" />
-<col style="width: 70%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>features</th>
-<th>specification / description</th>
-</tr>
-</thead>
+<thead><tr><th>Feature</th><th>Specification / description</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td><strong>Real port redirection</strong></td>
-<td>Bridges virtual port I/O streams directly to the physical hardware
-ports of the host machine.</td>
-</tr>
-<tr class="even">
-<td><strong>Simple console</strong></td>
-<td>Basic text-based console for data stream monitoring.</td>
-</tr>
-<tr class="odd">
-<td><strong>Virtual 7-segment display</strong></td>
-<td>Single and multiplexed 7-segment display arrays for numerical and
-basic character output.</td>
-</tr>
-<tr class="even">
-<td><strong>Virtual CPU</strong></td>
-<td>Emulated processor, microprocessor with custom architectures.</td>
-</tr>
-<tr class="odd">
-<td><strong>Virtual hexadecimal display</strong></td>
-<td>Single and multiplexed hex display arrays mapped to virtual port
-addresses.</td>
-</tr>
-<tr class="even">
-<td><strong>Virtual LED array and matrix</strong></td>
-<td>Linear LED bars and dot-matrix displays for visual bit-state and
-coordinate-based output.</td>
-</tr>
-<tr class="odd">
-<td><strong>Virtual memory (RAM/ROM)</strong></td>
-<td>Configurable volatile and non-volatile memory blocks with custom
-sizing and address mapping.</td>
-</tr>
-<tr class="even">
-<td><strong>Virtual pushbutton array and matrix</strong></td>
-<td>Linear and matrix-arranged momentary pushbuttons for interactive
-binary input.</td>
-</tr>
-<tr class="odd">
-<td><strong>Virtual switch array and matrix</strong></td>
-<td>Linear and matrix-arranged toggle switches providing persistent
-binary data to virtual ports.</td>
-</tr>
+<tr><td><strong>Real port redirection</strong></td><td>Bridges virtual port I/O streams directly to the physical hardware ports of the host machine.</td></tr>
+<tr><td><strong>Simple console</strong></td><td>Basic text-based console for data stream monitoring.</td></tr>
+<tr><td><strong>Virtual 7-segment display</strong></td><td>Single and multiplexed 7-segment displays for numeric and basic character output.</td></tr>
+<tr><td><strong>Virtual CPU</strong></td><td>Processor plugins with custom architectures.</td></tr>
+<tr><td><strong>Virtual hexadecimal display</strong></td><td>Single and multiplexed hexadecimal displays mapped to virtual I/O ports.</td></tr>
+<tr><td><strong>Virtual LED array and matrix</strong></td><td>Linear LED bars and dot-matrix displays for visual bit-state and coordinate-based output.</td></tr>
+<tr><td><strong>Virtual memory (RAM/ROM)</strong></td><td>Configurable volatile and non-volatile memory blocks with adjustable sizes and address mapping.</td></tr>
+<tr><td><strong>Virtual pushbutton array and matrix</strong></td><td>Linear and matrix-arranged momentary pushbuttons for binary input.</td></tr>
+<tr><td><strong>Virtual switch array and matrix</strong></td><td>Linear and matrix-arranged toggle switches that provide persistent binary input through virtual ports.</td></tr>
 </tbody>
 </table>
-<h2 id="iii.-about-the-program">III. About the program</h2>
+
+<h3 id="supported-processors">Supported processors</h3>
+<ul>
+<li><strong>Intel 4004:</strong> 4-bit Harvard-architecture microprocessor (1971), used with the 4001 and 4002 chips.</li>
+<li><strong>Intel 4040:</strong> 4-bit Harvard-architecture microprocessor (1974).</li>
+<li><strong>Intel 8008:</strong> 8-bit Von Neumann-architecture microprocessor (1972).</li>
+<li><strong>Intel 8080:</strong> 8-bit Von Neumann-architecture microprocessor (1974).</li>
+<li><strong>Intel 8085:</strong> 8-bit Von Neumann-architecture microprocessor (1976).</li>
+<li><strong>Zilog Z80:</strong> 8-bit Von Neumann-architecture microprocessor (1976).</li>
+</ul>
+
+<h2 id="about-the-program">About the program</h2>
+<p>CoreLAB is an instruction-level simulator for classic microprocessors and
+microcontrollers. Rather than emulating a complete computer system, it provides
+a scriptable environment for studying processor architectures and writing
+low-level programs for them.</p>
+<p>CoreLAB is not designed to run large programs. Its main purpose is education:
+you can run short programs, execute them step by step, and observe data flow and
+internal events as they happen.</p>
+<p>Programs can only be written in machine code, where - if nothing else is
+available - you are the assembler yourself.</p>
+
 <h3 id="project-management">Project management</h3>
-<p>CoreLAB uses a simple directory-based project structure. A project
-directory can contain all related files-such as optional environment
-setup scripts, program code, and data streams. The simulation environment
-can also be built manually, meaning none of these files are strictly
-mandatory. This setup keeps experiments independent while fully supporting
-the use of external files.</p>
-<h3 id="modular-architecture">Modular architecture</h3>
-<p>One of the most important features of the simulator is its modular
-design. Processors, memories, and peripherals can be created as
-independent objects and connected dynamically. Users can build custom
-virtual hardware environments tailored to the requirements of the system
-being studied.</p>
-<h3 id="supported-processor-architectures">Supported processor
-architectures</h3>
-<p>CoreLAB is not limited to a single processor type. Different CPU,
-microprocessor, and microcontroller architectures can be loaded as
-plug-ins. This enables the same environment to be used for studying
-multiple instruction sets and hardware models.</p>
-<h3 id="virtual-memory-and-io-environment">Virtual memory and I/O
-environment</h3>
-<p>The memory map and I/O address space can be configured freely during
-simulation. Virtual peripherals can be assigned to memory locations or
-I/O ports in the same way as real hardware devices.</p>
+<p>CoreLAB uses a simple, directory-based project structure. A project directory
+can hold all files related to an experiment, such as environment setup scripts,
+program code, and data streams. You can also configure the simulation manually,
+so these files are optional. This approach keeps projects separate while
+allowing them to use external files.</p>
+
+<h3 id="modular-architecture-description">Modular architecture</h3>
+<p>CoreLAB is built around a modular design. Processors, memory modules, and
+peripherals are separate components that can be created and connected at
+runtime. This lets users build virtual hardware configurations for the system
+they want to study.</p>
+
+<h3 id="supported-processor-architectures">Supported processor architectures</h3>
+<p>CoreLAB supports more than one processor architecture. Additional
+microprocessors and microcontrollers can be added as plugins, allowing the same
+environment to be used to study different instruction sets and hardware models.</p>
+
+<h3 id="virtual-memory-and-io-environment">Virtual memory and I/O environment</h3>
+<p>The memory map and I/O address space can be configured during a simulation.
+Virtual peripherals can be mapped to memory addresses or I/O ports, depending
+on how the simulated hardware is designed.</p>
+
 <h3 id="debugging-features">Debugging features</h3>
-<p>CoreLAB provides several built-in diagnostic and debugging tools.
-Users can halt execution at breakpoints, execute programs step by step,
-inspect memory and register contents, and monitor instruction execution
-in real time. These features are especially useful for educational
-purposes and low-level software development.</p>
+<p>CoreLAB includes several diagnostic and debugging tools. You can pause
+execution at breakpoints, run a program one instruction at a time, inspect
+memory and registers, and monitor instruction execution in real time. These
+features are useful for teaching, learning, and low-level software development.</p>
+
 <h3 id="scripting-and-automation">Scripting and automation</h3>
-<p>The program is primarily operated through its own built-in console
-command line, though a menu is also available. It features a custom
-command interpreter and scripting language. Scripts can be executed
-directly from the OS shell; when run this way, the script automatically
-builds the execution environment and performs all specified operations.
-This allows for the efficient automation of repetitive tasks, tests, and
-the reproduction of complex hardware configurations.</p>
+<p>CoreLAB is mainly controlled through its built-in command-line interface, but
+a graphical menu is also available. It includes a command interpreter and a
+scripting language. Scripts can be launched from the operating system's shell;
+CoreLAB then sets up the simulation environment and carries out the commands in
+the script. This makes it easier to automate repetitive tasks and tests, and to
+recreate complex hardware configurations.</p>
+
 <h3 id="logging-and-data-export">Logging and data export</h3>
-<p>Runtime events and execution logs can be saved to files for later
-analysis. Memory contents can be exported in binary or Intel HEX format,
-allowing results to be used with other development tools or transferred
-to real hardware.</p>
+<p>Runtime events and execution logs can be saved for later analysis. Memory
+contents can be exported as binary files or in Intel HEX format, so they can be
+used with other development tools or transferred to physical hardware.</p>
 </body>
 </html>
