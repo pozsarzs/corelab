@@ -1,6 +1,8 @@
-## TLEDRound osztály a TLED osztályból, a led_round modulban
+## TLEDRound a TLED osztályból a led_round unitban
 
-A TLEDRound a TLED alaposztályból származó virtuális kerek LED-komponens. Az örökölt `TLEDColors` struktúrában megadott színcsoportnak megfelelően vörös, zöld vagy sárga kör alakú LED-et jelenít meg.
+A TLEDRound egy, a TLED alaposztályból származtatott virtuális kerek
+LED-komponens. Piros, zöld vagy sárga színű kör alakú LED-et rajzol az örökölt
+`TLEDColors` struktúrában megadott színcsoportnak megfelelően.
 
 ### Védett mezők
 
@@ -8,32 +10,35 @@ A `TLEDRound` nem deklarál további védett mezőket.
 
 ### Nyilvános metódusok
 
-|name                                                                           |flags|description                                                                                             |
-|-------------------------------------------------------------------------------|-----|--------------------------------------------------------------------------------------------------------|
-|`constructor Create;`                                                          |Or   |Initializes the round LED, its module information and bitmap buffer.                                    |
-|`procedure DrawToBuffer(AIsOn: Boolean; AColor: TLEDColors; ABGColor: TColor);`|Or   |Clears the background and renders the LED in its on or off state, including glow and reflection effects.|
-|`procedure RenderTo(ATargetCanvas: TCanvas; Ax, Ay: Integer);`                 |Or   |Copies the internal bitmap buffer to the target canvas at the specified position.                       |
+|Név                                                                            |Jelző|Leírás                                                                                                                     |
+|-------------------------------------------------------------------------------|-----|---------------------------------------------------------------------------------------------------------------------------|
+|`constructor Create;`                                                          |Or   |Inicializálja a kerek LED-et, a modulinformációit és a bittérképes pufferét.                                               |
+|`procedure DrawToBuffer(AIsOn: Boolean; AColor: TLEDColors; ABGColor: TColor);`|Or   |Törli a hátteret, és be- vagy kikapcsolt állapotban rajzolja ki a LED-et, beleértve a fényudvar- és tükröződéshatásokat is.|
+|`procedure RenderTo(ATargetCanvas: TCanvas; Ax, Ay: Integer);`                 |Or   |A belső bittérképes puffert a megadott pozícióba másolja a célvászonra.                                                    |
 
 ### Objektumtulajdonságok és örökölt interfész
 
-Az osztály a `TLED` osztályból örökli a LED állapotát, szín- és háttértulajdonságait, többek között a `ModName`, `Description`, `Enabled`, `Color`, `BGColor` és `IsOn` elemeket.
+Az osztály a `TLED` alaposztálytól örökli a LED állapotát, színét és
+háttértulajdonságait, beleértve a `ModName`, `Description`, `Enabled`, `Color`,
+`BGColor` és `IsOn` elemeket.
 
-Az örökölt `RETRO_COLORS` konstans biztosítja az előre meghatározott vörös, zöld és sárga színcsoportokat.
+Az örökölt `RETRO_COLORS` konstans biztosítja az előre definiált piros, zöld és
+sárga színcsoportokat.
 
-### Megjelenítés
+### Kirajzolás
 
-|state|appearance                                                                       |
-|-----|---------------------------------------------------------------------------------|
-|On   |Round LED filled with `OnColor`, with a `Glow` inner area and a white reflection.|
-|Off  |Round LED filled with `OffColor`, with a silver reflection.                      |
+|Állapot|Megjelenés                                                                            |
+|-------|--------------------------------------------------------------------------------------|
+|Be     |`OnColor` színnel kitöltött kerek LED, `Glow` belső területtel és fehér tükröződéssel.|
+|Ki     |`OffColor` színnel kitöltött kerek LED, ezüst tükröződéssel.                          |
 
-### Moduladatok
+### Modulinformációk
 
-|item         |value                                 |
-|-------------|--------------------------------------|
-|Module name  |`Round LED`                           |
-|Description  |`Red, green or yellow color round LED`|
-|Buffer width |29 pixels                             |
-|Buffer height|29 pixels                             |
-|FrameX       |9                                     |
-|FrameY       |9                                     |
+|Elem            |Érték                                 |
+|----------------|--------------------------------------|
+|Modulnév        |`Round LED`                           |
+|Leírás          |`Red, green or yellow color round LED`|
+|Puffer szélesség|29 pixel                              |
+|Puffer magasság |29 pixel                              |
+|FrameX          |9                                     |
+|FrameY          |9                                     |

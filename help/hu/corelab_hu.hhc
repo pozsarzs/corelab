@@ -109,48 +109,24 @@
 			<param name="Local" value="cpus/cpu_4004.html">
 			</OBJECT>
 		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="Az Intel 4004 megszakításkezelése">
-			<param name="Local" value="cpus/cpu_4004_int.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
 			<param name="Name" value="Intel 4040">
 			<param name="Local" value="cpus/cpu_4040.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="Az Intel 4040 megszakításkezelése">
-			<param name="Local" value="cpus/cpu_4040_int.html">
 			</OBJECT>
 		<LI> <OBJECT type="text/sitemap">
 			<param name="Name" value="Intel 8008">
 			<param name="Local" value="cpus/cpu_8008.html">
 			</OBJECT>
 		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="Az Intel 8008 megszakításkezelése">
-			<param name="Local" value="cpus/cpu_8008_int.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
 			<param name="Name" value="Intel 8080">
 			<param name="Local" value="cpus/cpu_8080.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="Az Intel 8080 megszakításkezelése">
-			<param name="Local" value="cpus/cpu_8080_int.html">
 			</OBJECT>
 		<LI> <OBJECT type="text/sitemap">
 			<param name="Name" value="Intel 8085">
 			<param name="Local" value="cpus/cpu_8085.html">
 			</OBJECT>
 		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="Az Intel 8085 megszakításkezelése">
-			<param name="Local" value="cpus/cpu_8085_int.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
 			<param name="Name" value="Zilog Z80">
 			<param name="Local" value="cpus/cpu_z80.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="A Zilog Z80 megszakításkezelése">
-			<param name="Local" value="cpus/cpu_z80_int.html">
 			</OBJECT>
 	</UL>
 	<LI> <OBJECT type="text/sitemap">
@@ -172,178 +148,6 @@
 		<LI> <OBJECT type="text/sitemap">
 			<param name="Name" value="TLEDSquare osztály a TLED osztályból, a led_square modulban">
 			<param name="Local" value="parts\led_square.html">
-			</OBJECT>
-	</UL>
-	<LI> <OBJECT type="text/sitemap">
-		<param name="Name" value="Bővítmények">
-		</OBJECT>
-	<UL>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="T4004CPU osztály a TCPU osztályból, a cpu_4004 modulban">
-			<param name="Local" value="plugins\cpu_4004.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="T4040CPU osztály a T4004CPU osztályból, a cpu_4040 modulban">
-			<param name="Local" value="plugins\cpu_4040.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="T8008CPU osztály a TCPU osztályból, a cpu_8008 modulban">
-			<param name="Local" value="plugins\cpu_8008.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="T8080CPU osztály a TCPU osztályból, a cpu_8080 modulban">
-			<param name="Local" value="plugins\cpu_8080.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="T8085CPU osztály a T8080CPU osztályból, a cpu_8085 modulban">
-			<param name="Local" value="plugins\cpu_8085.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TZ80CPU osztály a T8080CPU osztályból, a cpu_z80 modulban">
-			<param name="Local" value="plugins\cpu_z80.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TBELLPort osztály a TIOPort osztályból, a ioport_bell modulban">
-			<param name="Local" value="plugins\ioport_bell.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TButton16BCD osztály a TGIOPort osztályból, a ioport_button16bcd modulban">
-			<param name="Local" value="plugins\ioport_button16bcd.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TButton16MUX osztály a TGIOPort osztályból, a ioport_button16mux modulban">
-			<param name="Local" value="plugins\ioport_button16mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TButton4 osztály a TGIOPort osztályból, a ioport_button4 modulban">
-			<param name="Local" value="plugins\ioport_button4.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TButton8 osztály a TGIOPort osztályból, a ioport_button8 modulban">
-			<param name="Local" value="plugins\ioport_button8.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TConsole osztály a TGIOPort osztályból, a ioport_console modulban">
-			<param name="Local" value="plugins\ioport_console.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp17seg osztály a TGIOPort osztályból, a ioport_disp17seg modulban">
-			<param name="Local" value="plugins\ioport_disp17seg.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp1HexBCD osztály a TGIOPort osztályból, a ioport_disp1hexbcd modulban">
-			<param name="Local" value="plugins\ioport_disp1hexbcd.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp27segMUX osztály a TGIOPort osztályból, a ioport_disp27segmux modulban">
-			<param name="Local" value="plugins\ioport_disp27segmux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp2HexMUXBCD osztály a TGIOPort osztályból, a ioport_disp2hexmuxbcd modulban">
-			<param name="Local" value="plugins\ioport_disp2hexmuxbcd.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp47segMUX osztály a TGIOPort osztályból, a ioport_disp47segmux modulban">
-			<param name="Local" value="plugins\ioport_disp47segmux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp4HexMUXBCD osztály a TGIOPort osztályból, a ioport_disp4hexmuxbcd modulban">
-			<param name="Local" value="plugins\ioport_disp4hexmuxbcd.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp87segMUX osztály a TGIOPort osztályból, a ioport_disp87segmux modulban">
-			<param name="Local" value="plugins\ioport_disp87segmux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TDisp8HexMUXBCD osztály a TGIOPort osztályból, a ioport_disp8hexmuxbcd modulban">
-			<param name="Local" value="plugins\ioport_disp8hexmuxbcd.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDGreen512MUX osztály a TGIOPort osztályból, a ioport_ledgreen512mux modulban">
-			<param name="Local" value="plugins\ioport_ledgreen512mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDGreen64MUX osztály a TGIOPort osztályból, a ioport_ledgreen64mux modulban">
-			<param name="Local" value="plugins\ioport_ledgreen64mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDGreen4 osztály a TGIOPort osztályból, a ioport_ledgreen4 modulban">
-			<param name="Local" value="plugins\ioport_ledgreen4.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDGreen8 osztály a TGIOPort osztályból, a ioport_ledgreen8 modulban">
-			<param name="Local" value="plugins\ioport_ledgreen8.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDRed512MUX osztály a TGIOPort osztályból, a ioport_ledred512mux modulban">
-			<param name="Local" value="plugins\ioport_ledred512mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDRed64MUX osztály a TGIOPort osztályból, a ioport_ledred64mux modulban">
-			<param name="Local" value="plugins\ioport_ledred64mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDRed4 osztály a TGIOPort osztályból, a ioport_ledred4 modulban">
-			<param name="Local" value="plugins\ioport_ledred4.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDRed8 osztály a TGIOPort osztályból, a ioport_ledred8 modulban">
-			<param name="Local" value="plugins\ioport_ledred8.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDYellow512MUX osztály a TGIOPort osztályból, a ioport_ledyellow512mux modulban">
-			<param name="Local" value="plugins\ioport_ledyellow512mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDYellow64MUX osztály a TGIOPort osztályból, a ioport_ledyellow64mux modulban">
-			<param name="Local" value="plugins\ioport_ledyellow64mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDYellow4 osztály a TGIOPort osztályból, a ioport_ledyellow4 modulban">
-			<param name="Local" value="plugins\ioport_ledyellow4.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TLEDYellow8 osztály a TGIOPort osztályból, a ioport_ledyellow8 modulban">
-			<param name="Local" value="plugins\ioport_ledyellow8.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Local" value="plugins\ioport_null.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TREALPort osztály a TIOPort osztályból, a ioport_realport modulban">
-			<param name="Local" value="plugins\ioport_realport.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TStandardPort osztály a TGIOPort osztályból, a ioport_standard modulban">
-			<param name="Local" value="plugins\ioport_standard.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TSwitch16BCD osztály a TGIOPort osztályból, a ioport_switch16bcd modulban">
-			<param name="Local" value="plugins\ioport_switch16bcd.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TSwitch16MUX osztály a TGIOPort osztályból, a ioport_switch16mux modulban">
-			<param name="Local" value="plugins\ioport_switch16mux.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TSwitch4 osztály a TGIOPort osztályból, a ioport_switch4 modulban">
-			<param name="Local" value="plugins\ioport_switch4.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TSwitch8 osztály a TGIOPort osztályból, a ioport_switch8 modulban">
-			<param name="Local" value="plugins\ioport_switch8.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="T4001ROM from TMemory class in memory_4001rom">
-			<param name="Local" value="plugins\memory_4001rom.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="T4002RAM from TMemory class in memory_4002ram">
-			<param name="Local" value="plugins\memory_4002ram.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="TStandardMemory osztály a TMemory osztályból, a memory_standard modulban">
-			<param name="Local" value="plugins\memory_standard.html">
 			</OBJECT>
 	</UL>
 </UL>

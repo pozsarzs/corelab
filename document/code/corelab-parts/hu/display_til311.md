@@ -1,42 +1,53 @@
-## TDisplayTIL311 osztály a TDisplay osztályból, a display_til311 modulban
+## TDisplayTIL311 a TDisplay osztályból a display_til311 unitban
 
-A TDisplayTIL311 a TDisplay alaposztályból származó virtuális kijelzőkomponens. Az 1972-ben bemutatott Texas Instruments TIL311 hexadecimális LED-kijelzőt szimulálja. A komponens a 0-F hexadecimális értékeket 4x7-es pontmátrixként jeleníti meg, és két tizedespont-LED-et biztosít.
+A TDisplayTIL311 egy, a TDisplay alaposztályból származtatott virtuális
+kijelzőkomponens. Az 1972-ben bemutatott Texas Instruments TIL311 hexadecimális
+LED-kijelzőt szimulálja. A komponens a 0–F hexadecimális értékeket 4x7-es
+pontmátrixként jeleníti meg, és két tizedespont LED-del rendelkezik.
 
-### Karaktertérkép
+### Karaktertábla
 
-A kijelző beépített, 16 karakterből álló térképet használ a `0`-`9` hexadecimális számjegyekhez és az `A`-`F` betűkhöz. Minden karakter hét, egyenként négy LED-pozícióból álló sorból épül fel.
+A kijelző egy beépített, 16 karakteres táblát használ a `0`-`9` hexadecimális
+számjegyekhez és az `A`-`F` betűkhöz. Minden karakter hét sorból és soronként
+négy LED-pozícióból áll.
 
-A TIL311 karakteralakjának reprodukálásához a megvalósítás az 1., 2., 4. és 5. sorban elhagyja a két belső pontot.
+A megvalósítás az 1., 2., 4. és 5. sorban elnyomja a két belső pontot a TIL311
+karakterformájának visszaadása érdekében.
 
 ### Védett tagok
 
-|name                                                |flags|description                                                                                     |
-|----------------------------------------------------|-----|------------------------------------------------------------------------------------------------|
-|`procedure DrawDot(AStatus: Boolean; Ax, Ay: Byte);`|     |Draws a single display dot into the internal buffer.                                            |
-|`CHARMAP_TIL311`                                    |Co   |16-entry hexadecimal character map; each entry contains seven 4-bit rows for characters `0`-`F`.|
+|Név                                                 |Jelző|Leírás                                                                                               |
+|----------------------------------------------------|-----|-----------------------------------------------------------------------------------------------------|
+|`procedure DrawDot(AStatus: Boolean; Ax, Ay: Byte);`|     |Egyetlen kijelzőpontot rajzol a belső pufferbe.                                                      |
+|`CHARMAP_TIL311`                                    |Co   |16 elemű hexadecimális karaktertábla; minden elem hét 4 bites sort tartalmaz a `0`-`F` karakterekhez.|
 
 ### Nyilvános metódusok
 
-|name                                                          |flags|description                                                                      |
-|--------------------------------------------------------------|-----|---------------------------------------------------------------------------------|
-|`constructor Create;`                                         |Or   |Initializes the TIL311 display, its module information and bitmap buffer.        |
-|`destructor Destroy;`                                         |Or   |Destroys the display object.                                                     |
-|`procedure DrawToBuffer(AInputData: TDisplayedData);`         |Or   |Clears the buffer and renders the selected hexadecimal value and decimal points. |
-|`procedure RenderTo(ATargetCanvas: TCanvas; Ax, Ay: Integer);`|Or   |Copies the internal bitmap buffer to the target canvas at the specified position.|
+|Név                                                           |Jelző|Leírás                                                                                   |
+|--------------------------------------------------------------|-----|-----------------------------------------------------------------------------------------|
+|`constructor Create;`                                         |Or   |Inicializálja a TIL311 kijelzőt, a modulinformációit és a bittérképes pufferét.          |
+|`destructor Destroy;`                                         |Or   |Megsemmisíti a kijelzőobjektumot.                                                        |
+|`procedure DrawToBuffer(AInputData: TDisplayedData);`         |Or   |Törli a puffert, és kirajzolja a kiválasztott hexadecimális értéket és a tizedespontokat.|
+|`procedure RenderTo(ATargetCanvas: TCanvas; Ax, Ay: Integer);`|Or   |A belső bittérképes puffert a megadott pozícióba másolja a célvászonra.                  |
 
 ### Objektumtulajdonságok és örökölt interfész
 
-Az osztály a `TDisplay` osztályból örökli a kijelző állapotát, tulajdonságait és vezérlőmetódusait, többek között a `ModName`, `Description`, `Enabled`, `SetBlank`, `SetLeftDot`, `SetRightDot`, `SetSegments` és `SetValue` elemeket.
+Az osztály a `TDisplay` alaposztálytól örökli a kijelző állapotát,
+tulajdonságait és vezérlőmetódusait, beleértve a `ModName`, `Description`,
+`Enabled`, `SetBlank`, `SetLeftDot`, `SetRightDot`, `SetSegments` és `SetValue`
+elemeket.
 
-A TIL311 megjelenítésekor a `Value` mező a 16 karakteres hexadecimális térkép indexeként szolgál. A hét szegmens állapotát tároló `Segments` mezőt ez a megvalósítás nem használja.
+A TIL311 kirajzolásánál a `Value` mező a 16 karakteres hexadecimális tábla
+indexeként szolgál. A hétszegmenses `Segments` mezőt ez a megvalósítás nem
+használja.
 
-### Moduladatok
+### Modulinformációk
 
-|item         |value                                        |
-|-------------|---------------------------------------------|
-|Module name  |`TIL311`                                     |
-|Description  |`Texas Instruments TIL311 LED display (1972)`|
-|Buffer width |118 pixels                                   |
-|Buffer height|122 pixels                                   |
-|FrameX       |14                                           |
-|FrameY       |28                                           |
+|Elem            |Érték                                        |
+|----------------|---------------------------------------------|
+|Modulnév        |`TIL311`                                     |
+|Leírás          |`Texas Instruments TIL311 LED display (1972)`|
+|Puffer szélesség|118 pixel                                    |
+|Puffer magasság |122 pixel                                    |
+|FrameX          |14                                           |
+|FrameY          |28                                           |

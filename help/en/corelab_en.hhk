@@ -174,16 +174,8 @@
 	<param name="Local" value="cpus/cpu_4004.html">
 	</OBJECT>
 <LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="4004">
-	<param name="Local" value="cpus/cpu_4004_int.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
 	<param name="Name" value="4040">
 	<param name="Local" value="cpus/cpu_4040.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="4040">
-	<param name="Local" value="cpus/cpu_4040_int.html">
 	</OBJECT>
 <LI> <OBJECT type="text/sitemap">
 	<param name="Name" value="8008">
@@ -194,48 +186,12 @@
 	<param name="Local" value="cpus/cpu_8080.html">
 	</OBJECT>
 <LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="8080">
-	<param name="Local" value="cpus/cpu_8080_int.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
 	<param name="Name" value="8085">
 	<param name="Local" value="cpus/cpu_8085.html">
 	</OBJECT>
 <LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="8085">
-	<param name="Local" value="cpus/cpu_8085_int.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
 	<param name="Name" value="Z80">
 	<param name="Local" value="cpus/cpu_z80.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="Z80">
-	<param name="Local" value="cpus/cpu_z80_int.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="T4004CPU">
-	<param name="Local" value="plugins/cpu_4004.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="T4040CPU">
-	<param name="Local" value="plugins/cpu_4040.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="T8008CPU">
-	<param name="Local" value="plugins/cpu_8008.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="T8080CPU">
-	<param name="Local" value="plugins/cpu_8080.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="T8085CPU">
-	<param name="Local" value="plugins/cpu_8085.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TZ80CPU">
-	<param name="Local" value="plugins/cpu_z80.html">
 	</OBJECT>
 <LI> <OBJECT type="text/sitemap">
 	<param name="Name" value="TDisplayTIL302">
@@ -250,148 +206,12 @@
 	<param name="Local" value="main.html">
 	</OBJECT>
 <LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TBELLPort">
-	<param name="Local" value="plugins/ioport_bell.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TButton16BCD">
-	<param name="Local" value="plugins/ioport_button16bcd.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TButton16MUX">
-	<param name="Local" value="plugins/ioport_button16mux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TButton4">
-	<param name="Local" value="plugins/ioport_button4.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TButton8">
-	<param name="Local" value="plugins/ioport_button8.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TConsole">
-	<param name="Local" value="plugins/ioport_console.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp17seg">
-	<param name="Local" value="plugins/ioport_disp17seg.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp1HexBCD">
-	<param name="Local" value="plugins/ioport_disp1hexbcd.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp27segMUX">
-	<param name="Local" value="plugins/ioport_disp27segmux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp2HexMUXBCD">
-	<param name="Local" value="plugins/ioport_disp2hexmuxbcd.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp47segMUX">
-	<param name="Local" value="plugins/ioport_disp47segmux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp4HexMUXBCD">
-	<param name="Local" value="plugins/ioport_disp4hexmuxbcd.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp87segMUX">
-	<param name="Local" value="plugins/ioport_disp87segmux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TDisp8HexMUXBCD">
-	<param name="Local" value="plugins/ioport_disp8hexmuxbcd.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDGreen512MUX">
-	<param name="Local" value="plugins/ioport_ledgreen512mux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDGreen64MUX">
-	<param name="Local" value="plugins/ioport_ledgreen64mux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDGreen4">
-	<param name="Local" value="plugins/ioport_ledgreen4.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDGreen8">
-	<param name="Local" value="plugins/ioport_ledgreen8.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDRed512MUX">
-	<param name="Local" value="plugins/ioport_ledred512mux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDRed64MUX">
-	<param name="Local" value="plugins/ioport_ledred64mux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDRed4">
-	<param name="Local" value="plugins/ioport_ledred4.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDRed8">
-	<param name="Local" value="plugins/ioport_ledred8.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDYellow512MUX">
-	<param name="Local" value="plugins/ioport_ledyellow512mux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDYellow64MUX">
-	<param name="Local" value="plugins/ioport_ledyellow64mux.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDYellow4">
-	<param name="Local" value="plugins/ioport_ledyellow4.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TLEDYellow8">
-	<param name="Local" value="plugins/ioport_ledyellow8.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TNULLPort">
-	<param name="Local" value="plugins/ioport_null.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TREALPort">
-	<param name="Local" value="plugins/ioport_realport.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TStandardPort">
-	<param name="Local" value="plugins/ioport_standard.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TSwitch4">
-	<param name="Local" value="plugins/ioport_switch4.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TSwitch8">
-	<param name="Local" value="plugins/ioport_switch8.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
 	<param name="Name" value="TLEDRound">
 	<param name="Local" value="parts/led_round.html">
 	</OBJECT>
 <LI> <OBJECT type="text/sitemap">
 	<param name="Name" value="TLEDSquare">
 	<param name="Local" value="parts/led_square.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="T4001ROM">
-	<param name="Local" value="plugins/memory_4001rom.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="T4002RAM">
-	<param name="Local" value="plugins/memory_4002ram.html">
-	</OBJECT>
-<LI> <OBJECT type="text/sitemap">
-	<param name="Name" value="TStandardMemory">
-	<param name="Local" value="plugins/memory_standard.html">
 	</OBJECT>
 </UL>
 </BODY></HTML>
