@@ -20,7 +20,7 @@ chkdep() {
 # check dependency
 chkdep vsce; TOBE=$?; if [ $TOBE -ne 0 ]; then exit; fi
 # create .vsix file
-cd corelab-scriptembly
+cd corelab_scriptembly
 vsce package
 mv *.vsix ..
 cd ..

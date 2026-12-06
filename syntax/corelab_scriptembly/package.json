@@ -7,10 +7,10 @@
   "author": "Pozsar Zsolt",
   "publisher": "pozsarzs",
   "license": "MIT",
-  "homepage": "https://pozsarzs.github.io/corelab-scriptembly",
+  "homepage": "https://pozsarzs.github.io/corelab",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pozsarzs/corelab-scriptembly.git"
+    "url": "https://github.com/pozsarzs/corelab_scriptembly.git"
     },
   "engines": {
     "vscode": "^1.97.0"
