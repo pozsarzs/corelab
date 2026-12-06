@@ -1,9 +1,3 @@
-# CoreLAB
-
-**Modular Processor Simulation Framework**
-
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
-
 ## TLEDRound osztály a TLED osztályból, a led_round modulban
 
 A TLEDRound a TLED alaposztályból származó virtuális kerek LED-komponens. Az örökölt `TLEDColors` struktúrában megadott színcsoportnak megfelelően vörös, zöld vagy sárga kör alakú LED-et jelenít meg.
