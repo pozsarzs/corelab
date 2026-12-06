@@ -8,12 +8,17 @@ CoreLAB \- Modular Processor Simulation Framework
 [options] [filename]
 
 .SH COPYRIGHT
-CoreLAB is Copyright (C) 2026 by Pozsar Zsolt.
+CoreLAB is Copyright (C) 2026 by Pozsár Zsolt.
 
 .SH DESCRIPTION
-The CoreLAB project is a functional 8 bit microprocessor and microcontroller
-simulator born from a fusion of academic research, technical passion, and
-historical preservation.
+CoreLAB is an instruction-level simulator for classic microprocessors and
+microcontrollers, with a focus on 8-bit processors. It brings together academic
+work, an interest in early computing, and the goal of making classic processor
+architectures easier to explore.
+.PP
+CoreLAB is still under development and is not yet ready for general use. Its
+main purpose is education: it is intended for short machine-code programs that
+can be executed step by step while observing data flow and internal events.
 .PP
 Unlike comprehensive emulators, the goal of CoreLAB is not to replicate entire
 vintage computer systems, run historical operating systems, or simulate
@@ -21,13 +26,14 @@ cycle-accurate hardware quirks. Instead, it focuses strictly on the clean,
 functional execution of instructions, making the code's logic transparent and
 easy to analyze.
 .PP
-Beyond a simple educational tool, the project serves as a practical application
-of advanced system design and hardware modeling concepts. It provides a platform
-to explore how complex, real-world physical systems - such as buses, registers,
-memory layouts, and I/O lines - can be accurately modeled, decoupled, and
-reconfigured dynamically in software using modern software engineering patterns.
+CoreLAB is also a practical environment for exploring system design and hardware
+modeling. It shows how components such as buses, registers, memory maps, and I/O
+lines can be represented as separate software modules and reconfigured while the
+simulation is running.
 .PP
-The program is designed for Windows and Unix-like operating systems.
+CoreLAB runs on FreeBSD, Linux, and Windows. Supported target architectures
+are i586, amd64, and armhf. It supports Von Neumann and Harvard architectures,
+4-bit and 8-bit microprocessors, and simple microcontrollers.
 
 .SH OPTIONS
 .TP
@@ -61,10 +67,9 @@ meaning none of these files are strictly mandatory. This setup keeps experiments
 independent while fully supporting the use of external files.
 
 .SS Modular architecture
-One of the most important features of the simulator is its modular design.
-Processors, memories, and peripherals can be created as independent objects and
-connected dynamically. Users can build custom virtual hardware environments
-tailored to the requirements of the system being studied.
+CoreLAB has a modular architecture. CPU and peripheral modules can be loaded
+dynamically, instantiated, and connected to the system bus. Users can build
+virtual hardware configurations for the system they want to study.
 
 .B Plug-in modules
 
@@ -89,7 +94,6 @@ Linear LED bars and dot-matrix displays for visual bit-state and coordinate-base
 .TP
 .B Memory (RAM/ROM)
 Configurable volatile and non-volatile memory blocks with custom sizing and address mapping.
-Special ROM and RAM chip for Intel 4004 and 4040 processors.
 .TP
 .B Pushbutton array and matrix
 Linear and matrix-arranged momentary pushbuttons for interactive binary input.
@@ -98,10 +102,9 @@ Linear and matrix-arranged momentary pushbuttons for interactive binary input.
 Linear and matrix-arranged toggle switches providing persistent binary data to virtual ports.
 
 .SS Supported processor architectures
-CoreLAB is not limited to a single processor type. Different microprocessor and
-microcontroller architectures can be loaded as plug-ins. This enables the same
-environment to be used for studying multiple instruction sets and hardware
-models.
+CoreLAB supports the Intel 4004, Intel 4040, Intel 8008, Intel 8080,
+Intel 8085, and Zilog Z80 processors. Additional CPU architectures can be
+provided as plug-in modules.
 
 .SS Virtual memory and I/O environment
 The memory map and I/O address space can be configured freely during simulation.
@@ -161,6 +164,57 @@ Runtime events and execution logs can be saved to files for later analysis.
 Memory contents can be exported in binary or Intel HEX format, allowing results
 to be used with other development tools or transferred to real hardware.
 
+.SH APPLICATIONS AND COMMAND-LINE UTILITIES
+.TP
+.B CoreLAB
+Simulation framework.
+.TP
+.B CLIOPort
+Standard-bus-compatible I/O port and device plug-in tester.
+.TP
+.B CLMemory
+Standard-bus-compatible memory plug-in tester.
+.TP
+.B CLProcessor
+Standard-bus-compatible Von Neumann CPU plug-in tester.
+.PP
+The source package also includes the following command-line utilities:
+.TP
+.B bin2hex
+Convert a binary file to Intel HEX format.
+.TP
+.B hex2bin
+Convert an Intel HEX file to binary.
+.TP
+.B lst2asm
+Convert a list file to assembly source.
+.TP
+.B lst2bin
+Convert a list file to binary.
+.TP
+.B opdict
+Opcode dictionary.
+
+.SH SUPPORTED PROCESSORS
+.TP
+.B Intel 4004
+4-bit Harvard-architecture microprocessor (1971), used with the 4001 and 4002 chips.
+.TP
+.B Intel 4040
+4-bit Harvard-architecture microprocessor (1974).
+.TP
+.B Intel 8008
+8-bit Von Neumann-architecture microprocessor (1972).
+.TP
+.B Intel 8080
+8-bit Von Neumann-architecture microprocessor (1974).
+.TP
+.B Intel 8085
+8-bit Von Neumann-architecture microprocessor (1976).
+.TP
+.B Zilog Z80
+8-bit Von Neumann-architecture microprocessor (1976).
+
 .SH INTERNAL REGISTERS
 .TS
 box tab(|);
@@ -170,22 +224,22 @@ registers|description|access
 _
 R0-9|General register|R/W
 RA|Work register (accumulator)|R/W
-RB|Work directory|RO
+RB|Working directory|RO
 RC|Script instruction counter|RO
 RD|CPU instruction counter|RO
 RE|Random byte|RO
 RF|Flags|RO
 .TE
 .PP
-\fBNote:\fR Flag's bit 1 is CARRY, bit 0 is ZERO.
+\fBNote:\fR The flag register uses the bit layout 000000CZ: bit 1 is Carry (C), and bit 0 is Zero (Z).
 
 .SH BUILTIN COMMANDS
 
 Notes:
 .IP \(bu 3
-Start the comment with ' ; is marked with '.
+A comment starts with a semicolon (;).
 .IP \(bu 3
-Enclose the string in ' " ' characters.
+Enclose strings in double quotation marks (").
 .IP \(bu 3
 The \fIvalue\fP (\fIbit_index\fP, \fIaddress\fP, etc.) can be specified directly
 or with register content ($R0-$RF).
@@ -294,7 +348,7 @@ Allowed operation mode: [omInteractive, omScript].
 
 .TP
 \fBCHWD\fP \fIdirectory\fP
-Change work directory.
+Change the working directory.
 .br
 Command scope: [csCommandLine, csScript].
 .br
@@ -324,7 +378,7 @@ Allowed operation mode: [omScript].
 
 .TP
 \fBCRIO\fP \fIlibrary\fP \fIinstancename\fP
-Instantiate a I/O port or device module.
+Instantiate an I/O port or device module.
 .br
 Command scope: [csCommandLine, csScript].
 .br
@@ -522,7 +576,7 @@ Useable under simulation: yes.
 Allowed operation mode: [omScript].
 
 .TP
-\HELP\fP
+\fBHELP\fP
 Display help overview or detailed usage for a command.
 .br
 Command scope: [csCommandLine, csScript].
@@ -792,7 +846,7 @@ Allowed operation mode: [omInteractive, omScript].
 
 .TP
 \fBRST\fP
-Reset all module.
+Reset all modules.
 .br
 Command scope: [csCommandLine, csScript].
 .br
@@ -821,7 +875,7 @@ Useable under simulation: no.
 Allowed operation mode: [omInteractive, omScript].
 
 .TP
-\fBRUN\fP
+\fBRUSC\fP
 Run script.
 .br
 Command scope: [csCommandLine].
@@ -1112,7 +1166,7 @@ Project file. Contains the static description of the simulation environment,
 including the configuration, positions, and sizes of the visual modules.
 .TP
 .B *.clsce:
-CoreLAB scriptembly file. Executable script that dynamically builds the
+CoreLAB script file. An executable script that dynamically builds the
 simulation environment at runtime by instantiating modules. It controls the
 simulation, manages debug windows, evaluates data and handles data loading/saving.
 .TP
@@ -1125,7 +1179,7 @@ General settings. Stores general application preferences, including interface
 colors, dimensions, and saved window positions.
 .TP
 .B *.hex:
-Intel hexa file for load/save memory content.
+Intel HEX file for loading or saving memory content.
 .TP
 .B *.log:
 General log file (loggers output file).
