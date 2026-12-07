@@ -146,7 +146,7 @@ The second release is planned to include the following changes:
 
 ### CoreLAB framework application
 
-![CoreLAB framework application](docs/corelab.png)
+![CoreLAB framework application](document/screenshots/demoint8080.png)
 
 ### CLIOPort plugin tester application
 
