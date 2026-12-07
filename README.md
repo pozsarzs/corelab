@@ -49,7 +49,6 @@ architectures easier to explore. The project has several main objectives:
 
 _0.2.0_
 The second release is planned to include the following changes:
- - [ ] Support for plugins written in C++. (See cpp-dll-integration branch).
  - [ ] Saving and restoring the current state of the program and the simulation;  
  - [ ] Calculating virtual processor time from cycle time for more precise timing.
  - [ ] AMD 2900 bit-slice microprocessor family plugin.

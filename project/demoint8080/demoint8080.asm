@@ -1,8 +1,8 @@
 ; +----------------------------------------------------------------------------+
 ; | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
 ; | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
-; | elmanco_8080.asm                                                           |
-; | Interrupt check program for 8080 processor                                 |
+; | demoint8080.asm                                                            |
+; | Demo interrupt handler for 8080 processor                                  |
 ; +----------------------------------------------------------------------------+
 
 	ORG	0000h

@@ -1,4 +1,4 @@
-## ChkInt8080 example program
+## DemoInt8080 example program
 
 The code is a simple, interrupt-driven data collection routine:
  * At startup (`0000h`), the machine jumps to address `0100h` to initialize.

@@ -47,7 +47,9 @@ Printable, tabulated opcode reference sheets are provided as PDF files. The
 source package also includes the editable ODS source files for all reference
 sheets, bundled together in a compressed `.tar.gz` archive.
 
-![CoreLAB application](corelab.png)
+![CoreLAB application](demomem4004.png)
+
+(The image shows a simulation of the first commercial microprocessor, which turns 50 this year (15/11/2026).)
 
 ## Documentation and downloads
 

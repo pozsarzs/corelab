@@ -3634,7 +3634,7 @@ begin
           begin
             // BIN: select address range
             Form7.Direction := True;
-            Form7.MemSize := MemInfo.Memory.AddressRangeSize - 1;
+            Form7.MemSize := MemInfo.Memory.AddressRangeSize;
             if Form7.ShowModal <> mrOk then Exit;
             DArg1 := Form7.AddressFrom;
             DArg2 := Form7.AddressTo - Form7.AddressFrom + 1;

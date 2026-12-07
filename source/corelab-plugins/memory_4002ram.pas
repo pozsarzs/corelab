@@ -35,6 +35,8 @@ type
     function _Release: LongInt; CALLTYPE;
   public
     constructor Create; override;
+    function LoadState(AStream: TStream): Boolean; override;
+    procedure LoadFromStream(AStream: TStream; AAddress, ACount: DWord); override;
     procedure SendSRC(AAddress: Byte);
     function ReadRAM: Byte;
     procedure WriteRAM(AData: Byte);
@@ -48,6 +50,8 @@ type
     property TargetAddress: Word read FTargetAddress write FTargetAddress;
     property TargetPort: TIOPort read FTargetPort write FTargetPort;
   end;
+const
+  RAMSize = 80;
 
 { T4002RAM }
 
@@ -56,7 +60,7 @@ type
 // SET MEMORY SIZE
 procedure T4002RAM.SetFAddressRangeSize(AAddressRangeSize: DWord);
 begin
-  FAddressRangeSize := 80;
+  FAddressRangeSize := RAMSize;
   SetLength(FMemCells, FAddressRangeSize);
 end;
 
@@ -65,8 +69,8 @@ procedure T4002RAM.SetFBaseAddress(ABaseAddress: DWord);
 begin
   if ABaseAddress <= $0F00 then
   begin
-    FChipID := ABaseAddress div 80;
-    FBaseAddress := FChipID * 80;  
+    FChipID := ABaseAddress div RAMSize;
+    FBaseAddress := FChipID * RAMSize;  
   end;
 end;
 
@@ -104,7 +108,7 @@ constructor T4002RAM.Create;
 begin
   inherited Create;
   // 4 register * 16 char + 4 register * 4 status char = 80 Bytes
-  SetFAddressRangeSize(80); 
+  SetFAddressRangeSize(RAMSize); 
   FBusType := btMCS4;
   FModname := 'Intel 4002';
   FDescription := 'RAM (4 registers x 20 nibbles) with 4-bit output port';
@@ -115,6 +119,41 @@ begin
   FChipID := 0;
   FActiveReg := 0;
   FActiveChar := 0;
+end;
+
+// LOAD SAVED STATE
+function T4002RAM.LoadState(AStream: TStream): Boolean;
+var
+  b: byte;
+begin
+  Result := true;
+  with AStream do
+    try
+      // common fields
+      ReadBuffer(FEnabled, SizeOf(FEnabled));
+      // common fields related to IOPort
+      ReadBuffer(FMemoryMode, SizeOf(FMemoryMode));
+      ReadBuffer(FAddressRangeSize, SizeOf(FAddressRangeSize));
+      SetFAddressRangeSize(FAddressRangeSize);
+      Reset;
+      if FAddressRangeSize > 0 then
+      begin
+        ReadBuffer(FMemCells[0], FAddressRangeSize);
+        for b := 0 to FAddressRangeSize - 1 do WriteMemory(b, ReadMemory(b) and $0F);
+      end;
+    except
+      Result := false;
+    end;
+end;
+
+// LOAD MEMORY CONTENT FROM STREAM
+procedure T4002RAM.LoadFromStream(AStream: TStream; AAddress, ACount: DWord);
+var
+  b: byte;
+begin
+  if not FEnabled then exit;
+  inherited LoadFromStream(AStream, AAddress, ACount);
+  for b := 0 to FAddressRangeSize - 1 do WriteMemory(b, ReadMemory(b) and $0F);
 end;
 
 // RECEIVE CONTROL DATA (8 bits)

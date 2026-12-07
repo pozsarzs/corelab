@@ -2,12 +2,12 @@
 ; +----------------------------------------------------------------------------+
 ; | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
 ; | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
-; | iodemo8080.clsce                                                           |
-; | Run CoreLAB 8080 Demo program with script                                  |
+; | demoio8080.clsce                                                           |
+; | Run DemoIO8080 program with script                                         |
 ; +----------------------------------------------------------------------------+
 
 ; Show internal modules
-	PRNT	"CoreLAB 8080 Demo program"
+	PRNT	"CoreLAB DemoIO8080 program"
 	SHBL					; open BusLogger
 	SHRL					; open RunLogger
 	SHIL					; open IntLogger

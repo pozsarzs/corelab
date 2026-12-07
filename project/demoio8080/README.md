@@ -1,4 +1,4 @@
-## IODemo8080 example program
+## DemoIO8080 example program
 
 How to works program:  
 * It initializes the stack pointer and enables interrupts.

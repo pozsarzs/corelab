@@ -216,7 +216,7 @@ end;
 procedure TForm7.FormCreate(Sender: TObject);
 begin
   SetFDirection(true);
-  SetFMemSize(1024);
+  SetFMemSize(1);
   SpinEdit1.OnChange := @SpinEdit1Change;
 end;
 

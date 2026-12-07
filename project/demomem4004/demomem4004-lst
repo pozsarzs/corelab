@@ -1,0 +1,63 @@
+/ +----------------------------------------------------------------------------+
+/ | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
+/ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
+/ | memdemo4004.asm                                                            |
+/ | Intel 4004 - 4002 RAM Test (Data and Status Blocks for Registers 0-3)      |
+/ +----------------------------------------------------------------------------+
+
+/ RAM Chip 0 (BaseAddress = 0)
+
+0000  F0		CLB			/ A = 0, C = 0
+0001  20 00		FIM	0P, 0		/ R0 = 0 (RAM register), R1 = 0 (character)
+0003  DC		LDM	12		/ 4 iterations (12 -> 13 -> 14 -> 15 -> 0)
+0004  B3		XCH	3		/ R3 = 12 (outer loop counter)
+
+		REGLP,
+			/ R2 = R0 + 1 (register identifier: 1–4)
+0005  A0		LD	0		/ A = R0
+0006  F2		IAC			/ A = R0 + 1
+0007  B2		XCH	2		/ R2 = 1–4
+
+			/ 1) Fill 16 data characters with the register identifier (1–4)
+0008  D0		LDM	0
+0009  B1		XCH	1		/ R1 = 0
+		CHRLP,
+000A  21		SRC	0P		/ Send RAM address (chip 0, reg R0, char R1)
+000B  A2		LD	2		/ A = R2 (1–4)
+000C  E0		WRM			/ Write to RAM data cell
+000D  71 0A		ISZ	1, CHRLP	/ R1++, repeat 16 times (0–15)
+
+			/ 2) Start of data block (char 0) = $A
+000F  D0		LDM	0
+0010  B1		XCH	1		/ R1 = 0
+0011  21		SRC	0P		/ Chip 0, reg R0, char 0
+0012  DA		LDM	10		/ A = $A (start of data block)
+0013  E0		WRM			/ Char 0 = $A
+
+			/ 3) End of data block (char 15) = $F (ADM test: 5 + $A = $F)
+0014  D5		LDM	5		/ A = 5
+0015  F1		CLC			/ C = 0
+0016  EB		ADM			/ A = 5 + RAM[char 0] ($A) = $F
+0017  B4		XCH	4		/ R4 = $F
+0018  DF		LDM	15
+0019  B1		XCH	1		/ R1 = 15
+001A  21		SRC	0P		/ chip 0, reg R0, char 15
+001B  A4		LD	4		/ A = $F (end of data block)
+001C  E0		WRM			/ char 15 = $F
+
+			/ 4) Status characters (0..3): $B, reg+1, reg+1, $E
+001D  DB		LDM	11		/ A = $B (start of status block)
+001E  E4		WR0			/ status 0 = $B
+001F  A2		LD	2		/ A = 1..4
+0020  E5		WR1			/ status 1 = 1..4
+0021  ED		RD1			/ read back from status 1 -> A
+0022  E6		WR2			/ status 2 = 1..4
+0023  DE		LDM	14		/ A = $E (end of status block)
+0024  E7		WR3			/ status 3 = $E
+
+			/ Next RAM register
+0025  60		INC	0		/ R0++ (0..3)
+0026  73 05		ISZ	3, REGLP	/ R3++, if != 0, next register
+
+		HALT,
+0028  40 28		JUN	HALT            / infinite loop at the end of execution

@@ -233,7 +233,7 @@ procedure TForm7.FormCreate(Sender: TObject);
 begin
   SetFDirection(true);
   SetFArchitecture(arNeumann);
-  SetFMemSize(1024);
+  SetFMemSize(0);
   SpinEdit1.OnChange := @SpinEdit1Change;
 end;
 

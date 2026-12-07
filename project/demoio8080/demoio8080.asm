@@ -1,8 +1,8 @@
 ; +----------------------------------------------------------------------------+
 ; | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
 ; | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
-; | iodemo8080.asm                                                             |
-; | CoreLAB 8080 Demo program                                                  |
+; | demoio8080.asm                                                             |
+; | Demo I/O handler for 8080 processor                                        |
 ; +----------------------------------------------------------------------------+
 
 ; RAM: 1024 bytes (0000h - 03FFh)
