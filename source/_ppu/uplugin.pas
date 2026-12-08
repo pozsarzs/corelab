@@ -36,6 +36,7 @@ type
   TMemoryDestroyProc = procedure(AMemory: TMemory); CALLTYPE;
   TMemoryLoadStateFunc = function(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE;
   TMemorySaveStateFunc = function(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE;
+  TMemorySetTargetPortProc = procedure (AMemory: TMemory; APort: TIOPort; AAddress: Word); CALLTYPE;
   TProcessorCreateFunc = function: TCPU; CALLTYPE;
   TProcessorDestroyProc = procedure(Processor: TCPU); CALLTYPE;
   TProcessorLoadStateFunc = function(Processor: TCPU; AStream: TStream): Boolean; CALLTYPE;
@@ -53,11 +54,12 @@ type
   // loaded memory plugin modules
   { TMemPluginItem }
   TMemPluginItem = class
-    FHandle:    TLibHandle;
-    FCreate:    TMemoryCreateFunc;
-    FDestroy:   TMemoryDestroyProc;
-    FLoadState: TMemoryLoadStateFunc;
-    FSaveState: TMemorySaveStateFunc;
+    FHandle:        TLibHandle;
+    FCreate:        TMemoryCreateFunc;
+    FDestroy:       TMemoryDestroyProc;
+    FLoadState:     TMemoryLoadStateFunc;
+    FSaveState:     TMemorySaveStateFunc;
+    FSetTargetPort: TMemorySetTargetPortProc;
     destructor Destroy; override;
   end;
   // loaded i/o port plugin modules
@@ -80,7 +82,7 @@ type
   end;
   // plugin dictionary types
   TProcPluginDict = specialize TObjectDictionary<string, TProcPluginItem>;
-  TMemPluginDict = specialize TObjectDictionary<string, TMemPluginItem>;
+  TMemPluginDict  = specialize TObjectDictionary<string, TMemPluginItem>;
   TPortPluginDict = specialize TObjectDictionary<string, TPortPluginItem>;
 var
   FProcPluginDict: TProcPluginDict;                  // loaded processor plugins
@@ -191,6 +193,8 @@ begin
               GetProcedureAddress(MemPluginItem.FHandle, 'memory_loadstate');
             Pointer(MemPluginItem.FSaveState) :=
               GetProcedureAddress(MemPluginItem.FHandle, 'memory_savestate');
+            Pointer(MemPluginItem.FSetTargetPort) :=
+              GetProcedureAddress(MemPluginItem.FHandle, 'memory_set_target_port');
             LibName := ChangeFileExt(ExtractFileName(LibList.Strings[i]), '');
             if LibName.StartsWith('lib', True)
               then LibName := Copy(LibName, 4, Length(LibName));

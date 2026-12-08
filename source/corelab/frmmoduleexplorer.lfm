@@ -473,6 +473,15 @@ object Form9: TForm9
     object Separator3: TMenuItem
       Caption = '-'
     end
+    object MenuItem8: TMenuItem
+      Caption = 'MenuItem8'
+    end
+    object MenuItem9: TMenuItem
+      Caption = 'MenuItem9'
+    end
+    object Separator4: TMenuItem
+      Caption = '-'
+    end
     object MenuItem7: TMenuItem
       Caption = 'MenuItem7'
     end

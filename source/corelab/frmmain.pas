@@ -96,6 +96,7 @@ type
     MenuItem11:               TMenuItem;
     MenuItem12:               TMenuItem;
     MenuItem13:               TMenuItem;
+    MenuItem14:               TMenuItem;
     MenuItem15:               TMenuItem;
     MenuItem16:               TMenuItem;
     MenuItem17:               TMenuItem;
@@ -162,13 +163,16 @@ type
     MenuItem72:               TMenuItem;
     MenuItem73:               TMenuItem;
     MenuItem74:               TMenuItem;
+    MenuItem75:               TMenuItem;
     MenuItem8:                TMenuItem;
     MenuItem9:                TMenuItem;
     MExamineDeposit:          TAction;
     MLoadMemoryContent:       TAction;
+    MMapIOPort:               TAction;
     MProperties:              TAction;
     MReset:                   TAction;
     MSaveMemoryContent:       TAction;
+    MUnmapIOPort:             TAction;
     OMakeSnapshot:            TAction;
     ONMI:                     TAction;
     OResetAll:                TAction;
@@ -204,6 +208,7 @@ type
     Separator21:              TMenuItem;
     Separator22:              TMenuItem;
     Separator23:              TMenuItem;
+    Separator24:              TMenuItem;
     Separator3:               TMenuItem;
     Separator4:               TMenuItem;
     Separator5:               TMenuItem;
@@ -310,6 +315,9 @@ type
     ToolButton79:             TToolButton;
     ToolButton8:              TToolButton;
     ToolButton80:             TToolButton;
+    ToolButton81:             TToolButton;
+    ToolButton82:             TToolButton;
+    ToolButton83:             TToolButton;
     ToolButton9:              TToolButton;
     VModuleExplorer:          TAction;
     VMoveResizeIOPanel:       TAction;
@@ -359,9 +367,11 @@ type
     procedure MEnableExecute(Sender: TObject);
     procedure MExamineDepositExecute(Sender: TObject);
     procedure MLoadMemoryContentExecute(Sender: TObject);
+    procedure MMapIOPortExecute(Sender: TObject);
     procedure MPropertiesExecute(Sender: TObject);
     procedure MResetExecute(Sender: TObject);
     procedure MSaveMemoryContentExecute(Sender: TObject);
+    procedure MUnmapIOPortExecute(Sender: TObject);
     procedure OMakeSnapshotExecute(Sender: TObject);
     procedure ONMIExecute(Sender: TObject);
     procedure OResetAllExecute(Sender: TObject);
@@ -477,6 +487,8 @@ type
     procedure MDisableOperation(AActionContext: TActionContext);
     procedure MAttachToBusOperation(AActionContext: TActionContext);
     procedure MDetachFromBusOperation(AActionContext: TActionContext);
+    procedure MMapIOPortOperation(AActionContext: TActionContext);
+    procedure MUnmapIOPortOperation(AActionContext: TActionContext);
     procedure MPropertiesOperation(AActionContext: TActionContext);
     procedure MLoadMemoryContentOperation(AActionContext: TActionContext);
     procedure MSaveMemoryContentOperation(AActionContext: TActionContext);
@@ -570,6 +582,10 @@ resourcestring
   MSG14 = 'Bad or duplicated label name: ''%s''.';                        { SC }
   MSG18 = 'Bad or missing help file.';                                    { SC }
   MSG19 = 'Missing help viewer.';                                         { SC }
+  MSG20 = 'Map';
+  MSG21 = 'Unmap';
+  MSG22 = 'Cannot map port to module named ''%s'';                        { SM }
+  MSG23 = 'Cannot unmap port from module named ''%s'';                    { SM }
   MSG28 = 'Save memory content to file';
   MSG29 = 'Cannot save memory content to ''%s'' binary file.';            { SM }
   MSG30 = 'Load memory content from file';
@@ -2942,6 +2958,8 @@ begin
         MemInfo.Memory := FMemPluginDict[ModuleType].FCreate();
         MemInfo.ModuleName := ModuleType;
         MemInfo.AttachedToBus := False;
+        MemInfo.TargetPort := nil;
+        MemInfo.TargetAddress := 0;
       end;
     except
       // error
@@ -3490,6 +3508,130 @@ begin
   FActualProjectIsSaved := False;
 end;
 
+// MEMORY/MAP I/O PORT ACTION --------------------------------------------------
+procedure TForm1.MMapIOPortExecute(Sender: TObject);
+var
+  Caller:         TComponent;
+  KeyName:        string;
+  ActionContext:  TActionContext;
+  StringList:     TStringList;
+  Tree:           TTreeView;
+begin
+  if ActionNotAllowedUnderCPURun('MPME') then Exit;
+  ActionContext := TActionContext.Create;
+  try
+    Caller := (Sender as TAction).ActionComponent;
+    with ActionContext do
+    begin
+      // detect action source object
+      if (Caller is TMenuItem) then
+      begin
+        if (TMenuItem(Caller).GetParentMenu = Form9.PopupMenu1)
+          then ActionSource := asModuleExplorer;
+        if (TMenuItem(Caller).GetParentMenu = Form1.MainMenu1)
+          then ActionSource := asMainMenu;
+      end else ActionSource := asToolBar;
+      if ActionSource = asModuleExplorer then
+      begin
+        // call from Module Explorer
+        if Form9.PopupMenu1.PopupComponent is TTreeView then
+        begin
+          Tree := TTreeView(Form9.PopupMenu1.PopupComponent);
+          if Assigned(Tree.Selected) then SArg1 := Tree.Selected.Text;
+        end;
+      end else
+      begin
+        // call from others
+        StringList := TStringList.Create;
+        try
+          for KeyName in FMemInstanceDict.Keys do
+            if FMemInstanceDict[KeyName].Memory.BusType = btMCS4 then
+              StringList.Add(KeyName);
+          with Form17 do
+          begin
+            OKButtonCaption := MSG20;
+            ModuleList := StringList;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
+          end;
+        finally
+          StringList.Free;
+        end;
+      end;
+      MMapIOPortOperation(ActionContext);
+    end;
+  finally
+    ActionContext.Free;
+  end;
+end;
+
+// MEMORY/MAP I/O PORT OPERATION
+procedure TForm1.MMapIOPortOperation(AActionContext: TActionContext);
+begin
+// hibaüzi: 22
+end;
+
+// MEMORY/UNMAP I/O PORT ACTION --------------------------------------------------
+procedure TForm1.MUnmapIOPortExecute(Sender: TObject);
+var
+  Caller:         TComponent;
+  KeyName:        string;
+  ActionContext:  TActionContext;
+  StringList:     TStringList;
+  Tree:           TTreeView;
+begin
+  if ActionNotAllowedUnderCPURun('UMME') then Exit;
+  ActionContext := TActionContext.Create;
+  try
+    Caller := (Sender as TAction).ActionComponent;
+    with ActionContext do
+    begin
+      // detect action source object
+      if (Caller is TMenuItem) then
+      begin
+        if (TMenuItem(Caller).GetParentMenu = Form9.PopupMenu1)
+          then ActionSource := asModuleExplorer;
+        if (TMenuItem(Caller).GetParentMenu = Form1.MainMenu1)
+          then ActionSource := asMainMenu;
+      end else ActionSource := asToolBar;
+      if ActionSource = asModuleExplorer then
+      begin
+        // call from Module Explorer
+        if Form9.PopupMenu1.PopupComponent is TTreeView then
+        begin
+          Tree := TTreeView(Form9.PopupMenu1.PopupComponent);
+          if Assigned(Tree.Selected) then SArg1 := Tree.Selected.Text;
+        end;
+      end else
+      begin
+        // call from others
+        StringList := TStringList.Create;
+        try
+          for KeyName in FMemInstanceDict.Keys do
+            if FMemInstanceDict[KeyName].Memory.BusType = btMCS4 then
+              StringList.Add(KeyName);
+          with Form17 do
+          begin
+            OKButtonCaption := MSG21;
+            ModuleList := StringList;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
+          end;
+        finally
+          StringList.Free;
+        end;
+      end;
+      MUnmapIOPortOperation(ActionContext);
+    end;
+  finally
+    ActionContext.Free;
+  end;
+end;
+
+// MEMORY/UNMAP I/O PORT OPERATION
+procedure TForm1.MUnmapIOPortOperation(AActionContext: TActionContext);
+begin
+  // hibaüzi: 23
+end;
+
 // MEMORY/PROPERTIES ACTION -------------------------------------------------
 procedure TForm1.MPropertiesExecute(Sender: TObject);
 var
@@ -3839,7 +3981,6 @@ begin
     ActionContext.Free;
   end;
 end;
-
 
 // MEMORY/SAVE MEMORY CONTENT OPERATION ----------------------------------------
 procedure TForm1.MSaveMemoryContentOperation(

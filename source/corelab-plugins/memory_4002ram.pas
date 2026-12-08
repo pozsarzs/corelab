@@ -67,7 +67,7 @@ end;
 // SET BASE ADDRESS
 procedure T4002RAM.SetFBaseAddress(ABaseAddress: DWord);
 begin
-  if ABaseAddress <= $0F00 then
+  if ABaseAddress <= $00F0 then
   begin
     FChipID := ABaseAddress div RAMSize;
     FBaseAddress := FChipID * RAMSize;  

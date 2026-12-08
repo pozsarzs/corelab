@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CoreLAB_Workspace version="1.0">
+  <Modules>
+    <TCPU id="processor" type="cpu_4040">
+      <Enabled>true</Enabled>
+      <AttachedToBus>true</AttachedToBus>
+    </TCPU>
+    <TIOPort id="display" type="ioport_disp2hexmuxbcd">
+      <BaseAddress>000000</BaseAddress>
+      <DataInMode>lmBCD</DataInMode>
+      <DataInNegation>false</DataInNegation>
+      <DataOutMode>lmBCD</DataOutMode>
+      <DataOutNegation>false</DataOutNegation>
+      <Enabled>false</Enabled>
+      <IntVector>00</IntVector>
+      <SelMode>lmBCD</SelMode>
+      <SelNegation>false</SelNegation>
+      <PanelCaption>MyIO</PanelCaption>
+      <PanelSize>320-240</PanelSize>
+      <PanelPosition>0-0</PanelPosition>
+      <AttachedToBus>true</AttachedToBus>
+    </TIOPort>
+    <TMemory id="rom" type="memory_4001rom">
+      <BaseAddress>00</BaseAddress>
+      <AddressRangeSize>256</AddressRangeSize>
+      <MemoryMode>mmROM</MemoryMode>
+      <Enabled>true</Enabled>
+      <AttachedToBus>true</AttachedToBus>
+    </TMemory>
+    <TMemory id="ram" type="memory_4002ram">
+      <BaseAddress>00</BaseAddress>
+      <AddressRangeSize>80</AddressRangeSize>
+      <MemoryMode>mmRAM</MemoryMode>
+      <Enabled>true</Enabled>
+      <AttachedToBus>true</AttachedToBus>
+    </TMemory>
+  </Modules>
+</CoreLAB_Workspace>

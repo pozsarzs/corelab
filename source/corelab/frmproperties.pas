@@ -61,6 +61,7 @@ resourcestring
   MSG05 = 'The memory size can be 16 B-16 MB';
   MSG06 = 'Data conversion error at save.';
   MSG07 = 'The address value be 0-2^24';
+  MSG08 = 'Bad value';
 
 {$R *.lfm}
 
@@ -181,7 +182,7 @@ end;
 // CANCEL AND CLOSE FORM
 procedure TForm15.Button2Click(Sender: TObject);
 begin
-  ModalResult := mrOk;
+  ModalResult := mrCancel;
 end;
 
 // CREATE FORM
@@ -313,18 +314,29 @@ procedure TForm15.FormShow(Sender: TObject);
           ReadOnly := True;
         end;
         InsertRow(uproperties.MPropertyInfoArray[5].Name, IntToStr(AMemInstance.AddressRangeSize), True);
-        ItemProps[uproperties.MPropertyInfoArray[5].Name].ReadOnly := not uproperties.MPropertyInfoArray[5].Writable;
+        if AMemInstance.BusType = btMCS4
+          then ItemProps[uproperties.MPropertyInfoArray[5].Name].ReadOnly := True
+          else ItemProps[uproperties.MPropertyInfoArray[5].Name].ReadOnly := not uproperties.MPropertyInfoArray[5].Writable;
         InsertRow(uproperties.MPropertyInfoArray[4].Name, IntToHex(AMemInstance.BaseAddress, 4), True);
         ItemProps[uproperties.MPropertyInfoArray[4].Name].ReadOnly := not uproperties.MPropertyInfoArray[4].Writable;
         InsertRow(uproperties.MPropertyInfoArray[7].Name, AMemInstance.BusType.ToString, True);
         ItemProps[uproperties.MPropertyInfoArray[7].Name].ReadOnly := not uproperties.MPropertyInfoArray[7].Writable;
         InsertRow(uproperties.MPropertyInfoArray[6].Name, AMemInstance.MemoryMode.ToString, True);
-        ItemProps[uproperties.MPropertyInfoArray[6].Name].ReadOnly := not uproperties.MPropertyInfoArray[6].Writable;
-        with ItemProps[uproperties.MPropertyInfoArray[6].Name] do
+        if AMemInstance.BusType = btMCS4
+          then ItemProps[uproperties.MPropertyInfoArray[6].Name].ReadOnly := True else
+          begin
+            ItemProps[uproperties.MPropertyInfoArray[6].Name].ReadOnly := not uproperties.MPropertyInfoArray[6].Writable;
+            with ItemProps[uproperties.MPropertyInfoArray[6].Name] do
+            begin
+              EditStyle := esPickList;
+              for mm := Low(TMemoryMode) to High(TMemoryMode) do PickList.Add(mm.ToString);
+              ReadOnly := True;
+            end;
+          end;
+        if AMemInstance.BusType = btMCS4 then
         begin
-          EditStyle := esPickList;
-          for mm := Low(TMemoryMode) to High(TMemoryMode) do PickList.Add(mm.ToString);
-          ReadOnly := True;
+          InsertRow('ChipID', IntToHex(AMemInstance.BaseAddress div AMemInstance.AddressRangeSize, 2), True);
+          ItemProps['ChipID'].ReadOnly := True;
         end;
         ValueListEditor1.TopRow := 1;
       end;
@@ -437,9 +449,14 @@ begin
       begin
         NewValue := Trim(NewValue);
         if NewValue = '' then NewValue := '0';
-        if (StrToInt(NewValue) < 16) or (StrToInt(NewValue) > (1 shl 24)) then
-        begin
-          ShowMessage(MSG01 + MSG05);
+        try
+          if (StrToInt(NewValue) < 16) or (StrToInt(NewValue) > (1 shl 24)) then
+          begin
+            ShowMessage(MSG01 + MSG05);
+            NewValue := OldValue;
+          end;
+        except
+          ShowMessage(MSG01 + MSG08);
           NewValue := OldValue;
         end;
       end;
@@ -447,9 +464,14 @@ begin
       begin
         NewValue := Trim(NewValue);
         if NewValue = '' then NewValue := '0';
-        if StrToInt('$' + NewValue) > (1 shl 24) then
-        begin
-          ShowMessage(MSG01 + MSG07);
+        try
+          if StrToInt('$' + NewValue) > (1 shl 24) then
+          begin
+            ShowMessage(MSG01 + MSG07);
+            NewValue := OldValue;
+          end;
+        except
+          ShowMessage(MSG01 + MSG08);
           NewValue := OldValue;
         end;
       end;

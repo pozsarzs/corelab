@@ -35,6 +35,8 @@ type
     Memory:        TMemory;
     ModuleName:    string;
     AttachedToBus: Boolean;
+    TargetPort:    TIOPort;
+    TargetAddress: Word;
   end;
   TPortInfo = record
     Port:          TIOPort;

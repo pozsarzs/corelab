@@ -16,7 +16,8 @@ unit uproperties;
 interface
 type
   TDataType = (dtBoolean, dtDWord, dtInteger, dtString, dtPChar, dtVersion,
-               dtMemoryMode, dtLineMode, dtArchitecture, dtEndianness, dtBusType);
+               dtMemoryMode, dtLineMode, dtArchitecture, dtEndianness, dtBusType,
+               dtByte, dtTIOPort, dtWord);
   TPropertyInfo = record
     Name:     string;
     DataType: TDataType;

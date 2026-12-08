@@ -29,10 +29,13 @@ type
     MenuItem5:        TMenuItem;
     MenuItem6:        TMenuItem;
     MenuItem7:        TMenuItem;
+    MenuItem8: TMenuItem;
+    MenuItem9: TMenuItem;
     PopupMenu1:       TPopupMenu;
     Separator1:       TMenuItem;
     Separator2:       TMenuItem;
     Separator3:       TMenuItem;
+    Separator4: TMenuItem;
     Splitter1:        TSplitter;
     TreeView1:        TTreeView;
     ValueListEditor1: TValueListEditor;
@@ -150,6 +153,8 @@ var
         InsertRow(uproperties.MPropertyInfoArray[7].Name, MemInfo.Memory.BusType.ToString, True);
         InsertRow(uproperties.MPropertyInfoArray[6].Name, MemInfo.Memory.MemoryMode.ToString, True);
         InsertRow('Attached to bus', BoolToStr(MemInfo.AttachedToBus, 'true', 'false'), True);
+        if MemInfo.Memory.BusType = btMCS4 then
+          InsertRow('ChipID', IntToHex(MemInfo.Memory.BaseAddress div MemInfo.Memory.AddressRangeSize, 2), True);
         ValueListEditor1.TopRow := 1;
       end;
     except
@@ -247,6 +252,21 @@ begin
                            MenuItem5.Action := Form1.MAttachToBus;
                            MenuItem6.Action := Form1.MDetachFromBus;
                            MenuItem7.Action := Form1.MProperties;
+                           if Form1.FMemInstanceDict[Node.Text].Memory.BusType = btMCS4 then
+                           begin
+                             MenuItem8.Action := Form1.MMapIOPort;
+                             MenuItem9.Action := Form1.MUnMapIOPort;
+                             MenuItem8.Visible := True;
+                             MenuItem9.Visible := True;
+                             Separator4.Visible := True;
+                           end else
+                           begin
+                             MenuItem8.Action := nil;
+                             MenuItem9.Action := nil;
+                             MenuItem8.Visible := False;
+                             MenuItem9.Visible := False;
+                             Separator4.Visible := False;
+                           end;
                          end;
     'Processor':         begin
                            MenuItem1.Action := Form1.PDestroy;
