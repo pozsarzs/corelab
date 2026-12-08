@@ -49,7 +49,7 @@ sheets, bundled together in a compressed `.tar.gz` archive.
 
 ![CoreLAB application](demomem4004.png)
 
-*(The image shows a simulation of the first commercial microprocessor, which turns 50 this year (15/11/2026).)*
+*(The image shows a simulation of the first commercial microprocessor, which turns 55 this year (15/11/2026).)*
 
 ## Documentation and downloads
 
