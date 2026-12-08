@@ -695,6 +695,16 @@ Useable under simulation: no.
 Allowed operation mode: [omScript].
 
 .TP
+\fBMPME\fP \fIinstancename\fP \fIaddress@ioportinstancename\fP
+Map I/O port instance to memory instance.
+.br
+Command scope: [csCommandLine, csScript].
+.br
+Useable under simulation: no.
+.br
+Allowed operation mode: [omInteractive, omScript].
+
+.TP
 \fBMUL\fP \fIvalue\fP
 Multiply RA by value in-place.
 .br
@@ -1109,6 +1119,16 @@ Set size of I/O device panel.
 Command scope: [csCommandLine, csScript].
 .br
 Useable under simulation: yes.
+.br
+Allowed operation mode: [omInteractive, omScript].
+
+.TP
+\fBUMME\fP \fIinstancename\fP
+Unmap I/O port instance from memory instance.
+.br
+Command scope: [csCommandLine, csScript].
+.br
+Useable under simulation: no.
 .br
 Allowed operation mode: [omInteractive, omScript].
 

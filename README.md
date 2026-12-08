@@ -349,6 +349,7 @@ Registers can store strings and double-word values.
 |LDPR       |Change to interactive mode and load project from file.|[csCommandLine]          |[omInteractive, omScript]|
 |LDRG       |Load a value to specified register.                   |[csScript]               |[omScript]               |
 |LDSC       |Change to script mode and load script from file.      |[csCommandLine]          |[omScript]               |
+|MPME       |Map I/O port instance to memory instance.             |[csCommandLine, csScript]|[omInteractive, omScript]|
 |MUL        |Multiply RA by value in-place.                        |[csScript]               |[omScript]               |
 |MVIO       |Set position of I/O device panel.                     |[csCommandLine, csScript]|[omInteractive, omScript]|
 |NMI        |Trigger a non-maskable interrupt.                     |[csCommandLine]          |[omInteractive]          |
@@ -391,6 +392,7 @@ Registers can store strings and double-word values.
 |SVSC       |Save script to file.                                  |[csCommandLine]          |[omScript]               |
 |SWAP       |Swap the values of two registers.                     |[csScript]               |[omScript]               |
 |SZIO       |Set size of I/O device panel.                         |[csCommandLine, csScript]|[omInteractive, omScript]|
+|UMME       |Unmap I/O port instance from memory instance.         |[csCommandLine, csScript]|[omInteractive, omScript]|
 |WAIT       |Wait for the specified number of milliseconds.        |[csScript]               |[omScript]               |
 |WRIO       |Write the value in register RA to an I/O port.        |[csScript]               |[omScript]               |
 |WRME       |Write the value in register RA to memory.             |[csScript]               |[omScript]               |

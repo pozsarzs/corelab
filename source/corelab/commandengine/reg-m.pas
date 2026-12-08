@@ -74,6 +74,24 @@ RegisterCommand(TCommand.Create('DTME',
                                 False,
                                 [omInteractive, omScript]));
 
+RegisterCommand(TCommand.Create('MPME',
+                                'Map I/O port instance to memory instance.',
+                                [csCommandLine, csScript],
+                                'MPME instancename address@ioportinstancename',
+                                2,
+                                @Form1.MMapIOPortOperation,
+                                False,
+                                [omInteractive, omScript]));
+
+RegisterCommand(TCommand.Create('UMME',
+                                'Unmap I/O port instance from memory instance.',
+                                [csCommandLine, csScript],
+                                'UMME instancename',
+                                1,
+                                @Form1.MUnmapIOPortOperation,
+                                False,
+                                [omInteractive, omScript]));
+
 RegisterCommand(TCommand.Create('LDME',
                                 'Load memory content from file.',
                                 [csCommandLine, csScript],

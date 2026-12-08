@@ -584,8 +584,10 @@ resourcestring
   MSG19 = 'Missing help viewer.';                                         { SC }
   MSG20 = 'Map';
   MSG21 = 'Unmap';
-  MSG22 = 'Cannot map port to module named ''%s'';                        { SM }
-  MSG23 = 'Cannot unmap port from module named ''%s'';                    { SM }
+  MSG22 = 'Cannot map port to module named ''%s''';                       { SM }
+  MSG23 = 'Cannot unmap port from module named ''%s''';                   { SM }
+  MSG24 = 'I/O port has been mapped to the module named ''%s''';          { SC }
+  MSG25 = 'I/O port has been unmapped from the module named ''%s''';      { SC }
   MSG28 = 'Save memory content to file';
   MSG29 = 'Cannot save memory content to ''%s'' binary file.';            { SM }
   MSG30 = 'Load memory content from file';
@@ -3567,7 +3569,8 @@ end;
 // MEMORY/MAP I/O PORT OPERATION
 procedure TForm1.MMapIOPortOperation(AActionContext: TActionContext);
 begin
-// hibaüzi: 22
+  // hibaüzi: 22, ok: 24
+  // átadott argumentumok: 1: mem példány, 2 cím@ioportpéldány
 end;
 
 // MEMORY/UNMAP I/O PORT ACTION --------------------------------------------------
@@ -3628,8 +3631,27 @@ end;
 
 // MEMORY/UNMAP I/O PORT OPERATION
 procedure TForm1.MUnmapIOPortOperation(AActionContext: TActionContext);
+var
+  InstanceName: string;
+  Message:      string;
 begin
-  // hibaüzi: 23
+  InstanceName := AActionContext.SArg1;
+  try
+    with FMemInstanceDict[InstanceName] do
+    begin
+      TargetPort := nil;
+      TargetAddress := 0;
+    end;
+  except
+    Message := MSG01 + Format(MSG23, [InstanceName]);
+    ShowMessage(Message);
+    SysConsole1.WriteMessage(Message);
+    AActionContext.HasError := True;
+    Exit;
+  end;
+  // report
+  SysConsole1.WriteMessage(Format(MSG25, [InstanceName]));
+  FActualProjectIsSaved := False;
 end;
 
 // MEMORY/PROPERTIES ACTION -------------------------------------------------
