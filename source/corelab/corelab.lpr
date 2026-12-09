@@ -14,19 +14,20 @@
 program corelab;
 {$MODE OBJFPC}{$H+}
 uses
-  CMem, cthreads, Dialogs, Interfaces, Forms, ModLCLTranslator, CONVERT,
-  SysUtils, StdCtrls, lhelpcontrolpkg, crt, frmmain, frmabout, frmrunlogger,
-  frmclasslist, frmmodulelist, frmsettings, frmexdepmemory, frmloadsavememory,
-  frmhexviewer, frmscripteditor, frmscriptconsole, frmintlogger, frmcaption,
-  frmbuslogger, frmmoduleexplorer, commandengine, scriptengine, scriptruntime,
-  uconfig, ucommon, uintelhex, uplugin, usysconsole, uproperties, frmbpmanager,
-  frmregviewer, frmproperties, breakpointframe, frmrdwrioport, simulationthread;
+  CMem, cthreads, Dialogs, Interfaces, Forms, ModLCLTranslator,
+  SysUtils, StdCtrls, lhelpcontrolpkg, crt, convert, breakpointframe,
+  commandengine, frmabout, frmbpmanager, frmbuslogger, frmcaption, frmclasslist,
+  frmexdepmemory, frmhexviewer, frmintlogger, frmiomapping, frmloadsavememory,
+  frmmain, frmmoduleexplorer, frmmodulelist, frmproperties, frmrdwrioport,
+  frmregviewer, frmrunlogger, frmscriptconsole, frmscripteditor, frmsettings,
+  scriptengine, scriptruntime, simulationthread, ucommon, uconfig, uintelhex,
+  uplugin, uproperties, usysconsole;
 const
   PRGCOPY = 'Copyright (C) 2026 Pozsar Zsolt';
   PRGHOME = 'https://pozsarzs.github.io/corelab';
   AUTMAIL = 'pozsarzs@gmail.com';
   PRGNAME = 'CoreLAB';
-  PRGVERS = '0.1';
+  PRGVERS = '0.1.0';
   PARAMS: array[1..7, 1..3] of string =
     (
     ('-h', '--help', 'show help'),
@@ -71,7 +72,7 @@ var
   {$IFNDEF UNIX}
     Caption: string;
   {$ENDIF}
-  Message: string;
+  Message:   string;
 begin
   if Mode then Message := MSG07 else
   begin
@@ -93,12 +94,12 @@ end;
 // SHOW VERSION AND BUILD INFORMATION
 procedure Version;
 var
-  Message: string;
+  Message:    string;
   {$IFDEF UNIX}
     Hostname: string = {$I %HOSTNAME%};
     Username: string = {$I %USER%};
   {$ELSE}
-    Caption: string;
+    Caption:  string;
     Hostname: string = {$I %COMPUTERNAME%};
     Username: string = {$I %USERNAME%};
   {$ENDIF}
@@ -225,6 +226,7 @@ begin
     CreateForm(TForm16, Form16);                   // Class list for instantiate
     CreateForm(TForm17, Form17);                     // Instantiated module list
     CreateForm(TForm18, Form18);                                     // Settings
+    CreateForm(TForm19, Form19);                   // I/O port mapping to memory
     CreateForm(TForm51, Form51);                                   // RdWrIOPort
   end;
   // set properties

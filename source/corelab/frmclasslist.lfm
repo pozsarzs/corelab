@@ -371,10 +371,10 @@ object Form16: TForm16
     AnchorSideRight.Control = Button5
     AnchorSideBottom.Control = Button5
     AnchorSideBottom.Side = asrBottom
-    Left = 95
+    Left = 60
     Height = 25
     Top = 282
-    Width = 75
+    Width = 100
     Anchors = [akTop, akRight, akBottom]
     BorderSpacing.Right = 8
     Cancel = True
@@ -387,10 +387,10 @@ object Form16: TForm16
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Owner
     AnchorSideBottom.Side = asrBottom
-    Left = 178
+    Left = 168
     Height = 25
     Top = 282
-    Width = 90
+    Width = 100
     Anchors = [akRight, akBottom]
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8

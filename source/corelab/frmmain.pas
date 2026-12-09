@@ -22,10 +22,10 @@ uses
   frmclasslist, frmmodulelist, frmrunlogger, frmsettings, frmexdepmemory,
   frmloadsavememory, frmhexviewer, frmregviewer, frmscripteditor,
   frmscriptconsole, frmintlogger, frmcaption, frmproperties, frmmoduleexplorer,
-  frmbpmanager, frmbuslogger, frmrdwrioport, commandengine, scriptengine,
-  core_cpu, core_memory, core_ioport, core_gioport, core_bus, usysconsole,
-  ucommon, uconfig, uplugin, uintelhex, uactcontext, uproperties, ubreakpoint,
-  simulationthread;
+  frmbpmanager, frmbuslogger, frmrdwrioport, frmiomapping, commandengine,
+  scriptengine, core_cpu, core_memory, core_ioport, core_gioport, core_bus,
+  usysconsole, ucommon, uconfig, uplugin, uintelhex, uactcontext, uproperties,
+  ubreakpoint, simulationthread;
 type
   { TSysBus }
   TSysBus = class(TInterfacedObject, IStandardBus, IMCS4Bus)
@@ -584,9 +584,9 @@ resourcestring
   MSG19 = 'Missing help viewer.';                                         { SC }
   MSG20 = 'Map';
   MSG21 = 'Unmap';
-  MSG22 = 'Cannot map port to module named ''%s''';                       { SM }
-  MSG23 = 'Cannot unmap port from module named ''%s''';                   { SM }
-  MSG24 = 'I/O port has been mapped to the module named ''%s''';          { SC }
+  MSG22 = 'Cannot map ''%s'' port to module named ''%s''';                { SM }
+  MSG23 = 'Cannot unmap I/O port from module named ''%s''';               { SM }
+  MSG24 = '''%s'' I/O port has been mapped to the module named ''%s''';   { SC }
   MSG25 = 'I/O port has been unmapped from the module named ''%s''';      { SC }
   MSG28 = 'Save memory content to file';
   MSG29 = 'Cannot save memory content to ''%s'' binary file.';            { SM }
@@ -3516,9 +3516,12 @@ var
   Caller:         TComponent;
   KeyName:        string;
   ActionContext:  TActionContext;
-  StringList:     TStringList;
+  StringList1:    TStringList;
+  StringList2:    TStringList;
   Tree:           TTreeView;
 begin
+  StringList1 := TStringList.Create;
+  StringList2 := TStringList.Create;
   if ActionNotAllowedUnderCPURun('MPME') then Exit;
   ActionContext := TActionContext.Create;
   try
@@ -3539,24 +3542,51 @@ begin
         if Form9.PopupMenu1.PopupComponent is TTreeView then
         begin
           Tree := TTreeView(Form9.PopupMenu1.PopupComponent);
-          if Assigned(Tree.Selected) then SArg1 := Tree.Selected.Text;
+          try
+            // specified or preselected MCS-4 bus type memory module instance
+            if Assigned(Tree.Selected) then StringList1.Add(Tree.Selected.Text);
+            // all I/O port instances
+            for KeyName in FPortInstanceDict.Keys do StringList2.Add(KeyName);
+            with Form19 do
+            begin
+              OKButtonCaption := MSG20;
+              MemModuleList := StringList1;
+              IOModuleList := StringList2;
+              if ShowModal = mrOk then
+              begin
+                SArg1 := MemSelectedKey;
+                SArg2 := IOAddress + '@' + IOSelectedKey;
+              end else Exit;
+            end;
+          finally
+            StringList1.Free;
+            StringList2.Free;
+          end;
         end;
       end else
       begin
         // call from others
-        StringList := TStringList.Create;
         try
+          // all MCS-4 bus type memory module instances
           for KeyName in FMemInstanceDict.Keys do
             if FMemInstanceDict[KeyName].Memory.BusType = btMCS4 then
-              StringList.Add(KeyName);
-          with Form17 do
+              StringList1.Add(KeyName);
+          // all I/O port instances
+          for KeyName in FPortInstanceDict.Keys do StringList2.Add(KeyName);
+          with Form19 do
           begin
             OKButtonCaption := MSG20;
-            ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
+            MemModuleList := StringList1;
+            IOModuleList := StringList2;
+            if ShowModal = mrOk then
+            begin
+              SArg1 := MemSelectedKey;
+              SArg2 := IOAddress + '@' + IOSelectedKey;
+            end else Exit;
           end;
         finally
-          StringList.Free;
+          StringList1.Free;
+          StringList2.Free;
         end;
       end;
       MMapIOPortOperation(ActionContext);
@@ -3568,9 +3598,36 @@ end;
 
 // MEMORY/MAP I/O PORT OPERATION
 procedure TForm1.MMapIOPortOperation(AActionContext: TActionContext);
+var
+  MemInstanceName: string;
+  IOInstanceName:  string;
+  IOAddress:       Integer;
+  Message:         string;
+  bP:              Byte;
 begin
-  // hibaüzi: 22, ok: 24
-  // átadott argumentumok: 1: mem példány, 2 cím@ioportpéldány
+  with AActionContext do
+  begin
+    MemInstanceName := AActionContext.SArg1;
+    bP := Pos('@', SArg2);
+    IOAddress := StrToInt('$' + Copy(SArg2, 1, bP - 1));
+    IOInstanceName := Copy(SArg2, bP + 1, Length(SArg2));
+  end;
+  try
+    with FMemInstanceDict[MemInstanceName] do
+    begin
+      TargetPort := FPortInstanceDict[IOInstanceName].Port;
+      TargetAddress := IOAddress;
+    end;
+  except
+    Message := MSG01 + Format(MSG22, [IOInstanceName, MemInstanceName]);
+    ShowMessage(Message);
+    SysConsole1.WriteMessage(Message);
+    AActionContext.HasError := True;
+    Exit;
+  end;
+  // report
+  SysConsole1.WriteMessage(Format(MSG24, [IOInstanceName, MemInstanceName]));
+  FActualProjectIsSaved := False;
 end;
 
 // MEMORY/UNMAP I/O PORT ACTION --------------------------------------------------
