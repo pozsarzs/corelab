@@ -191,12 +191,23 @@ msgctxt "frmintlogger.msg08"
 msgid "Flag"
 msgstr "Jelző"
 
+#: frmiomapping.msg01
+msgctxt "frmiomapping.msg01"
+msgid "ERROR: "
+msgstr "HIBA: "
+
+#: frmiomapping.msg02
+msgctxt "frmiomapping.msg02"
+msgid "Only hexadecimal values can be entered for address value!"
+msgstr "A címhez csak hexadecimális érték adható meg!"
+
 #: frmloadsavememory.msg01
 msgctxt "frmloadsavememory.msg01"
 msgid "ERROR: "
 msgstr "HIBA: "
 
 #: frmloadsavememory.msg02
+msgctxt "frmloadsavememory.msg02"
 msgid "Only hexadecimal values can be entered for address value!"
 msgstr "A címhez csak hexadecimális érték adható meg!"
 
@@ -377,6 +388,34 @@ msgstr "Hiányzó vagy hibás súgófájl."
 #: frmmain.msg19
 msgid "Missing help viewer."
 msgstr "Hiányzó súgómegjelenítő."
+
+#: frmmain.msg20
+msgid "Map"
+msgstr "Hozzárendel"
+
+#: frmmain.msg21
+msgid "Unmap"
+msgstr "Leválasztás"
+
+#: frmmain.msg22
+#, object-pascal-format
+msgid "Cannot map '%s' port to module named '%s'"
+msgstr "A(z) '%s' nevű modul nem csatolható a '%s' memóriához."
+
+#: frmmain.msg23
+#, object-pascal-format
+msgid "Cannot unmap I/O port from module named '%s'"
+msgstr "A(z) '%s' nevű modul választható le."
+
+#: frmmain.msg24
+#, object-pascal-format
+msgid "'%s' I/O port has been mapped to the module named '%s'"
+msgstr "A(z) '%s' nevű I/O modul hozzárendelve a '%s' memória modulhoz."
+
+#: frmmain.msg25
+#, object-pascal-format
+msgid "I/O port has been unmapped from the module named '%s'"
+msgstr "Az I/O modul leválasztva a '%s' nevű memóriától."
 
 #: frmmain.msg28
 msgid "Save memory content to file"
@@ -726,6 +765,10 @@ msgstr "Adatkonverziós hiba a mentésnél."
 msgid "The address value be 0-2^24"
 msgstr "A cím értéke 0 és 2^24 között lehet"
 
+#: frmproperties.msg08
+msgid "Bad value"
+msgstr "Rossz érték"
+
 #: frmrdwrioport.msg01
 msgctxt "frmrdwrioport.msg01"
 msgid "ERROR: "
@@ -917,11 +960,11 @@ msgstr "&Névjegy"
 
 #: tform1.hhelp.caption
 msgid "&Help  "
-msgstr "&Súgó"
+msgstr "&Súgó  "
 
 #: tform1.ioattachtobus.caption
 msgid "&Attach to bus...  "
-msgstr "&Csatolás a buszhoz..."
+msgstr "&Csatolás a buszhoz...  "
 
 #: tform1.ioattachtobus.hint
 msgctxt "tform1.ioattachtobus.hint"
@@ -930,7 +973,7 @@ msgstr "Csatolás a buszhoz"
 
 #: tform1.iocreate.caption
 msgid "&Create...  "
-msgstr "&Létrehozás..."
+msgstr "&Létrehozás...  "
 
 #: tform1.iocreate.hint
 msgid "Create I/O port or device"
@@ -938,7 +981,7 @@ msgstr "I/O port vagy eszköz létrehozása"
 
 #: tform1.iodestroy.caption
 msgid "&Destroy...  "
-msgstr "Meg&semmisítés..."
+msgstr "Meg&semmisítés...  "
 
 #: tform1.iodestroy.hint
 msgid "Destroy I/O port or device"
@@ -946,7 +989,7 @@ msgstr "I/O port vagy eszköz megsemmisítése"
 
 #: tform1.iodetachfrombus.caption
 msgid "&Detach from bus...  "
-msgstr "Le&választás a buszról..."
+msgstr "Le&választás a buszról...  "
 
 #: tform1.iodetachfrombus.hint
 msgctxt "tform1.iodetachfrombus.hint"
@@ -955,7 +998,7 @@ msgstr "Leválasztás a buszról"
 
 #: tform1.iodisable.caption
 msgid "&Disable...  "
-msgstr "Le&tiltás..."
+msgstr "Le&tiltás...  "
 
 #: tform1.iodisable.hint
 msgid "Disable I/O module"
@@ -963,7 +1006,7 @@ msgstr "I/O modul letiltása"
 
 #: tform1.ioenable.caption
 msgid "&Enable...  "
-msgstr "&Engedélyezés..."
+msgstr "&Engedélyezés...  "
 
 #: tform1.ioenable.hint
 msgid "Enable I/O module"
@@ -971,7 +1014,7 @@ msgstr "I/O modul engedélyezése"
 
 #: tform1.ioproperties.caption
 msgid "&Properties...  "
-msgstr "&Tulajdonságok…"
+msgstr "&Tulajdonságok…  "
 
 #: tform1.ioproperties.hint
 msgctxt "tform1.ioproperties.hint"
@@ -988,7 +1031,7 @@ msgstr "I/O port olvasása/írása"
 
 #: tform1.ioreset.caption
 msgid "&Reset...  "
-msgstr "Alap&helyzet..."
+msgstr "Alap&helyzet...  "
 
 #: tform1.ioreset.hint
 msgid "Reset I/O port or device"
@@ -996,7 +1039,7 @@ msgstr "I/O port vagy eszköz alaphelyzetbe állítása"
 
 #: tform1.mattachtobus.caption
 msgid "&Attach to bus... "
-msgstr "&Csatolás a buszhoz..."
+msgstr "&Csatolás a buszhoz...  "
 
 #: tform1.mattachtobus.hint
 msgctxt "tform1.mattachtobus.hint"
@@ -1005,7 +1048,7 @@ msgstr "Csatolás a buszhoz"
 
 #: tform1.mcreate.caption
 msgid "&Create... "
-msgstr "&Létrehozás..."
+msgstr "&Létrehozás...  "
 
 #: tform1.mcreate.hint
 msgid "Create memory"
@@ -1013,7 +1056,7 @@ msgstr "Memória létrehozása"
 
 #: tform1.mdestroy.caption
 msgid "Destro&y... "
-msgstr "Meg&semmisítés..."
+msgstr "Meg&semmisítés...  "
 
 #: tform1.mdestroy.hint
 msgid "Destroy memory"
@@ -1021,7 +1064,7 @@ msgstr "Memória megsemmisítése"
 
 #: tform1.mdetachfrombus.caption
 msgid "&Detach from bus... "
-msgstr "Le&választás a buszról..."
+msgstr "Le&választás a buszról...  "
 
 #: tform1.mdetachfrombus.hint
 msgctxt "tform1.mdetachfrombus.hint"
@@ -1030,7 +1073,7 @@ msgstr "Leválasztás a buszról"
 
 #: tform1.mdisable.caption
 msgid "&Disable... "
-msgstr "Le&tiltás..."
+msgstr "Le&tiltás...  "
 
 #: tform1.mdisable.hint
 msgid "Disable memory modul"
@@ -1038,7 +1081,7 @@ msgstr "Memóriamodul letiltása"
 
 #: tform1.menable.caption
 msgid "&Enable... "
-msgstr "&Engedélyezés..."
+msgstr "&Engedélyezés...  "
 
 #: tform1.menable.hint
 msgid "Enable memory modul"
@@ -1092,9 +1135,17 @@ msgstr "Memóriatartalom be&töltése..."
 msgid "Load memory content"
 msgstr "Memóriatartalom betöltése"
 
+#: tform1.mmapioport.caption
+msgid "Ma&p I/O port..."
+msgstr "I/O port ho&zzárendelés..."
+
+#: tform1.mmapioport.hint
+msgid "Map I/O port to MCS-4 memory chips."
+msgstr "I/O port hozzárendelése MCS-4 memóriákhoz."
+
 #: tform1.mproperties.caption
 msgid "&Properties... "
-msgstr "T&ulajdonságok..."
+msgstr "T&ulajdonságok...  "
 
 #: tform1.mproperties.hint
 msgctxt "tform1.mproperties.hint"
@@ -1103,7 +1154,7 @@ msgstr "Tulajdonságok"
 
 #: tform1.mreset.caption
 msgid "&Reset... "
-msgstr "Alap&helyzet..."
+msgstr "Alap&helyzet...  "
 
 #: tform1.mreset.hint
 msgid "Reset I/O port"
@@ -1116,6 +1167,14 @@ msgstr "Memóriatartalom menté&se..."
 #: tform1.msavememorycontent.hint
 msgid "Save memory content"
 msgstr "Memóriatartalom mentése"
+
+#: tform1.munmapioport.caption
+msgid "&Unmap I/O port..."
+msgstr "I/O port le&választása..."
+
+#: tform1.munmapioport.hint
+msgid "Unmap I/O port from MCS-4 memory chips."
+msgstr "I/O port leválasztása MCS-4 memóriától."
 
 #: tform1.omakesnapshot.caption
 msgid "Make snaps&hot"
@@ -1427,6 +1486,10 @@ msgstr "ToolButton79"
 #: tform1.toolbutton80.caption
 msgid "ToolButton80"
 msgstr "ToolButton80"
+
+#: tform1.toolbutton83.caption
+msgid "ToolButton83"
+msgstr ""
 
 #: tform1.toolbutton9.caption
 msgid "ToolButton9"
@@ -1933,6 +1996,50 @@ msgctxt "tform18.tabsheet7.caption"
 msgid "BusLogger"
 msgstr "Busznaplózó"
 
+#: tform19.button1.caption
+msgctxt "tform19.button1.caption"
+msgid "&Cancel"
+msgstr "&Mégsem"
+
+#: tform19.button5.caption
+msgctxt "tform19.button5.caption"
+msgid "Button5"
+msgstr ""
+
+#: tform19.caption
+msgid "Mapping I/O port to memory"
+msgstr "I/O port hozzárendelés MCS-4 memóriához"
+
+#: tform19.edit1.text
+msgctxt "tform19.edit1.text"
+msgid "00 00 00"
+msgstr ""
+
+#: tform19.label2.caption
+msgid "MCS-4 memories:"
+msgstr "MCS-4 memóriák:"
+
+#: tform19.label3.caption
+msgid "I/O modules:"
+msgstr "I/O modulok:"
+
+#: tform19.label4.caption
+msgctxt "tform19.label4.caption"
+msgid "Address:"
+msgstr "Cím:"
+
+#: tform19.panel1.caption
+msgid "Panel1"
+msgstr ""
+
+#: tform19.panel2.caption
+msgid "Panel2"
+msgstr ""
+
+#: tform19.panel3.caption
+msgid "Panel3"
+msgstr ""
+
 #: tform2.button1.caption
 msgctxt "tform2.button1.caption"
 msgid "&Close"
@@ -2220,6 +2327,14 @@ msgstr "MenuItem6"
 #: tform9.menuitem7.caption
 msgid "MenuItem7"
 msgstr "MenuItem7"
+
+#: tform9.menuitem8.caption
+msgid "MenuItem8"
+msgstr ""
+
+#: tform9.menuitem9.caption
+msgid "MenuItem9"
+msgstr ""
 
 #: tframe1.button3.caption
 msgid "Remove"

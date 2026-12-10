@@ -181,12 +181,23 @@ msgctxt "frmintlogger.msg08"
 msgid "Flag"
 msgstr ""
 
+#: frmiomapping.msg01
+msgctxt "frmiomapping.msg01"
+msgid "ERROR: "
+msgstr ""
+
+#: frmiomapping.msg02
+msgctxt "frmiomapping.msg02"
+msgid "Only hexadecimal values can be entered for address value!"
+msgstr ""
+
 #: frmloadsavememory.msg01
 msgctxt "frmloadsavememory.msg01"
 msgid "ERROR: "
 msgstr ""
 
 #: frmloadsavememory.msg02
+msgctxt "frmloadsavememory.msg02"
 msgid "Only hexadecimal values can be entered for address value!"
 msgstr ""
 
@@ -365,6 +376,34 @@ msgstr ""
 
 #: frmmain.msg19
 msgid "Missing help viewer."
+msgstr ""
+
+#: frmmain.msg20
+msgid "Map"
+msgstr ""
+
+#: frmmain.msg21
+msgid "Unmap"
+msgstr ""
+
+#: frmmain.msg22
+#, object-pascal-format
+msgid "Cannot map '%s' port to module named '%s'"
+msgstr ""
+
+#: frmmain.msg23
+#, object-pascal-format
+msgid "Cannot unmap I/O port from module named '%s'"
+msgstr ""
+
+#: frmmain.msg24
+#, object-pascal-format
+msgid "'%s' I/O port has been mapped to the module named '%s'"
+msgstr ""
+
+#: frmmain.msg25
+#, object-pascal-format
+msgid "I/O port has been unmapped from the module named '%s'"
 msgstr ""
 
 #: frmmain.msg28
@@ -712,6 +751,10 @@ msgstr ""
 
 #: frmproperties.msg07
 msgid "The address value be 0-2^24"
+msgstr ""
+
+#: frmproperties.msg08
+msgid "Bad value"
 msgstr ""
 
 #: frmrdwrioport.msg01
@@ -1080,6 +1123,14 @@ msgstr ""
 msgid "Load memory content"
 msgstr ""
 
+#: tform1.mmapioport.caption
+msgid "Ma&p I/O port..."
+msgstr ""
+
+#: tform1.mmapioport.hint
+msgid "Map I/O port to MCS-4 memory chips."
+msgstr ""
+
 #: tform1.mproperties.caption
 msgid "&Properties... "
 msgstr ""
@@ -1103,6 +1154,14 @@ msgstr ""
 
 #: tform1.msavememorycontent.hint
 msgid "Save memory content"
+msgstr ""
+
+#: tform1.munmapioport.caption
+msgid "&Unmap I/O port..."
+msgstr ""
+
+#: tform1.munmapioport.hint
+msgid "Unmap I/O port from MCS-4 memory chips."
 msgstr ""
 
 #: tform1.omakesnapshot.caption
@@ -1414,6 +1473,10 @@ msgstr ""
 
 #: tform1.toolbutton80.caption
 msgid "ToolButton80"
+msgstr ""
+
+#: tform1.toolbutton83.caption
+msgid "ToolButton83"
 msgstr ""
 
 #: tform1.toolbutton9.caption
@@ -1921,6 +1984,50 @@ msgctxt "tform18.tabsheet7.caption"
 msgid "BusLogger"
 msgstr ""
 
+#: tform19.button1.caption
+msgctxt "tform19.button1.caption"
+msgid "&Cancel"
+msgstr ""
+
+#: tform19.button5.caption
+msgctxt "tform19.button5.caption"
+msgid "Button5"
+msgstr ""
+
+#: tform19.caption
+msgid "Mapping I/O port to memory"
+msgstr ""
+
+#: tform19.edit1.text
+msgctxt "tform19.edit1.text"
+msgid "00 00 00"
+msgstr ""
+
+#: tform19.label2.caption
+msgid "MCS-4 memories:"
+msgstr ""
+
+#: tform19.label3.caption
+msgid "I/O modules:"
+msgstr ""
+
+#: tform19.label4.caption
+msgctxt "tform19.label4.caption"
+msgid "Address:"
+msgstr ""
+
+#: tform19.panel1.caption
+msgid "Panel1"
+msgstr ""
+
+#: tform19.panel2.caption
+msgid "Panel2"
+msgstr ""
+
+#: tform19.panel3.caption
+msgid "Panel3"
+msgstr ""
+
 #: tform2.button1.caption
 msgctxt "tform2.button1.caption"
 msgid "&Close"
@@ -2207,6 +2314,14 @@ msgstr ""
 
 #: tform9.menuitem7.caption
 msgid "MenuItem7"
+msgstr ""
+
+#: tform9.menuitem8.caption
+msgid "MenuItem8"
+msgstr ""
+
+#: tform9.menuitem9.caption
+msgid "MenuItem9"
 msgstr ""
 
 #: tframe1.button3.caption
