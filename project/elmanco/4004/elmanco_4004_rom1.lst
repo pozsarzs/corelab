@@ -1,0 +1,112 @@
+0000  20 00		FIM	0P, $00		/ read Buttons0 from ROM 0
+0002  21		SRC	0P
+0003  EA		RDR
+0004  B2		XCH	R2
+
+0005  20 10		FIM	0P, $10		/ read Buttons1 from ROM 1
+0007  21		SRC	0P
+0008  EA		RDR
+0009  B3		XCH	R3
+
+		B_B0:				/ Buttons0 bit 0: start machine
+000A  A2		LD	R2
+000B  F6		RAR
+000C  1A 1A		JNC	B_B3
+
+000E  D0		LDM	0		/ unlock all reels (0 = spinning)
+000F  B8		XCH	R8
+0010  D0		LDM	0
+0011  B9		XCH	R9
+0012  D0		LDM	0
+0013  BA		XCH	R10
+0014  D0		LDM	0
+0015  BB		XCH	R11
+
+0016  D2		LDM	2		/ MACHIN = 2 (RUN)
+0017  BC		XCH	R12
+0018  41 69		JUN	B_RET
+
+		B_B3:				/ Buttons0 bit 3: exit machine
+001A  A2		LD	R2
+001B  F5		RAL
+001C  1A 22		JNC	B_CHKR
+001E  D5		LDM	5		/ MACHIN = 5 (EXIT)
+001F  BC		XCH	R12
+0020  41 69		JUN	B_RET
+
+		B_CHKR:
+0022  D2		LDM	2		/ is machine running?
+0023  F1		CLC
+0024  9C		SUB	R12
+0025  1C 69		JNZ	B_RET
+
+		B_R0:				/ Buttons1 bit 0: stop reel #0
+0027  A3		LD	R3
+0028  F6		RAR
+0029  1A 2F		JNC	B_R1
+002B  D1		LDM	1
+002C  B8		XCH	R8
+002D  41 49		JUN	B_REEL
+
+		B_R1:				/ Buttons1 bit 1: stop reel #1
+002F  A3		LD	R3
+0030  F6		RAR
+0031  F6		RAR
+0032  1A 38		JNC	B_R2
+0034  D1		LDM	1
+0035  B9		XCH	R9
+0036  41 49		JUN	B_REEL
+
+		B_R2:				/ Buttons1 bit 2: stop reel #2
+0038  A3		LD	R3
+0039  F5		RAL
+003A  F5		RAL
+003B  1A 41		JNC	B_R3
+003D  D1		LDM	1
+003E  BA		XCH	R10
+003F  41 49		JUN	B_REEL
+
+		B_R3:				/ Buttons1 bit 3: stop reel #3
+0041  A3		LD	R3
+0042  F5		RAL
+0043  1A 69		JNC	B_RET
+0045  D1		LDM	1
+0046  BB		XCH	R11
+0047  41 49		JUN	B_REEL
+
+		B_REEL:				/ check if all 4 reels are stopped
+0049  F0		CLB
+004A  88		ADD	R8
+004B  89		ADD	R9
+004C  8A		ADD	R10
+004D  8B		ADD	R11
+004E  BD		XCH	R13
+004F  D4		LDM	4
+0050  F1		CLC
+0051  9D		SUB	R13
+0052  1C 69		JNZ	B_RET
+
+0054  A4		LD	R4		/ compare all digits with digit 0
+0055  F1		CLC
+0056  95		SUB	R5
+0057  1C 67		JNZ	B_LOSE
+0059  A4		LD	R4
+005A  F1		CLC
+005B  96		SUB	R6
+005C  1C 67		JNZ	B_LOSE
+005E  A4		LD	R4
+005F  F1		CLC
+0060  97		SUB	R7
+0061  1C 67		JNZ	B_LOSE
+
+0063  D3		LDM	3		/ MACHIN = 3 (WIN)
+0064  BC		XCH	R12
+0065  41 69		JUN	B_RET
+
+		B_LOSE:
+0067  D4		LDM	4		/ MACHIN = 4 (LOSE)
+0068  BC		XCH	R12
+
+		B_RET:
+0069  50 5F		JMS	LEDPRC		/ refresh LEDs
+006B  C0		BBL	0

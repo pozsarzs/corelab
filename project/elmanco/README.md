@@ -11,8 +11,8 @@ input/output operations, timer interrupts, and state machine logic of a processo
 * **Processor:** Any 8-bit (4-bit) microprocessor.
 * **Memory:**  1kB standard memory (2-2 pcs. 4001 and 4002 virtual chips).
 * **Display:** A 4-digit hexadecimal display driven on a BCD basis.
-* **Input:** An 8-button keypad.
-* **Output:** An 8-LED row (1 byte output).
+* **Input:** An 8-button (2 pcs. 4-button) keypad.
+* **Output:** An 8-LED row (2 pcs. 4-LED row).
 
 ### 2. How to Play (User Guide)
 

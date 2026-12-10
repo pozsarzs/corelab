@@ -6,7 +6,7 @@
       <AttachedToBus>true</AttachedToBus>
     </TCPU>
     <TIOPort id="Buttons0" type="ioport_button4">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <DataInMode>lmBCD</DataInMode>
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmDirect</DataOutMode>
@@ -18,10 +18,10 @@
       <PanelCaption>[0][3]</PanelCaption>
       <PanelSize>320-240</PanelSize>
       <PanelPosition>362-556</PanelPosition>
-      <AttachedToBus>true</AttachedToBus>
+      <AttachedToBus>false</AttachedToBus>
     </TIOPort>
     <TIOPort id="Buttons1" type="ioport_button4">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <DataInMode>lmBCD</DataInMode>
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmDirect</DataOutMode>
@@ -33,25 +33,10 @@
       <PanelCaption>[0-1-2-3]</PanelCaption>
       <PanelSize>320-240</PanelSize>
       <PanelPosition>537-556</PanelPosition>
-      <AttachedToBus>true</AttachedToBus>
-    </TIOPort>
-    <TIOPort id="Display" type="ioport_disp47segmux">
-      <BaseAddress>00</BaseAddress>
-      <DataInMode>lmBCD</DataInMode>
-      <DataInNegation>false</DataInNegation>
-      <DataOutMode>lmBCD</DataOutMode>
-      <DataOutNegation>false</DataOutNegation>
-      <Enabled>true</Enabled>
-      <IntVector>00</IntVector>
-      <SelMode>lmBCD</SelMode>
-      <SelNegation>false</SelNegation>
-      <PanelCaption>* * * El Manco * * *</PanelCaption>
-      <PanelSize>320-240</PanelSize>
-      <PanelPosition>303-385</PanelPosition>
-      <AttachedToBus>true</AttachedToBus>
+      <AttachedToBus>false</AttachedToBus>
     </TIOPort>
     <TIOPort id="LEDs0" type="ioport_ledyellow4">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <DataInMode>lmBCD</DataInMode>
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmBCD</DataOutMode>
@@ -63,10 +48,10 @@
       <PanelCaption>Status</PanelCaption>
       <PanelSize>320-240</PanelSize>
       <PanelPosition>396-305</PanelPosition>
-      <AttachedToBus>true</AttachedToBus>
+      <AttachedToBus>false</AttachedToBus>
     </TIOPort>
     <TIOPort id="LEDs1" type="ioport_ledgreen4">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <DataInMode>lmBCD</DataInMode>
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmBCD</DataOutMode>
@@ -78,7 +63,22 @@
       <PanelCaption>Reels</PanelCaption>
       <PanelSize>320-240</PanelSize>
       <PanelPosition>536-305</PanelPosition>
-      <AttachedToBus>true</AttachedToBus>
+      <AttachedToBus>false</AttachedToBus>
+    </TIOPort>
+    <TIOPort id="Display" type="ioport_disp47segmux">
+      <BaseAddress>000000</BaseAddress>
+      <DataInMode>lmBCD</DataInMode>
+      <DataInNegation>false</DataInNegation>
+      <DataOutMode>lmBCD</DataOutMode>
+      <DataOutNegation>false</DataOutNegation>
+      <Enabled>true</Enabled>
+      <IntVector>00</IntVector>
+      <SelMode>lmBCD</SelMode>
+      <SelNegation>false</SelNegation>
+      <PanelCaption>* * * El Manco * * *</PanelCaption>
+      <PanelSize>320-240</PanelSize>
+      <PanelPosition>303-385</PanelPosition>
+      <AttachedToBus>false</AttachedToBus>
     </TIOPort>
     <TMemory id="ROM0" type="memory_4001rom">
       <BaseAddress>00</BaseAddress>
@@ -86,26 +86,15 @@
       <MemoryMode>mmROM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
-      <TargetAddress></TargetAddress>
-      <TargetAddressPort></TargetAddressPort>
+      <MappedIOPort>0000@Buttons0</MappedIOPort>
     </TMemory>
     <TMemory id="ROM1" type="memory_4001rom">
-      <BaseAddress>01</BaseAddress>
+      <BaseAddress>256</BaseAddress>
       <AddressRangeSize>256</AddressRangeSize>
       <MemoryMode>mmROM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
-      <TargetAddress></TargetAddress>
-      <TargetAddressPort></TargetAddressPort>
-    </TMemory>
-    <TMemory id="ROM2" type="memory_4001rom">
-      <BaseAddress>02</BaseAddress>
-      <AddressRangeSize>256</AddressRangeSize>
-      <MemoryMode>mmROM</MemoryMode>
-      <Enabled>true</Enabled>
-      <AttachedToBus>true</AttachedToBus>
-      <TargetAddress></TargetAddress>
-      <TargetAddressPort></TargetAddressPort>
+      <MappedIOPort>0000@Buttons1</MappedIOPort>
     </TMemory>
     <TMemory id="RAM0" type="memory_4002ram">
       <BaseAddress>00</BaseAddress>
@@ -113,35 +102,31 @@
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
-      <TargetAddress></TargetAddress>
-      <TargetAddressPort></TargetAddressPort>
+      <MappedIOPort>0000@LEDs0</MappedIOPort>
     </TMemory>
     <TMemory id="RAM1" type="memory_4002ram">
-      <BaseAddress>01</BaseAddress>
+      <BaseAddress>80</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
-      <TargetAddress></TargetAddress>
-      <TargetAddressPort></TargetAddressPort>
+      <MappedIOPort>0000@LEDs1</MappedIOPort>
     </TMemory>
     <TMemory id="RAM2" type="memory_4002ram">
-      <BaseAddress>02</BaseAddress>
+      <BaseAddress>160</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
-      <TargetAddress></TargetAddress>
-      <TargetAddressPort></TargetAddressPort>
+      <MappedIOPort>0000@Display</MappedIOPort>
     </TMemory>
     <TMemory id="RAM3" type="memory_4002ram">
-      <BaseAddress>03</BaseAddress>
+      <BaseAddress>240</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
-      <TargetAddress></TargetAddress>
-      <TargetAddressPort></TargetAddressPort>
+      <MappedIOPort>0001@Display</MappedIOPort>
     </TMemory>
   </Modules>
 </CoreLAB_Workspace>

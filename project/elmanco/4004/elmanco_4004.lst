@@ -1,0 +1,290 @@
+/ +----------------------------------------------------------------------------+
+/ | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
+/ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
+/ | elmanco_4004.lst                                                           |
+/ | El Manco - assembly for 4004 processor                                     |
+/ +----------------------------------------------------------------------------+
+
+/ Hardware:
+/ - 4001 #0 ($00): Buttons0 (RDR) - bit 0: Start, bit 3: Exit
+/ - 4001 #1 ($10): Buttons1 (RDR) - bit 0..3: Stop reels 0..3
+/ - 4002 #0 ($00): LEDs0    (WMP) - yellow status LEDs
+/ - 4002 #1 ($40): LEDs1    (WMP) - green reel LEDs
+/ - 4002 #2 ($80): Display  (WMP) - addr 0: BCD data
+/ - 4002 #3 ($C0): Display  (WMP) - addr 1: digit select (0..3)
+
+			ORG	$000
+		START:
+0000  D1		LDM	1		/ DISPLY = 1, 2, 3, 4
+0001  B4		XCH	R4
+0002  D2		LDM	2
+0003  B5		XCH	R5
+0004  D3		LDM	3
+0005  B6		XCH	R6
+0006  D4		LDM	4
+0007  B7		XCH	R7
+
+0008  D1		LDM	1		/ REELS = 1, 1, 1, 1 (stopped)
+0009  B8		XCH	R8
+000A  D1		LDM	1
+000B  B9		XCH	R9
+000C  D1		LDM	1
+000D  BA		XCH	R10
+000E  D1		LDM	1
+000F  BB		XCH	R11
+
+0010  D0		LDM	0		/ MACHIN = 0 (wait)
+0011  BC		XCH	R12
+
+0012  50 5F		JMS	LEDPRC		/ initialize LEDs
+
+		M_LOOP:
+0014  50 36		JMS	DSPPRC		/ display handler
+0016  51 00		JMS	BTNPRC		/ button handler
+
+0018  D2		LDM	2		/ MACHIN == 2 (RUN)?
+0019  F1		CLC
+001A  9C		SUB	R12
+001B  1C 2D		JNZ	M_SKIP
+
+001D  A8		LD	R8		/ reel 0 spinning?
+001E  1C 21		JNZ	M_R1
+0020  64		INC	R4
+		M_R1:
+0021  A9		LD	R9		/ reel 1 spinning?
+0022  1C 25		JNZ	M_R2
+0024  65		INC	R5
+		M_R2:
+0025  AA		LD	R10		/ reel 2 spinning?
+0026  1C 29		JNZ	M_R3
+0028  66		INC	R6
+		M_R3:
+0029  AB		LD	R11		/ reel 3 spinning?
+002A  1C 2D		JNZ	M_SKIP
+002C  67		INC	R7
+
+		M_SKIP:
+002D  D5		LDM	5		/ MACHIN == 5 (EXIT)?
+002E  F1		CLC
+002F  9C		SUB	R12
+0030  14 34		JZ	EXIT
+0032  40 14		JUN	M_LOOP
+
+		EXIT:
+0034  40 34		JUN	EXIT		/ 4004 has no HLT instruction
+
+/ ---- DISPLAY HANDLER SUBROUTINE ----
+		DSPPRC:
+0036  20 C0		FIM	0P, $C0		/ select digit 3 (RAM 3)
+0038  21		SRC	0P
+0039  D3		LDM	3
+003A  E1		WMP
+003B  20 80		FIM	0P, $80		/ write digit 3 (RAM 2)
+003D  21		SRC	0P
+003E  A7		LD	R7
+003F  E1		WMP
+
+0040  20 C0		FIM	0P, $C0		/ select digit 2
+0042  21		SRC	0P
+0043  D2		LDM	2
+0044  E1		WMP
+0045  20 80		FIM	0P, $80		/ write digit 2
+0047  21		SRC	0P
+0048  A6		LD	R6
+0049  E1		WMP
+
+004A  20 C0		FIM	0P, $C0		/ select digit 1
+004C  21		SRC	0P
+004D  D1		LDM	1
+004E  E1		WMP
+004F  20 80		FIM	0P, $80		/ write digit 1
+0051  21		SRC	0P
+0052  A5		LD	R5
+0053  E1		WMP
+
+0054  20 C0		FIM	0P, $C0		/ select digit 0
+0056  21		SRC	0P
+0057  D0		LDM	0
+0058  E1		WMP
+0059  20 80		FIM	0P, $80		/ write digit 0
+005B  21		SRC	0P
+005C  A4		LD	R4
+005D  E1		WMP
+
+005E  C0		BBL	0
+
+/ ---- LED HANDLER SUBROUTINE ----
+		LEDPRC:
+005F  D2		LDM	2		/ LEDs0 (status): MACHIN == 2 (RUN)?
+0060  F1		CLC
+0061  9C		SUB	R12
+0062  1C 67		JNZ	L_WIN
+0064  D6		LDM	6		/ 0110b
+0065  40 70		JUN	L_OUT0
+		L_WIN:
+0067  D3		LDM	3		/ MACHIN == 3 (WIN)?
+0068  F1		CLC
+0069  9C		SUB	R12
+006A  1C 6F		JNZ	L_ZERO
+006C  DF		LDM	15		/ 1111b
+006D  40 70		JUN	L_OUT0
+		L_ZERO:
+006F  D0		LDM	0		/ 0000b
+		L_OUT0:
+0070  20 00		FIM	0P, $00		/ write LEDs0 to RAM 0
+0072  21		SRC	0P
+0073  E1		WMP
+
+0074  F0		CLB			/ LEDs1 (reels)
+0075  BD		XCH	R13
+
+0076  AB		LD	R11		/ reel #3 spinning?
+0077  1C 7D		JNZ	L_R2
+0079  D8		LDM	8
+007A  F1		CLC
+007B  8D		ADD	R13
+007C  BD		XCH	R13
+		L_R2:
+007D  AA		LD	R10		/ reel #2 spinning?
+007E  1C 84		JNZ	L_R3
+0080  D4		LDM	4
+0081  F1		CLC
+0082  8D		ADD	R13
+0083  BD		XCH	R13
+		L_R3:
+0084  A9		LD	R9		/ reel #1 spinning?
+0085  1C 8B		JNZ	L_R4
+0087  D2		LDM	2
+0088  F1		CLC
+0089  8D		ADD	R13
+008A  BD		XCH	R13
+		L_R4:
+008B  A8		LD	R8		/ reel #0 spinning?
+008C  1C 92		JNZ	L_OUT1
+008E  D1		LDM	1
+008F  F1		CLC
+0090  8D		ADD	R13
+0091  BD		XCH	R13
+		L_OUT1:
+0092  20 40		FIM	0P, $40		/ write LEDs1 to RAM 1
+0094  21		SRC	0P
+0095  AD		LD	R13
+0096  E1		WMP
+
+0097  C0		BBL	0
+
+/ ---- BUTTON HANDLER SUBROUTINE ----
+			ORG	$100
+		BTNPRC:
+0100  20 00		FIM	0P, $00		/ read Buttons0 from ROM 0
+0102  21		SRC	0P
+0103  EA		RDR
+0104  B2		XCH	R2
+
+0105  20 10		FIM	0P, $10		/ read Buttons1 from ROM 1
+0107  21		SRC	0P
+0108  EA		RDR
+0109  B3		XCH	R3
+
+		B_B0:				/ Buttons0 bit 0: start machine
+010A  A2		LD	R2
+010B  F6		RAR
+010C  1A 1A		JNC	B_B3
+
+010E  D0		LDM	0		/ unlock all reels (0 = spinning)
+010F  B8		XCH	R8
+0110  D0		LDM	0
+0111  B9		XCH	R9
+0112  D0		LDM	0
+0113  BA		XCH	R10
+0114  D0		LDM	0
+0115  BB		XCH	R11
+
+0116  D2		LDM	2		/ MACHIN = 2 (RUN)
+0117  BC		XCH	R12
+0118  41 69		JUN	B_RET
+
+		B_B3:				/ Buttons0 bit 3: exit machine
+011A  A2		LD	R2
+011B  F5		RAL
+011C  1A 22		JNC	B_CHKR
+011E  D5		LDM	5		/ MACHIN = 5 (EXIT)
+011F  BC		XCH	R12
+0120  41 69		JUN	B_RET
+
+		B_CHKR:
+0122  D2		LDM	2		/ is machine running?
+0123  F1		CLC
+0124  9C		SUB	R12
+0125  1C 69		JNZ	B_RET
+
+		B_R0:				/ Buttons1 bit 0: stop reel #0
+0127  A3		LD	R3
+0128  F6		RAR
+0129  1A 2F		JNC	B_R1
+012B  D1		LDM	1
+012C  B8		XCH	R8
+012D  41 49		JUN	B_REEL
+
+		B_R1:				/ Buttons1 bit 1: stop reel #1
+012F  A3		LD	R3
+0130  F6		RAR
+0131  F6		RAR
+0132  1A 38		JNC	B_R2
+0134  D1		LDM	1
+0135  B9		XCH	R9
+0136  41 49		JUN	B_REEL
+
+		B_R2:				/ Buttons1 bit 2: stop reel #2
+0138  A3		LD	R3
+0139  F5		RAL
+013A  F5		RAL
+013B  1A 41		JNC	B_R3
+013D  D1		LDM	1
+013E  BA		XCH	R10
+013F  41 49		JUN	B_REEL
+
+		B_R3:				/ Buttons1 bit 3: stop reel #3
+0141  A3		LD	R3
+0142  F5		RAL
+0143  1A 69		JNC	B_RET
+0145  D1		LDM	1
+0146  BB		XCH	R11
+0147  41 49		JUN	B_REEL
+
+		B_REEL:				/ check if all 4 reels are stopped
+0149  F0		CLB
+014A  88		ADD	R8
+014B  89		ADD	R9
+014C  8A		ADD	R10
+014D  8B		ADD	R11
+014E  BD		XCH	R13
+014F  D4		LDM	4
+0150  F1		CLC
+0151  9D		SUB	R13
+0152  1C 69		JNZ	B_RET
+
+0154  A4		LD	R4		/ compare all digits with digit 0
+0155  F1		CLC
+0156  95		SUB	R5
+0157  1C 67		JNZ	B_LOSE
+0159  A4		LD	R4
+015A  F1		CLC
+015B  96		SUB	R6
+015C  1C 67		JNZ	B_LOSE
+015E  A4		LD	R4
+015F  F1		CLC
+0160  97		SUB	R7
+0161  1C 67		JNZ	B_LOSE
+
+0163  D3		LDM	3		/ MACHIN = 3 (WIN)
+0164  BC		XCH	R12
+0165  41 69		JUN	B_RET
+
+		B_LOSE:
+0167  D4		LDM	4		/ MACHIN = 4 (LOSE)
+0168  BC		XCH	R12
+
+		B_RET:
+0169  50 5F		JMS	LEDPRC		/ refresh LEDs
+016B  C0		BBL	0
