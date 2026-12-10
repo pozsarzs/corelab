@@ -11,14 +11,14 @@
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmBCD</DataOutMode>
       <DataOutNegation>false</DataOutNegation>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <IntVector>00</IntVector>
       <SelMode>lmBCD</SelMode>
       <SelNegation>false</SelNegation>
-      <PanelCaption>MyIO</PanelCaption>
+      <PanelCaption>Counter</PanelCaption>
       <PanelSize>320-240</PanelSize>
       <PanelPosition>0-0</PanelPosition>
-      <AttachedToBus>true</AttachedToBus>
+      <AttachedToBus>false</AttachedToBus>
     </TIOPort>
     <TMemory id="rom" type="memory_4001rom">
       <BaseAddress>00</BaseAddress>

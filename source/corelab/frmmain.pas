@@ -3602,6 +3602,7 @@ var
   MemInstanceName: string;
   IOInstanceName:  string;
   IOAddress:       Integer;
+  MemInfo:         TMemInfo;
   Message:         string;
   bP:              Byte;
 begin
@@ -3613,11 +3614,14 @@ begin
     IOInstanceName := Copy(SArg2, bP + 1, Length(SArg2));
   end;
   try
-    with FMemInstanceDict[MemInstanceName] do
-    begin
-      TargetPort := FPortInstanceDict[IOInstanceName].Port;
-      TargetAddress := IOAddress;
-    end;
+    MemInfo := FMemInstanceDict[MemInstanceName];
+    MemInfo.TargetPort := FPortInstanceDict[IOInstanceName].Port;
+    MemInfo.TargetAddress := Word(IOAddress);
+    FMemInstanceDict[MemInstanceName] := MemInfo;
+    if Assigned(FMemPluginDict[MemInfo.ModuleName].FSetTargetPort) then
+      FMemPluginDict[MemInfo.ModuleName].FSetTargetPort(MemInfo.Memory,
+                                                        MemInfo.TargetPort,
+                                                        MemInfo.TargetAddress);
   except
     Message := MSG01 + Format(MSG22, [IOInstanceName, MemInstanceName]);
     ShowMessage(Message);
@@ -3690,15 +3694,17 @@ end;
 procedure TForm1.MUnmapIOPortOperation(AActionContext: TActionContext);
 var
   InstanceName: string;
+  MemInfo:      TMemInfo;
   Message:      string;
 begin
   InstanceName := AActionContext.SArg1;
   try
-    with FMemInstanceDict[InstanceName] do
-    begin
-      TargetPort := nil;
-      TargetAddress := 0;
-    end;
+    MemInfo := FMemInstanceDict[InstanceName];
+    MemInfo.TargetPort := nil;
+    MemInfo.TargetAddress := 0;
+    FMemInstanceDict[InstanceName] := MemInfo;
+    if Assigned(FMemPluginDict[MemInfo.ModuleName].FSetTargetPort) then
+      FMemPluginDict[MemInfo.ModuleName].FSetTargetPort(MemInfo.Memory, nil, 0);
   except
     Message := MSG01 + Format(MSG23, [InstanceName]);
     ShowMessage(Message);
