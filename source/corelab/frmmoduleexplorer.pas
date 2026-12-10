@@ -136,6 +136,7 @@ var
   procedure LoadMProperties(Node: TTreeNode);
   var
     MemInfo: TMemInfo;
+    PortName: string;
   begin
     try
       // find instance
@@ -155,6 +156,10 @@ var
         InsertRow('Attached to bus', BoolToStr(MemInfo.AttachedToBus, 'true', 'false'), True);
         if MemInfo.Memory.BusType = btMCS4 then
           InsertRow('ChipID', IntToHex(MemInfo.Memory.BaseAddress div MemInfo.Memory.AddressRangeSize, 2), True);
+          PortName := Form1.GetPortInstanceName(MemInfo.TargetPort);
+          if PortName = '' then PortName := 'nil';
+          InsertRow('Target port', PortName, True);
+          InsertRow('Target address', IntToHex(MemInfo.TargetAddress, 4), True);
         ValueListEditor1.TopRow := 1;
       end;
     except
@@ -233,6 +238,14 @@ begin
     Handled := True;
     Exit;
   end;
+  Node.Selected := True;
+  // hide btMCS4 related items
+  MenuItem8.Action := nil;
+  MenuItem9.Action := nil;
+  MenuItem8.Visible := False;
+  MenuItem9.Visible := False;
+  Separator4.Visible := False;
+  Handled := False;
   // set node-depend menu context
   case ParentNode.Text of
     'I/O port & device': begin
@@ -259,13 +272,6 @@ begin
                              MenuItem8.Visible := True;
                              MenuItem9.Visible := True;
                              Separator4.Visible := True;
-                           end else
-                           begin
-                             MenuItem8.Action := nil;
-                             MenuItem9.Action := nil;
-                             MenuItem8.Visible := False;
-                             MenuItem9.Visible := False;
-                             Separator4.Visible := False;
                            end;
                          end;
     'Processor':         begin
@@ -280,7 +286,6 @@ begin
     else
       Handled := True;
   end;
-  Handled := False;
 end;
 
 // SEARCH IN TREEVIEW

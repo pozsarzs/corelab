@@ -26,6 +26,7 @@
       <MemoryMode>mmROM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
+      <MappedIOPort>0000@display</MappedIOPort>
     </TMemory>
     <TMemory id="ram" type="memory_4002ram">
       <BaseAddress>00</BaseAddress>
@@ -33,6 +34,7 @@
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
+      <MappedIOPort>0001@display</MappedIOPort>
     </TMemory>
   </Modules>
 </CoreLAB_Workspace>

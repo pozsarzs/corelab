@@ -525,6 +525,7 @@ type
     procedure IOMovePanelOperation(AActionContext: TActionContext);
     procedure IOResizePanelOperation(AActionContext: TActionContext);
     // other methods and properties
+    function GetPortInstanceName(APort: TIOPort): string;
     procedure SetProjectMode;
     procedure SetScriptMode;
     property AutoRunScript: Boolean write FAutoRunScript;
@@ -549,11 +550,12 @@ const
                                               'PanelSize',
                                               'PanelPosition',
                                               'AttachedToBus');
-  MemoryProperties: array[0..4] of string =  ('BaseAddress',
+  MemoryProperties: array[0..5] of string =  ('BaseAddress',
                                               'AddressRangeSize',
                                               'MemoryMode',
                                               'Enabled',
-                                              'AttachedToBus');
+                                              'AttachedToBus',
+                                              'MappedIOPort');
 var
   Form1:         TForm1;
 //  GlobalSimLock: TCriticalSection;      // global locker for simulation thread
@@ -894,6 +896,7 @@ begin
                 <Enabled>true</Enabled>
                 <MemoryMode>mmRAM</MemoryMode>
                 <AttachedToBus>true</AttachedToBus>
+                <MappedIOPort>0001@display</MappedIOPort>
               </TMemory>
             }
             // create instance
@@ -908,7 +911,7 @@ begin
               for j := 0 to Length(MemoryProperties) - 1 do
               begin
                 case j of
-                  4: ActionContext.SArg1 := InstanceName;
+                  4, 5: ActionContext.SArg1 := InstanceName;
                 else
                   ActionContext.SArg1 := InstanceName + '.' + MemoryProperties[j];
                 end;
@@ -918,6 +921,7 @@ begin
                   ActionContext.SArg2 := string(ChildNode.FirstChild.NodeValue);
                   case j of
                     4: MAttachToBusOperation(ActionContext);
+                    5: MMapIOPortOperation(ActionContext);
                   else
                     MConfigureOperation(ActionContext);
                   end;
@@ -1020,6 +1024,9 @@ begin
       AppendChildElement(Node, MemoryProperties[2], MemInfo.Memory.MemoryMode.ToString);
       AppendChildElement(Node, MemoryProperties[3], BoolToStr(MemInfo.Memory.Enabled, 'true', 'false'));
       AppendChildElement(Node, MemoryProperties[4], BoolToStr(MemInfo.AttachedToBus, 'true', 'false'));
+      if (MemInfo.Memory.BusType = btMCS4) and Assigned(MemInfo.TargetPort)
+        then AppendChildElement(Node, MemoryProperties[5],
+               IntToHex(MemInfo.TargetAddress, 4) + '@' + GetPortInstanceName(MemInfo.TargetPort));
       ModulesNode.AppendChild(Node);
     end;
     // write to file
@@ -1269,6 +1276,21 @@ begin
 end;
 
 // ---- PUBLIC METHODS ----
+
+// GET INSTANCENAME FROM TIOPort
+function TForm1.GetPortInstanceName(APort: TIOPort): string;
+var
+  KeyName: string;
+begin
+  Result := '';
+  if not Assigned(APort) then Exit;
+  for KeyName in FPortInstanceDict.Keys do
+    if FPortInstanceDict[KeyName].Port = APort then
+    begin
+      Result := KeyName;
+      Exit;
+    end;
+end;
 
 // SET PROJECT MODE AT STARTUP
 procedure TForm1.SetProjectMode;
@@ -4402,6 +4424,9 @@ end;
 procedure TForm1.IODestroyOperation(AActionContext: TActionContext);
 var
   InstanceName: string;
+  KeyName:      string;
+  MappedList:   TStringList;
+  MemInfo:      TMemInfo;
   Message:      string;
   PortInfo:     TPortInfo;
 begin
@@ -4416,6 +4441,24 @@ begin
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
     Exit;
+  end;
+  // unmap from memory modules referencing this port
+  MappedList := TStringList.Create;
+  try
+    for KeyName in FMemInstanceDict.Keys do
+      if FMemInstanceDict[KeyName].TargetPort = PortInfo.Port then
+        MappedList.Add(KeyName);
+    for KeyName in MappedList do
+    begin
+      MemInfo := FMemInstanceDict[KeyName];
+      MemInfo.TargetPort := nil;
+      MemInfo.TargetAddress := 0;
+      FMemInstanceDict[KeyName] := MemInfo;
+      if Assigned(FMemPluginDict[MemInfo.ModuleName].FSetTargetPort) then
+        FMemPluginDict[MemInfo.ModuleName].FSetTargetPort(MemInfo.Memory, nil, 0);
+    end;
+  finally
+    MappedList.Free;
   end;
   try
     // destroy
