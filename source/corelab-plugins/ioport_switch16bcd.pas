@@ -87,12 +87,13 @@ function TSwitch16BCD.ReadPort(APort: Word): Byte;
 var
   x, y: Byte;
 begin
+  Result := $FF;
   if FEnabled and (APort = 0) then
   begin
     for x := 0 to MAXX do
       for y := 0 to MAXY do
         if FSB[x, y].Down then Result := y * 4 + x;
-  end else Result := $FF;
+  end;
 end;
 
 // WRITE VIRTUAL PORT

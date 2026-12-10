@@ -90,7 +90,7 @@ begin
     for x := 0 to MAXX do
       if FSB[x].Down then Value := Value + (1 shl x);
     if FDataOutNegation then Value := not Value;
-    Result := Result and $0F;
+    Result := Value and $0F;
     AllRelease(MAXX);
   end else Result := $FF;
 end;

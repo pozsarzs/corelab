@@ -71,7 +71,8 @@ M_SKIP:
 	JUN	M_LOOP
 
 EXIT:
-	JUN	EXIT		/ 4004 has no HLT instruction
+	HLT
+	NOP
 
 / ---- DISPLAY HANDLER SUBROUTINE ----
 DSPPRC:

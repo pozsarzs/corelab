@@ -1,3 +1,13 @@
+/ +----------------------------------------------------------------------------+
+/ | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
+/ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
+/ | elmanco_4004_rom1.lst                                                      |
+/ | El Manco - assembly for 4004 processor                                     |
+/ +----------------------------------------------------------------------------+
+
+/ ---- BUTTON HANDLER SUBROUTINE ----
+			ORG	$100
+		BTNPRC:
 0000  20 00		FIM	0P, $00		/ read Buttons0 from ROM 0
 0002  21		SRC	0P
 0003  EA		RDR

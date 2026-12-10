@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CoreLAB_Workspace version="1.0">
+  <Modules>
+    <TCPU id="4004" type="cpu_4004">
+      <Enabled>true</Enabled>
+      <AttachedToBus>true</AttachedToBus>
+    </TCPU>
+    <TIOPort id="Button0" type="ioport_switch4">
+      <BaseAddress>000000</BaseAddress>
+      <DataInMode>lmBCD</DataInMode>
+      <DataInNegation>false</DataInNegation>
+      <DataOutMode>lmDirect</DataOutMode>
+      <DataOutNegation>false</DataOutNegation>
+      <Enabled>true</Enabled>
+      <IntVector>00</IntVector>
+      <SelMode>lmBCD</SelMode>
+      <SelNegation>false</SelNegation>
+      <PanelCaption>MyIO</PanelCaption>
+      <PanelSize>320-240</PanelSize>
+      <PanelPosition>0-0</PanelPosition>
+      <AttachedToBus>false</AttachedToBus>
+    </TIOPort>
+    <TIOPort id="Display0" type="ioport_disp1hexbcd">
+      <BaseAddress>000000</BaseAddress>
+      <DataInMode>lmBCD</DataInMode>
+      <DataInNegation>false</DataInNegation>
+      <DataOutMode>lmBCD</DataOutMode>
+      <DataOutNegation>false</DataOutNegation>
+      <Enabled>true</Enabled>
+      <IntVector>00</IntVector>
+      <SelMode>lmBCD</SelMode>
+      <SelNegation>false</SelNegation>
+      <PanelCaption>MyIO</PanelCaption>
+      <PanelSize>320-240</PanelSize>
+      <PanelPosition>0-0</PanelPosition>
+      <AttachedToBus>true</AttachedToBus>
+    </TIOPort>
+    <TMemory id="4001" type="memory_4001rom">
+      <BaseAddress>00</BaseAddress>
+      <AddressRangeSize>256</AddressRangeSize>
+      <MemoryMode>mmROM</MemoryMode>
+      <Enabled>true</Enabled>
+      <AttachedToBus>true</AttachedToBus>
+      <MappedIOPort>0000@Button0</MappedIOPort>
+    </TMemory>
+    <TMemory id="4002" type="memory_4002ram">
+      <BaseAddress>00</BaseAddress>
+      <AddressRangeSize>80</AddressRangeSize>
+      <MemoryMode>mmRAM</MemoryMode>
+      <Enabled>true</Enabled>
+      <AttachedToBus>true</AttachedToBus>
+      <MappedIOPort>0000@Display0</MappedIOPort>
+    </TMemory>
+  </Modules>
+</CoreLAB_Workspace>

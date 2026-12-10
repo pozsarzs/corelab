@@ -1,0 +1,22 @@
+/ +----------------------------------------------------------------------------+
+/ | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
+/ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
+/ | demoio4004.lst                                                             |
+/ | Demo I/O handler for 4004 processor (BCD keypad -> R2 -> BCD display)      |
+/ +----------------------------------------------------------------------------+
+
+/ Hardware:
+/ - 4001 #0 ($00): BCD button matrix (RDR)
+/ - 4002 #0 ($00): BCD display       (WMP)
+
+			ORG	$000
+		START:
+0000  20 00		FIM	0P, $00		/ select ROM 0 and RAM 0
+0002  21		SRC	0P
+
+		LOOP:
+0003  EA		RDR			/ read BCD keypad into A
+0004  B2		XCH	R2		/ store value in R2
+0005  A2		LD	R2		/ load value from R2 into A
+0006  E1		WMP			/ write A to BCD display
+0007  40 03		JUN	LOOP		/ repeat

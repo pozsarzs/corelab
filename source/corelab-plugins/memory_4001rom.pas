@@ -125,7 +125,9 @@ end;
 // READ A ROM CELL (8 bits)
 function T4001ROM.ReadROM(AAddress: Word): Byte;
 begin
-  Result := ReadMemory(AAddress);
+  Result := 0;
+  if (AAddress shr 8) = FChipID then
+    Result := ReadMemory(AAddress and $FF);
 end;
 
 // READ I/O PORT (4 bits)

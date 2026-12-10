@@ -1,3 +1,21 @@
+/ +----------------------------------------------------------------------------+
+/ | CoreLAB v0.1 - Modular Processor Simulation Framework                      |
+/ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
+/ | elmanco_4004_rom0.lst                                                      |
+/ | El Manco - assembly for 4004 processor                                     |
+/ +----------------------------------------------------------------------------+
+
+/ Hardware:
+/ - 4001 #0 ($00): Buttons0 (RDR) - bit 0: Start, bit 3: Exit
+/ - 4001 #1 ($10): Buttons1 (RDR) - bit 0..3: Stop reels 0..3
+/ - 4002 #0 ($00): LEDs0    (WMP) - yellow status LEDs
+/ - 4002 #1 ($40): LEDs1    (WMP) - green reel LEDs
+/ - 4002 #2 ($80): Display  (WMP) - addr 0: BCD data
+/ - 4002 #3 ($C0): Display  (WMP) - addr 1: digit select (0..3)
+
+			ORG	$000
+		START:
+
 0000  D1		LDM	1		/ DISPLY = 1, 2, 3, 4
 0001  B4		XCH	R4
 0002  D2		LDM	2
@@ -54,7 +72,8 @@
 0032  40 14		JUN	M_LOOP
 
 		EXIT:
-0034  40 34		JUN	EXIT		/ 4004 has no HLT instruction
+0034  01		HLT
+0035  00		NOP
 
 / ---- DISPLAY HANDLER SUBROUTINE ----
 		DSPPRC:
