@@ -57,6 +57,7 @@ context default
     keyword whole LDPR white 
     keyword whole LDRG white 
     keyword whole LDSC white 
+    keyword whole MPME white 
     keyword whole MUL white 
     keyword whole MVIO white 
     keyword whole NMI white 
@@ -99,6 +100,7 @@ context default
     keyword whole SVSC white 
     keyword whole SWAP white 
     keyword whole SZIO white 
+    keyword whole UMME white 
     keyword whole WAIT white 
     keyword whole WRIO white 
     keyword whole WRME white 

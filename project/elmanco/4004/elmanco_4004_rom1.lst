@@ -7,7 +7,7 @@
 
 / ---- BUTTON HANDLER SUBROUTINE ----
 			ORG	$100
-		BTNPRC:
+		BTNPRC,
 0000  20 00		FIM	0P, $00		/ read Buttons0 from ROM 0
 0002  21		SRC	0P
 0003  EA		RDR
@@ -18,7 +18,7 @@
 0008  EA		RDR
 0009  B3		XCH	R3
 
-		B_B0:				/ Buttons0 bit 0: start machine
+		B_B0,				/ Buttons0 bit 0, start machine
 000A  A2		LD	R2
 000B  F6		RAR
 000C  1A 1A		JNC	B_B3
@@ -36,7 +36,7 @@
 0017  BC		XCH	R12
 0018  41 69		JUN	B_RET
 
-		B_B3:				/ Buttons0 bit 3: exit machine
+		B_B3,				/ Buttons0 bit 3, exit machine
 001A  A2		LD	R2
 001B  F5		RAL
 001C  1A 22		JNC	B_CHKR
@@ -44,13 +44,13 @@
 001F  BC		XCH	R12
 0020  41 69		JUN	B_RET
 
-		B_CHKR:
+		B_CHKR,
 0022  D2		LDM	2		/ is machine running?
 0023  F1		CLC
 0024  9C		SUB	R12
 0025  1C 69		JNZ	B_RET
 
-		B_R0:				/ Buttons1 bit 0: stop reel #0
+		B_R0,				/ Buttons1 bit 0, stop reel #0
 0027  A3		LD	R3
 0028  F6		RAR
 0029  1A 2F		JNC	B_R1
@@ -58,7 +58,7 @@
 002C  B8		XCH	R8
 002D  41 49		JUN	B_REEL
 
-		B_R1:				/ Buttons1 bit 1: stop reel #1
+		B_R1,				/ Buttons1 bit 1, stop reel #1
 002F  A3		LD	R3
 0030  F6		RAR
 0031  F6		RAR
@@ -67,7 +67,7 @@
 0035  B9		XCH	R9
 0036  41 49		JUN	B_REEL
 
-		B_R2:				/ Buttons1 bit 2: stop reel #2
+		B_R2,				/ Buttons1 bit 2, stop reel #2
 0038  A3		LD	R3
 0039  F5		RAL
 003A  F5		RAL
@@ -76,7 +76,7 @@
 003E  BA		XCH	R10
 003F  41 49		JUN	B_REEL
 
-		B_R3:				/ Buttons1 bit 3: stop reel #3
+		B_R3,				/ Buttons1 bit 3, stop reel #3
 0041  A3		LD	R3
 0042  F5		RAL
 0043  1A 69		JNC	B_RET
@@ -84,7 +84,7 @@
 0046  BB		XCH	R11
 0047  41 49		JUN	B_REEL
 
-		B_REEL:				/ check if all 4 reels are stopped
+		B_REEL,				/ check if all 4 reels are stopped
 0049  F0		CLB
 004A  88		ADD	R8
 004B  89		ADD	R9
@@ -113,10 +113,10 @@
 0064  BC		XCH	R12
 0065  41 69		JUN	B_RET
 
-		B_LOSE:
+		B_LOSE,
 0067  D4		LDM	4		/ MACHIN = 4 (LOSE)
 0068  BC		XCH	R12
 
-		B_RET:
+		B_RET,
 0069  50 5F		JMS	LEDPRC		/ refresh LEDs
 006B  C0		BBL	0

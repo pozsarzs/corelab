@@ -14,7 +14,7 @@
 / - 4002 #3 ($C0): Display  (WMP) - addr 1: digit select (0..3)
 
 			ORG	$000
-		START:
+		START,
 
 0000  D1		LDM	1		/ DISPLY = 1, 2, 3, 4
 0001  B4		XCH	R4
@@ -39,7 +39,7 @@
 
 0012  50 5F		JMS	LEDPRC		/ initialize LEDs
 
-		M_LOOP:
+		M_LOOP,
 0014  50 36		JMS	DSPPRC		/ display handler
 0016  51 00		JMS	BTNPRC		/ button handler
 
@@ -51,32 +51,31 @@
 001D  A8		LD	R8		/ reel 0 spinning?
 001E  1C 21		JNZ	M_R1
 0020  64		INC	R4
-		M_R1:
+		M_R1,
 0021  A9		LD	R9		/ reel 1 spinning?
 0022  1C 25		JNZ	M_R2
 0024  65		INC	R5
-		M_R2:
+		M_R2,
 0025  AA		LD	R10		/ reel 2 spinning?
 0026  1C 29		JNZ	M_R3
 0028  66		INC	R6
-		M_R3:
+		M_R3,
 0029  AB		LD	R11		/ reel 3 spinning?
 002A  1C 2D		JNZ	M_SKIP
 002C  67		INC	R7
 
-		M_SKIP:
+		M_SKIP,
 002D  D5		LDM	5		/ MACHIN == 5 (EXIT)?
 002E  F1		CLC
 002F  9C		SUB	R12
 0030  14 34		JZ	EXIT
 0032  40 14		JUN	M_LOOP
 
-		EXIT:
-0034  01		HLT
-0035  00		NOP
+		EXIT,
+0034  40 34		JUN	EXIT		/ infinite loop at the end of execution
 
 / ---- DISPLAY HANDLER SUBROUTINE ----
-		DSPPRC:
+		DSPPRC,
 0036  20 C0		FIM	0P, $C0		/ select digit 3 (RAM 3)
 0038  21		SRC	0P
 0039  D3		LDM	3
@@ -116,23 +115,23 @@
 005E  C0		BBL	0
 
 / ---- LED HANDLER SUBROUTINE ----
-		LEDPRC:
-005F  D2		LDM	2		/ LEDs0 (status): MACHIN == 2 (RUN)?
+		LEDPRC,
+005F  D2		LDM	2		/ LEDs0 (status), MACHIN == 2 (RUN)?
 0060  F1		CLC
 0061  9C		SUB	R12
 0062  1C 67		JNZ	L_WIN
 0064  D6		LDM	6		/ 0110b
 0065  40 70		JUN	L_OUT0
-		L_WIN:
+		L_WIN,
 0067  D3		LDM	3		/ MACHIN == 3 (WIN)?
 0068  F1		CLC
 0069  9C		SUB	R12
 006A  1C 6F		JNZ	L_ZERO
 006C  DF		LDM	15		/ 1111b
 006D  40 70		JUN	L_OUT0
-		L_ZERO:
+		L_ZERO,
 006F  D0		LDM	0		/ 0000b
-		L_OUT0:
+		L_OUT0,
 0070  20 00		FIM	0P, $00		/ write LEDs0 to RAM 0
 0072  21		SRC	0P
 0073  E1		WMP
@@ -146,28 +145,28 @@
 007A  F1		CLC
 007B  8D		ADD	R13
 007C  BD		XCH	R13
-		L_R2:
+		L_R2,
 007D  AA		LD	R10		/ reel #2 spinning?
 007E  1C 84		JNZ	L_R3
 0080  D4		LDM	4
 0081  F1		CLC
 0082  8D		ADD	R13
 0083  BD		XCH	R13
-		L_R3:
+		L_R3,
 0084  A9		LD	R9		/ reel #1 spinning?
 0085  1C 8B		JNZ	L_R4
 0087  D2		LDM	2
 0088  F1		CLC
 0089  8D		ADD	R13
 008A  BD		XCH	R13
-		L_R4:
+		L_R4,
 008B  A8		LD	R8		/ reel #0 spinning?
 008C  1C 92		JNZ	L_OUT1
 008E  D1		LDM	1
 008F  F1		CLC
 0090  8D		ADD	R13
 0091  BD		XCH	R13
-		L_OUT1:
+		L_OUT1,
 0092  20 40		FIM	0P, $40		/ write LEDs1 to RAM 1
 0094  21		SRC	0P
 0095  AD		LD	R13

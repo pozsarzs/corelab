@@ -11,7 +11,7 @@ Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>
 
 ## Getting started
 
-Clone directly the extension to your VSCode extension path as suggested:  
+Clone directly the extension to your VS Code extension path as suggested:  
 
 ```
 git clone git@github.com:pozsarzs/corelab_scriptembly.git ~/.vscode/extensions/

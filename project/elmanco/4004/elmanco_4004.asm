@@ -14,7 +14,7 @@
 / - 4002 #3 ($C0): Display  (WMP) - addr 1: digit select (0..3)
 
 	ORG	$000
-START:
+START,
 	LDM	1		/ DISPLY = 1, 2, 3, 4
 	XCH	R4
 	LDM	2
@@ -38,7 +38,7 @@ START:
 
 	JMS	LEDPRC		/ initialize LEDs
 
-M_LOOP:
+M_LOOP,
 	JMS	DSPPRC		/ display handler
 	JMS	BTNPRC		/ button handler
 
@@ -50,32 +50,31 @@ M_LOOP:
 	LD	R8		/ reel 0 spinning?
 	JNZ	M_R1
 	INC	R4
-M_R1:
+M_R1,
 	LD	R9		/ reel 1 spinning?
 	JNZ	M_R2
 	INC	R5
-M_R2:
+M_R2,
 	LD	R10		/ reel 2 spinning?
 	JNZ	M_R3
 	INC	R6
-M_R3:
+M_R3,
 	LD	R11		/ reel 3 spinning?
 	JNZ	M_SKIP
 	INC	R7
 
-M_SKIP:
+M_SKIP,
 	LDM	5		/ MACHIN == 5 (EXIT)?
 	CLC
 	SUB	R12
 	JZ	EXIT
 	JUN	M_LOOP
 
-EXIT:
-	HLT
-	NOP
+EXIT,
+	JUN	EXIT            / infinite loop at the end of execution
 
 / ---- DISPLAY HANDLER SUBROUTINE ----
-DSPPRC:
+DSPPRC,
 	FIM	0P, $C0		/ select digit 3 (RAM 3)
 	SRC	0P
 	LDM	3
@@ -115,23 +114,23 @@ DSPPRC:
 	BBL	0
 
 / ---- LED HANDLER SUBROUTINE ----
-LEDPRC:
-	LDM	2		/ LEDs0 (status): MACHIN == 2 (RUN)?
+LEDPRC,
+	LDM	2		/ LEDs0 (status), MACHIN == 2 (RUN)?
 	CLC
 	SUB	R12
 	JNZ	L_WIN
 	LDM	6		/ 0110b
 	JUN	L_OUT0
-L_WIN:
+L_WIN,
 	LDM	3		/ MACHIN == 3 (WIN)?
 	CLC
 	SUB	R12
 	JNZ	L_ZERO
 	LDM	15		/ 1111b
 	JUN	L_OUT0
-L_ZERO:
+L_ZERO,
 	LDM	0		/ 0000b
-L_OUT0:
+L_OUT0,
 	FIM	0P, $00		/ write LEDs0 to RAM 0
 	SRC	0P
 	WMP
@@ -145,28 +144,28 @@ L_OUT0:
 	CLC
 	ADD	R13
 	XCH	R13
-L_R2:
+L_R2,
 	LD	R10		/ reel #2 spinning?
 	JNZ	L_R3
 	LDM	4
 	CLC
 	ADD	R13
 	XCH	R13
-L_R3:
+L_R3,
 	LD	R9		/ reel #1 spinning?
 	JNZ	L_R4
 	LDM	2
 	CLC
 	ADD	R13
 	XCH	R13
-L_R4:
+L_R4,
 	LD	R8		/ reel #0 spinning?
 	JNZ	L_OUT1
 	LDM	1
 	CLC
 	ADD	R13
 	XCH	R13
-L_OUT1:
+L_OUT1,
 	FIM	0P, $40		/ write LEDs1 to RAM 1
 	SRC	0P
 	LD	R13
@@ -176,7 +175,7 @@ L_OUT1:
 
 / ---- BUTTON HANDLER SUBROUTINE ----
 	ORG	$100
-BTNPRC:
+BTNPRC,
 	FIM	0P, $00		/ read Buttons0 from ROM 0
 	SRC	0P
 	RDR
@@ -187,7 +186,7 @@ BTNPRC:
 	RDR
 	XCH	R3
 
-B_B0:				/ Buttons0 bit 0: start machine
+B_B0,				/ Buttons0 bit 0, start machine
 	LD	R2
 	RAR
 	JNC	B_B3
@@ -205,7 +204,7 @@ B_B0:				/ Buttons0 bit 0: start machine
 	XCH	R12
 	JUN	B_RET
 
-B_B3:				/ Buttons0 bit 3: exit machine
+B_B3,				/ Buttons0 bit 3, exit machine
 	LD	R2
 	RAL
 	JNC	B_CHKR
@@ -213,13 +212,13 @@ B_B3:				/ Buttons0 bit 3: exit machine
 	XCH	R12
 	JUN	B_RET
 
-B_CHKR:
+B_CHKR,
 	LDM	2		/ is machine running?
 	CLC
 	SUB	R12
 	JNZ	B_RET
 
-B_R0:				/ Buttons1 bit 0: stop reel #0
+B_R0,				/ Buttons1 bit 0, stop reel #0
 	LD	R3
 	RAR
 	JNC	B_R1
@@ -227,7 +226,7 @@ B_R0:				/ Buttons1 bit 0: stop reel #0
 	XCH	R8
 	JUN	B_REEL
 
-B_R1:				/ Buttons1 bit 1: stop reel #1
+B_R1,				/ Buttons1 bit 1, stop reel #1
 	LD	R3
 	RAR
 	RAR
@@ -236,7 +235,7 @@ B_R1:				/ Buttons1 bit 1: stop reel #1
 	XCH	R9
 	JUN	B_REEL
 
-B_R2:				/ Buttons1 bit 2: stop reel #2
+B_R2,				/ Buttons1 bit 2, stop reel #2
 	LD	R3
 	RAL
 	RAL
@@ -245,7 +244,7 @@ B_R2:				/ Buttons1 bit 2: stop reel #2
 	XCH	R10
 	JUN	B_REEL
 
-B_R3:				/ Buttons1 bit 3: stop reel #3
+B_R3,				/ Buttons1 bit 3, stop reel #3
 	LD	R3
 	RAL
 	JNC	B_RET
@@ -253,7 +252,7 @@ B_R3:				/ Buttons1 bit 3: stop reel #3
 	XCH	R11
 	JUN	B_REEL
 
-B_REEL:				/ check if all 4 reels are stopped
+B_REEL,				/ check if all 4 reels are stopped
 	CLB
 	ADD	R8
 	ADD	R9
@@ -282,10 +281,10 @@ B_REEL:				/ check if all 4 reels are stopped
 	XCH	R12
 	JUN	B_RET
 
-B_LOSE:
+B_LOSE,
 	LDM	4		/ MACHIN = 4 (LOSE)
 	XCH	R12
 
-B_RET:
+B_RET,
 	JMS	LEDPRC		/ refresh LEDs
 	BBL	0

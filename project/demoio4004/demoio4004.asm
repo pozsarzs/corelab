@@ -10,11 +10,11 @@
 / - 4002 #0 ($00): BCD display       (WMP)
 
 	ORG	$000
-START:
+START,
 	FIM	0P, $00		/ select ROM 0 and RAM 0
 	SRC	0P
 
-LOOP:
+LOOP,
 	RDR			/ read BCD keypad into A
 	XCH	R2		/ store value in R2
 	LD	R2		/ load value from R2 into A

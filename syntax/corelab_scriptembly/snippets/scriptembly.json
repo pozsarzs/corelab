@@ -314,6 +314,13 @@
         ],
         "description": "Change to script mode and load script from file."
     },
+    "MPME": {
+        "prefix": "MPME",
+        "body": [
+            "MPME instancename address@ioportinstancename"
+        ],
+        "description": "Map I/O port instance to memory instance."
+    },
     "MUL": {
         "prefix": "MUL",
         "body": [
@@ -607,6 +614,13 @@
             "SZIO instancename width-height"
         ],
         "description": "Set size of I/O device panel."
+    },
+    "UMME": {
+        "prefix": "UMME",
+        "body": [
+            "UMME instancename"
+        ],
+        "description": "Unmap I/O port instance from memory instance."
     },
     "WAIT": {
         "prefix": "WAIT",

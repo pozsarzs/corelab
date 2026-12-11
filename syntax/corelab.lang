@@ -71,6 +71,7 @@
       <keyword>LDPR</keyword> 
       <keyword>LDRG</keyword> 
       <keyword>LDSC</keyword> 
+      <keyword>MPME</keyword> 
       <keyword>MUL</keyword> 
       <keyword>MVIO</keyword> 
       <keyword>NMI</keyword> 
@@ -113,6 +114,7 @@
       <keyword>SVSC</keyword> 
       <keyword>SWAP</keyword> 
       <keyword>SZIO</keyword> 
+      <keyword>UMME</keyword> 
       <keyword>WAIT</keyword> 
       <keyword>WRIO</keyword> 
       <keyword>WRME</keyword> 
