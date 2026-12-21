@@ -1,5 +1,6 @@
-corelab (0.1) unstable; urgency=low
+corelab (0.1.0-alpha1) unstable; urgency=low
 
-  * Initial release.
+  * Feature Freeze Pre-release.
+    It’s done. From this point on, there will only be bug fixes until the v0.1.0 release.
 
- -- Pozsár Zsolt <pozsarzs@gmail.com> THU, 31 dec 2026 23:59:59
+ -- Pozsár Zsolt <pozsarzs@gmail.com> FRI, 11 dec 2026 21:55:12

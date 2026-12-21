@@ -49,15 +49,31 @@ architectures easier to explore. The project has several main objectives:
 
 _0.2.0_
 The second release is planned to include the following changes:
- - [ ] Hexa program editor with instant disassembler.
- - [ ] Saving and restoring the current state of the program and the simulation.
- - [ ] Calculating virtual processor time from cycle time for more precise timing.
- - [ ] AMD 2900 bit-slice microprocessor family plugin.
- 
+
+- [ ] Hex program editor with instant disassembler,
+- [ ] System topology viewer,
+- [ ] Saving and restoring the current state of the program and the simulation,
+- [ ] General, property-based I/O port assignment across all module types (replacing the btMCS4 memory-only assignment),
+- [ ] Configurable general-purpose I/O interface base class,
+  - [ ] Intel 8255 PPI class and plugin,
+  - [ ] Zilog Z80 PIO class and plugin,
+  - [ ] Motorola MC6821 PIA class and plugin,
+  - [ ] MOS Technology 6250 PIA class and plugin,
+- [ ] Memory-mapped I/O adapter class and plugin,
+- [ ] Motorola MC6800 processor class and plugin (8 bit Neumann, big-endian, memory-mapped I/O),
+- [ ] MOS Technology 6502 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O).
+
+Experimental things:
+- [ ] 16-bit data bus in addition to the existing two,
+- [ ] К1801ВМ1 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O),
+- [ ] К1801ВМ2 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O),
+- [ ] К1801ВП1-033 PIO interface class and plugin,
+- [ ] К1801ВП1-035 PIO interface class and plugin.
+
 ### Release history  
 
 <details>
- <summary><i>v0.1.0</i></summary>
+ <summary><i>v0.1.0-alpha1 - Feature Freeze Pre-release</i></summary>
  This is the first developer test release. The program is functional, but it
  is not yet ready for general use. This release is intended to test the build
  process, operation, packaging, and installation in all supported environments.
@@ -80,7 +96,7 @@ The second release is planned to include the following changes:
 |**User interface**        |Graphical User Interface (GUI) with scriptable command-line control                  |
 |**Running modes**         |Normal mode or interpreter mode                                                      |
 |**Simulation type**       |Instruction-level operation (not cycle-accurate)                                     |
-|**Supported architecture**|Von Neumann and Harvard architectures                                                |
+|**Supported architecture**|Neumann and Harvard architectures                                                    |
 |**Supported processors**  |4-bit and 8-bit microprocessors and simple microcontrollers                          |
 |**Simulation environment**|Configurable memory space and virtual I/O ports or devices                           |
 |**Modular architecture**  |Dynamically loadable CPUs and peripherals                                            |
@@ -93,7 +109,7 @@ The second release is planned to include the following changes:
 |**CoreLAB**    |Simulation framework                                     |
 |**CLIOPort**   |Standard-bus-compatible I/O port and device plugin tester|
 |**CLMemory**   |Standard-bus-compatible memory plugin tester             |
-|**CLProcessor**|Standard-bus-compatible Von Neumann CPU plugin tester    |
+|**CLProcessor**|Standard-bus-compatible Neumann CPU plugin tester        |
 
 ### Command line utilities
 
@@ -134,14 +150,25 @@ The second release is planned to include the following changes:
 |**Virtual pushbutton array and matrix**|Linear and matrix-arranged momentary pushbuttons for binary input.                                    |
 |**Virtual switch array and matrix**    |Linear and matrix-arranged toggle switches that provide persistent binary input through virtual ports.|
 
-### Supported processors
+### Supported chips
 
- - **Intel 4004:** 4-bit Harvard-architecture microprocessor (1971), used with the 4001 and 4002 chips.
+ - **Intel 4004:** 4-bit Harvard-architecture microprocessor (1971),
+   - **Intel 4001:** 256 Byte ROM with 4 bit I/O port,
+   - **Intel 4002:** 80 x 4 bit RAM with 4 bit output port.
  - **Intel 4040:** 4-bit Harvard-architecture microprocessor (1974).
- - **Intel 8008:** 8-bit Von Neumann-architecture microprocessor (1972).
- - **Intel 8080:** 8-bit Von Neumann-architecture microprocessor (1974).
- - **Intel 8085:** 8-bit Von Neumann-architecture microprocessor (1976).
- - **Zilog Z80:** 8-bit Von Neumann-architecture microprocessor (1976).
+ - **Intel 8008:** 8-bit Neumann-architecture microprocessor (1972).
+ - **Intel 8080:** 8-bit Neumann-architecture microprocessor (1974).
+ - **Intel 8085:** 8-bit Neumann-architecture microprocessor (1976).
+ - **Zilog Z80:** 8-bit Neumann-architecture microprocessor (1976).
+
+### Eastern European clones by country of manufacture
+
+|Original         |USSR                  |GDR               |
+|-----------------|----------------------|------------------|
+|Intel 8008       |                      |U808, U808D       |
+|Intel 8080, 8080A|КР580ВМ80А, КР580ИК80А|                  |
+|Intel 8085, 8085A|КР1821ВМ85А           |                  |
+|Zilog Z80        |КР1858ВМ1, Т34ВМ1     |U880, UA880, UB880|
 
 ## III. Screenshots
 
