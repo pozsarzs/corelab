@@ -15,8 +15,8 @@ unit frmsizepos;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  Spin;
+  Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, Spin, StdCtrls,
+  SysUtils;
 type
   { TForm4 }
   TForm4 = class(TForm)

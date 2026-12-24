@@ -15,14 +15,12 @@ unit ucommon;
 {$MODE OBJFPC} {$H+} {$MACRO ON}
 interface
 uses
-  {$IFDEF WINDOWS} Windows, {$ENDIF} SysUtils, Generics.Collections, syncobjs,
+  Generics.Collections, {$IFDEF WINDOWS} Windows, {$ENDIF} SysUtils, syncobjs,
   core_cpu, core_memory, core_ioport;
 {$IFDEF WINDOWS}
   const
     CSIDL_PROFILE = 40;
     SHGFP_TYPE_CURRENT = 0;
-  var
-    Buffer: array[0..MAX_PATH] of Char;
 {$ENDIF}
 type
   // allocated simulation objects and its types
@@ -79,6 +77,8 @@ implementation
            external 'Shell32.dll' name 'SHGetFolderPathA';
 
   function GetUserProfile: string;
+  var
+    Buffer: array[0..MAX_PATH] of Char;
   begin
     FillChar(Buffer, SizeOf(Buffer), 0);
     ShGetFolderPath(0, CSIDL_PROFILE, 0, SHGFP_TYPE_CURRENT, buffer);

@@ -15,8 +15,7 @@ unit frmcaption;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  Spin;
+  Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, StdCtrls, SysUtils;
 type
   { TForm3 }
   TForm3 = class(TForm)
@@ -58,12 +57,6 @@ begin
 end;
 
 // ---- EVENT HANDLER METHODS ----
-
-// EDITINGDONE EVENT
-procedure TForm3.Edit1EditingDone(Sender: TObject);
-begin
-  Button1.Click;
-end;
 
 // CLOSE WITH CANCEL
 procedure TForm3.Button2Click(Sender: TObject);

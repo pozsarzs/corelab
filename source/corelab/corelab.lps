@@ -8,6 +8,8 @@
         <Filename Value="corelab.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
+        <TopLine Value="223"/>
+        <CursorPos X="25" Y="190"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -431,20 +433,20 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="13"/>
         <CursorPos X="28" Y="31"/>
-        <UsageCount Value="0"/>
+        <UsageCount Value="10"/>
       </Unit>
       <Unit>
         <Filename Value="../corelab-core/core_bus.pas"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="22" Y="4"/>
-        <UsageCount Value="0"/>
+        <UsageCount Value="10"/>
       </Unit>
       <Unit>
         <Filename Value="commandengine/scriptengine.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="18"/>
         <CursorPos X="3" Y="37"/>
-        <UsageCount Value="0"/>
+        <UsageCount Value="10"/>
       </Unit>
       <Unit>
         <Filename Value="scriptengine/reg-access.pas"/>
@@ -542,21 +544,21 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="60"/>
         <CursorPos Y="94"/>
-        <UsageCount Value="0"/>
+        <UsageCount Value="10"/>
       </Unit>
       <Unit>
         <Filename Value="commandengine/reg-o.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="42"/>
         <CursorPos X="63" Y="60"/>
-        <UsageCount Value="0"/>
+        <UsageCount Value="10"/>
       </Unit>
       <Unit>
         <Filename Value="commandengine/reg-s.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="7"/>
         <CursorPos Y="4"/>
-        <UsageCount Value="0"/>
+        <UsageCount Value="10"/>
       </Unit>
       <Unit>
         <Filename Value="/usr/lib/lazarus/2.2.6/lcl/include/customform.inc"/>
@@ -587,7 +589,7 @@
         <UsageCount Value="9"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="29">
+    <JumpHistory HistoryIndex="28">
       <Position>
         <Filename Value="frmmain.pas"/>
       </Position>
@@ -610,10 +612,6 @@
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="1276" Column="29" TopLine="1265"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="4372" Column="3" TopLine="4411"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
@@ -642,10 +640,6 @@
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="457" Column="27" TopLine="437"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="1022" Column="35" TopLine="1094"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
@@ -706,6 +700,10 @@
       <Position>
         <Filename Value="corelab.lpr"/>
         <Caret Line="94" Column="19" TopLine="87"/>
+      </Position>
+      <Position>
+        <Filename Value="corelab.lpr"/>
+        <Caret Line="138" Column="24" TopLine="146"/>
       </Position>
     </JumpHistory>
     <RunParams>

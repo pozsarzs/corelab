@@ -81,7 +81,7 @@ RegisterCommand(TCommand.Create('SHSE',
                                 0,
                                 @Form1.VShowScriptEditorOperation,
                                 True,
-                                [omInteractive, omScript]));
+                                [omScript]));
 
 RegisterCommand(TCommand.Create('SHSC',
                                 'Show ScriptConsole window.',
@@ -90,7 +90,7 @@ RegisterCommand(TCommand.Create('SHSC',
                                 0,
                                 @Form1.VShowScriptConsoleOperation,
                                 True,
-                                [omInteractive, omScript]));
+                                [omScript]));
 
 RegisterCommand(TCommand.Create('RNIO',
                                 'Rename I/O device panel.',

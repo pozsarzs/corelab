@@ -16,10 +16,10 @@ unit frmmain;
 {$I define.pas}
 interface
 uses
-  CMem, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Buttons, ValEdit,
-  ExtCtrls, EditBtn, ShellCtrls, DynLibs, Grids, Menus, ComCtrls, ActnList,
-  Types, Process, HelpIntfs, LazHelpCHM, LazHelpIntf, StdCtrls, core_bus,
-  core_ioport, core_gioport, frmabout, frmcaption, frmsizepos, ucommon;
+  ActnList, Buttons, Classes, ComCtrls, Controls, Dialogs, DynLibs, EditBtn,
+  ExtCtrls, Forms, Graphics, Grids, HelpIntfs, LazHelpCHM, LazHelpIntf, Menus,
+  Process, ShellCtrls, StdCtrls, SysUtils, Types, ValEdit, frmabout, frmcaption,
+  frmsizepos, core_bus, core_ioport, core_gioport, ucommon;
 type
   TPluginAttributes = record
     PFilename:         string;                         // filename of the module
@@ -176,8 +176,10 @@ type
     procedure ImpExpProperties(Direction: TOpDirection);
     procedure InterruptHandler(Sender: TIOPort; Vector: Byte);
     procedure RefreshProperties(Direction: TOpDirection);
+    procedure ResetPluginUI;
     procedure SetIgnoreHelp(AIgnoreHelp: Boolean);
     procedure SetPluginDirectory(APluginDirectory: string);
+    procedure UnloadCurrentPlugin(IsDestroying: Boolean = False);
   public
     property IgnoreHelp: Boolean read FIgnoreHelp write SetIgnoreHelp;
     property EXEDirectory: string read FEXEDirectory;
@@ -384,12 +386,33 @@ begin
   end;
 end;
 
+//  RESET GUI
+procedure TForm1.ResetPluginUI;
+begin
+  ValueListEditor1.Clear;
+  ValueListEditor2.Clear;
+  ValueListEditor1.Enabled := False;
+  ValueListEditor2.Enabled := False;
+  ShowPluginWindow.Enabled := False;
+  SetPluginWindowCaption.Enabled := False;
+  SetPluginWindowSizePosition.Enabled := False;
+  ReadAByte.Enabled := False;
+  WriteAByte.Enabled := False;
+  LoadStatus.Enabled := False;
+  SaveStatus.Enabled := False;
+  Form1.Caption := Application.Title;
+  StatusBar1.Panels.Items[1].Text := '';
+  StatusBar1.Panels.Items[2].Text := '';
+end;
+
 // SET HELP SYSTEM
 procedure TForm1.SetIgnoreHelp(AIgnoreHelp: Boolean);
 var
   CHMFile, CHMViewer: string;
   CHMFileExists, CHMViewerExists: boolean;
 begin
+  CHMFileExists := False;
+  CHMViewerExists := False;
   FIgnoreHelp := AIgnoreHelp;
   if not FIgnoreHelp then
   begin
@@ -446,6 +469,41 @@ begin
   FPluginDirectory := APluginDirectory;
   DirectoryEdit1.Directory := FPluginDirectory;
   RefreshPluginList.Execute;
+end;
+
+// CLEAN LIBRARY, PORT AND POINTERS
+procedure TForm1.UnloadCurrentPlugin(IsDestroying: Boolean = False);
+begin
+  if LoadedPlugin.PHasPanel and Assigned(CurrentPort) and Assigned(FreePanel) then
+  begin
+    if Assigned(HidePanel) then HidePanel(CurrentPort);
+    FreePanel(CurrentPort);
+    if not IsDestroying then Application.ProcessMessages;
+  end;
+  if Assigned(CurrentPort) then
+  begin
+    if Assigned(SetIntHandler) then SetIntHandler(CurrentPort, nil, 0);
+    if Assigned(DestroyPort) then DestroyPort(CurrentPort);
+    CurrentPort := nil;
+  end;
+  if LibHandle <> NilHandle then
+  begin
+    if not LoadedPlugin.PHasPanel then UnloadLibrary(LibHandle);
+    LibHandle := NilHandle;
+  end;
+  CreatePort := nil;
+  DestroyPort := nil;
+  CreatePanel := nil;
+  FreePanel := nil;
+  ShowPanel := nil;
+  HidePanel := nil;
+  RenamePanel := nil;
+  ResizePanel := nil;
+  MovePanel := nil;
+  SetIntHandler := nil;
+  LoadState := nil;
+  SaveState := nil;
+  LoadedPlugin := Default(TPluginAttributes);
 end;
 
 // ---- EVENT HANDLER METHODS ----
@@ -537,7 +595,7 @@ procedure TForm1.MenuItem17Click(Sender: TObject);
 begin
   if DirectoryExists(MenuItem17.Caption, True)
     then PluginDirectory := MenuItem17.Caption
-    else MenuItem18.Enabled := False;
+    else MenuItem17.Enabled := False;
 end;
 
 procedure TForm1.MenuItem18Click(Sender: TObject);
@@ -579,53 +637,22 @@ end;
 // LOAD/CHANGE PLUGIN
 procedure TForm1.LoadChangePluginExecute(Sender: TObject);
 var
-  b: Byte;
+  b: Integer;
   SelectedFile: String;
 begin
   if ShellListView1.Selected <> nil then
   begin
     SelectedFile := ShellListView1.GetPathFromItem(ShellListView1.Selected);
-    // remove previous loaded module
-    // panel
-    if Assigned(FreePanel) then
-    begin
-      if Assigned(HidePanel) then HidePanel(CurrentPort);
-      FreePanel(CurrentPort);
-      Application.ProcessMessages;
-    end;
-    // port
-    if Assigned(CurrentPort) then
-    begin
-      SetIntHandler(CurrentPort, nil, 0);
-      DestroyPort(CurrentPort);
-      CurrentPort := nil;
-    end;
-    if LibHandle <> NilHandle then
-    begin
-      // UnloadLibrary(LibHandle);
-      LibHandle := NilHandle;
-      // port
-      CreatePort := nil;
-      DestroyPort := nil;
-      // panel
-      CreatePanel := nil;
-      FreePanel := nil;
-      ShowPanel := nil;
-      HidePanel := nil;
-      RenamePanel := nil;
-      ResizePanel := nil;
-      MovePanel := nil;
-      // module
-      SetIntHandler := nil;
-      LoadState := nil;
-      SaveState := nil;
-    end;
+    SelectedFile := ShellListView1.GetPathFromItem(ShellListView1.Selected);
+    UnloadCurrentPlugin;
     // load new module
     LibHandle := LoadLibrary(SelectedFile);
+    // load error
     if LibHandle = NilHandle then
     begin
       ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, GetLoadErrorStr]));
-      exit;
+      ResetPluginUI;
+      Exit;
     end;
     // search exported function and instantiation
     // port
@@ -644,24 +671,52 @@ begin
     Pointer(LoadState) := GetProcedureAddress(LibHandle, 'ioport_loadstate');
     Pointer(SaveState) := GetProcedureAddress(LibHandle, 'ioport_savestate');
     // load data
-    if (Assigned(CreatePort)) and (Assigned(DestroyPort)) then
+    CurrentPort := CreatePort();
+    // check instantiating
+    if Assigned(CreatePort) and Assigned(DestroyPort) then
     begin
       CurrentPort := CreatePort();
+      if not Assigned(CurrentPort) then
+      begin
+        ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, 'CreatePort returned nil']));
+        UnloadCurrentPlugin;
+        ResetPluginUI;
+        Exit;
+      end;
       LoadedPlugin.PFilename := SelectedFile;
       // set interrupt handler
-      SetIntHandler(CurrentPort, @InterruptHandler, $32);
+      if Assigned(SetIntHandler) then SetIntHandler(CurrentPort, @InterruptHandler, $32);
       // get properties
       ImpExpProperties(opPlugin2Var);
       // show properties
       RefreshProperties(opVar2List);
       // preset address/data table
       ValueListEditor2.Clear;
-      for b := 0 to LoadedPlugin.PAddressRangeSize - 1 do
+      if LoadedPlugin.PAddressRangeSize > 0 then
       begin
-        ValueListEditor2.InsertRow('BA+' + b.ToString, '', True);
-        ValueListEditor2.Cells[1, b + 1] := '0';
+        ValueListEditor2.Enabled := LoadedPlugin.PAddressRangeSize > 0;
+        for b := 0 to LoadedPlugin.PAddressRangeSize - 1 do
+        begin
+          ValueListEditor2.InsertRow('BA+' + b.ToString, '', True);
+          ValueListEditor2.Cells[1, b + 1] := '0';
+        end;
       end;
-      ValueListEditor2.Enabled := True;
+      // module with non-standard system bus
+      if LoadedPlugin.PBusType <> btStandard then
+      begin
+        with ActionList1 do
+        begin
+          ReadAByte.Enabled := False;
+          WriteAByte.Enabled := False;
+          LoadStatus.Enabled := False;
+          SaveStatus.Enabled := False;
+          ShowPluginWindow.Enabled := False;
+          SetPluginWindowCaption.Enabled := False;
+          SetPluginWindowSizePosition.Enabled := False;
+        end;
+        ShowMessage(MSG28);
+        Exit;
+      end;
       // show panel
       if LoadedPlugin.PHasPanel and
         Assigned(CreatePanel) and Assigned(ShowPanel) and
@@ -688,40 +743,12 @@ begin
       ShowPluginWindow.Enabled := LoadedPlugin.PHasPanel;
       SetPluginWindowCaption.Enabled := LoadedPlugin.PHasPanel;
       SetPluginWindowSizePosition.Enabled := LoadedPlugin.PHasPanel;
-      // module with non-standard system bus
-      if LoadedPlugin.PBusType <> btStandard then
-      begin
-        with ActionList1 do
-        begin
-          ReadAByte.Enabled := False;
-          WriteAByte.Enabled := False;
-          LoadStatus.Enabled := False;
-          SaveStatus.Enabled := False;
-          ShowPluginWindow.Enabled := False;
-          SetPluginWindowCaption.Enabled := False;
-          SetPluginWindowSizePosition.Enabled := False;
-        end;
-        ShowMessage(MSG28);
-      end;
     end else
-    begin
-      // loading error
-      ShowMessage(MSG01 + MSG05);
-      ValueListEditor1.Clear;
-      ValueListEditor2.Clear;
-      UnloadLibrary(LibHandle);
-      LibHandle := NilHandle;
-      ValueListEditor1.Enabled := False;
-      ValueListEditor2.Enabled := False;
-      ShowPluginWindow.Enabled := False;
-      SetPluginWindowCaption.Enabled := False;
-      SetPluginWindowSizePosition.Enabled := False;
-      // disable plugin relevant actions
-      ReadAByte.Enabled := False;
-      WriteAByte.Enabled := False;
-      LoadStatus.Enabled := False;
-      SaveStatus.Enabled := False;
-    end;
+  end else
+  begin
+    ShowMessage(MSG01 + MSG05);
+    UnloadCurrentPlugin;
+    ResetPluginUI;
   end;
 end;
 
@@ -758,7 +785,7 @@ end;
 // SET PANEL CAPTION
 procedure TForm1.SetPluginWindowCaptionExecute(Sender: TObject);
 begin
-  if LoadedPlugin.PHasPanel and Assigned(CreatePanel) then
+  if LoadedPlugin.PHasPanel and Assigned(RenamePanel) then
   begin
     with Form3 do
     begin
@@ -772,7 +799,7 @@ end;
 // MOVE AND RESIZE PANEL
 procedure TForm1.SetPluginWindowSizePositionExecute(Sender: TObject);
 begin
-  if LoadedPlugin.PHasPanel and Assigned(CreatePanel) then
+  if LoadedPlugin.PHasPanel and Assigned(ResizePanel) and  Assigned(MovePanel) then
   begin
     with Form4 do
     begin
@@ -846,11 +873,12 @@ begin
         ShowMessage(MSG01 + Format(MSG24, [FileName]));
         exit;
       end;
-      if not LoadState(CurrentPort, LoadStream) then ShowMessage(MSG01 + MSG25) else
-      begin
-        ImpExpProperties(opPlugin2Var);
-        RefreshProperties(opVar2List);
-      end;
+      if Assigned(CurrentPort) and Assigned(LoadState) then
+        if not LoadState(CurrentPort, LoadStream) then ShowMessage(MSG01 + MSG25) else
+        begin
+          ImpExpProperties(opPlugin2Var);
+          RefreshProperties(opVar2List);
+        end;
     finally
       LoadStream.Free;
     end;
@@ -874,12 +902,13 @@ begin
     Filename := SaveDialog1.FileName;
     SaveStream := TMemoryStream.Create;
     try
-      if not SaveState(CurrentPort, SaveStream) then ShowMessage(MSG01 + MSG20) else
-        try
-          SaveStream.SaveToFile(FileName);
-        except
-          ShowMessage(MSG01 + Format(MSG22, [FileName]));
-        end;
+      if Assigned(CurrentPort) and Assigned(SaveState) then
+        if not SaveState(CurrentPort, SaveStream) then ShowMessage(MSG01 + MSG20) else
+          try
+            SaveStream.SaveToFile(FileName);
+          except
+            ShowMessage(MSG01 + Format(MSG22, [FileName]));
+          end;
     finally
       SaveStream.Free;
     end;
@@ -901,23 +930,7 @@ end;
 // ONCREATE EVENT
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  CurrentPort := nil;
-  LibHandle := NilHandle;
-  // port
-  CreatePort := nil;
-  DestroyPort := nil;
-  // panel
-  CreatePanel := nil;
-  FreePanel := nil;
-  ShowPanel := nil;
-  HidePanel := nil;
-  RenamePanel := nil;
-  ResizePanel := nil;
-  MovePanel := nil;
-  // module
-  SetIntHandler := nil;
-  LoadState := nil;
-  SaveState := nil;
+  UnloadCurrentPlugin;
   // general
   FIgnoreHelp := false;
   FLoadCounter := 0;
@@ -927,6 +940,7 @@ begin
   FUserDirectory := GetUserDir;
   Form1.Caption := Application.Title;
   DirectoryEdit1.Directory := FPluginDirectory;
+  ResetPluginUI;
   // set headers
   with ShellListView1 do
   begin
@@ -938,7 +952,6 @@ begin
   begin
     TitleCaptions.Strings[0] := MSG09;
     TitleCaptions.Strings[1] := MSG10;
-    Enabled := False;
   end;
   with ValueListEditor2 do
   begin
@@ -946,13 +959,12 @@ begin
     TitleCaptions.Strings[1] := MSG12;
     Cells[0, 1] := 'BA + 0';
     Cells[1, 1] := '0';
-    Enabled := False;
   end;
   // enable/disable menuitems
-  if not DirectoryExists(MenuItem15.Caption, True) then MenuItem15.Free;
-  if not DirectoryExists(MenuItem16.Caption, True) then MenuItem16.Free;
-  if not DirectoryExists(MenuItem17.Caption, True) then MenuItem17.Free;
-  if not DirectoryExists(MenuItem18.Caption, True) then MenuItem18.Free;
+  if not DirectoryExists(MenuItem15.Caption, True) then MenuItem15.Visible := False;
+  if not DirectoryExists(MenuItem16.Caption, True) then MenuItem16.Visible := False;
+  if not DirectoryExists(MenuItem17.Caption, True) then MenuItem17.Visible := False;
+  if not DirectoryExists(MenuItem18.Caption, True) then MenuItem18.Visible := False;
   LoadChangePlugin.Enabled := False;
   // disable plugin relevant actions
   ReadAByte.Enabled := False;
@@ -966,36 +978,7 @@ end;
 // ONDESTROY EVENT
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
-  // panel
-  if LoadedPlugin.PHasPanel and Assigned(FreePanel) then FreePanel(CurrentPort);
-  // port
-  if Assigned(CurrentPort) then
-  begin
-    SetIntHandler(CurrentPort, nil, 0);
-    DestroyPort(CurrentPort);
-    CurrentPort := nil;
-  end;
-  // module
-  if LibHandle <> NilHandle then
-  begin
-    UnloadLibrary(LibHandle);
-    LibHandle := NilHandle;
-    // port
-    CreatePort := nil;
-    DestroyPort := nil;
-    // panel
-    CreatePanel := nil;
-    FreePanel := nil;
-    ShowPanel := nil;
-    HidePanel := nil;
-    RenamePanel := nil;
-    ResizePanel := nil;
-    MovePanel := nil;
-    // module
-    SetIntHandler := nil;
-    LoadState := nil;
-    SaveState := nil;
-  end;
+  UnloadCurrentPlugin(True);
 end;
 
 end.

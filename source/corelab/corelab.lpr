@@ -15,7 +15,7 @@ program corelab;
 {$MODE OBJFPC}{$H+}
 uses
   CMem, cthreads, Dialogs, Interfaces, Forms, ModLCLTranslator,
-  SysUtils, StdCtrls, lhelpcontrolpkg, crt, convert, breakpointframe,
+  SysUtils, StdCtrls, lhelpcontrolpkg, {crt,} convert, breakpointframe,
   commandengine, frmabout, frmbpmanager, frmbuslogger, frmcaption, frmclasslist,
   frmexdepmemory, frmhexviewer, frmintlogger, frmiomapping, frmloadsavememory,
   frmmain, frmmoduleexplorer, frmmodulelist, frmproperties, frmrdwrioport,
@@ -105,7 +105,7 @@ var
   {$ENDIF}
 begin
   Message := PRGNAME + ' v' + PRGVERS + ' * ' + MSG01 + LineEnding;
-  Message := PRGCOPY + '<' + PRGHOME + '>' + LineEnding + LineEnding;
+  Message := Message + PRGCOPY + '<' + PRGHOME + '>' + LineEnding + LineEnding;
   Message := Message +  MSG02 + {$I %DATE%} + ' ' + {$I %TIME%} + LineEnding;
   if Length(Username) > 0 then
   begin
@@ -187,7 +187,7 @@ begin
                 end else
                 begin
                   Help(True);
-                  Halt(0);
+                  Halt(1);
                 end;
                 Inc(i);
     end;

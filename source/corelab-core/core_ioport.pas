@@ -99,8 +99,13 @@ begin
 end;
 
 function TLineModeHelper.FromString(const Value: string): TLineMode;
+var
+  EnumVal: Integer;
 begin
-  Result := TLineMode(GetEnumValue(TypeInfo(TLineMode), Value));
+  EnumVal := GetEnumValue(TypeInfo(TLineMode), Value);
+  if EnumVal < 0 then
+    raise EConvertError.CreateFmt('Invalid TLineMode value: "%s"', [Value]);
+  Result := TLineMode(EnumVal);
 end;
 
 function TSemanticVersionHelper.ToString: string;
@@ -149,6 +154,7 @@ begin
   FEnabled := false;
   FHasPanel := false;
   FIntVector := 0;
+  FInstanceID := -1;
   FLatchedOutput := false;
   FModname := 'MyIO';
   FReadBackOutput := false;
@@ -171,6 +177,7 @@ end;
 // LOAD SAVED STATE
 function TIOPort.LoadState(AStream: TStream): Boolean;
 begin
+  if not Assigned(AStream) then Exit(False);
   Result := true;
   with AStream do
     try
@@ -192,10 +199,12 @@ end;
 // SAVE ACTUAL STATE
 function TIOPort.SaveState(AStream: TStream): Boolean;
 begin
-  Result := false;
+  if not Assigned(AStream) then Exit(False);
+  Result := true;
   if FInstanceID > -1 then
+  begin
     with AStream do
-    begin
+    try
       // common fields
       WriteBuffer(FEnabled, SizeOf(FEnabled));
       // common fields related to IOPort
@@ -207,8 +216,10 @@ begin
       WriteBuffer(FSelNegation, SizeOf(FSelNegation));
       WriteBuffer(FIntVector, SizeOf(FIntVector));
       // The FOnInterrupt method pointer cannot be saved, it must be set!
-      Result := true;
+    except
+      exit(False);
     end;
+  end else Result := False;
 end;
 
 end.

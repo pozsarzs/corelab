@@ -16,7 +16,7 @@ unit core_bus;
 {$MODESWITCH TYPEHELPERS}
 interface
 uses
-  CMem, TypInfo;
+  TypInfo;
 type
   // Last bus operation record for BusLogger
   TBusLogRec = record
@@ -70,8 +70,13 @@ begin
 end;
 
 function TBusTypeHelper.FromString(const Value: string): TBusType;
+var
+  EnumVal: Integer;
 begin
-  Result := TBusType(GetEnumValue(TypeInfo(TBusType), Value));
+  EnumVal := GetEnumValue(TypeInfo(TBusType), Value);
+  if EnumVal < 0 then
+    raise EConvertError.CreateFmt('Invalid TBusType value: "%s"', [Value]);
+  Result := TBusType(EnumVal);
 end;
 
 end.

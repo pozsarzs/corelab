@@ -15,8 +15,8 @@ unit frmabout;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, LCLIntf, Forms, Controls, StdCtrls, Graphics, Dialogs,
-  ExtCtrls, ComCtrls;
+  Classes, ComCtrls, Controls, Dialogs, ExtCtrls, Forms, Graphics, LCLIntf,
+  StdCtrls, SysUtils;
 type
   { TForm2 }
   TAboutLabels = record
@@ -46,9 +46,8 @@ type
     procedure Label8Click(Sender: TObject);
     procedure Label8MouseEnter(Sender: TObject);
     procedure Label8MouseLeave(Sender: TObject);
-  private
   public
-    procedure SetAboutLabels(Labels: TAboutLabels);
+    procedure SetAboutLabels(const Labels: TAboutLabels);
   end;
 var
   Form2: TForm2;
@@ -65,7 +64,7 @@ resourcestring
 // ---- PUBLIC METHODS ----
 
 // SET LABELS
-procedure TForm2.SetAboutLabels(Labels: TAboutLabels);
+procedure TForm2.SetAboutLabels(const Labels: TAboutLabels);
 begin
   with Labels do
   begin
@@ -104,7 +103,7 @@ end;
 // OPEN BROWSER
 procedure TForm2.Label5Click(Sender: TObject);
 begin
-  if Length(Label8.Caption) > 0 then
+  if Length(Label5.Caption) > 0 then
     if not OpenURL(Label5.Caption) then ShowMessage(MSG01);
 end;
 
