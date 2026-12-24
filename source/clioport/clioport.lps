@@ -7,7 +7,9 @@
       <Unit>
         <Filename Value="clioport.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="38" Y="71"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="164"/>
+        <CursorPos X="9" Y="180"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -30,11 +32,10 @@
         <ComponentName Value="Form3"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="3"/>
-        <TopLine Value="50"/>
-        <CursorPos Y="60"/>
-        <UsageCount Value="155"/>
+        <TopLine Value="17"/>
+        <CursorPos Y="29"/>
+        <UsageCount Value="159"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -46,7 +47,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="2"/>
         <CursorPos X="23" Y="15"/>
-        <UsageCount Value="177"/>
+        <UsageCount Value="181"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -56,10 +57,10 @@
         <ComponentName Value="Form4"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="4"/>
+        <EditorIndex Value="6"/>
         <TopLine Value="64"/>
         <CursorPos X="31" Y="10"/>
-        <UsageCount Value="94"/>
+        <UsageCount Value="98"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -72,9 +73,11 @@
       </Unit>
       <Unit>
         <Filename Value="../_ppu/ucommon.pas"/>
-        <EditorIndex Value="-1"/>
-        <CursorPos X="3" Y="2"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="55"/>
+        <CursorPos Y="71"/>
         <UsageCount Value="36"/>
+        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="/usr/lib/lazarus/2.2.6/lcl/forms.pp"/>
@@ -82,28 +85,15 @@
         <EditorIndex Value="-1"/>
         <UsageCount Value="9"/>
       </Unit>
+      <Unit>
+        <Filename Value="../corelab-core/core_bus.pas"/>
+        <EditorIndex Value="4"/>
+        <CursorPos X="13" Y="19"/>
+        <UsageCount Value="10"/>
+        <Loaded Value="True"/>
+      </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="629" Column="39" TopLine="609"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="658" Column="43" TopLine="638"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="197" Column="8" TopLine="185"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="629" Column="39" TopLine="609"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="181" TopLine="173"/>
-      </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="817" TopLine="806"/>
@@ -203,6 +193,26 @@
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="405" Column="3" TopLine="393"/>
+      </Position>
+      <Position>
+        <Filename Value="frmcaption.pas"/>
+        <Caret Line="60" TopLine="50"/>
+      </Position>
+      <Position>
+        <Filename Value="frmcaption.pas"/>
+        <Caret Line="29" TopLine="17"/>
+      </Position>
+      <Position>
+        <Filename Value="../corelab-core/core_bus.pas"/>
+        <Caret Line="19" Column="13"/>
+      </Position>
+      <Position>
+        <Filename Value="../_ppu/ucommon.pas"/>
+        <Caret Line="18" Column="59" TopLine="5"/>
+      </Position>
+      <Position>
+        <Filename Value="../_ppu/ucommon.pas"/>
+        <Caret Line="71" TopLine="55"/>
       </Position>
     </JumpHistory>
     <RunParams>

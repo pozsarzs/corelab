@@ -16,7 +16,7 @@ unit core_bus;
 {$MODESWITCH TYPEHELPERS}
 interface
 uses
-  TypInfo;
+  SysUtils, TypInfo;
 type
   // Last bus operation record for BusLogger
   TBusLogRec = record

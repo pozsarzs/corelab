@@ -15,7 +15,7 @@ unit ucommon;
 {$MODE OBJFPC} {$H+} {$MACRO ON}
 interface
 uses
-  Generics.Collections, {$IFDEF WINDOWS} Windows, {$ENDIF} SysUtils, syncobjs,
+  Generics.Collections, {$IFNDEF GO32V2} gettext, {$ENDIF} SysUtils, syncobjs,
   core_cpu, core_memory, core_ioport;
 {$IFDEF WINDOWS}
   const
@@ -66,8 +66,8 @@ var
 function GetLang: string;
 function GetExeDir: string;
 function GetUserDir: string;
-function RemoveSpace(AString: string): string;
-function FormatHexValue(AValue: string; ADigit: Byte; var AResult: string): Boolean;
+function RemoveSpace(const AString: string): string;
+function FormatHexValue(const AValue: string; ADigit: Byte; var AResult: string): Boolean;
 
 implementation
 
@@ -89,36 +89,22 @@ implementation
 // GET SYSTEM LANGUAGE
 function GetLang: string;
 var
-  {$IFDEF WINDOWS}
-    Buffer: PChar;
-    Size:   Integer;
-  {$ENDIF}
-  s: string;
+  Lang, FallbackLang: string;
 begin
   {$IFDEF GO32V2}
-    s := GetEnvironmentVariable('LANG');
+    Lang := GetEnvironmentVariable('LANG');
+    FallbackLang := Copy(Lang, 1, 2);
   {$ELSE}
-    {$IFDEF WINDOWS}
-      Size := GetLocaleInfo(LOCALE_USER_DEFAULT, LOCALE_SABBREVLANGNAME, Nil, 0);
-      GetMem(Buffer, Size);
-      try
-        GetLocaleInfo(LOCALE_USER_DEFAULT, LOCALE_SABBREVLANGNAME, Buffer, Size);
-        s := string(Buffer);
-      finally
-        FreeMem(Buffer);
-      end;
-    {$ELSE}
-      {$IFDEF UNIX}
-        s := GetEnvironmentVariable('LANG');
-      {$ELSE}
-        {$FATAL Not supported operation system!}
-      {$ENDIF}
-    {$ENDIF}
-  {$ENDIF} 
-  if Length(s) = 0 then
-    s := 'en';
-  s := LowerCase(s[1..2]);
-  GetLang := s;
+    Lang := '';
+    FallbackLang := '';
+    GetLanguageIDs(Lang, FallbackLang);
+  {$ENDIF}
+  if Length(FallbackLang) >= 2
+    then Result := LowerCase(Copy(FallbackLang, 1, 2))
+    else
+      if Length(Lang) >= 2
+        then Result := LowerCase(Copy(Lang, 1, 2))
+        else Result := 'en';
 end;
 
 // GET DIRECTORY OF THE EXECUTABLE FILE;
@@ -133,58 +119,47 @@ begin
   {$IFDEF GO32V2}
     Result := GetExeDir;
   {$ELSE}
-    {$IFDEF WINDOWS}
-      Result := GetUserProfile + DirectorySeparator;
-    {$ELSE}
-      {$IFDEF UNIX}
-        Result := GetEnvironmentVariable('HOME') + DirectorySeparator;
-      {$ELSE}
-        {$FATAL Not supported operation system!}
-      {$ENDIF}
-    {$ENDIF}
+    Result := SysUtils.GetUserDir;
   {$ENDIF}
 end;
 
-// REMOVE ALL SPACE
-function RemoveSpace(AString: string): string;
+// REMOVE ALL SPACE AND TAB
+function RemoveSpace(const AString: string): string;
 var
-  b: Byte;
+  i: Integer;
 begin
   Result := '';
-  for b := 1 to Length(AString) do
-    if (AString[b] <> #32) and (AString[b] <> #9)
-      then Result := Result + UpCase(AString[b]);
+  for i := 1 to Length(AString) do
+    if (AString[i] <> #32) and (AString[i] <> #9) then Result := Result + AString[i];
 end;
 
 // FORMAT HEXADECIMAL VALUE
-function FormatHexValue(AValue: string; ADigit: Byte; var AResult: string): Boolean;
+function FormatHexValue(const AValue: string; ADigit: Byte; var AResult: string): Boolean;
 var
-  b:     Byte;
-  s:     string;
-  Valid: Boolean;
+  i, DigitCount: Integer;
+  s: string;
 begin
-  //
-  if Odd(ADigit) then Inc(ADigit);
-  // remove space and tabulator
-  s := '';
-  Valid := true;
-  s := RemoveSpace(AValue);
-  // check bad characters
-  for b := 1 to Length(s) do
-    if not (s[b] in ['0'..'9', 'A'..'F']) then Valid := false;
-  if Valid then
-  begin
-    // set length
-    if Length(s) > ADigit
-      then Delete(s, 1, Length(s) - ADigit)
-      else for b := Length(s) to ADigit - 1 do s := '0' + s;
-    AResult := '';
-    for b := 1 to ADigit do
-      if (not Odd(b)) and (b < ADigit)
-        then AResult := AResult + s[b] + ' '
-        else AResult := AResult + s[b];
-  end;
-  Result := Valid;
+  Result := False;
+  DigitCount := ADigit;
+  if Odd(DigitCount) then Inc(DigitCount);
+  if DigitCount = 0 then exit;
+
+  s := UpperCase(RemoveSpace(AValue));
+  for i := 1 to Length(s) do
+    if not (s[i] in ['0'..'9', 'A'..'F']) then exit;
+
+  if Length(s) > DigitCount
+    then Delete(s, 1, Length(s) - DigitCount)
+    else
+      if Length(s) < DigitCount
+        then s := StringOfChar('0', DigitCount - Length(s)) + s;
+
+  AResult := '';
+  for i := 1 to DigitCount do
+    if (not Odd(i)) and (i < DigitCount)
+      then AResult := AResult + s[i] + ' '
+      else AResult := AResult + s[i];
+  Result := True;
 end;
 
 initialization

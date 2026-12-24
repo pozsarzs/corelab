@@ -177,7 +177,7 @@ end;
 // LOAD SAVED STATE
 function TIOPort.LoadState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then Exit(False);
+  if not Assigned(AStream) then exit(False);
   Result := true;
   with AStream do
     try
@@ -199,7 +199,7 @@ end;
 // SAVE ACTUAL STATE
 function TIOPort.SaveState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then Exit(False);
+  if not Assigned(AStream) then exit(False);
   Result := true;
   if FInstanceID > -1 then
   begin

@@ -26,7 +26,6 @@ type
     Label1:  TLabel;
     procedure Button1Click(Sender: TObject);
     procedure Button2Click(Sender: TObject);
-    procedure Edit1EditingDone(Sender: TObject);
   private
     function GetCaption: string;
     procedure SetCaption(Title: string);

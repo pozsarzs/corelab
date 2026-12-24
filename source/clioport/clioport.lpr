@@ -172,10 +172,7 @@ begin
     Name := PRGNAME;
     Version := PRGVERS;
   end;
-  with
-  Application.Scaled:=True;
-  Application.Title:='CoreLAB | I/O plugin tester';
-Application do
+  with Application do
   begin
     Title:='CoreLAB | I/O plugin tester';
     Scaled:=True;
