@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | ioport_switch8.pas                                                       | }
-{ | 8-switch input implementation module                                     | }
+{ | 4-switch input implementation module                                     | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -11,14 +11,14 @@
   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
   FOR A PARTICULAR PURPOSE. }
 
-library ioport_switch8;
+library ioport_button4;
 {$MODE OBJFPC}{$H+}
 {$I DEFINE.PAS}
 uses
   CMem, Classes, Interfaces, Forms, StdCtrls, SysUtils, Buttons, core_ioport,
   core_gioport;
 const
-  MAXX = 7;                               // Index of the last switch in the row
+  MAXX = 3;                               // Index of the last button in the row
 type
   { TSwitch8 }
   TSwitch8 = class(TGIOPort)
@@ -28,26 +28,26 @@ type
     procedure FSBOnClick(Sender: TObject);
   public
     constructor Create; override;
-    destructor Destroy; override;
+    procedure FreePanel; override;
     procedure Reset; override;
     function ReadPort(APort: Word): Byte; override;
     procedure WritePort(APort: Word; AValue: Byte); override;
-    function LoadState(AStream: TStream): Boolean; override;
-    function SaveState(AStream: TStream): Boolean; override;
     procedure CreatePanel; override;
   end;
+var
+  AppInitialized: Boolean = False;
 
 { TSwitch8 }
 
 // ---- PROTECTED METHODS ----
 
-// RELEASE ALL SWITCHES
+// RELEASE ALL BUTTONS
 procedure TSwitch8.AllRelease(Amx: Byte);
 var
   x: Byte;
 begin
   for x := 0 to Amx do
-    FSB[x].Down := false;
+    if Assigned(FPanelForm) and Assigned(FSB[x]) then FSB[x].Down := false;
 end;
 
 // COMMON ONCLICK EVENT
@@ -58,20 +58,22 @@ end;
 
 // ---- PUBLIC METHODS ----
   
-// CREATE TSWITCH8 INSTANCE
+// CREATE TBUTTON4 INSTANCE
 constructor TSwitch8.Create;
 begin
   inherited Create;
-  FModname := '8-switch input';
-  FDescription := 'This is an 8-switch input, each switch controls a specific bit within a Byte.';
+  FModname := '4-switch input';
+  FDescription := 'This is a 4-switch input, each switch controls a specific bit within a low nibble.';
   FHasPanel := true;
 end;
 
-// DESTROY TSWITCH8 INSTANCE
-destructor TSwitch8.Destroy;
+// DESTROY PANEL
+procedure TSwitch8.FreePanel;
+var
+  x: Byte;
 begin
-  FreePanel;
-  inherited Destroy;
+  inherited FreePanel;
+  for x := 0 to MAXX do FSB[x] := nil;
 end;
 
 // RESET VIRTUAL PORT
@@ -83,58 +85,23 @@ end;
 // READ VIRTUAL PORT
 function TSwitch8.ReadPort(APort: Word): Byte;
 var
-  x:     Byte;
+  x: Byte;
   Value: Integer;
 begin
-  if FEnabled and (APort = 0) then
+  if FEnabled and (APort = 0) and Assigned(FPanelForm) then
   begin
     Value := 0;
     for x := 0 to MAXX do
-      if FSB[x].Down then Value := Value + (1 shl x);
+      if Assigned(FSB[x]) then
+        if FSB[x].Down then Value := Value + (1 shl x);
     if FDataOutNegation then Value := not Value;
-    Result := Value;
+    Result := Value and $0F;
   end else Result := $FF;
 end;
 
 // WRITE VIRTUAL PORT
 procedure TSwitch8.WritePort(APort: Word; AValue: Byte);
 begin
-end;
-
-// LOAD SAVED STATE
-function TSwitch8.LoadState(AStream: TStream): Boolean;
-var
-  x: Byte;
-  o: Boolean;
-begin
-  Result := inherited LoadState(AStream);
-  if Result then
-    try
-      // button status
-      for x := 0 to MAXX do
-      begin
-        AStream.ReadBuffer(o, SizeOf(o));
-        FSB[x].Down := o;
-      end;
-    except
-      Result := false;
-    end;
-end;
-
-// SAVE ACTUAL STATE
-function TSwitch8.SaveState(AStream: TStream): Boolean;
-var
-  x: Byte;
-  o: Boolean;
-begin
-  Result := inherited SaveState(AStream);
-  if Result then
-    // button status
-    for x := 0 to MAXX do
-    begin
-      o := FSB[x].Down;
-      AStream.WriteBuffer(o, SizeOf(o));
-    end;
 end;
 
 // CREATE PANEL
@@ -144,20 +111,26 @@ var
 begin
   if Assigned(FPanelForm) then exit;
 
+  if not AppInitialized then
+  begin
+    Application.Initialize;
+    AppInitialized := True;
+  end;
+
   FPanelForm := TForm.Create(nil);
   with FPanelForm do
   begin
     Caption := StrPas(FPanelCaption);
     Position := poDesigned;
     BorderIcons := [biSystemMenu, biMinimize];
-    FPanelLeft := Left;
-    FPanelTop := Top;
-    FPanelHeight := Height;
-    FPanelWidth := Width;
     x := MAXX + 1;
     y := 1;
     ClientWidth := (4 * (x + 1) + x * 34) + 8;
     ClientHeight := (4 * (y + 1) + y * 34) + 8;
+    FPanelLeft := Left;
+    FPanelTop := Top;
+    FPanelHeight := Height;
+    FPanelWidth := Width;
   end;
   
   for x := 0 to MAXX do
@@ -190,79 +163,120 @@ end;
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
-  Result := TSwitch8.Create;
+  try
+    Result := TSwitch8.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyPort(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(APort) then APort.Free;
+  except
+  end;
 end;
 
 procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte); CALLTYPE; export;
 begin
-  if Assigned(APort) then
-  begin
-    APort.OnInterrupt := AIntProc;
-    APort.IntVector := AIntVect;
+  try
+    if Assigned(APort) then
+    begin
+      APort.OnInterrupt := AIntProc;
+      APort.IntVector := AIntVect;
+    end;
+  except
   end;
 end;
 
 function LoadState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.LoadState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.SaveState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TSwitch8)
-    then TSwitch8(APort).CreatePanel;
+  try
+    if Assigned(APort) and (APort is TSwitch8)
+      then TSwitch8(APort).CreatePanel;
+  except
+  end;
 end;
 
 procedure FreePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).FreePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).FreePanel;
+  except
+  end;
 end;
 
 procedure ShowPanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).ShowPanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).ShowPanel;
+  except
+  end;
 end;
 
 procedure HidePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).HidePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).HidePanel;
+  except
+  end;
 end;
 
 procedure RenamePanel(APort: TIOPort; ACaption: PChar); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).RenamePanel(ACaption);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).RenamePanel(ACaption);
+  except
+  end;
 end;
 
 function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  try
+    if Assigned(APort) and (APort is TGIOPort) 
+      then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  except
+    Result := False;
+  end;
 end;
 
 function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----
@@ -274,8 +288,8 @@ exports LoadState name 'ioport_loadstate';
 exports SaveState name 'ioport_savestate';
 exports CreatePanel name 'ioport_createpanel';
 exports FreePanel name 'ioport_freepanel';
-exports HidePanel name 'ioport_hidepanel';
 exports ShowPanel name 'ioport_showpanel';
+exports HidePanel name 'ioport_hidepanel';
 exports RenamePanel name 'ioport_renamepanel';
 exports ResizePanel name 'ioport_resizepanel';
 exports MovePanel name 'ioport_movepanel';

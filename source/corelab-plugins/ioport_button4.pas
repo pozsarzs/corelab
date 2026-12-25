@@ -150,14 +150,14 @@ begin
       OnClick := @FSBOnClick;
     end;
   end;
-{
+
   with FPanelForm do
   begin
     Constraints.MinWidth := Width;
     Constraints.MaxWidth := Width;
     Constraints.MinHeight := Height;
     Constraints.MaxHeight := Height;
-  end;}
+  end;
 end;
 
 // ---- EXPORTABLE FUNCTIONS AND PROCEDURES ----

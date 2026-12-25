@@ -11,12 +11,12 @@
   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
   FOR A PARTICULAR PURPOSE. }
 
-library ioport_ledred8;
+library ioport_ledred4;
 {$MODE OBJFPC}{$H+}
 {$I DEFINE.PAS}
 uses
-  CMem, Classes, Interfaces, Forms, Controls, Graphics, StdCtrls, ExtCtrls, SysUtils,
-  Buttons, core_ioport, core_gioport, core_led, led_round;
+  CMem, Classes, Controls, Forms, Graphics, Interfaces, StdCtrls, ExtCtrls,
+  SysUtils, core_ioport, core_gioport, core_led, led_round;
 const
   MAXX = 7;
 type
@@ -29,6 +29,7 @@ type
     FPaintBox: TPaintBox;
     FLED:      array[0..MAXX] of TLEDRound;
     procedure PaintBoxPaint(Sender: TObject);
+    procedure UpdateLEDs;
   public
     constructor Create; override;
     destructor Destroy; override;
@@ -38,7 +39,10 @@ type
     function LoadState(AStream: TStream): Boolean; override;
     function SaveState(AStream: TStream): Boolean; override;
     procedure CreatePanel; override;
+    procedure FreePanel; override;
   end;
+var
+  AppInitialized: Boolean = False;
 
 { TLEDRed8 }
 
@@ -52,16 +56,28 @@ begin
   for b := 0 to MAXX do FLED[b].RenderTo(FPaintBox.Canvas, 1 + (26 * b), 1);
 end;
 
+// UPDATE LEDs
+procedure TLEDRed8.UpdateLEDs;
+var
+  x:     Byte;
+  Value: Byte;
+begin
+  Value := FValue;
+  if FDataInNegation then Value := not Value;
+  for x := 0 to MAXX do FLED[x].IsOn := (Value and (1 shl x)) <> 0;
+  if Assigned(FPaintBox) then FPaintBox.Invalidate;
+end;
+
 // ---- PUBLIC METHODS ----
 
-// CREATE TLEDRED8 INSTANCE
+// CREATE TLEDGREEN4 INSTANCE
 constructor TLEDRed8.Create;
 var
   b: Byte;
 begin
   inherited Create;
   FModname := '8-LED output';
-  FDescription := 'This is an output with red LEDs, each bit controls a specific LED within a Byte.';
+  FDescription := 'This is an output with red LEDs, each bit controls a specific LED within a nibble.';
   FAddressRangeSize:= 1;
   FHasPanel := true;
   FLatchedOutput := true;
@@ -77,45 +93,39 @@ begin
   end;
 end;
 
-// DESTROY TLEDRED8 INSTANCE
+// DESTROY TLEDGREEN4 INSTANCE
 destructor TLEDRed8.Destroy;
 var
   b: Byte;
 begin
-  for b := 0 to MAXX do FLED[b].Free;
   FreePanel;
+  for b := 0 to MAXX do FreeAndNil(FLED[b]);
   inherited Destroy;
 end;
 
-// RESET VIRTUAL PORT
+// RESET LEDs
 procedure TLEDRed8.Reset;
 var
   b: Byte;
 begin
+  FValue := 0;
   for b := 0 to MAXX do FLED[b].Reset;
-  if Assigned (FPaintBox) then FPaintBox.Invalidate;
+  if Assigned(FPaintBox) then FPaintBox.Invalidate;
 end;
 
-// READ VIRTUAL PORT
+// READ PORT
 function TLEDRed8.ReadPort(APort: Word): Byte;
 begin
   if FEnabled then Result := 0 else Result := $FF;
 end;
 
-// WRITE VIRTUAL PORT
+// WRITE PORT
 procedure TLEDRed8.WritePort(APort: Word; AValue: Byte);
-var
-  b:     Byte;
-  Value: Byte;
 begin
   if FEnabled and (APort = 0) then
-  begin   
+  begin
     FValue := AValue;
-    Value := FValue;
-    if FDataInNegation then Value := not Value;
-    for b := 0 to MAXX do
-      FLED[b].IsOn := (Value and (1 shl b)) <> 0;
-    if Assigned (FPaintBox) then FPaintBox.Invalidate;
+    UpdateLEDs;
   end;
 end;
 
@@ -125,11 +135,10 @@ begin
   Result := inherited LoadState(AStream);
   if Result then
     try
-      // display status
       AStream.ReadBuffer(FValue, SizeOf(FValue));
-      WritePort(0, FValue);
+      UpdateLEDs;
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
@@ -137,9 +146,12 @@ end;
 function TLEDRed8.SaveState(AStream: TStream): Boolean;
 begin
   Result := inherited SaveState(AStream);
-  // display status
   if Result then
-    AStream.WriteBuffer(FValue, SizeOf(FValue));
+    try
+      AStream.WriteBuffer(FValue, SizeOf(FValue));
+    except
+      Result := False;
+    end;
 end;
 
 // CREATE PANEL
@@ -147,16 +159,18 @@ procedure TLEDRed8.CreatePanel;
 begin
   if Assigned(FPanelForm) then exit;
 
+  if not AppInitialized then
+  begin
+    Application.Initialize;
+    AppInitialized := True;
+  end;
+
   FPanelForm := TForm.Create(nil);
   with FPanelForm do
   begin
     Caption := StrPas(FPanelCaption);
     Position := poDesigned;
     BorderIcons := [biSystemMenu, biMinimize];
-    FPanelLeft := Left;
-    FPanelTop := Top;
-    FPanelHeight := Height;
-    FPanelWidth := Width;
   end;
 
   FPanel := TPanel.Create(FPanelForm);
@@ -183,6 +197,10 @@ begin
   begin
     ClientWidth := FPanel.Width + 16;
     ClientHeight := FPanel.Height + 16;
+    FPanelLeft := Left;
+    FPanelTop := Top;
+    FPanelHeight := Height;
+    FPanelWidth := Width;
     Constraints.MinWidth := Width;
     Constraints.MaxWidth := Width;
     Constraints.MinHeight := Height;
@@ -190,83 +208,132 @@ begin
   end;
 end;
 
+// DESTROY PANEL
+procedure TLEDRed8.FreePanel;
+begin
+  FPaintBox := nil;
+  FPanel := nil;
+  inherited FreePanel;
+end;
+
 // ---- EXPORTABLE FUNCTIONS AND PROCEDURES ----
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
-  Result := TLEDRed8.Create;
+  try
+    Result := TLEDRed8.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyPort(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(APort) then APort.Free;
+  except
+  end;
 end;
 
 procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte); CALLTYPE; export;
 begin
-  if Assigned(APort) then
-  begin
-    APort.OnInterrupt := AIntProc;
-    APort.IntVector := AIntVect;
+  try
+    if Assigned(APort) then
+    begin
+      APort.OnInterrupt := AIntProc;
+      APort.IntVector := AIntVect;
+    end;
+  except
   end;
 end;
 
 function LoadState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.LoadState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.SaveState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TLEDRed8)
-    then TLEDRed8(APort).CreatePanel;
+  try
+    if Assigned(APort) and (APort is TLEDRed8)
+      then TLEDRed8(APort).CreatePanel;
+  except
+  end;
 end;
 
 procedure FreePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).FreePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).FreePanel;
+  except
+  end;
 end;
 
 procedure ShowPanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).ShowPanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).ShowPanel;
+  except
+  end;
 end;
 
 procedure HidePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).HidePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).HidePanel;
+  except
+  end;
 end;
 
 procedure RenamePanel(APort: TIOPort; ACaption: PChar); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).RenamePanel(ACaption);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).RenamePanel(ACaption);
+  except
+  end;
 end;
 
 function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  try
+    if Assigned(APort) and (APort is TGIOPort) 
+      then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  except
+    Result := False;
+  end;
 end;
 
 function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

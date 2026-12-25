@@ -21,7 +21,8 @@ library ioport_console;
 {$MODE OBJFPC}{$H+}
 {$I DEFINE.PAS}
 uses
-  CMem, Classes, Controls, Graphics, Interfaces, ComCtrls, ExtCtrls, Forms,
+  {$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT} CMem, {$ENDIF}
+  Classes, ComCtrls, Controls, Graphics, Interfaces, ExtCtrls, Forms,
   StdCtrls, SysUtils, core_ioport, core_gioport;
 type
   { TConsole }
@@ -42,9 +43,14 @@ type
     function ReadPort(APort: Word): Byte; override;
     procedure WritePort(APort: Word; AValue: Byte); override;
     procedure CreatePanel; override;
+    procedure FreePanel; override;
   end;
 const
   BUFSIZE: Byte = 64;
+{$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT}
+var
+  AppInitialized: Boolean = False;
+{$ENDIF}
 
 {$IFDEF NOT_A_LIBRARY_BUT_A_UNIT}
 implementation
@@ -82,7 +88,7 @@ begin
   if FEnabled and Assigned(FOnInterrupt) then
   begin
     FOnInterrupt(Self, FIntVector);
-    if Assigned(FStatusBar) then FStatusBar.Panels[3].Text := 'INT';                             // interrupt
+    if Assigned(FStatusBar) then FStatusBar.Panels[3].Text := 'INT';// interrupt
   end;
 end;
 
@@ -105,7 +111,7 @@ constructor TConsole.Create;
 begin
   inherited Create;
   FModname := 'Minimalist console';
-  FDescription := 'Minimalist character I/O console with buffered input.';
+  FDescription := 'Minimalist I/O console with buffered input.';
   FHasPanel := true;
   FLatchedOutput := true;
   FRxBuffer := '';
@@ -166,20 +172,28 @@ var
 begin
   if Assigned(FPanelForm) then exit;
 
+  {$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT}
+    if not AppInitialized then
+    begin
+      Application.Initialize;
+      AppInitialized := True;
+    end;
+  {$ENDIF}
+
   FPanelForm := TForm.Create(nil);
   with FPanelForm do
   begin
     Caption := StrPas(FPanelCaption);
     Position := poDefault;
     BorderIcons := [biSystemMenu, biMinimize, biMaximize]; 
-    FPanelLeft := Left;
-    FPanelTop := Top;
-    FPanelHeight := Height;
-    FPanelWidth := Width;
     ClientWidth := 400;
     ClientHeight := 300;
     Constraints.MinWidth := 258;
     Constraints.MinHeight := 150;
+    FPanelLeft := Left;
+    FPanelTop := Top;
+    FPanelHeight := Height;
+    FPanelWidth := Width;
   end;
 
   FStatusBar := TStatusBar.Create(FPanelForm);
@@ -236,6 +250,16 @@ begin
   end;
 end;
 
+// DESTROY PANEL
+procedure TConsole.FreePanel;
+begin
+  if Assigned(FTimer) then FTimer.Enabled := False;
+  FConFace := nil;
+  FStatusBar := nil;
+  FTimer := nil;
+  inherited FreePanel;
+end;
+
 {$IFDEF NOT_A_LIBRARY_BUT_A_UNIT}
 {$ELSE}
 
@@ -243,79 +267,120 @@ end;
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
-  Result := TConsole.Create;
+  try
+    Result := TConsole.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyPort(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(APort) then APort.Free;
+  except
+  end;
 end;
 
 procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte); CALLTYPE; export;
 begin
-  if Assigned(APort) then
-  begin
-    APort.OnInterrupt := AIntProc;
-    APort.IntVector := AIntVect;
+  try
+    if Assigned(APort) then
+    begin
+      APort.OnInterrupt := AIntProc;
+      APort.IntVector := AIntVect;
+    end;
+  except
   end;
 end;
 
 function LoadState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.LoadState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.SaveState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TConsole)
-    then TConsole(APort).CreatePanel;
+  try
+    if Assigned(APort) and (APort is TConsole)
+      then TConsole(APort).CreatePanel;
+  except
+  end;
 end;
 
 procedure FreePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).FreePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).FreePanel;
+  except
+  end;
 end;
 
 procedure ShowPanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).ShowPanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).ShowPanel;
+  except
+  end;
 end;
 
 procedure HidePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).HidePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).HidePanel;
+  except
+  end;
 end;
 
 procedure RenamePanel(APort: TIOPort; ACaption: PChar); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).RenamePanel(ACaption);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).RenamePanel(ACaption);
+  except
+  end;
 end;
 
 function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  try
+    if Assigned(APort) and (APort is TGIOPort) 
+      then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  except
+    Result := False;
+  end;
 end;
 
 function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

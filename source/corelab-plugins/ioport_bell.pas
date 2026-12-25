@@ -22,8 +22,7 @@ type
   protected
   public
     constructor Create; override;
-    destructor Destroy; override;
-    procedure Reset;  override;
+    procedure Reset; override;
     function ReadPort(APort: Word): Byte; override;
     procedure WritePort(APort: Word; AValue: Byte); override;
   end;
@@ -40,12 +39,6 @@ begin
   FDescription := 'It rings at a value greater than zero.';
   FHasPanel := false;
   Reset;
-end;
-
-// DESTROY TBELLPORT INSTANCE
-destructor TBELLPort.Destroy;
-begin
-  inherited Destroy;
 end;
 
 // RESET VIRTUAL PORT
@@ -72,35 +65,53 @@ end;
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
-  Result := TBELLPort.Create;
+  try
+    Result := TBELLPort.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyPort(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(APort) then APort.Free;
+  except
+  end;
 end;
 
 procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte); CALLTYPE; export;
 begin
-  if Assigned(APort) then
-  begin
-    APort.OnInterrupt := AIntProc;
-    APort.IntVector := AIntVect;
+  try
+    if Assigned(APort) then
+    begin
+      APort.OnInterrupt := AIntProc;
+      APort.IntVector := AIntVect;
+    end;
+  except
   end;
 end;
 
 function LoadState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.LoadState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.SaveState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----
