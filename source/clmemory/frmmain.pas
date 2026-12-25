@@ -16,7 +16,7 @@ unit frmmain;
 {$I define.pas}
 interface
 uses
-  CMem, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Buttons, ValEdit,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Buttons, ValEdit,
   ExtCtrls, EditBtn, ShellCtrls, DynLibs, Grids, Menus, ComCtrls, ActnList,
   Types, Process, HelpIntfs, LazHelpCHM, LazHelpIntf, core_bus, core_memory,
   frmabout, ucommon;
@@ -138,8 +138,10 @@ type
     FUserDirectory:   string;
     procedure ImpExpProperties(Direction: TOpDirection);
     procedure RefreshProperties(Direction: TOpDirection);
+    procedure ResetPluginUI;
     procedure SetIgnoreHelp(AIgnoreHelp: Boolean);
     procedure SetPluginDirectory(APluginDirectory: string);
+    procedure UnloadCurrentPlugin;
   public
     property IgnoreHelp: Boolean read FIgnoreHelp write SetIgnoreHelp;
     property EXEDirectory: string read FEXEDirectory;
@@ -192,6 +194,7 @@ resourcestring
 // IMPORT/EXPORT PROPERTIES
 procedure TForm1.ImpExpProperties(Direction: TOpDirection);
 begin
+  if not Assigned(CurrentMemory) then exit;
   // import from plugin to variables
   if Direction = opPlugin2Var then
   begin
@@ -227,7 +230,6 @@ end;
 // REFRESH PROPERTY LIST
 procedure TForm1.RefreshProperties(Direction: TOpDirection);
 var
-  bt: TBusType;
   mm: TMemoryMode;
 begin
   if Direction = opVar2List then
@@ -271,7 +273,7 @@ begin
     with ValueListEditor1 do
     begin
       try
-        LoadedPlugin.PAddressRangeSize := StrToInt(Values['AddressRangeSize']);
+        LoadedPlugin.PAddressRangeSize := StrToDWord(Values['AddressRangeSize']);
         LoadedPlugin.PEnabled := StrToBool(Values['Enabled']);
         LoadedPlugin.PMemoryMode := mm.fromString(Values['MemoryMode']);
       except
@@ -281,12 +283,34 @@ begin
   end;
 end;
 
+// RESET UI
+procedure TForm1.ResetPluginUI;
+begin
+  ValueListEditor1.Clear;
+  with ValueListEditor2 do
+  begin
+    Cells[1, 1] := '0';
+    Cells[1, 2] := '0';
+  end;
+  ValueListEditor1.Enabled := False;
+  ValueListEditor2.Enabled := False;
+  Examine.Enabled := False;
+  Deposit.Enabled := False;
+  LoadStatus.Enabled := False;
+  SaveStatus.Enabled := False;
+  Form1.Caption := Application.Title;
+  StatusBar1.Panels.Items[1].Text := '';
+  StatusBar1.Panels.Items[2].Text := '';
+end;
+
 // SET HELP SYSTEM
 procedure TForm1.SetIgnoreHelp(AIgnoreHelp: Boolean);
 var
   CHMFile, CHMViewer: string;
   CHMFileExists, CHMViewerExists: boolean;
 begin
+  CHMFileExists := False;
+  CHMViewerExists := False;
   FIgnoreHelp := AIgnoreHelp;
   if not FIgnoreHelp then
   begin
@@ -345,6 +369,26 @@ begin
   RefreshPluginList.Execute;
 end;
 
+// UNLOAD PLUGIN
+procedure TForm1.UnloadCurrentPlugin;
+begin
+  if Assigned(CurrentMemory) then
+  begin
+    if Assigned(DestroyMemory) then DestroyMemory(CurrentMemory);
+    CurrentMemory := nil;
+  end;
+  if LibHandle <> NilHandle then
+  begin
+    UnloadLibrary(LibHandle);
+    LibHandle := NilHandle;
+  end;
+  CreateMemory := nil;
+  DestroyMemory := nil;
+  LoadState := nil;
+  SaveState := nil;
+  LoadedPlugin := Default(TPluginAttributes);
+end;
+
 // ---- EVENT HANDLER METHODS ----
 
 // TIMED STATUS MESSAGE CLEARING
@@ -386,15 +430,16 @@ end;
 // VALIDATE ENTERED DATA IN THE PROPERTY TABLE
 procedure TForm1.ValueListEditor1ValidateEntry(Sender: TObject; aCol,
   aRow: Integer; const OldValue: string; var NewValue: String);
+var
+  Val: DWord;
 begin
-  if (aCol = 1) then
+  if aCol = 1 then
   begin
-    // address range
     if ValueListEditor1.Keys[aRow] = 'AddressRangeSize' then
     begin
       NewValue := Trim(NewValue);
       if NewValue = '' then NewValue := '0';
-      if (StrToInt(NewValue) < 16) or (StrToInt(NewValue) > (1 shl 24)) then
+      if (not TryStrToDWord(NewValue, Val)) or (Val < 16) or (Val > (1 shl 24)) then
       begin
         ShowMessage(MSG01 + MSG28);
         NewValue := OldValue;
@@ -404,18 +449,17 @@ begin
 end;
 
 // VALIDATE ENTERED DATA IN THE LEFT TABLE
-procedure TForm1.ValueListEditor2ValidateEntry(Sender: TObject; aCol, aRow: Integer; const OldValue: string; var NewValue: String);
+procedure TForm1.ValueListEditor2ValidateEntry(Sender: TObject; aCol,
+  aRow: Integer; const OldValue: string; var NewValue: String);
 var
-  Val, MaxVal: Integer;
+  Val, MaxVal: DWord;
 begin
   if aCol = 1 then
   begin
     NewValue := Trim(NewValue);
     if NewValue = '' then NewValue := '0';
-    // maximal value
-    if aRow = 1 then MaxVal := High(Byte);
-    // validating hexa value
-    if not TryStrToInt('$' + NewValue, Val) or (Val > MaxVal) then
+    if aRow = 2 then MaxVal := High(Byte) else MaxVal := High(DWord);
+    if (not TryStrToDWord('$' + NewValue, Val)) or (Val > MaxVal) then
     begin
       ShowMessage(MSG01 + MSG15);
       NewValue := OldValue;
@@ -481,6 +525,7 @@ begin
     try
       Root := DirectoryEdit1.Directory;
       LoadChangePlugin.Enabled := True;
+      ShellListView1.Sort;
     except
       ShowMessage(MSG01 + Format(MSG03, [DirectoryEdit1.Directory]));
       Root := '.';
@@ -497,56 +542,35 @@ begin
   if ShellListView1.Selected <> nil then
   begin
     SelectedFile := ShellListView1.GetPathFromItem(ShellListView1.Selected);
-    // remove previous loaded module
-    // device
-    if Assigned(CurrentMemory) then
-    begin
-      DestroyMemory(CurrentMemory);
-      CurrentMemory := nil;
-    end;
-    if LibHandle <> NilHandle then
-    begin
-      // UnloadLibrary(LibHandle);
-      LibHandle := NilHandle;
-      // memory
-      CreateMemory := nil;
-      DestroyMemory := nil;
-      // module
-      LoadState := nil;
-      SaveState := nil;
-    end;
+    UnloadCurrentPlugin;
     // load new module
     LibHandle := LoadLibrary(SelectedFile);
     if LibHandle = NilHandle then
     begin
       ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, GetLoadErrorStr]));
+      ResetPluginUI;
       exit;
     end;
     // search exported function and instantiation
-    // memory
     Pointer(CreateMemory) := GetProcedureAddress(LibHandle, 'memory_create');
     Pointer(DestroyMemory) := GetProcedureAddress(LibHandle, 'memory_destroy');
-    // module
     Pointer(LoadState) := GetProcedureAddress(LibHandle, 'memory_loadstate');
     Pointer(SaveState) := GetProcedureAddress(LibHandle, 'memory_savestate');
     // load data
-    if (Assigned(CreateMemory)) and (Assigned(DestroyMemory)) then
+    if Assigned(CreateMemory) and Assigned(DestroyMemory) then
     begin
       CurrentMemory := CreateMemory();
+      if not Assigned(CurrentMemory) then
+      begin
+        ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, 'CreateMemory returned nil']));
+        UnloadCurrentPlugin;
+        ResetPluginUI;
+        exit;
+      end;
       LoadedPlugin.PFilename := SelectedFile;
-      // get properties
       ImpExpProperties(opPlugin2Var);
-      // show properties
       RefreshProperties(opVar2List);
-      ValueListEditor2.Enabled := True;
-      ValueListEditor1.Enabled := True;
-      // enable plugin relevant actions
-      Examine.Enabled := True;
-      Deposit.Enabled := True;
-      LoadStatus.Enabled := True;
-      SaveStatus.Enabled := True;
-      // show info
-      Form1.Caption := Application.Title + ' - ' + LoadedPlugin.PModName;
+      Form1.Caption := Application.Title + ' - ' + LoadedPlugin.PModname;
       Inc(FLoadCounter);
       with StatusBar1.Panels do
       begin
@@ -557,34 +581,27 @@ begin
       // module with non-standard system bus
       if LoadedPlugin.PBusType <> btStandard then
       begin
-        with ActionList1 do
-        begin
-          Examine.Enabled := False;
-          Deposit.Enabled := False;
-          LoadStatus.Enabled := False;
-          SaveStatus.Enabled := False;
-        end;
+        ValueListEditor1.Enabled := False;
+        ValueListEditor2.Enabled := False;
+        Examine.Enabled := False;
+        Deposit.Enabled := False;
+        LoadStatus.Enabled := False;
+        SaveStatus.Enabled := False;
         ShowMessage(MSG29);
+      end else
+      begin
+        ValueListEditor1.Enabled := True;
+        ValueListEditor2.Enabled := True;
+        Examine.Enabled := True;
+        Deposit.Enabled := True;
+        LoadStatus.Enabled := Assigned(LoadState);
+        SaveStatus.Enabled := Assigned(SaveState);
       end;
     end else
     begin
-      // loading error
       ShowMessage(MSG01 + MSG05);
-      ValueListEditor1.Clear;
-      with ValueListEditor2 do
-      begin
-        Cells[1, 1] := '0';
-        Cells[1, 2] := '0';
-      end;
-      UnloadLibrary(LibHandle);
-      LibHandle := NilHandle;
-      ValueListEditor1.Enabled := False;
-      ValueListEditor2.Enabled := False;
-      // disable plugin relevant actions
-      Examine.Enabled := False;
-      Deposit.Enabled := False;
-      LoadStatus.Enabled := False;
-      SaveStatus.Enabled := False;
+      UnloadCurrentPlugin;
+      ResetPluginUI;
     end;
   end;
 end;
@@ -626,7 +643,7 @@ begin
       ValueListEditor2.Cells[1, 2] := IntToHex(InData, 0);
       StatusBar1.Panels[2].Text := Format(MSG13, [IntToHex(InData, 0), IntToHex(InAddr, 0)]);
       // out of address range
-      if InAddr > CurrentMemory.AddressRangeSize then
+      if InAddr >= CurrentMemory.AddressRangeSize then
         StatusBar1.Panels[2].Text := StatusBar1.Panels[2].Text + ' (' + MSG16 + ')';
       Timer1.Enabled := True;
     end;
@@ -645,7 +662,7 @@ begin
   if (TryStrToDWord('$' + ValueListEditor2.Cells[1, 1], OutAddr)) and
      (TryStrToInt('$' + ValueListEditor2.Cells[1, 2], OutData)) then
   begin
-    if Assigned(CurrentMemory) then
+    if Assigned(CurrentMemory) and (OutData >= 0) and (OutData <= High(Byte)) then
     begin
       CurrentMemory.WriteMemory(OutAddr, OutData);
       StatusBar1.Panels.Items[2].Text := Format(MSG14, [IntToHex(OutData, 0), IntToHex(OutAddr, 0)]);
@@ -654,7 +671,7 @@ begin
       // out of address range
       if OutRange or ReadOnly then StatusBar1.Panels[2].Text := StatusBar1.Panels[2].Text + ' (';
       if OutRange then StatusBar1.Panels[2].Text := StatusBar1.Panels[2].Text + MSG16;
-      if OutRange then StatusBar1.Panels[2].Text := StatusBar1.Panels[2].Text + ' ';
+      if OutRange and ReadOnly then StatusBar1.Panels[2].Text := StatusBar1.Panels[2].Text + ' ';
       // write ROM
       if ReadOnly then StatusBar1.Panels[2].Text := StatusBar1.Panels[2].Text + MSG27;
       if OutRange or ReadOnly then StatusBar1.Panels[2].Text := StatusBar1.Panels[2].Text + ')';
@@ -669,6 +686,7 @@ var
   Filename: string;
   LoadStream: TMemoryStream;
 begin
+  if not (Assigned(CurrentMemory) and Assigned(LoadState)) then exit;
   with OpenDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -703,6 +721,7 @@ var
   Filename: string;
   SaveStream: TMemoryStream;
 begin
+  if not (Assigned(CurrentMemory) and Assigned(LoadState)) then exit;
   with SaveDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -782,10 +801,10 @@ begin
     Enabled := False;
   end;
   // enable/disable menuitems
-  if not DirectoryExists(MenuItem15.Caption, True) then MenuItem15.Free;
-  if not DirectoryExists(MenuItem16.Caption, True) then MenuItem16.Free;
-  if not DirectoryExists(MenuItem17.Caption, True) then MenuItem17.Free;
-  if not DirectoryExists(MenuItem18.Caption, True) then MenuItem18.Free;
+  if not DirectoryExists(MenuItem15.Caption, True) then MenuItem15.Visible := False;
+  if not DirectoryExists(MenuItem16.Caption, True) then MenuItem16.Visible := False;
+  if not DirectoryExists(MenuItem17.Caption, True) then MenuItem17.Visible := False;
+  if not DirectoryExists(MenuItem18.Caption, True) then MenuItem18.Visible := False;
   LoadChangePlugin.Enabled := False;
   // disable plugin relevant actions
   Examine.Enabled := False;
@@ -799,24 +818,7 @@ end;
 // ONDESTROY EVENT
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
-  // memory
-  if Assigned(CurrentMemory) then
-  begin
-    DestroyMemory(CurrentMemory);
-    CurrentMemory := nil;
-  end;
-  // module
-  if LibHandle <> NilHandle then
-  begin
-    UnloadLibrary(LibHandle);
-    LibHandle := NilHandle;
-    // memory
-    CreateMemory := nil;
-    DestroyMemory := nil;
-    // module
-    LoadState := nil;
-    SaveState := nil;
-  end;
+  UnloadCurrentPlugin;
 end;
 
 end.

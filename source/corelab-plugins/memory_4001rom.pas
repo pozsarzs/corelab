@@ -13,7 +13,7 @@
 
 library memory_4001rom;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$i define.pas}
 uses
   CMem, Classes, SysUtils, core_memory, core_bus, core_ioport;
 type
@@ -34,6 +34,8 @@ type
   public
     constructor Create; override;
     procedure SendSRC(AAddress: Byte);
+    function LoadState(AStream: TStream): Boolean; override;
+    function SaveState(AStream: TStream): Boolean; override;
     function ReadRAM: Byte;
     procedure WriteRAM(AData: Byte);
     function ReadRAMStatus(AIndex: Byte): Byte;
@@ -77,12 +79,11 @@ end;
 // INTERFACE DUMMY METHODS
 function T4001ROM.QueryInterface(constref iid: TGuid; out obj): LongInt; CALLTYPE;
 begin
-  if IsEqualGUID(iid, IMCS4Bus) then
+  if GetInterface(iid, obj) then Result := 0 else
   begin
-    GetInterface(iid, obj);
-    Result := 0;
-  end
-  else Result := LongInt($80004002);
+    Pointer(obj) := nil;
+    Result := LongInt($80004002);
+  end;
 end;
 
 function T4001ROM._AddRef: LongInt; CALLTYPE;
@@ -111,14 +112,49 @@ begin
   FTargetAddress := 0;
   FChipID := 0;
 end;
+// LOAD SAVED STATE
+function T4001ROM.LoadState(AStream: TStream): Boolean;
+var
+  NewEnabled: Boolean;
+  NewMode: TMemoryMode;
+  NewSize: DWord;
+  NewSelected: Boolean;
+begin
+  if not Assigned(AStream) then Exit(False);
+  Result := False;
+  try
+    AStream.ReadBuffer(NewEnabled, SizeOf(NewEnabled));
+    AStream.ReadBuffer(NewMode, SizeOf(NewMode));
+    AStream.ReadBuffer(NewSize, SizeOf(NewSize));
+    if NewSize <> 256 then Exit(False);
+    if AStream.Size - AStream.Position < Int64(256) + SizeOf(NewSelected) then Exit(False);
+    SetFAddressRangeSize(256);
+    FEnabled := NewEnabled;
+    FMemoryMode := mmROM;
+    AStream.ReadBuffer(FMemCells[0], 256);
+    AStream.ReadBuffer(NewSelected, SizeOf(NewSelected));
+    FSelected := NewSelected;
+    Result := True;
+  except
+    Result := False;
+  end;
+end;
+
+// SAVE ACTUAL STATE
+function T4001ROM.SaveState(AStream: TStream): Boolean;
+begin
+  Result := inherited SaveState(AStream);
+  if Result then
+    try
+      AStream.WriteBuffer(FSelected, SizeOf(FSelected));
+    except
+      Result := False;
+    end;
+end;
 
 // RECEIVE CONTROL DATA (8 bits)
 procedure T4001ROM.SendSRC(AAddress: Byte);
 begin
-  // SRC bits:
-  // [7:6] chip ID
-  // [5:4] register
-  // [3:0] character
   FSelected := ((AAddress shr 4) = FChipID);
 end;
 
@@ -134,14 +170,14 @@ end;
 function T4001ROM.ReadROMIOPort: Byte;
 begin
   Result := 0;
-  if FSelected and Assigned(FTargetPort)
+  if FEnabled and FSelected and Assigned(FTargetPort)
     then Result := FTargetPort.ReadPort(FTargetAddress) and $0F;
 end;
 
 // WRITE I/O PORT (4 bits)
 procedure T4001ROM.WriteROMIOPort(AData: Byte);
 begin
-  if FSelected and Assigned(FTargetPort) then
+  if FEnabled and FSelected and Assigned(FTargetPort) then
     FTargetPort.WritePort(FTargetAddress, AData and $0F);
 end;
 
@@ -156,34 +192,50 @@ procedure T4001ROM.WriteRAMIOPort(AData: Byte); begin end;
 
 function CreateMemory: TMemory; CALLTYPE; export;
 begin
-  Result := T4001ROM.Create;
+  try
+    Result := T4001ROM.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyMemory(AMemory: TMemory); CALLTYPE; export;
 begin
-  if Assigned(AMemory) then AMemory.Free;
+  try
+    if Assigned(AMemory) then AMemory.Free;
+  except
+  end;
 end;
 
 function LoadState(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(AMemory)
-    then Result := AMemory.LoadState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(AMemory) then Result := AMemory.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(AMemory)
-    then Result := AMemory.SaveState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(AMemory) then Result := AMemory.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 procedure SetTargetPort(AMemory: TMemory; APort: TIOPort; AAddress: Word); CALLTYPE; export;
 begin
-  if Assigned(AMemory) and (AMemory is T4001ROM) then
-  begin
-    T4001ROM(AMemory).TargetPort := APort;
-    T4001ROM(AMemory).TargetAddress := AAddress;
+  try
+    if Assigned(AMemory) and (AMemory is T4001ROM) then
+    begin
+      T4001ROM(AMemory).TargetPort := APort;
+      T4001ROM(AMemory).TargetAddress := AAddress;
+    end;
+  except
   end;
 end;
 

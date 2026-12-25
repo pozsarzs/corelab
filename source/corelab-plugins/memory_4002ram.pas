@@ -13,7 +13,7 @@
 
 library memory_4002ram;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, SysUtils, core_memory, core_bus, core_ioport;
 type
@@ -36,6 +36,7 @@ type
   public
     constructor Create; override;
     function LoadState(AStream: TStream): Boolean; override;
+    function SaveState(AStream: TStream): Boolean; override;
     procedure LoadFromStream(AStream: TStream; AAddress, ACount: DWord); override;
     procedure SendSRC(AAddress: Byte);
     function ReadRAM: Byte;
@@ -83,12 +84,11 @@ end;
 // INTERFACE DUMMY METHODS
 function T4002RAM.QueryInterface(constref iid: TGuid; out obj): LongInt; CALLTYPE;
 begin
-  if IsEqualGUID(iid, IMCS4Bus) then
+  if GetInterface(iid, obj) then Result := 0 else
   begin
-    GetInterface(iid, obj);
-    Result := 0;
-  end
-  else Result := LongInt($80004002);
+    Pointer(obj) := nil;
+    Result := LongInt($80004002);
+  end;
 end;
 
 function T4002RAM._AddRef: LongInt; CALLTYPE;
@@ -124,25 +124,53 @@ end;
 // LOAD SAVED STATE
 function T4002RAM.LoadState(AStream: TStream): Boolean;
 var
-  b: byte;
+  i: Integer;
+  NewEnabled: Boolean;
+  NewMode: TMemoryMode;
+  NewSize: DWord;
+  NewSelected: Boolean;
+  NewActiveReg: Byte;
+  NewActiveChar: Byte;
 begin
-  Result := true;
-  with AStream do
+  if not Assigned(AStream) then Exit(False);
+  Result := False;
+  try
+    AStream.ReadBuffer(NewEnabled, SizeOf(NewEnabled));
+    AStream.ReadBuffer(NewMode, SizeOf(NewMode));
+    AStream.ReadBuffer(NewSize, SizeOf(NewSize));
+    if NewSize <> RAMSize then Exit(False);
+    if AStream.Size - AStream.Position <
+       Int64(RAMSize) + SizeOf(NewSelected) + SizeOf(NewActiveReg) + SizeOf(NewActiveChar) then
+      Exit(False);
+    SetFAddressRangeSize(RAMSize);
+    FEnabled := NewEnabled;
+    FMemoryMode := mmRAM;
+    AStream.ReadBuffer(FMemCells[0], RAMSize);
+    for i := 0 to RAMSize - 1 do
+      FMemCells[i] := FMemCells[i] and $0F;
+    AStream.ReadBuffer(NewSelected, SizeOf(NewSelected));
+    AStream.ReadBuffer(NewActiveReg, SizeOf(NewActiveReg));
+    AStream.ReadBuffer(NewActiveChar, SizeOf(NewActiveChar));
+    FSelected := NewSelected;
+    FActiveReg := NewActiveReg and $03;
+    FActiveChar := NewActiveChar and $0F;
+    Result := True;
+  except
+    Result := False;
+  end;
+end;
+
+// SAVE ACTUAL STATE
+function T4002RAM.SaveState(AStream: TStream): Boolean;
+begin
+  Result := inherited SaveState(AStream);
+  if Result then
     try
-      // common fields
-      ReadBuffer(FEnabled, SizeOf(FEnabled));
-      // common fields related to IOPort
-      ReadBuffer(FMemoryMode, SizeOf(FMemoryMode));
-      ReadBuffer(FAddressRangeSize, SizeOf(FAddressRangeSize));
-      SetFAddressRangeSize(FAddressRangeSize);
-      Reset;
-      if FAddressRangeSize > 0 then
-      begin
-        ReadBuffer(FMemCells[0], FAddressRangeSize);
-        for b := 0 to FAddressRangeSize - 1 do WriteMemory(b, ReadMemory(b) and $0F);
-      end;
+      AStream.WriteBuffer(FSelected, SizeOf(FSelected));
+      AStream.WriteBuffer(FActiveReg, SizeOf(FActiveReg));
+      AStream.WriteBuffer(FActiveChar, SizeOf(FActiveChar));
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
@@ -153,7 +181,7 @@ var
 begin
   if not FEnabled then exit;
   inherited LoadFromStream(AStream, AAddress, ACount);
-  for b := 0 to FAddressRangeSize - 1 do WriteMemory(b, ReadMemory(b) and $0F);
+  for b := 0 to FAddressRangeSize - 1 do FMemCells[b] := FMemCells[b] and $0F;
 end;
 
 // RECEIVE CONTROL DATA (8 bits)
@@ -168,7 +196,7 @@ begin
   FActiveChar := AAddress and $0F;
 end;
 
-// READ A ROM CELL (4 bits)
+// READ A RAM CELL (4 bits)
 function T4002RAM.ReadRAM: Byte;
 begin
   Result := 0;
@@ -201,7 +229,7 @@ end;
 // WRITE I/O PORT (4 bits)
 procedure T4002RAM.WriteRAMIOPort(AData: Byte);
 begin
-  if FSelected and Assigned(FTargetPort)
+  if FEnabled and FSelected and Assigned(FTargetPort)
     then FTargetPort.WritePort(FTargetAddress, AData and $0F);
 end;
 
@@ -214,37 +242,52 @@ procedure T4002RAM.WriteROMIOPort(AData: Byte); begin end;
 
 function CreateMemory: TMemory; CALLTYPE; export;
 begin
-  Result := T4002RAM.Create;
+  try
+    Result := T4002RAM.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyMemory(AMemory: TMemory); CALLTYPE; export;
 begin
-  if Assigned(AMemory) then AMemory.Free;
+  try
+    if Assigned(AMemory) then AMemory.Free;
+  except
+  end;
 end;
 
 function LoadState(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(AMemory)
-    then Result := AMemory.LoadState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(AMemory) then Result := AMemory.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(AMemory)
-    then Result := AMemory.SaveState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(AMemory) then Result := AMemory.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 procedure SetTargetPort(AMemory: TMemory; APort: TIOPort; AAddress: Word); CALLTYPE; export;
 begin
-  if Assigned(AMemory) and (AMemory is T4002RAM) then
-  begin
-    T4002RAM(AMemory).TargetPort := APort;
-    T4002RAM(AMemory).TargetAddress := AAddress;
+  try
+    if Assigned(AMemory) and (AMemory is T4002RAM) then
+    begin
+      T4002RAM(AMemory).TargetPort := APort;
+      T4002RAM(AMemory).TargetAddress := AAddress;
+    end;
+  except
   end;
 end;
-
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----
 
 exports CreateMemory name 'memory_create';

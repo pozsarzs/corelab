@@ -14,8 +14,8 @@
 program clmemory;
 {$MODE OBJFPC}{$H+}
 uses
-  CMem, Dialogs, Interfaces, Forms, ModLCLTranslator, SysUtils, StdCtrls,
-  lhelpcontrolpkg, crt, frmabout, frmmain;
+  CMem, {$IFDEF WINDOWS}Windows,{$ENDIF} Dialogs, Interfaces, Forms,
+  LHelpControlPkg, ModLCLTranslator, StdCtrls, SysUtils, frmabout, frmmain;
 const
   PRGCOPY = 'Copyright (C) 2026 Pozsar Zsolt';
   PRGHOME = 'https://pozsarzs.github.io/corelab';
@@ -63,18 +63,19 @@ var
 begin
   if Mode then Message := MSG07 else
   begin
-    Message := MSG08 + ':' + #13 + #10;
-    Message := Message + ' ' + ExeName + MSG09 + ' ' + MSG10 + #13 + #10 + #13 + #10;
+    Message := MSG08 + ':' + LineEnding;
+    Message := Message + ' ' + ExeName + ' ' + MSG09 + ' ' + MSG10 + LineEnding + LineEnding;
     Message := Message + MSG11;
     for b := 1 to 4 do
-      Message := Message + #13 + #10 + '  ' +
+      Message := Message + LineEnding + '  ' +
                  PARAMS[b, 1] + ', ' + PARAMS[b, 2] + ': ' + PARAMS[b, 3];
   end;
   {$IFDEF UNIX}
     writeln(Message);
   {$ELSE}
     Caption := MSG01;
-    Application.MessageBox(PChar(Message), PChar(Caption));
+    MessageBoxW(0, PWideChar(UTF8Decode(Message)), PWideChar(UTF8Decode(Caption)),
+      MB_OK or MB_ICONINFORMATION);
   {$ENDIF}
 end;
 
@@ -92,7 +93,7 @@ var
   {$ENDIF}
 begin
   Message := PRGNAME + ' v' + PRGVERS + ' * ' + MSG01 + LineEnding;
-  Message := PRGCOPY + '<' + PRGHOME + '>' + LineEnding + LineEnding;
+  Message := Message + PRGCOPY + '<' + PRGHOME + '>' + LineEnding + LineEnding;
   Message := Message +  MSG02 + {$I %DATE%} + ' ' + {$I %TIME%} + LineEnding;
   if Length(Username) > 0 then
   begin
@@ -156,7 +157,7 @@ begin
     begin
       // show error message and halt
       Help(True);
-      Halt(0);
+      Halt(1);
     end;
   end;
   // start application

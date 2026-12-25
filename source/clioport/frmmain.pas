@@ -57,10 +57,6 @@ type
   { TForm1 }
   TForm1 = class(TForm)
     About:                       TAction;
-    LoadStatus:                  TAction;
-    OpenDialog1:                 TOpenDialog;
-    SaveDialog1:                 TSaveDialog;
-    SaveStatus:                  TAction;
     ActionList1:                 TActionList;
     CHMHelpDatabase1:            TCHMHelpDatabase;
     DirectoryEdit1:              TDirectoryEdit;
@@ -68,8 +64,8 @@ type
     ImageList1:                  TImageList;
     LHelpConnector1:             TLHelpConnector;
     LoadChangePlugin:            TAction;
+    LoadStatus:                  TAction;
     MainMenu1:                   TMainMenu;
-    MenuItem1:                   TMenuItem;
     MenuItem10:                  TMenuItem;
     MenuItem11:                  TMenuItem;
     MenuItem12:                  TMenuItem;
@@ -80,12 +76,13 @@ type
     MenuItem17:                  TMenuItem;
     MenuItem18:                  TMenuItem;
     MenuItem19:                  TMenuItem;
-    MenuItem2:                   TMenuItem;
+    MenuItem1:                   TMenuItem;
     MenuItem20:                  TMenuItem;
     MenuItem21:                  TMenuItem;
     MenuItem22:                  TMenuItem;
     MenuItem23:                  TMenuItem;
     MenuItem24:                  TMenuItem;
+    MenuItem2:                   TMenuItem;
     MenuItem3:                   TMenuItem;
     MenuItem4:                   TMenuItem;
     MenuItem5:                   TMenuItem;
@@ -93,11 +90,14 @@ type
     MenuItem7:                   TMenuItem;
     MenuItem8:                   TMenuItem;
     MenuItem9:                   TMenuItem;
+    OpenDialog1:                 TOpenDialog;
     Panel1:                      TPanel;
     Quit:                        TAction;
     ReadAByte:                   TAction;
     RefreshPluginList:           TAction;
     RestartApplication:          TAction;
+    SaveDialog1:                 TSaveDialog;
+    SaveStatus:                  TAction;
     SelectPluginDirectory:       TAction;
     Separator1:                  TMenuItem;
     Separator2:                  TMenuItem;
@@ -644,16 +644,14 @@ begin
   if ShellListView1.Selected <> nil then
   begin
     SelectedFile := ShellListView1.GetPathFromItem(ShellListView1.Selected);
-    SelectedFile := ShellListView1.GetPathFromItem(ShellListView1.Selected);
     UnloadCurrentPlugin;
     // load new module
     LibHandle := LoadLibrary(SelectedFile);
-    // load error
     if LibHandle = NilHandle then
     begin
       ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, GetLoadErrorStr]));
       ResetPluginUI;
-      Exit;
+      exit;
     end;
     // search exported function and instantiation
     // port
@@ -671,8 +669,6 @@ begin
     Pointer(SetIntHandler) := GetProcedureAddress(LibHandle, 'ioport_setinthandler');
     Pointer(LoadState) := GetProcedureAddress(LibHandle, 'ioport_loadstate');
     Pointer(SaveState) := GetProcedureAddress(LibHandle, 'ioport_savestate');
-    // load data
-    CurrentPort := CreatePort();
     // check instantiating
     if Assigned(CreatePort) and Assigned(DestroyPort) then
     begin
@@ -682,7 +678,7 @@ begin
         ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, 'CreatePort returned nil']));
         UnloadCurrentPlugin;
         ResetPluginUI;
-        Exit;
+        exit;
       end;
       LoadedPlugin.PFilename := SelectedFile;
       // set interrupt handler
@@ -695,7 +691,7 @@ begin
       ValueListEditor2.Clear;
       if LoadedPlugin.PAddressRangeSize > 0 then
       begin
-        ValueListEditor2.Enabled := LoadedPlugin.PAddressRangeSize > 0;
+        ValueListEditor2.Enabled := True;
         for b := 0 to LoadedPlugin.PAddressRangeSize - 1 do
         begin
           ValueListEditor2.InsertRow('BA+' + b.ToString, '', True);
@@ -705,23 +701,22 @@ begin
       // module with non-standard system bus
       if LoadedPlugin.PBusType <> btStandard then
       begin
-        with ActionList1 do
-        begin
-          ReadAByte.Enabled := False;
-          WriteAByte.Enabled := False;
-          LoadStatus.Enabled := False;
-          SaveStatus.Enabled := False;
-          ShowPluginWindow.Enabled := False;
-          SetPluginWindowCaption.Enabled := False;
-          SetPluginWindowSizePosition.Enabled := False;
-        end;
+        ValueListEditor1.Enabled := False;
+        ValueListEditor2.Enabled := False;
+        ReadAByte.Enabled := False;
+        WriteAByte.Enabled := False;
+        LoadStatus.Enabled := False;
+        SaveStatus.Enabled := False;
+        ShowPluginWindow.Enabled := False;
+        SetPluginWindowCaption.Enabled := False;
+        SetPluginWindowSizePosition.Enabled := False;
         ShowMessage(MSG28);
-        Exit;
+        exit;
       end;
       // show panel
       if LoadedPlugin.PHasPanel and
-        Assigned(CreatePanel) and Assigned(ShowPanel) and
-        Assigned(HidePanel) and Assigned(FreePanel) then
+         Assigned(CreatePanel) and Assigned(ShowPanel) and
+         Assigned(HidePanel) and Assigned(FreePanel) then
       begin
         CreatePanel(CurrentPort);
         ShowPanel(CurrentPort);
@@ -730,10 +725,10 @@ begin
       // enable plugin relevant actions
       ReadAByte.Enabled := True;
       WriteAByte.Enabled := True;
-      LoadStatus.Enabled := True;
-      SaveStatus.Enabled := True;
+      LoadStatus.Enabled := Assigned(LoadState);
+      SaveStatus.Enabled := Assigned(SaveState);
       // show info
-      Form1.Caption := Application.Title + ' - ' + LoadedPlugin.PModName;
+      Form1.Caption := Application.Title + ' - ' + LoadedPlugin.PModname;
       Inc(FLoadCounter);
       with StatusBar1.Panels do
       begin
@@ -745,11 +740,11 @@ begin
       SetPluginWindowCaption.Enabled := LoadedPlugin.PHasPanel;
       SetPluginWindowSizePosition.Enabled := LoadedPlugin.PHasPanel;
     end else
-  end else
-  begin
-    ShowMessage(MSG01 + MSG05);
-    UnloadCurrentPlugin;
-    ResetPluginUI;
+    begin
+      ShowMessage(MSG01 + MSG05);
+      UnloadCurrentPlugin;
+      ResetPluginUI;
+    end;
   end;
 end;
 

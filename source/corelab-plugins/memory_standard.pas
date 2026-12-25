@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | memory_standard.pas                                                      | }
-{ | Standard memory implementation module                                    | }
+{ | Standard memory module                                                   | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -13,7 +13,7 @@
 
 library memory_standard;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
    CMem, Classes, core_memory;
 type
@@ -43,26 +43,40 @@ end;
 
 function CreateMemory: TMemory; CALLTYPE; export;
 begin
-  Result := TStandardMemory.Create;
+  try
+    Result := TStandardMemory.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyMemory(AMemory: TMemory); CALLTYPE; export;
 begin
-  if Assigned(AMemory) then AMemory.Free;
+  try
+    if Assigned(AMemory) then AMemory.Free;
+  except
+    // Ne lépje át a DLL/.so határt
+  end;
 end;
 
 function LoadState(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(AMemory)
-    then Result := AMemory.LoadState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(AMemory) then Result := AMemory.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(AMemory: TMemory; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(AMemory)
-    then Result := AMemory.SaveState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(AMemory) then Result := AMemory.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

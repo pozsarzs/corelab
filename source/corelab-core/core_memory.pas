@@ -85,8 +85,13 @@ begin
 end;
 
 function TMemoryModeHelper.FromString(const Value: string): TMemoryMode;
+var
+  EnumVal: Integer;
 begin
-  Result := TMemoryMode(GetEnumValue(TypeInfo(TMemoryMode), Value));
+  EnumVal := GetEnumValue(TypeInfo(TMemoryMode), Value);
+  if EnumVal < 0 then
+    raise EConvertError.CreateFmt('Invalid TMemoryMode value: "%s"', [Value]);
+  Result := TMemoryMode(EnumVal);
 end;
 
 function TSemanticVersionHelper.ToString: string;
@@ -195,55 +200,61 @@ end;
 
 // LOAD SAVED STATE
 function TMemory.LoadState(AStream: TStream): Boolean;
+var
+  NewEnabled: Boolean;
+  NewMode: TMemoryMode;
+  NewSize: DWord;
 begin
-  Result := true;
-  with AStream do
-    try
-      // common fields
-      ReadBuffer(FEnabled, SizeOf(FEnabled));
-      // common fields related to IOPort
-      ReadBuffer(FMemoryMode, SizeOf(FMemoryMode));
-      ReadBuffer(FAddressRangeSize, SizeOf(FAddressRangeSize));
-      SetFAddressRangeSize(FAddressRangeSize);
-      Reset;
-      if FAddressRangeSize > 0 then
-        ReadBuffer(FMemCells[0], FAddressRangeSize);
-    except
-      Result := false;
-    end;
+  if not Assigned(AStream) then exit(False);
+  Result := False;
+  try
+    AStream.ReadBuffer(NewEnabled, SizeOf(NewEnabled));
+    AStream.ReadBuffer(NewMode, SizeOf(NewMode));
+    AStream.ReadBuffer(NewSize, SizeOf(NewSize));
+    if (NewSize < 16) or (NewSize > (1 shl 24)) then exit(False);
+    if AStream.Size - AStream.Position < NewSize then exit(False);
+    SetFAddressRangeSize(NewSize);
+    FEnabled := NewEnabled;
+    FMemoryMode := NewMode;
+    AStream.ReadBuffer(FMemCells[0], FAddressRangeSize);
+    Result := True;
+  except
+    Result := False;
+  end;
 end;
 
 // SAVE ACTUAL STATE
 function TMemory.SaveState(AStream: TStream): Boolean;
 begin
-  Result := false;
-  with AStream do
-  begin
-    // common fields
-    WriteBuffer(FEnabled, SizeOf(FEnabled));
-    // common fields related to IOPort
-    WriteBuffer(FMemoryMode, SizeOf(FMemoryMode));
-    WriteBuffer(FAddressRangeSize, SizeOf(FAddressRangeSize));
-    if FAddressRangeSize > 0 then
-      WriteBuffer(FMemCells[0], FAddressRangeSize);
-    Result := true;
+  if not Assigned(AStream) then exit(False);
+  Result := False;
+  try
+    AStream.WriteBuffer(FEnabled, SizeOf(FEnabled));
+    AStream.WriteBuffer(FMemoryMode, SizeOf(FMemoryMode));
+    AStream.WriteBuffer(FAddressRangeSize, SizeOf(FAddressRangeSize));
+    if (FAddressRangeSize > 0) and (Length(FMemCells) >= FAddressRangeSize) then
+      AStream.WriteBuffer(FMemCells[0], FAddressRangeSize);
+    Result := True;
+  except
+    Result := False;
   end;
 end;
 
 // LOAD MEMORY CONTENT FROM STREAM
 procedure TMemory.LoadFromStream(AStream: TStream; AAddress, ACount: DWord);
 begin
-  if not FEnabled then exit;
-  if (AAddress + ACount > FAddressRangeSize) or (AStream.Size - AStream.Position < ACount) then exit;
-  if ACount > 0 then AStream.ReadBuffer(FMemCells[AAddress], ACount);
+  if (not FEnabled) or (not Assigned(AStream)) or (ACount = 0) then exit;
+  if (AAddress > FAddressRangeSize) or (ACount > FAddressRangeSize - AAddress) then exit;
+  if AStream.Size - AStream.Position < ACount then exit;
+  AStream.ReadBuffer(FMemCells[AAddress], ACount);
 end;
 
 // SAVE MEMORY CONTENT TO STREAM
 procedure TMemory.SaveToStream(AStream: TStream; AAddress, ACount: DWord);
 begin
-  if not FEnabled then exit;
-  if AAddress + ACount > FAddressRangeSize then exit;
-  if ACount > 0 then AStream.WriteBuffer(FMemCells[AAddress], ACount);
+  if (not FEnabled) or (not Assigned(AStream)) or (ACount = 0) then exit;
+  if (AAddress > FAddressRangeSize) or (ACount > FAddressRangeSize - AAddress) then exit;
+  AStream.WriteBuffer(FMemCells[AAddress], ACount);
 end;
 
 end.
