@@ -18,7 +18,7 @@ interface
 uses
   ActnList, Buttons, Classes, ComCtrls, Controls, Dialogs, DynLibs, EditBtn,
   ExtCtrls, Forms, Graphics, Grids, HelpIntfs, LazHelpCHM, LazHelpIntf, Menus,
-  Process, ShellCtrls, StdCtrls, SysUtils, Types, ValEdit, frmabout, frmcaption,
+  Process, ShellCtrls, SysUtils, Types, ValEdit, frmabout, frmcaption,
   frmsizepos, core_bus, core_ioport, core_gioport, ucommon;
 type
   TPluginAttributes = record
@@ -626,6 +626,7 @@ begin
     try
       Root := DirectoryEdit1.Directory;
       LoadChangePlugin.Enabled := True;
+      ShellListView1.Sort;
     except
       ShowMessage(MSG01 + Format(MSG03, [DirectoryEdit1.Directory]));
       Root := '.';

@@ -29,7 +29,7 @@ type
     FPanelLeft:    Integer;                               // Panel left position
     FPanelTop:     Integer;                                // Panel top position
     FPanelWidth:   Integer;                                       // Panel width
-    procedure SyncPanelBounds(Sender: TObject = nil);  // Syncronize panel attr.
+    procedure SyncPanelBounds(Sender: TObject = nil);            // Syncronizing
   public
     constructor Create; override;
     destructor Destroy; override;
@@ -52,6 +52,10 @@ type
   end;
 
 implementation
+{$IFDEF LCLGTK2}
+uses
+  glib2, gdk2, gtk2;
+{$ENDIF}
 
 { TGIOPort }
 
@@ -60,10 +64,31 @@ implementation
 // SYNCRONIZE PANEL SIZE AND POSITION
 procedure TGIOPort.SyncPanelBounds(Sender: TObject = nil);
 var
+  {$IFDEF LCLGTK2}
+  W: PGdkWindow;
+  GX, GY: gint;
+  {$ELSE}
   R: TRect;
+  {$ENDIF}
 begin
   if Assigned(FPanelForm) and FPanelForm.Visible then
   begin
+    {$IFDEF LCLGTK2}
+    if FPanelForm.HandleAllocated then
+    begin
+      W := PGtkWidget(FPanelForm.Handle)^.window;
+      if Assigned(W) then
+      begin
+        gdk_window_get_root_origin(W, @GX, @GY);
+        FPanelLeft := GX;
+        FPanelTop := GY;
+      end else
+      begin
+        FPanelLeft := FPanelForm.Left;
+        FPanelTop := FPanelForm.Top;
+      end;
+    end;
+    {$ELSE}
     if FPanelForm.HandleAllocated and (GetWindowRect(FPanelForm.Handle, R) <> 0) then
     begin
       FPanelLeft := R.Left;
@@ -73,10 +98,9 @@ begin
       FPanelLeft := FPanelForm.Left;
       FPanelTop := FPanelForm.Top;
     end;
+    {$ENDIF}
     FPanelWidth := FPanelForm.Width;
     FPanelHeight := FPanelForm.Height;
-    Writeln('LT:', FPanelLeft, ':', FPanelTop);
-    Writeln('HW:', FPanelHeight, ':', FPanelWidth);
   end;
 end;
 
@@ -240,7 +264,7 @@ begin
   end;
 end;
 
-
+// GET PANEL BOUNDS AND WRITE TO THE FIELDS
 procedure TGIOPort.GetPanelBounds;
 begin
   SyncPanelBounds;

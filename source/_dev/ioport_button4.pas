@@ -34,6 +34,8 @@ type
     procedure WritePort(APort: Word; AValue: Byte); override;
     procedure CreatePanel; override;
   end;
+var
+  AppInitialized: Boolean = False;
 
 { TButton4 }
 
@@ -61,7 +63,7 @@ constructor TButton4.Create;
 begin
   inherited Create;
   FModname := '4-button input';
-  FDescription := 'This is an 4-button input, each button controls a specific bit within a low nibble.';
+  FDescription := 'This is a 4-button input, each button controls a specific bit within a low nibble.';
   FHasPanel := true;
 end;
 
@@ -109,6 +111,12 @@ var
   x, y: Byte;
 begin
   if Assigned(FPanelForm) then exit;
+
+  if not AppInitialized then
+  begin
+    Application.Initialize;
+    AppInitialized := True;
+  end;
 
   FPanelForm := TForm.Create(nil);
   with FPanelForm do

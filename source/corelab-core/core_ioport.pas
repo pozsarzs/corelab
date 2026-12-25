@@ -79,6 +79,7 @@ type
     property Description: PChar read FDescription;
     property Enabled: Boolean read FEnabled write FEnabled;
     property HasPanel: Boolean read FHasPanel;
+    property InstanceID: Integer read FInstanceID write FInstanceID;
     property IntVector: Byte read FIntVector write FIntVector;
     property LatchedOutput: Boolean read FLatchedOutput;
     property ModName: PChar read FModname;
@@ -154,7 +155,7 @@ begin
   FEnabled := false;
   FHasPanel := false;
   FIntVector := 0;
-  FInstanceID := -1;
+  FInstanceID := 0;
   FLatchedOutput := false;
   FModname := 'MyIO';
   FReadBackOutput := false;
