@@ -1,8 +1,8 @@
 { +--------------------------------------------------------------------------+ }
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
-{ | ioport_ledyellow64mux.pas                                                | }
-{ | 8-LED output implementation module                                       | }
+{ | ioport_disp1hexbcd.pas                                                   | }
+{ | Hexadecimal display output module                                        | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -11,25 +11,21 @@
   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
   FOR A PARTICULAR PURPOSE. }
 
-library ioport_ledyellow64mux;
+library ioport_disp1hexbcd;
 {$MODE OBJFPC}{$H+}
 {$I DEFINE.PAS}
 uses
-  CMem, Classes, Interfaces, Forms, Controls, Graphics, StdCtrls, ExtCtrls, SysUtils,
-  Buttons, core_ioport, core_gioport, core_led, led_square;
-const
-  MAXX = 7;
-  MAXY = 7;
+  CMem, Classes, Controls, ExtCtrls, Forms, Interfaces, StdCtrls, SysUtils,
+  core_ioport, core_gioport, display_til311;
 type
-  { TLEDYellow64MUX }
-  TLEDYellow64MUX = class(TGIOPort)
+  { TDisp1HexBCD }
+  TDisp1HexBCD = class(TGIOPort)
   private
-    FValue:    array[0..MAXX] of Byte;
+    FValue:     Byte;
   protected
-    FPanel:    TPanel;
-    FPaintBox: TPaintBox;
-    FLED:      array[0..MAXX, 0..MAXY] of TLEDSquare;
-    FSelLine:  Byte;
+    FPanel:     TPanel;
+    FPaintBox:  TPaintBox;
+    FDP:        TDisplayTIL311;
     procedure PaintBoxPaint(Sender: TObject);
   public
     constructor Create; override;
@@ -41,133 +37,103 @@ type
     function SaveState(AStream: TStream): Boolean; override;
     procedure CreatePanel; override;
   end;
+var
+  AppInitialized: Boolean = False;
 
-{ TLEDYellow64MUX }
+{ TDisp1HexBCD }
 
 // ---- PROTECTED METHODS ----
 
 // PAINTBOX ONPAINT EVENT
-procedure TLEDYellow64MUX.PaintBoxPaint(Sender: TObject);
-var
-  x, y: Byte;
+procedure TDisp1HexBCD.PaintBoxPaint(Sender: TObject);
 begin
-  for x := 0 to MAXX do
-    for y := 0 to MAXY do
-      FLED[x, y].RenderTo(FPaintBox.Canvas, 1 + (16 * x), 1 + (16 * y));
+    FDP.RenderTo(FPaintBox.Canvas, 1, 1);
 end;
 
 // ---- PUBLIC METHODS ----
 
-// CREATE TLEDYELLOW64MUX INSTANCE
-constructor TLEDYellow64MUX.Create;
-var
-  x, y: Byte;
+// CREATE TDISP1HEXBCD INSTANCE
+constructor TDisp1HexBCD.Create;
 begin
   inherited Create;
-  FModname := '8x8-LED output';
-  FDescription := 'Select the column and write the row status.';
-  FAddressRangeSize:= 2;
-  FSelLine := 0;
+  FModname := 'Hexadecimal display with BCD input';
+  FDescription := 'TIL311 style display; low nibble: BCD input, high nibble: 0-blank-ldp-rdp.';
   FHasPanel := true;
   FLatchedOutput := true;
-  for x := 0 to MAXX do
-   for y := 0 to MAXY do
-  begin
-    FLED[x, y] := TLEDSquare.Create;
-    with FLED[x, y] do
-    begin
-      Color := RETRO_COLORS[clRetroYellow];
-      BGColor := clBackground;
-      Reset;
-    end;
-  end;
+  FDP := TDisplayTIL311.Create;
+  FDP.Reset;
 end;
 
-// DESTROY TLEDYELLOW64MUX INSTANCE
-destructor TLEDYellow64MUX.Destroy;
-var
-  x, y: Byte;
+// DESTROY TDISP1HEXBCD INSTANCE
+destructor TDisp1HexBCD.Destroy;
 begin
-  for x := 0 to MAXX do
-    for y := 0 to MAXy do
-      FLED[x, y].Free;
+  FDP.Free;
   FreePanel;
   inherited Destroy;
 end;
 
 // RESET VIRTUAL PORT
-procedure TLEDYellow64MUX.Reset;
-var
-  x, y: Byte;
+procedure TDisp1HexBCD.Reset;
 begin
-  for x := 0 to MAXX do
-    for y := 0 to MAXy do
-      FLED[x, y].Reset;
+  FDP.Reset;
   if Assigned (FPaintBox) then FPaintBox.Invalidate;
 end;
 
 // READ VIRTUAL PORT
-function TLEDYellow64MUX.ReadPort(APort: Word): Byte;
+function TDisp1HexBCD.ReadPort(APort: Word): Byte;
 begin
-  if FEnabled then Result := 0 else Result := $FF;
+  if FEnabled and (APort = 0) then Result := 0 else Result := $FF;
 end;
 
 // WRITE VIRTUAL PORT
-procedure TLEDYellow64MUX.WritePort(APort: Word; AValue: Byte);
-var
-  y:     Byte;
-  Value: Byte;
+procedure TDisp1HexBCD.WritePort(APort: Word; AValue: Byte);
 begin
-  if FEnabled then 
-  case APort of
-    0: begin
-         FValue[FSelLine] := AValue;
-         Value := FValue[FSelLine];
-         if FDataInNegation then Value := not Value;
-         for y := 0 to MAXY do
-           FLED[FSelLine, y].IsOn := (Value and (1 shl y)) <> 0;
-         if Assigned (FPaintBox) then FPaintBox.Invalidate;
-       end;
-    1: if AValue <= MAXX then FSelLine := AValue;
+  if FEnabled and (APort = 0) then 
+  begin 
+    FValue := AValue;
+    with FDP do
+    begin
+      SetBlank((AValue and $40) > 0);
+      SetLeftDot((AValue and $20) > 0);
+      SetRightDot((AValue and $10) > 0);
+      SetValue(AValue and $0F);
+      if Assigned (FPaintBox) then FPaintBox.Invalidate;
     end;
+  end;
 end;
 
 // LOAD SAVED STATE
-function TLEDYellow64MUX.LoadState(AStream: TStream): Boolean;
-var
-  x: Byte;
+function TDisp1HexBCD.LoadState(AStream: TStream): Boolean;
 begin
   Result := inherited LoadState(AStream);
   if Result then
     try
       // display status
-      for x := 0 to MAXX do
-      begin
-        AStream.ReadBuffer(FValue[x], SizeOf(FValue[x]));
-        WritePort(1, x);
-        WritePort(0, FValue[x]);
-      end;
+      AStream.ReadBuffer(FValue, SizeOf(FValue));
+      WritePort(0, FValue);
     except
       Result := false;
     end;
 end;
 
 // SAVE ACTUAL STATE
-function TLEDYellow64MUX.SaveState(AStream: TStream): Boolean;
-var
-  x: Byte;
+function TDisp1HexBCD.SaveState(AStream: TStream): Boolean;
 begin
   Result := inherited SaveState(AStream);
   // display status
-  if Result then
-    for x := 0 to MAXX do
-      AStream.WriteBuffer(FValue[x], SizeOf(FValue[x]));
+  if Result then AStream.WriteBuffer(FValue, SizeOf(FValue));
 end;
 
 // CREATE PANEL
-procedure TLEDYellow64MUX.CreatePanel;
+procedure TDisp1HexBCD.CreatePanel;
 begin
   if Assigned(FPanelForm) then exit;
+
+  if not AppInitialized then
+  begin
+    Application.Initialize;
+    AppInitialized := True;
+  end;
 
   FPanelForm := TForm.Create(nil);
   with FPanelForm do
@@ -175,10 +141,6 @@ begin
     Caption := StrPas(FPanelCaption);
     Position := poDesigned;
     BorderIcons := [biSystemMenu, biMinimize];
-    FPanelLeft := Left;
-    FPanelTop := Top;
-    FPanelHeight := Height;
-    FPanelWidth := Width;
   end;
 
   FPanel := TPanel.Create(FPanelForm);
@@ -187,8 +149,8 @@ begin
     Parent := FPanelForm;
     BevelInner := bvLowered;
     BevelOuter := bvLowered;
-    ClientWidth := (MAXX + 1) * 16 + FrameX + 3;
-    ClientHeight := (MAXY + 1) * 16 + FrameY + 3;
+    ClientWidth := 104 + FrameX;
+    ClientHeight := 94 + FrameY;
     Left := 8;
     Top := 8;
   end;
@@ -205,6 +167,10 @@ begin
   begin
     ClientWidth := FPanel.Width + 16;
     ClientHeight := FPanel.Height + 16;
+    FPanelLeft := Left;
+    FPanelTop := Top;
+    FPanelHeight := Height;
+    FPanelWidth := Width;
     Constraints.MinWidth := Width;
     Constraints.MaxWidth := Width;
     Constraints.MinHeight := Height;
@@ -216,79 +182,120 @@ end;
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
-  Result := TLEDYellow64MUX.Create;
+  try
+    Result := TDisp1HexBCD.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyPort(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(APort) then APort.Free;
+  except
+  end;
 end;
 
 procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte); CALLTYPE; export;
 begin
-  if Assigned(APort) then
-  begin
-    APort.OnInterrupt := AIntProc;
-    APort.IntVector := AIntVect;
+  try
+    if Assigned(APort) then
+    begin
+      APort.OnInterrupt := AIntProc;
+      APort.IntVector := AIntVect;
+    end;
+  except
   end;
 end;
 
 function LoadState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.LoadState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.SaveState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TLEDYellow64MUX)
-    then TLEDYellow64MUX(APort).CreatePanel;
+  try
+    if Assigned(APort) and (APort is TDisp1HexBCD)
+      then TDisp1HexBCD(APort).CreatePanel;
+  except
+  end;
 end;
 
 procedure FreePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).FreePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).FreePanel;
+  except
+  end;
 end;
 
 procedure ShowPanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).ShowPanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).ShowPanel;
+  except
+  end;
 end;
 
 procedure HidePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).HidePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).HidePanel;
+  except
+  end;
 end;
 
 procedure RenamePanel(APort: TIOPort; ACaption: PChar); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).RenamePanel(ACaption);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).RenamePanel(ACaption);
+  except
+  end;
 end;
 
 function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  try
+    if Assigned(APort) and (APort is TGIOPort) 
+      then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  except
+    Result := False;
+  end;
 end;
 
 function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----
