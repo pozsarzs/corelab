@@ -25,15 +25,15 @@ msgstr "Fordító:     "
 
 #: clioport.msg04
 msgid "FPC version: "
-msgstr "FPC verzió: "
+msgstr "FPC verzió:  "
 
 #: clioport.msg05
 msgid "Target OS:   "
-msgstr "Cél OS:   "
+msgstr "Cél OS:      "
 
 #: clioport.msg06
 msgid "Target CPU:  "
-msgstr "Cél CPU:  "
+msgstr "Cél CPU:     "
 
 #: clioport.msg07
 msgid "There are one or more bad arguments in command line."

@@ -16,13 +16,12 @@ unit core_gioport;
 {$MODESWITCH TYPEHELPERS}
 interface
 uses
-  Classes, Forms, SysUtils, TypInfo, core_ioport;
+  Classes, Forms, LCLIntf, SysUtils, TypInfo, Types, core_ioport;
 type
   { TGIOPort }
   TGIOPort = class(TIOPort)
   private
     SPanelCaption: String;                // Internal variable for panel caption
-    procedure PanelChangeBounds(Sender: TObject);               // Event handler
   protected
     FPanelForm:    TForm;                                               // Panel
     FPanelCaption: PChar;                                       // Panel caption
@@ -30,7 +29,7 @@ type
     FPanelLeft:    Integer;                               // Panel left position
     FPanelTop:     Integer;                                // Panel top position
     FPanelWidth:   Integer;                                       // Panel width
-    procedure SyncPanelBounds;            // Synchronize panel size and position
+    procedure SyncPanelBounds(Sender: TObject = nil);  // Syncronize panel attr.
   public
     constructor Create; override;
     destructor Destroy; override;
@@ -44,32 +43,40 @@ type
     function LoadState(AStream: TStream): Boolean; override;
     function SaveState(AStream: TStream): Boolean; override;
     // properties
+    procedure GetPanelBounds;
     property PanelCaption: PChar read FPanelCaption;
-    property PanelHeight: integer read FPanelHeight;
-    property PanelLeft: integer read FPanelLeft;
-    property PanelTop: integer read FPanelTop;
-    property PanelWidth: integer read FPanelWidth;
+    property PanelHeight: Integer read FPanelHeight;
+    property PanelLeft: Integer read FPanelLeft;
+    property PanelTop: Integer read FPanelTop;
+    property PanelWidth: Integer read FPanelWidth;
   end;
 
 implementation
 
 { TGIOPort }
 
-// --- PRIVATE METHODS ----
-procedure TGIOPort.PanelChangeBounds(Sender: TObject);
-begin
-  SyncPanelBounds;
-end;
-
 // --- PROTECTED METHODS ----
-procedure TGIOPort.SyncPanelBounds;
+
+// SYNCRONIZE PANEL SIZE AND POSITION
+procedure TGIOPort.SyncPanelBounds(Sender: TObject = nil);
+var
+  R: TRect;
 begin
-  if Assigned(FPanelForm) then
+  if Assigned(FPanelForm) and FPanelForm.Visible then
   begin
-    FPanelLeft := FPanelForm.Left;
-    FPanelTop := FPanelForm.Top;
+    if FPanelForm.HandleAllocated and (GetWindowRect(FPanelForm.Handle, R) <> 0) then
+    begin
+      FPanelLeft := R.Left;
+      FPanelTop := R.Top;
+    end else
+    begin
+      FPanelLeft := FPanelForm.Left;
+      FPanelTop := FPanelForm.Top;
+    end;
     FPanelWidth := FPanelForm.Width;
     FPanelHeight := FPanelForm.Height;
+    Writeln('LT:', FPanelLeft, ':', FPanelTop);
+    Writeln('HW:', FPanelHeight, ':', FPanelWidth);
   end;
 end;
 
@@ -95,64 +102,60 @@ begin
   inherited Destroy;
 end;
 
-// -- ISvcAPI --
-
 // LOAD SAVED STATE
 function TGIOPort.LoadState(AStream: TStream): Boolean;
 var
   l: Byte;
+  NewHeight, NewLeft, NewTop, NewWidth: Integer;
 begin
   Result := inherited LoadState(AStream);
   if Result then
     with AStream do
       try
-        ReadBuffer(l, 1);
+        ReadBuffer(l, SizeOf(l));
         SetLength(SPanelCaption, l);
-        if l > 0 then 
+        if l > 0 then
           ReadBuffer(SPanelCaption[1], l);
         FPanelCaption := PChar(SPanelCaption);
 
-        ReadBuffer(FPanelHeight, SizeOf(FPanelHeight));
-        ReadBuffer(FPanelLeft, SizeOf(FPanelLeft));
-        ReadBuffer(FPanelTop, SizeOf(FPanelTop));
-        ReadBuffer(FPanelWidth, SizeOf(FPanelWidth));
+        ReadBuffer(NewHeight, SizeOf(NewHeight));
+        ReadBuffer(NewLeft, SizeOf(NewLeft));
+        ReadBuffer(NewTop, SizeOf(NewTop));
+        ReadBuffer(NewWidth, SizeOf(NewWidth));
 
         RenamePanel(FPanelCaption);
-        ResizePanel(FPanelWidth, FPanelHeight);
-        MovePanel(FPanelLeft, FPanelTop);
+        ResizePanel(NewWidth, NewHeight);
+        MovePanel(NewLeft, NewTop);
       except
-        Result := false;
+        Result := False;
       end;
 end;
 
 // SAVE ACTUAL STATE
 function TGIOPort.SaveState(AStream: TStream): Boolean;
 var
-  l: Word;
+  l: Byte;
+  SaveCaption: string;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := inherited SaveState(AStream);
   SyncPanelBounds;
   if Result then
     with AStream do
-    try
-      // common fields
-      l := Length(SPanelCaption);
-      if l = 0 then
-      begin
-        SPanelCaption := 'MyIO';
-        FPanelCaption := PChar(SPanelCaption);
-        l := Length(SPanelCaption);
+      try
+        SaveCaption := SPanelCaption;
+        if Length(SaveCaption) = 0 then SaveCaption := 'MyIO';
+        if Length(SaveCaption) > 255 then SetLength(SaveCaption, 255);
+        l := Length(SaveCaption);
+        WriteBuffer(l, SizeOf(l));
+        WriteBuffer(SaveCaption[1], l);
+        WriteBuffer(FPanelHeight, SizeOf(FPanelHeight));
+        WriteBuffer(FPanelLeft, SizeOf(FPanelLeft));
+        WriteBuffer(FPanelTop, SizeOf(FPanelTop));
+        WriteBuffer(FPanelWidth, SizeOf(FPanelWidth));
+      except
+        Result := False;
       end;
-      WriteBuffer(l, 1);
-      WriteBuffer(SPanelCaption[1], l);
-      WriteBuffer(FPanelHeight, SizeOf(FPanelHeight));
-      WriteBuffer(FPanelLeft, SizeOf(FPanelLeft));
-      WriteBuffer(FPanelTop, SizeOf(FPanelTop));
-      WriteBuffer(FPanelWidth, SizeOf(FPanelWidth));
-    except
-      Result := False;
-    end;
 end;
 
 // DESTROY PANEL
@@ -166,10 +169,12 @@ procedure TGIOPort.ShowPanel;
 begin
   if Assigned(FPanelForm) then
   begin
-    if not Assigned(FPanelForm.OnChangeBounds)
-      then FPanelForm.OnChangeBounds := @PanelChangeBounds;
-    SyncPanelBounds;
+    if not Assigned(FPanelForm.OnChangeBounds) then
+      FPanelForm.OnChangeBounds := @SyncPanelBounds;
+    if not Assigned(FPanelForm.OnResize) then
+      FPanelForm.OnDeactivate := @SyncPanelBounds;
     FPanelForm.Show;
+    SyncPanelBounds;
   end;
 end;
 
@@ -194,6 +199,8 @@ end;
 
 // RESIZE PANEL
 function TGIOPort.ResizePanel(AWidth, AHeight: Integer): Boolean;
+var
+  WasVisible: Boolean;
 begin
   Result := False;
   SyncPanelBounds;
@@ -203,25 +210,40 @@ begin
     FPanelWidth := AWidth;
     if Assigned(FPanelForm) then
     begin
-      FPanelForm.SetBounds(FPanelLeft, FPanelTop, FPanelWidth, FPanelHeight);
-      Result := True;
+      WasVisible := FPanelForm.Visible;
+      if Assigned(FPanelForm) then
+      begin
+        if WasVisible then FPanelForm.Hide;
+        FPanelForm.SetBounds(FPanelLeft, FPanelTop, FPanelWidth, FPanelHeight);
+        if WasVisible then FPanelForm.Show;
+        Result := True;
+      end;
     end;
   end;
 end;
 
 // MOVE PANEL
 function TGIOPort.MovePanel(ALeft, ATop: Integer): Boolean;
+var
+  WasVisible: Boolean;
 begin
   Result := False;
-  SyncPanelBounds;
   FPanelLeft := ALeft;
   FPanelTop := ATop;
   if Assigned(FPanelForm) then
   begin
-    if FPanelForm.Visible
-      then FPanelForm.SetBounds(FPanelLeft, FPanelTop, FPanelWidth, FPanelHeight);
+    WasVisible := FPanelForm.Visible;
+    if WasVisible then FPanelForm.Hide;
+    FPanelForm.SetBounds(FPanelLeft, FPanelTop, FPanelWidth, FPanelHeight);
+    if WasVisible then FPanelForm.Show;
     Result := True;
   end;
+end;
+
+
+procedure TGIOPort.GetPanelBounds;
+begin
+  SyncPanelBounds;
 end;
 
 end.

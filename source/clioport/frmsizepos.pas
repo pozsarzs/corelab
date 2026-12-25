@@ -76,12 +76,12 @@ end;
 // GET VALUES
 function TForm4.GetHeightValue: integer;
 begin
-  Result := SpinEdit1.Value;
+  Result := SpinEdit2.Value;
 end;
 
 function TForm4.GetWidthValue: integer;
 begin
-  Result := SpinEdit2.Value;
+  Result := SpinEdit1.Value;
 end;
 
 function TForm4.GetLeftValue: integer;
@@ -97,12 +97,12 @@ end;
 // SET VALUES
 procedure TForm4.SetHeightValue(Value: integer);
 begin
-  SpinEdit1.Value := Value;
+  SpinEdit2.Value := Value;
 end;
 
 procedure TForm4.SetWidthValue(Value: integer);
 begin
-  SpinEdit2.Value := Value;
+  SpinEdit1.Value := Value;
 end;
 
 procedure TForm4.SetLeftValue(Value: integer);

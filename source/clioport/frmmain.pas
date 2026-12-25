@@ -799,10 +799,12 @@ end;
 // MOVE AND RESIZE PANEL
 procedure TForm1.SetPluginWindowSizePositionExecute(Sender: TObject);
 begin
-  if LoadedPlugin.PHasPanel and Assigned(ResizePanel) and  Assigned(MovePanel) then
+  if LoadedPlugin.PHasPanel and Assigned(CurrentPort) and
+     Assigned(ResizePanel) and  Assigned(MovePanel) then
   begin
     with Form4 do
     begin
+      TGIOPort(CurrentPort).GetPanelBounds;
       PanelHeight := TGIOPort(CurrentPort).PanelHeight;
       PanelLeft := TGIOPort(CurrentPort).PanelLeft;
       PanelTop := TGIOPort(CurrentPort).PanelTop;

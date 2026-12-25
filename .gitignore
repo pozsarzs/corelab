@@ -3,3 +3,4 @@ config.log
 config.status
 build.log
 Makefile.global
+script/opdict

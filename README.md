@@ -409,8 +409,8 @@ Registers can store strings and double-word values.
 |SHRL       |Show RunLogger window.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
 |SHR        |Shift target bits right by count in-place.            |[csScript]               |[omScript]               |
 |SHRV       |Show RegViewer window.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
-|SHSC       |Show ScriptConsole window.                            |[csCommandLine, csScript]|[omInteractive, omScript]|
-|SHSE       |Show ScriptEditor window.                             |[csCommandLine, csScript]|[omInteractive, omScript]|
+|SHSC       |Show ScriptConsole window.                            |[csCommandLine, csScript]|[omScript]|
+|SHSE       |Show ScriptEditor window.                             |[csCommandLine, csScript]|[omScript]|
 |STEP       |Run simulation step-by-step.                          |[csCommandLine, csScript]|[omInteractive, omScript]|
 |STOP       |Stop simulation.                                      |[csCommandLine, csScript]|[omInteractive, omScript]|
 |STSC       |Stop script.                                          |[csCommandLine]          |[omScript]               |

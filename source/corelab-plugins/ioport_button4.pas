@@ -28,7 +28,7 @@ type
     procedure FSBOnClick(Sender: TObject);
   public
     constructor Create; override;
-    destructor Destroy; override;
+    procedure FreePanel; override;
     procedure Reset; override;
     function ReadPort(APort: Word): Byte; override;
     procedure WritePort(APort: Word; AValue: Byte); override;
@@ -45,7 +45,7 @@ var
   x: Byte;
 begin
   for x := 0 to Amx do
-    FSB[x].Down := false;
+    if Assigned(FPanelForm) and Assigned(FSB[x]) then FSB[x].Down := false;
 end;
 
 // COMMON ONCLICK EVENT
@@ -65,11 +65,13 @@ begin
   FHasPanel := true;
 end;
 
-// DESTROY TBUTTON4 INSTANCE
-destructor TButton4.Destroy;
+// DESTROY PANEL
+procedure TButton4.FreePanel;
+var
+  x: Byte;
 begin
-  FreePanel;
-  inherited Destroy;
+  inherited FreePanel;
+  for x := 0 to MAXX do FSB[x] := nil;
 end;
 
 // RESET VIRTUAL PORT
@@ -84,11 +86,12 @@ var
   x: Byte;
   Value: Integer;
 begin
-  if FEnabled and (APort = 0) then
+  if FEnabled and (APort = 0) and Assigned(FPanelForm) then
   begin
     Value := 0;
     for x := 0 to MAXX do
-      if FSB[x].Down then Value := Value + (1 shl x);
+      if Assigned(FSB[x]) then
+        if FSB[x].Down then Value := Value + (1 shl x);
     if FDataOutNegation then Value := not Value;
     Result := Value and $0F;
     AllRelease(MAXX);
@@ -113,14 +116,14 @@ begin
     Caption := StrPas(FPanelCaption);
     Position := poDesigned;
     BorderIcons := [biSystemMenu, biMinimize];
-    FPanelLeft := Left;
-    FPanelTop := Top;
-    FPanelHeight := Height;
-    FPanelWidth := Width;
     x := MAXX + 1;
     y := 1;
     ClientWidth := (4 * (x + 1) + x * 34) + 8;
     ClientHeight := (4 * (y + 1) + y * 34) + 8;
+    FPanelLeft := Left;
+    FPanelTop := Top;
+    FPanelHeight := Height;
+    FPanelWidth := Width;
   end;
   
   for x := 0 to MAXX do
@@ -153,79 +156,120 @@ end;
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
-  Result := TButton4.Create;
+  try
+    Result := TButton4.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyPort(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(APort) then APort.Free;
+  except
+  end;
 end;
 
 procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte); CALLTYPE; export;
 begin
-  if Assigned(APort) then
-  begin
-    APort.OnInterrupt := AIntProc;
-    APort.IntVector := AIntVect;
+  try
+    if Assigned(APort) then
+    begin
+      APort.OnInterrupt := AIntProc;
+      APort.IntVector := AIntVect;
+    end;
+  except
   end;
 end;
 
 function LoadState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.LoadState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.SaveState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TButton4)
-    then TButton4(APort).CreatePanel;
+  try
+    if Assigned(APort) and (APort is TButton4)
+      then TButton4(APort).CreatePanel;
+  except
+  end;
 end;
 
 procedure FreePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).FreePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).FreePanel;
+  except
+  end;
 end;
 
 procedure ShowPanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).ShowPanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).ShowPanel;
+  except
+  end;
 end;
 
 procedure HidePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).HidePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).HidePanel;
+  except
+  end;
 end;
 
 procedure RenamePanel(APort: TIOPort; ACaption: PChar); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).RenamePanel(ACaption);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).RenamePanel(ACaption);
+  except
+  end;
 end;
 
 function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort) 
-    then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  try
+    if Assigned(APort) and (APort is TGIOPort) 
+      then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  except
+    Result := False;
+  end;
 end;
 
 function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

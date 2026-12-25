@@ -44,9 +44,9 @@ type
     FBaseAddress:      DWord;                                    // Base address
     FBusType:          TBusType;                           // Type of system bus
     FDataInMode:       TLineMode;                   // Decoding input data lines
-    FDataInNegation:   Boolean;             // Negation of databit (port -> CPU)
+    FDataInNegation:   Boolean;             // Negation of databit (CPU -> port)
     FDataOutMode:      TLineMode;                  // Decoding output data lines
-    FDataOutNegation:  Boolean;             // Negation of databit (CPU -> port)
+    FDataOutNegation:  Boolean;             // Negation of databit (port -> CPU)
     FDescription:      PChar;                               // Short description
     FEnabled:          Boolean;           // Enable port without detach from bus
     FHasPanel:         Boolean;           // Does the implementation have a GUI?

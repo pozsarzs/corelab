@@ -445,9 +445,9 @@ object Form4: TForm4
       Anchors = [akTop, akRight]
       BorderSpacing.Right = 8
       MaxValue = 4095
-      MinValue = 100
+      MinValue = 10
       TabOrder = 0
-      Value = 100
+      Value = 10
     end
     object SpinEdit2: TSpinEdit
       AnchorSideTop.Control = SpinEdit1
@@ -462,9 +462,9 @@ object Form4: TForm4
       BorderSpacing.Top = 8
       BorderSpacing.Right = 8
       MaxValue = 4095
-      MinValue = 100
+      MinValue = 10
       TabOrder = 1
-      Value = 100
+      Value = 10
     end
   end
   object GroupBox2: TGroupBox
