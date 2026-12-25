@@ -1,8 +1,8 @@
 { +--------------------------------------------------------------------------+ }
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
-{ | ioport_disp1hexbcd.pas                                                   | }
-{ | Hexadecimal display output module                                        | }
+{ | ioport_disp47segmux.pas                                                  | }
+{ | 4x7 segments display output module                                       | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -11,22 +11,26 @@
   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
   FOR A PARTICULAR PURPOSE. }
 
-library ioport_disp1hexbcd;
+library ioport_disp47segmux;
 {$MODE OBJFPC}{$H+}
 {$I DEFINE.PAS}
 uses
   CMem, Classes, Controls, ExtCtrls, Forms, Interfaces, StdCtrls, SysUtils,
-  core_ioport, core_gioport, display_til311;
+  core_ioport, core_gioport, display_til302;
+const
+  MAXX = 3;
 type
-  { TDisp1HexBCD }
-  TDisp1HexBCD = class(TGIOPort)
+  { TDisp47segMUX }
+  TDisp47segMUX = class(TGIOPort)
   private
-    FValue:     Byte;
+    FValue:    array[0..MAXX] of Byte;
   protected
-    FPanel:     TPanel;
-    FPaintBox:  TPaintBox;
-    FDP:        TDisplayTIL311;
+    FPanel:    TPanel;
+    FPaintBox: TPaintBox;
+    FDP:       array[0..MAXX] of TDisplayTIL302;
+    FSelLine:  Byte;
     procedure PaintBoxPaint(Sender: TObject);
+    procedure UpdateDisplay(AIndex: Byte);
   public
     constructor Create; override;
     destructor Destroy; override;
@@ -36,100 +40,150 @@ type
     function LoadState(AStream: TStream): Boolean; override;
     function SaveState(AStream: TStream): Boolean; override;
     procedure CreatePanel; override;
+    procedure FreePanel; override;
   end;
 var
   AppInitialized: Boolean = False;
 
-{ TDisp1HexBCD }
+{$i bcd7seg_7447.pas}
+
+{ TDisp47segMUX }
 
 // ---- PROTECTED METHODS ----
 
 // PAINTBOX ONPAINT EVENT
-procedure TDisp1HexBCD.PaintBoxPaint(Sender: TObject);
+procedure TDisp47segMUX.PaintBoxPaint(Sender: TObject);
+var
+  b: Byte;
 begin
-    FDP.RenderTo(FPaintBox.Canvas, 1, 1);
+  for b := 0 to MAXX do FDP[b].RenderTo(FPaintBox.Canvas, 1 + (112 * b), 1);
+end;
+
+// UPDATE DISPLAY
+procedure TDisp47segMUX.UpdateDisplay(AIndex: Byte);
+var
+  Value: Byte;
+begin
+  Value := FValue[AIndex];
+  with FDP[AIndex] do
+    case FDataInMode of
+      lmDirect: begin
+                  if FDataInNegation then Value := not Value;
+                  SetRightDot((Value and $80) > 0);
+                  SetSegments(Value and $7F);
+                end;
+      lmBCD:    begin
+                  SetRightDot((Value and $80) > 0);
+                  SetSegments(BCD7seg_7447[Value and $0F]);
+                end;
+    end;
 end;
 
 // ---- PUBLIC METHODS ----
 
-// CREATE TDISP1HEXBCD INSTANCE
-constructor TDisp1HexBCD.Create;
+// CREATE TDISP47SEGMUX INSTANCE
+constructor TDisp47segMUX.Create;
+var
+  b: Byte;
 begin
   inherited Create;
-  FModname := 'Hexadecimal display with BCD input';
-  FDescription := 'TIL311 style display; low nibble: BCD input, high nibble: 0-blank-ldp-rdp.';
+  FModname := '4-digit 7 segments multiplexed display';
+  FDescription := 'TIL302 style display; A0: direct inversable input, A1: select.';
+  FAddressRangeSize:= 2;
   FHasPanel := true;
   FLatchedOutput := true;
-  FDP := TDisplayTIL311.Create;
-  FDP.Reset;
-end;
-
-// DESTROY TDISP1HEXBCD INSTANCE
-destructor TDisp1HexBCD.Destroy;
-begin
-  FDP.Free;
-  FreePanel;
-  inherited Destroy;
-end;
-
-// RESET VIRTUAL PORT
-procedure TDisp1HexBCD.Reset;
-begin
-  FDP.Reset;
-  if Assigned (FPaintBox) then FPaintBox.Invalidate;
-end;
-
-// READ VIRTUAL PORT
-function TDisp1HexBCD.ReadPort(APort: Word): Byte;
-begin
-  if FEnabled and (APort = 0) then Result := 0 else Result := $FF;
-end;
-
-// WRITE VIRTUAL PORT
-procedure TDisp1HexBCD.WritePort(APort: Word; AValue: Byte);
-begin
-  if FEnabled and (APort = 0) then 
-  begin 
-    FValue := AValue;
-    with FDP do
-    begin
-      SetBlank((AValue and $40) > 0);
-      SetLeftDot((AValue and $20) > 0);
-      SetRightDot((AValue and $10) > 0);
-      SetValue(AValue and $0F);
-      if Assigned (FPaintBox) then FPaintBox.Invalidate;
-    end;
+  FSelLine := 0;
+  for b := 0 to MAXX do
+  begin
+    FDP[b] := TDisplayTIL302.Create;
+    FDP[b].Reset;
   end;
 end;
 
+// DESTROY TDISP47SEGMUX INSTANCE
+destructor TDisp47segMUX.Destroy;
+var
+  b: Byte;
+begin
+  FreePanel;
+  for b := 0 to MAXX do FreeAndNil(FDP[b]);
+  inherited Destroy;
+end;
+
+// RESET PORT
+procedure TDisp47segMUX.Reset;
+var
+  b: Byte;
+begin
+  FSelLine := 0;
+  FillChar(FValue, SizeOf(FValue), 0);
+  for b := 0 to MAXX do FDP[b].Reset;
+  if Assigned(FPaintBox) then FPaintBox.Invalidate;
+end;
+
+// READ PORT
+function TDisp47segMUX.ReadPort(APort: Word): Byte;
+begin
+  if FEnabled then Result := 0 else Result := $FF;
+end;
+
+// WRITE PORT
+procedure TDisp47segMUX.WritePort(APort: Word; AValue: Byte);
+begin
+  if FEnabled then
+    case APort of
+      0: begin
+           FValue[FSelLine] := AValue;
+           UpdateDisplay(FSelLine);
+           if Assigned(FPaintBox) then FPaintBox.Invalidate;
+         end;
+      1: if AValue <= MAXX then FSelLine := AValue;
+    end;
+end;
+
 // LOAD SAVED STATE
-function TDisp1HexBCD.LoadState(AStream: TStream): Boolean;
+function TDisp47segMUX.LoadState(AStream: TStream): Boolean;
+var
+  b: Byte;
 begin
   Result := inherited LoadState(AStream);
   if Result then
     try
-      // display status
-      AStream.ReadBuffer(FValue, SizeOf(FValue));
-      WritePort(0, FValue);
+      AStream.ReadBuffer(FSelLine, SizeOf(FSelLine));
+      if FSelLine > MAXX then FSelLine := 0;
+      for b := 0 to MAXX do
+      begin
+        AStream.ReadBuffer(FValue[b], SizeOf(FValue[b]));
+        UpdateDisplay(b);
+      end;
+      if Assigned(FPaintBox) then FPaintBox.Invalidate;
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
 // SAVE ACTUAL STATE
-function TDisp1HexBCD.SaveState(AStream: TStream): Boolean;
+function TDisp47segMUX.SaveState(AStream: TStream): Boolean;
+var
+  b: Byte;
 begin
   Result := inherited SaveState(AStream);
-  // display status
-  if Result then AStream.WriteBuffer(FValue, SizeOf(FValue));
+  if Result then
+    try
+      AStream.WriteBuffer(FSelLine, SizeOf(FSelLine));
+      for b := 0 to MAXX do
+        AStream.WriteBuffer(FValue[b], SizeOf(FValue[b]));
+    except
+      Result := False;
+    end;
 end;
 
 // CREATE PANEL
-procedure TDisp1HexBCD.CreatePanel;
+procedure TDisp47segMUX.CreatePanel;
 begin
   if Assigned(FPanelForm) then exit;
-
   if not AppInitialized then
+
   begin
     Application.Initialize;
     AppInitialized := True;
@@ -149,7 +203,7 @@ begin
     Parent := FPanelForm;
     BevelInner := bvLowered;
     BevelOuter := bvLowered;
-    ClientWidth := 104 + FrameX;
+    ClientWidth := (MAXX + 1) * 112 + FrameX;
     ClientHeight := 94 + FrameY;
     Left := 8;
     Top := 8;
@@ -178,12 +232,21 @@ begin
   end;
 end;
 
+// DESTROY PANEL
+procedure TDisp47segMUX.FreePanel;
+begin
+  FPaintBox := nil;
+  FPanel := nil;
+  inherited FreePanel;
+end;
+
+
 // ---- EXPORTABLE FUNCTIONS AND PROCEDURES ----
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
   try
-    Result := TDisp1HexBCD.Create;
+    Result := TDisp47segMUX.Create;
   except
     Result := nil;
   end;
@@ -234,8 +297,8 @@ end;
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
   try
-    if Assigned(APort) and (APort is TDisp1HexBCD)
-      then TDisp1HexBCD(APort).CreatePanel;
+    if Assigned(APort) and (APort is TDisp47segMUX)
+      then TDisp47segMUX(APort).CreatePanel;
   except
   end;
 end;

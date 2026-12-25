@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | ioport_disp17segbcd.pas                                                  | }
-{ | 7 segments display output implementation module                          | }
+{ | 7 segments display output module                                         | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -15,8 +15,8 @@ library ioport_disp17seg;
 {$MODE OBJFPC}{$H+}
 {$I DEFINE.PAS}
 uses
-  CMem, Classes, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, SysUtils,
-  Buttons, core_ioport, core_gioport, display_til302;
+  CMem, Classes, Controls, ExtCtrls, Forms, Interfaces, StdCtrls, SysUtils,
+  core_ioport, core_gioport, display_til302;
 type
   { TDisp17seg }
   TDisp17seg = class(TGIOPort)
@@ -27,6 +27,7 @@ type
     FPaintBox:  TPaintBox;
     FDP:        TDisplayTIL302;
     procedure PaintBoxPaint(Sender: TObject);
+    procedure UpdateDisplay;
   public
     constructor Create; override;
     destructor Destroy; override;
@@ -36,7 +37,10 @@ type
     function LoadState(AStream: TStream): Boolean; override;
     function SaveState(AStream: TStream): Boolean; override;
     procedure CreatePanel; override;
+    procedure FreePanel; override;
   end;
+var
+  AppInitialized: Boolean = False;
 
 {$I BCD7seg_7447.pas}
 
@@ -48,6 +52,29 @@ type
 procedure TDisp17seg.PaintBoxPaint(Sender: TObject);
 begin
     FDP.RenderTo(FPaintBox.Canvas, 1, 1);
+end;
+
+// UPDATE DISPLAY
+procedure TDisp17seg.UpdateDisplay;
+var
+  Value: Byte;
+begin
+  Value := FValue;
+  with FDP do
+  begin
+    case FDataOutMode of
+      lmDirect: begin
+                  if FDataOutNegation then Value := not Value;
+                  SetRightDot((Value and $80) > 0);
+                  SetSegments(Value and $7F);
+                end;
+      lmBCD:    begin
+                  SetRightDot((Value and $80) > 0);
+                  SetSegments(BCD7seg_7447[Value and $0F]);
+                end;
+    end;
+  end;
+  if Assigned(FPaintBox) then FPaintBox.Invalidate;
 end;
 
 // ---- PUBLIC METHODS ----
@@ -67,46 +94,32 @@ end;
 // DESTROY TDISP17SEG INSTANCE
 destructor TDisp17seg.Destroy;
 begin
-  FDP.Free;
   FreePanel;
+  FreeAndNil(FDP);
   inherited Destroy;
 end;
 
-// RESET VIRTUAL PORT
+// RESET PORT
 procedure TDisp17seg.Reset;
 begin
+  FValue := 0;
   FDP.Reset;
-  if Assigned (FPaintBox) then FPaintBox.Invalidate;
+  if Assigned(FPaintBox) then FPaintBox.Invalidate;
 end;
 
-// READ VIRTUAL PORT
+// READ PORT
 function TDisp17seg.ReadPort(APort: Word): Byte;
 begin
   if FEnabled and (APort = 0) then Result := 0 else Result := $FF;
 end;
 
-// WRITE VIRTUAL PORT
+// WRITE PORT
 procedure TDisp17seg.WritePort(APort: Word; AValue: Byte);
 begin
   if FEnabled and (APort = 0) then
-  begin 
+  begin
     FValue := AValue;
-    with FDP do
-    begin
-      case FDataOutMode of
-        lmDirect: begin
-                    if FDataOutNegation then AValue := not AValue;
-                    SetRightDot((AValue and $80) > 0);
-                    SetSegments(AValue and $7F);
-                    if Assigned (FPaintBox) then FPaintBox.Invalidate;
-                  end;
-        lmBCD:    begin
-                    SetRightDot((AValue and $80) > 0);
-                    SetSegments(BCD7seg_7447[AValue and $7F]);
-                    if Assigned (FPaintBox) then FPaintBox.Invalidate;
-                  end;
-       end;           
-    end;
+    UpdateDisplay;
   end;
 end;
 
@@ -116,11 +129,10 @@ begin
   Result := inherited LoadState(AStream);
   if Result then
     try
-      // display status
       AStream.ReadBuffer(FValue, SizeOf(FValue));
-      WritePort(0, FValue);
+      UpdateDisplay;
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
@@ -128,8 +140,12 @@ end;
 function TDisp17seg.SaveState(AStream: TStream): Boolean;
 begin
   Result := inherited SaveState(AStream);
-  // display status
-  if Result then AStream.WriteBuffer(FValue, SizeOf(FValue));
+  if Result then
+    try
+      AStream.WriteBuffer(FValue, SizeOf(FValue));
+    except
+      Result := False;
+    end;
 end;
 
 // CREATE PANEL
@@ -137,16 +153,18 @@ procedure TDisp17seg.CreatePanel;
 begin
   if Assigned(FPanelForm) then exit;
 
+  if not AppInitialized then
+  begin
+    Application.Initialize;
+    AppInitialized := True;
+  end;
+
   FPanelForm := TForm.Create(nil);
   with FPanelForm do
   begin
     Caption := StrPas(FPanelCaption);
     Position := poDesigned;
     BorderIcons := [biSystemMenu, biMinimize];
-    FPanelLeft := Left;
-    FPanelTop := Top;
-    FPanelHeight := Height;
-    FPanelWidth := Width;
   end;
 
   FPanel := TPanel.Create(FPanelForm);
@@ -170,6 +188,10 @@ begin
   begin
     ClientWidth := FPanel.Width + 16;
     ClientHeight := FPanel.Height + 16;
+    FPanelLeft := Left;
+    FPanelTop := Top;
+    FPanelHeight := Height;
+    FPanelWidth := Width;
     Constraints.MinWidth := Width;
     Constraints.MaxWidth := Width;
     Constraints.MinHeight := Height;
@@ -177,82 +199,132 @@ begin
   end;
 end;
 
-// EXPORTABLE FUNCTIONS AND PROCEDURES
+// DESTROY PANEL
+procedure TDisp17seg.FreePanel;
+begin
+  FPaintBox := nil;
+  FPanel := nil;
+  inherited FreePanel;
+end;
+
+// ---- EXPORTABLE FUNCTIONS AND PROCEDURES ----
+
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
-  Result := TDisp17seg.Create;
+  try
+    Result := TDisp17seg.Create;
+  except
+    Result := nil;
+  end;
 end;
 
 procedure DestroyPort(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(APort) then APort.Free;
+  except
+  end;
 end;
 
 procedure SetIntHandler(APort: TIOPort; AIntProc: TInterruptCallback; AIntVect: Byte); CALLTYPE; export;
 begin
-  if Assigned(APort) then
-  begin
-    APort.OnInterrupt := AIntProc;
-    APort.IntVector := AIntVect;
+  try
+    if Assigned(APort) then
+    begin
+      APort.OnInterrupt := AIntProc;
+      APort.IntVector := AIntVect;
+    end;
+  except
   end;
 end;
 
 function LoadState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.LoadState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 function SaveState(APort: TIOPort; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  try
+    if Assigned(APort)
+      then Result := APort.SaveState(AStream)
+      else Result := False;
+  except
+    Result := False;
+  end;
 end;
 
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TDisp17seg)
-    then TDisp17seg(APort).CreatePanel;
+  try
+    if Assigned(APort) and (APort is TDisp17seg)
+      then TDisp17seg(APort).CreatePanel;
+  except
+  end;
 end;
 
 procedure FreePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).FreePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).FreePanel;
+  except
+  end;
 end;
 
 procedure ShowPanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).ShowPanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).ShowPanel;
+  except
+  end;
 end;
 
 procedure HidePanel(APort: TIOPort); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).HidePanel;
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).HidePanel;
+  except
+  end;
 end;
 
 procedure RenamePanel(APort: TIOPort; ACaption: PChar); CALLTYPE; export;
 begin
-  if Assigned(APort) and (APort is TGIOPort)
-    then TGIOPort(APort).RenamePanel(ACaption);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then TGIOPort(APort).RenamePanel(ACaption);
+  except
+  end;
 end;
 
 function ResizePanel(APort: TIOPort; AWidth, AHeight: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  try
+    if Assigned(APort) and (APort is TGIOPort) 
+      then Result := TGIOPort(APort).ResizePanel(AWidth, AHeight);
+  except
+    Result := False;
+  end;
 end;
 
 function MovePanel(APort: TIOPort; ALeft, ATop: Integer): Boolean; CALLTYPE; export;
 begin
   Result := False;
-  if Assigned(APort) and (APort is TGIOPort)
-    then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  try
+    if Assigned(APort) and (APort is TGIOPort)
+      then Result := TGIOPort(APort).MovePanel(ALeft, ATop);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

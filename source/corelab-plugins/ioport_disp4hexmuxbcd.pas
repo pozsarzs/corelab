@@ -1,8 +1,8 @@
 { +--------------------------------------------------------------------------+ }
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
-{ | ioport_disp17segbcd.pas                                                  | }
-{ | 7 segments display output module                                         | }
+{ | ioport_disp4hexmuxbcd.pas                                                | }
+{ | 4 digit hexadecimal display output module                                | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -11,22 +11,26 @@
   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
   FOR A PARTICULAR PURPOSE. }
 
-library ioport_disp17seg;
+library ioport_disp4hexmuxbcd;
 {$MODE OBJFPC}{$H+}
 {$I DEFINE.PAS}
 uses
   CMem, Classes, Controls, ExtCtrls, Forms, Interfaces, StdCtrls, SysUtils,
-  core_ioport, core_gioport, display_til302;
+  core_ioport, core_gioport, display_til311;
+const
+  MAXX = 3;
 type
-  { TDisp17seg }
-  TDisp17seg = class(TGIOPort)
+  { TDisp4HexMUXBCD }
+  TDisp4HexMUXBCD = class(TGIOPort)
   private
-    FValue:     Byte;
+    FValue:    array[0..MAXX] of Byte;
   protected
-    FPanel:     TPanel;
-    FPaintBox:  TPaintBox;
-    FDP:        TDisplayTIL302;
+    FPanel:    TPanel;
+    FPaintBox: TPaintBox;
+    FDP:       array[0..MAXX] of TDisplayTIL311;
+    FSelLine:  Byte;
     procedure PaintBoxPaint(Sender: TObject);
+    procedure UpdateDisplay(AIndex: Byte);
   public
     constructor Create; override;
     destructor Destroy; override;
@@ -36,106 +40,139 @@ type
     function LoadState(AStream: TStream): Boolean; override;
     function SaveState(AStream: TStream): Boolean; override;
     procedure CreatePanel; override;
+    procedure FreePanel; override;
   end;
 var
   AppInitialized: Boolean = False;
 
-{$I BCD7seg_7447.pas}
-
-{ TDisp17seg }
+{ TDisp4HexMUXBCD }
 
 // ---- PROTECTED METHODS ----
 
 // PAINTBOX ONPAINT EVENT
-procedure TDisp17seg.PaintBoxPaint(Sender: TObject);
+procedure TDisp4HexMUXBCD.PaintBoxPaint(Sender: TObject);
+var
+  b: Byte;
 begin
-    FDP.RenderTo(FPaintBox.Canvas, 1, 1);
+  for b := 0 to MAXX do FDP[b].RenderTo(FPaintBox.Canvas, 1 + (112 * b), 1);
+end;
+
+// UPDATE DISPLAY
+procedure TDisp4HexMUXBCD.UpdateDisplay(AIndex: Byte);
+var
+  Value: Byte;
+begin
+  Value := FValue[AIndex];
+  with FDP[AIndex] do
+  begin
+    SetBlank((Value and $40) > 0);
+    SetLeftDot((Value and $20) > 0);
+    SetRightDot((Value and $10) > 0);
+    SetValue(Value and $0F);
+  end;
 end;
 
 // ---- PUBLIC METHODS ----
 
-// CREATE TDISP17SEG INSTANCE
-constructor TDisp17seg.Create;
+// CREATE TDISP2HEXMUXBCD INSTANCE
+constructor TDisp4HexMUXBCD.Create;
+var
+  b: Byte;
 begin
   inherited Create;
-  FModname := '7 segments display';
-  FDescription := 'TIL302 style display with direct inversable and BCD input.';
+  FModname := '4-digit hexadecimal multiplexed display with BCD input';
+  FDescription := 'TIL311 style display; A0: low nibble: BCD input, high nibble: 0-blank-ldp-rdp., A1: select.';
+  FAddressRangeSize:= 2;
   FHasPanel := true;
   FLatchedOutput := true;
-  FDP := TDisplayTIL302.Create;
-  FDP.Reset;
-end;
-
-// DESTROY TDISP17SEG INSTANCE
-destructor TDisp17seg.Destroy;
-begin
-  FDP.Free;
-  FreePanel;
-  inherited Destroy;
-end;
-
-// RESET VIRTUAL PORT
-procedure TDisp17seg.Reset;
-begin
-  FDP.Reset;
-  if Assigned (FPaintBox) then FPaintBox.Invalidate;
-end;
-
-// READ VIRTUAL PORT
-function TDisp17seg.ReadPort(APort: Word): Byte;
-begin
-  if FEnabled and (APort = 0) then Result := 0 else Result := $FF;
-end;
-
-// WRITE VIRTUAL PORT
-procedure TDisp17seg.WritePort(APort: Word; AValue: Byte);
-begin
-  if FEnabled and (APort = 0) then
-  begin 
-    FValue := AValue;
-    with FDP do
-    begin
-      case FDataOutMode of
-        lmDirect: begin
-                    if FDataOutNegation then AValue := not AValue;
-                    SetRightDot((AValue and $80) > 0);
-                    SetSegments(AValue and $7F);
-                    if Assigned (FPaintBox) then FPaintBox.Invalidate;
-                  end;
-        lmBCD:    begin
-                    SetRightDot((AValue and $80) > 0);
-                    SetSegments(BCD7seg_7447[AValue and $7F]);
-                    if Assigned (FPaintBox) then FPaintBox.Invalidate;
-                  end;
-       end;           
-    end;
+  FSelLine := 0;
+  for b := 0 to MAXX do
+  begin
+    FDP[b] := TDisplayTIL311.Create;
+    FDP[b].Reset;
   end;
 end;
 
+// DESTROY TDISP2HEXMUXBCD INSTANCE
+destructor TDisp4HexMUXBCD.Destroy;
+var
+  b: Byte;
+begin
+  FreePanel;
+  for b := 0 to MAXX do FreeAndNil(FDP[b]);
+  inherited Destroy;
+end;
+
+// RESET PORT
+procedure TDisp4HexMUXBCD.Reset;
+var
+  b: Byte;
+begin
+  FSelLine := 0;
+  FillChar(FValue, SizeOf(FValue), 0);
+  for b := 0 to MAXX do FDP[b].Reset;
+  if Assigned(FPaintBox) then FPaintBox.Invalidate;
+end;
+
+// READ PORT
+function TDisp4HexMUXBCD.ReadPort(APort: Word): Byte;
+begin
+  if FEnabled then Result := 0 else Result := $FF;
+end;
+
+// WRITE PORT
+procedure TDisp4HexMUXBCD.WritePort(APort: Word; AValue: Byte);
+begin
+  if FEnabled then
+    case APort of
+      0: begin
+           FValue[FSelLine] := AValue;
+           UpdateDisplay(FSelLine);
+           if Assigned(FPaintBox) then FPaintBox.Invalidate;
+         end;
+      1: if AValue <= MAXX then FSelLine := AValue;
+    end;
+end;
+
 // LOAD SAVED STATE
-function TDisp17seg.LoadState(AStream: TStream): Boolean;
+function TDisp4HexMUXBCD.LoadState(AStream: TStream): Boolean;
+var
+  b: Byte;
 begin
   Result := inherited LoadState(AStream);
   if Result then
     try
-      // display status
-      AStream.ReadBuffer(FValue, SizeOf(FValue));
-      WritePort(0, FValue);
+      AStream.ReadBuffer(FSelLine, SizeOf(FSelLine));
+      if FSelLine > MAXX then FSelLine := 0;
+      for b := 0 to MAXX do
+      begin
+        AStream.ReadBuffer(FValue[b], SizeOf(FValue[b]));
+        UpdateDisplay(b);
+      end;
+      if Assigned(FPaintBox) then FPaintBox.Invalidate;
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
 // SAVE ACTUAL STATE
-function TDisp17seg.SaveState(AStream: TStream): Boolean;
+function TDisp4HexMUXBCD.SaveState(AStream: TStream): Boolean;
+var
+  b: Byte;
 begin
   Result := inherited SaveState(AStream);
-  // display status
-  if Result then AStream.WriteBuffer(FValue, SizeOf(FValue));
+  if Result then
+    try
+      AStream.WriteBuffer(FSelLine, SizeOf(FSelLine));
+      for b := 0 to MAXX do
+        AStream.WriteBuffer(FValue[b], SizeOf(FValue[b]));
+    except
+      Result := False;
+    end;
 end;
 
 // CREATE PANEL
-procedure TDisp17seg.CreatePanel;
+procedure TDisp4HexMUXBCD.CreatePanel;
 begin
   if Assigned(FPanelForm) then exit;
 
@@ -159,16 +196,19 @@ begin
     Parent := FPanelForm;
     BevelInner := bvLowered;
     BevelOuter := bvLowered;
-    ClientWidth := 104 + FrameX;
+    ClientWidth := (MAXX + 1) * 112 + FrameX;
     ClientHeight := 94 + FrameY;
     Left := 8;
     Top := 8;
   end;
 
   FPaintBox := TPaintBox.Create(FPanelForm);
-  FPaintBox.Parent := FPanel;
-  FPaintBox.Align := alClient;
-  FPaintBox.OnPaint := @PaintBoxPaint;
+  with FPaintBox do
+  begin
+    Parent := FPanel;
+    Align := alClient;
+    OnPaint := @PaintBoxPaint;
+  end;
   
   with FPanelForm do
   begin
@@ -185,12 +225,20 @@ begin
   end;
 end;
 
+// DESTROY PANEL
+procedure TDisp4HexMUXBCD.FreePanel;
+begin
+  FPaintBox := nil;
+  FPanel := nil;
+  inherited FreePanel;
+end;
+
 // ---- EXPORTABLE FUNCTIONS AND PROCEDURES ----
 
 function CreatePort: TIOPort; CALLTYPE; export;
 begin
   try
-    Result := TDisp17seg.Create;
+    Result := TDisp4HexMUXBCD.Create;
   except
     Result := nil;
   end;
@@ -241,8 +289,8 @@ end;
 procedure CreatePanel(APort: TIOPort); CALLTYPE; export;
 begin
   try
-    if Assigned(APort) and (APort is TDisp17seg)
-      then TDisp17seg(APort).CreatePanel;
+    if Assigned(APort) and (APort is TDisp4HexMUXBCD)
+      then TDisp4HexMUXBCD(APort).CreatePanel;
   except
   end;
 end;

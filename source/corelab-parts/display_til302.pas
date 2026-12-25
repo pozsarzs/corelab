@@ -41,6 +41,7 @@ implementation
 // DRAW A DOT
 procedure TDisplayTIL302.DrawDot(AStatus: Boolean; Ax, Ay: Byte);
 begin
+  FBuffer.Canvas.Pen.Width := 1;
   Ax := Ax + FrameX div 2;
   Ay := Ay + FrameY div 2;
   if AStatus then
