@@ -272,6 +272,5 @@ initialization
     DataType := dtDWord;
     Writable := False;
   end;
-end;
 
 end.

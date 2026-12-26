@@ -26,26 +26,25 @@ begin
     Overflow := False;
     // get accu value
     Temp := 0;
-    if not FScriptRuntime.GetRegister('A', Temp) then Exit;
+    if not FScriptRuntime.GetRegister('A', Temp) then exit;
     // check type
-    if not TryStrToDWord(VarToStr(Temp), Operandus1) then Exit;
+    if not TryStrToDWord(VarToStr(Temp), Operandus1) then exit;
     if ChkRegName(SArg1, True) then
     begin
       // value in register
-      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then Exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then exit;
       // check type
-      if not TryStrToDWord(VarToStr(Temp), Operandus2) then Exit;
+      if not TryStrToDWord(VarToStr(Temp), Operandus2) then exit;
     end else
     begin
       // direct value
-      if not TryStrToDWord(SArg1, Operandus2) then Exit;
+      if not TryStrToDWord(SArg1, Operandus2) then exit;
     end;
     // control and operation
     Overflow := Operandus2 > Operandus1;
-    Operandus1 := Operandus1 - Operandus2;
     // set flags
-    if not FScriptRuntime.SetFlag('C', Overflow) then Exit;
-    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then Exit;
+    if not FScriptRuntime.SetFlag('C', Overflow) then exit;
+    if not FScriptRuntime.SetFlag('Z', Operandus1 = Operandus2) then exit;
     HasError := False;
   end;
 end;
@@ -65,32 +64,32 @@ begin
     Zero := False;
     // get accu value
     Temp := 0;
-    if not FScriptRuntime.GetRegister('A', Temp) then Exit;
+    if not FScriptRuntime.GetRegister('A', Temp) then exit;
     // check type
-    if not TryStrToDWord(VarToStr(Temp), Operandus1) then Exit;
+    if not TryStrToDWord(VarToStr(Temp), Operandus1) then exit;
     // get operandus 2
     if ChkRegName(SArg1, True) then
     begin
       // value in register
-      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then Exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then exit;
       // check type
-      if not TryStrToDWord(VarToStr(Temp), Operandus2) then Exit;
+      if not TryStrToDWord(VarToStr(Temp), Operandus2) then exit;
     end else
     begin
       // direct value
-      if not TryStrToDWord(SArg1, Operandus2) then Exit;
+      if not TryStrToDWord(SArg1, Operandus2) then exit;
     end;
     // get operandus 3
     if ChkRegName(SArg2, True) then
     begin
       // value in register
-      if not FScriptRuntime.GetRegister(SArg2[3], Temp) then Exit;
+      if not FScriptRuntime.GetRegister(SArg2[3], Temp) then exit;
       // check type
-      if not TryStrToDWord(VarToStr(Temp), Operandus3) then Exit;
+      if not TryStrToDWord(VarToStr(Temp), Operandus3) then exit;
     end else
     begin
       // direct value
-      if not TryStrToDWord(SArg2, Operandus3) then Exit;
+      if not TryStrToDWord(SArg2, Operandus3) then exit;
     end;
     if Operandus2 > Operandus3 then
     begin
@@ -101,8 +100,8 @@ begin
     // control and operation
     Zero := (Operandus1 >= Operandus2) and (Operandus1 <= Operandus3);
     // set flags
-    if not FScriptRuntime.SetFlag('C', False) then Exit;
-    if not FScriptRuntime.SetFlag('Z', Zero) then Exit;
+    if not FScriptRuntime.SetFlag('C', False) then exit;
+    if not FScriptRuntime.SetFlag('Z', Zero) then exit;
     HasError := False;
   end;
 end;
@@ -127,11 +126,11 @@ begin
   begin
     Zero := False;
     HasError := not FScriptRuntime.GetFlag('Z', Zero);
-    if HasError then Exit;
+    if HasError then exit;
     if Zero then
     begin
       HasError := not FScriptRuntime.FindLabel(UpperCase(SArg1), NewLine);
-      if HasError then Exit;
+      if HasError then exit;
       HasError := not FScriptRuntime.SetRegister('C', NewLine, True);
     end;
   end;
@@ -146,11 +145,11 @@ begin
   begin
     Zero := False;
     HasError := not FScriptRuntime.GetFlag('Z', Zero);
-    if HasError then Exit;
+    if HasError then exit;
     if not Zero then
     begin
       HasError := not FScriptRuntime.FindLabel(UpperCase(SArg1), NewLine);
-      if HasError then Exit;
+      if HasError then exit;
       HasError := not FScriptRuntime.SetRegister('C', NewLine, True);
     end;
   end;
@@ -165,11 +164,11 @@ begin
   begin
     Carry := False;
     HasError := not FScriptRuntime.GetFlag('C', Carry);
-    if HasError then Exit;
+    if HasError then exit;
     if Carry then
     begin
       HasError := not FScriptRuntime.FindLabel(UpperCase(SArg1), NewLine);
-      if HasError then Exit;
+      if HasError then exit;
       HasError := not FScriptRuntime.SetRegister('C', NewLine, True);
     end;
   end;
@@ -184,11 +183,11 @@ begin
   begin
     Carry := False;
     HasError := not FScriptRuntime.GetFlag('C', Carry);
-    if HasError then Exit;
+    if HasError then exit;
     if not Carry then
     begin
       HasError := not FScriptRuntime.FindLabel(UpperCase(SArg1), NewLine);
-      if HasError then Exit;
+      if HasError then exit;
       HasError := not FScriptRuntime.SetRegister('C', NewLine, True);
     end;
   end;

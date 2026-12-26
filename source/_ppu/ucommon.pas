@@ -16,7 +16,7 @@ unit ucommon;
 interface
 uses
   Generics.Collections, SysUtils, {$IFNDEF GO32V2} gettext, {$ENDIF}syncobjs,
-  core_cpu, core_memory, core_memory;
+  core_cpu, core_ioport, core_memory;
 type
   // allocated simulation objects and its types
   TProcInfo = record

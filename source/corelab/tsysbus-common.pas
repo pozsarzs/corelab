@@ -18,14 +18,14 @@ var
 begin
   // module name is valid?
   Result := 1;
-  if (AModuleName = '') or not Assigned(ACPU) then Exit;
+  if (AModuleName = '') or not Assigned(ACPU) then exit;
   // already is attached?
   Result := 2;
   for i := 0 to High(FCPUs) do
-    if FCPUs[i].ModuleName = AModuleName then Exit;
+    if FCPUs[i].ModuleName = AModuleName then exit;
   // one CPU is allowed
   Result := 3;
-  if Length(FCPUs) >= 1 then Exit;
+  if Length(FCPUs) >= 1 then exit;
   // create entry
   SetLength(FCPUs, Length(FCPUs) + 1);
   with FCPUs[High(FCPUs)] do
@@ -43,11 +43,11 @@ var
 begin
   // module name is valid?
   Result := 1;
-  if (AModuleName = '') or not Assigned(AMemory) then Exit;
+  if (AModuleName = '') or not Assigned(AMemory) then exit;
   // already is attached?
   Result := 2;
   for i := 0 to High(FMemories) do
-    if FMemories[i].ModuleName = AModuleName then Exit;
+    if FMemories[i].ModuleName = AModuleName then exit;
   // create entry
   SetLength(FMemories, Length(FMemories) + 1);
   with FMemories[High(FMemories)] do
@@ -65,11 +65,11 @@ var
 begin
   // module name is valid?
   Result := 1;
-  if (AModuleName = '') or not Assigned(AIOPort) then Exit;
+  if (AModuleName = '') or not Assigned(AIOPort) then exit;
   // already is attached?
   Result := 2;
   for i := 0 to High(FIOPorts) do
-    if FIOPorts[i].ModuleName = AModuleName then Exit;
+    if FIOPorts[i].ModuleName = AModuleName then exit;
   // create entry
   SetLength(FIOPorts, Length(FIOPorts) + 1);
   with FIOPorts[High(FIOPorts)] do
@@ -87,7 +87,7 @@ var
 begin
   // module name is valid?
   Result := 1;
-  if AModuleName = '' then Exit;
+  if AModuleName = '' then exit;
   // already is detached?
   Result := 2;
   for i := 0 to High(FCPUs) do
@@ -97,7 +97,7 @@ begin
       if i < High(FCPUs) then FCPUs[i] := FCPUs[High(FCPUs)];
       SetLength(FCPUs, Length(FCPUs) - 1);
       Result := 0;
-      Exit;
+      exit;
     end;
 end;
 
@@ -108,7 +108,7 @@ var
 begin
   // module name is valid?
   Result := 1;
-  if AModuleName = '' then Exit;
+  if AModuleName = '' then exit;
   // already is detached?
   Result := 2;
   for i := 0 to High(FMemories) do
@@ -118,7 +118,7 @@ begin
       if i < High(FMemories) then FMemories[i] := FMemories[High(FMemories)];
       SetLength(FMemories, Length(FMemories) - 1);
       Result := 0;
-      Exit;
+      exit;
     end;
 end;
 
@@ -129,7 +129,7 @@ var
 begin
   // module name is valid?
   Result := 1;
-  if AModuleName = '' then Exit;
+  if AModuleName = '' then exit;
   // already detached?
   Result := 2;
   for i := 0 to High(FIOPorts) do
@@ -139,6 +139,6 @@ begin
       if i < High(FIOPorts) then FIOPorts[i] := FIOPorts[High(FIOPorts)];
       SetLength(FIOPorts, Length(FIOPorts) - 1);
       Result := 0;
-      Exit;
+      exit;
     end;
 end;

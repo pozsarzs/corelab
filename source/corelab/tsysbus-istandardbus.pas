@@ -1,8 +1,8 @@
 { +--------------------------------------------------------------------------+ }
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
-{ | tsysbus-isysbus.pas                                                      | }
-{ | TSysBus ISysBus related methods                                          | }
+{ | tsysbus-istandardbus.pas                                                 | }
+{ | TSysBus IStandardBus related methods                                     | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -37,7 +37,7 @@ begin
       if Enabled and
        (BusType = btStandard) and
        (AAddress >= BaseAddress) and
-       (AAddress < BaseAddress + AddressRangeSize) then
+       ((AAddress - BaseAddress) < AddressRangeSize) then
       begin
         // operation
         Result := ReadMemory(AAddress - BaseAddress);
@@ -81,7 +81,7 @@ begin
       if Enabled and
        (BusType = btStandard) and
        (AAddress >= BaseAddress) and
-       (AAddress < BaseAddress + AddressRangeSize) then
+       ((AAddress - BaseAddress) < AddressRangeSize) then
       begin
         WriteMemory(AAddress - BaseAddress, AValue);
         with BusLogRec do
@@ -122,7 +122,7 @@ begin
       if Enabled and
        (BusType = btStandard) and
        (APort >= BaseAddress) and
-       (APort < BaseAddress + AddressRangeSize) then
+       ((APort - BaseAddress) < AddressRangeSize) then
       begin
         Result := ReadPort(APort - BaseAddress);
         with BusLogRec do
@@ -165,7 +165,7 @@ begin
       if Enabled and
        (BusType = btStandard) and
        (APort >= BaseAddress) and
-       (APort < BaseAddress + AddressRangeSize) then
+       ((APort - BaseAddress) < AddressRangeSize) then
       begin
         WritePort(APort - BaseAddress, AValue);
         with BusLogRec do

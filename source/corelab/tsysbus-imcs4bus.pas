@@ -15,6 +15,7 @@
 procedure TSysBus.SendSRC(AAddress: Byte);
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -35,9 +36,12 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then MCS4Dev.SendSRC(AAddress);
-  BusLogRec.Status := MSG111;                                      { 'Success' }
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          MCS4Dev.SendSRC(AAddress);
+          Handled := True;
+        end;
+  if Handled then BusLogRec.Status := MSG111;                      { 'Success' }
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
 
@@ -45,6 +49,7 @@ end;
 function TSysBus.ReadRAM: Byte;
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -65,13 +70,16 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then Result := Result or MCS4Dev.ReadRAM;
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          Result := Result or MCS4Dev.ReadRAM;
+          Handled := True;
+        end;
   with BusLogRec do
   begin
     FormatHexValue(IntToHex(Result, 2), 2, s);
     Data := s;
-    Status := MSG111;                                              { 'Success' }
+    if Handled then Status := MSG111;                              { 'Success' }
   end;
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
@@ -80,6 +88,7 @@ end;
 procedure TSysBus.WriteRAM(AData: Byte);
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -100,9 +109,12 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then MCS4Dev.WriteRAM(AData);
-  BusLogRec.Status := MSG111;                                      { 'Success' }
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          MCS4Dev.WriteRAM(AData);
+          Handled := True;
+        end;
+  if Handled then BusLogRec.Status := MSG111;                      { 'Success' }
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
 
@@ -110,6 +122,7 @@ end;
 function TSysBus.ReadRAMStatus(AIndex: Byte): Byte;
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -131,13 +144,16 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then Result := Result or MCS4Dev.ReadRAMStatus(AIndex);
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          Result := Result or MCS4Dev.ReadRAMStatus(AIndex);
+          Handled := True;
+        end;
   with BusLogRec do
   begin
     FormatHexValue(IntToHex(Result, 2), 2, s);
     Data := s;
-    Status := MSG111;                                              { 'Success' }
+    if Handled then Status := MSG111;                              { 'Success' }
   end;
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
@@ -146,6 +162,7 @@ end;
 procedure TSysBus.WriteRAMStatus(AIndex: Byte; AData: Byte);
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -167,9 +184,12 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then MCS4Dev.WriteRAMStatus(AIndex, AData);
-  BusLogRec.Status := MSG111;                                      { 'Success' }
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          MCS4Dev.WriteRAMStatus(AIndex, AData);
+          Handled := True;
+        end;
+  if Handled then BusLogRec.Status := MSG111;                      { 'Success' }
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
 
@@ -177,6 +197,7 @@ end;
 procedure TSysBus.WriteRAMIOPort(AData: Byte);
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -197,9 +218,12 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then MCS4Dev.WriteRAMIOPort(AData);
-  BusLogRec.Status := MSG111;                                      { 'Success' }
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          MCS4Dev.WriteRAMIOPort(AData);
+          Handled := True;
+        end;
+  if Handled then BusLogRec.Status := MSG111;                      { 'Success' }
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
 
@@ -207,6 +231,7 @@ end;
 function TSysBus.ReadROM(AAddress: Word): Byte;
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -218,7 +243,7 @@ begin
   begin
     Operation := 'ROMRD';
     Device := 'MCS-4 Bus';
-    FormatHexValue(IntToHex(AAddress, 4), 2, s);
+    FormatHexValue(IntToHex(AAddress, 4), 4, s);
     Address := s;
     RelAddress := 'N/A';
     Data := 'N/A';
@@ -228,13 +253,16 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then Result := Result or MCS4Dev.ReadROM(AAddress);
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          Result := Result or MCS4Dev.ReadROM(AAddress);
+          Handled := True;
+        end;
   with BusLogRec do
   begin
     FormatHexValue(IntToHex(Result, 2), 2, s);
     Data := s;
-    Status := MSG111;                                              { 'Success' }
+    if Handled then Status := MSG111;                              { 'Success' }
   end;
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
@@ -243,6 +271,7 @@ end;
 function TSysBus.ReadROMIOPort: Byte;
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -263,13 +292,16 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then Result := Result or MCS4Dev.ReadROMIOPort;
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          Result := Result or MCS4Dev.ReadROMIOPort;
+          Handled := True;
+        end;
   with BusLogRec do
   begin
     FormatHexValue(IntToHex(Result, 2), 2, s);
     Data := s;
-    Status := MSG111;                                              { 'Success' }
+    if Handled then Status := MSG111;                              { 'Success' }
   end;
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;
@@ -278,6 +310,7 @@ end;
 procedure TSysBus.WriteROMIOPort(AData: Byte);
 var
   BusLogRec: TBusLogRec;
+  Handled:   Boolean = False;
   i:         Integer;
   MCS4Dev:   IMCS4Bus;
   s:         string;
@@ -298,8 +331,11 @@ begin
     with FMemories[i].Memory do
       // check bus type
       if Enabled and (BusType = btMCS4) then
-        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev)
-          then MCS4Dev.WriteROMIOPort(AData);
-  BusLogRec.Status := MSG111;                                      { 'Success' }
+        if Supports(FMemories[i].Memory, IMCS4Bus, MCS4Dev) then
+        begin
+          MCS4Dev.WriteROMIOPort(AData);
+          Handled := True;
+        end;
+  if Handled then BusLogRec.Status := MSG111;                      { 'Success' }
   if Assigned(Form14) then Form14.AppendRecord(BusLogrec);
 end;

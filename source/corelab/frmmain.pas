@@ -32,6 +32,9 @@ type
     FCPUs:     array of TBusProc;
     FMemories: array of TBusMem;
     FIOPorts:  array of TBusPort;
+  protected
+    function _AddRef: LongInt; {$IFNDEF WINDOWS}cdecl{$ELSE}stdcall{$ENDIF};
+    function _Release: LongInt; {$IFNDEF WINDOWS}cdecl{$ELSE}stdcall{$ENDIF};
   public
     // common
     function AttachCPU(const AModuleName: string; ACPU: TCPU): Byte;
@@ -680,6 +683,18 @@ resourcestring
 
 { TSysBus }
 
+// ---- PROTECTED METHODS ----
+
+function TSysBus._AddRef: LongInt; {$IFNDEF WINDOWS}cdecl{$ELSE}stdcall{$ENDIF};
+begin
+  Result := -1;
+end;
+
+function TSysBus._Release: LongInt; {$IFNDEF WINDOWS}cdecl{$ELSE}stdcall{$ENDIF};
+begin
+  Result := -1;
+end;
+
 // ---- PUBLIC METHODS ----
 
 {$I tsysbus-common.pas}
@@ -800,9 +815,9 @@ begin
               for j := 0 to Length(CPUProperties) - 1 do
               begin
                 case j of
-                  1: ActionContext.SArg1 := InstanceName;
-                else
-                  ActionContext.SArg1 := InstanceName + '.' + CPUProperties[j];
+                  1: if SameText(ActionContext.SArg2, 'true')
+                       then PAttachToBusOperation(ActionContext);
+                       else PConfigureOperation(ActionContext);
                 end;
                 ChildNode := Node.FindNode(DOMString(CPUProperties[j]));
                 if Assigned(ChildNode) and Assigned(ChildNode.FirstChild) then
@@ -856,12 +871,12 @@ begin
               for j := 0 to Length(IOPortProperties) - 1 do
               begin
                 case j of
-                  9: ActionContext.SArg1 := InstanceName;
-                  10: ActionContext.SArg1 := InstanceName;
-                  11: ActionContext.SArg1 := InstanceName;
-                  12: ActionContext.SArg1 := InstanceName;
+                  9:  VRenameIOPanelOperation(ActionContext);
+                  10: IOResizePanelOperation(ActionContext);
+                  11: IOMovePanelOperation(ActionContext);
+                  12: if SameText(ActionContext.SArg2, 'true') then IOAttachToBusOperation(ActionContext);
                 else
-                  ActionContext.SArg1 := InstanceName + '.' + IOPortProperties[j];
+                  IOConfigureOperation(ActionContext);
                 end;
                 ChildNode := Node.FindNode(DOMString(IOPortProperties[j]));
                 if Assigned(ChildNode) and Assigned(ChildNode.FirstChild) then
@@ -920,7 +935,7 @@ begin
                 begin
                   ActionContext.SArg2 := string(ChildNode.FirstChild.NodeValue);
                   case j of
-                    4: MAttachToBusOperation(ActionContext);
+                    4: if SameText(ActionContext.SArg2, 'true') then MAttachToBusOperation(ActionContext);
                     5: MMapIOPortOperation(ActionContext);
                   else
                     MConfigureOperation(ActionContext);
@@ -932,13 +947,13 @@ begin
           end;
           NodeList.Free;
         end;
+        Result := True;
       end;
     end;
   finally
     ActionContext.Free;
     ProjectFile.Free;
   end;
-  Result := True;
 end;
 
 // SAVE PROJECT TO FILE
@@ -1003,6 +1018,7 @@ begin
       AppendChildElement(Node, IOPortProperties[8], BoolToStr(PortInfo.Port.SelNegation, 'true', 'false'));
       if PortInfo.Port.HasPanel then
       begin
+        TGIOPort(PortInfo.Port).GetPanelBounds;
         AppendChildElement(Node, IOPortProperties[9], TGIOPort(PortInfo.Port).PanelCaption);
         AppendChildElement(Node, IOPortProperties[10], IntToStr(TGIOPort(PortInfo.Port).PanelWidth) + '-' +
                                                        IntToStr(TGIOPort(PortInfo.Port).PanelHeight));
@@ -1019,7 +1035,7 @@ begin
       MemInfo := FMemInstanceDict[KeyName];
       Node.SetAttribute('id', DOMString(KeyName));
       Node.SetAttribute('type', DOMString(MemInfo.ModuleName));
-      AppendChildElement(Node, MemoryProperties[0], IntToHex(MemInfo.Memory.BaseAddress, 2));
+      AppendChildElement(Node, MemoryProperties[0], IntToHex(MemInfo.Memory.BaseAddress, 6));
       AppendChildElement(Node, MemoryProperties[1], IntToStr(MemInfo.Memory.AddressRangeSize));
       AppendChildElement(Node, MemoryProperties[2], MemInfo.Memory.MemoryMode.ToString);
       AppendChildElement(Node, MemoryProperties[3], BoolToStr(MemInfo.Memory.Enabled, 'true', 'false'));
@@ -1125,9 +1141,15 @@ begin
   FActualScript := '';
 //  Form6.ClearModified;
   // remove all attached components from system bus
-  SetLength(FSysBus.FIOPorts, 0);
-  SetLength(FSysBus.FMemories, 0);
-  SetLength(FSysBus.FCPUs, 0);
+  SimulationThread1.CPU := nil;
+  GlobalSimLock.Acquire;
+  try
+    SetLength(FSysBus.FIOPorts, 0);
+    SetLength(FSysBus.FMemories, 0);
+    SetLength(FSysBus.FCPUs, 0);
+  finally
+    GlobalSimLock.Release;
+  end;
   // clear active component instances
   DestroyAllModules(False);
   // clear instance dictionaries
@@ -1298,14 +1320,19 @@ var
   Message: string;
 begin
   ChangeOpMode(omInteractive, False, False);
-  if Length(FStartupProject) > 0 then
-    if LoadProject(FStartupProject)
-      then SysConsole1.WriteMessage(Format(MSG80, [FStartupProject])) else
-      begin
-        Message := MSG01 + Format(MSG55, [FStartupProject]);
-        ShowMessage(Message);
-        SysConsole1.WriteMessage(Message);
-      end;
+if Length(FStartupProject) > 0 then
+    if LoadProject(FStartupProject) then
+    begin
+      FActualProject := FStartupProject;
+      FActualProjectIsSaved := True;
+      Form1.Caption := Application.Title + ' - ' + ExtractFilename(FActualProject);
+      SysConsole1.WriteMessage(Format(MSG80, [FStartupProject]));
+    end else
+    begin
+      Message := MSG01 + Format(MSG55, [FStartupProject]);
+      ShowMessage(Message);
+      SysConsole1.WriteMessage(Message);
+    end;
 end;
 
 // SET SCRIPT MODE AT STARTUP
@@ -2129,7 +2156,7 @@ begin
   try
     PortInfo := FPortInstanceDict[InstanceName];
     // rename panel
-    if Length(Caption) > 0 then
+    if Length(NewCaption) > 0 then
       if PortInfo.Port.HasPanel then
       begin
         FPortPluginDict[PortInfo.ModuleName].FRenamePanel(PortInfo.Port,
@@ -2818,8 +2845,10 @@ begin
            Exit;
          end;
     else
+      SimulationThread1.CPU := nil;
       ProcInfo.AttachedToBus := False;
       ProcInfo.Processor.OnEvent := nil;
+      ProcInfo.Processor.ConnectBus(nil);
       FProcInstanceDict[InstanceName] := ProcInfo;
     end;
   except
@@ -3626,16 +3655,15 @@ var
   IOAddress:       Integer;
   MemInfo:         TMemInfo;
   Message:         string;
-  bP:              Byte;
+  bP:              Integer;
 begin
-  with AActionContext do
-  begin
-    MemInstanceName := AActionContext.SArg1;
-    bP := Pos('@', SArg2);
-    IOAddress := StrToInt('$' + Copy(SArg2, 1, bP - 1));
-    IOInstanceName := Copy(SArg2, bP + 1, Length(SArg2));
-  end;
+  MemInstanceName := AActionContext.SArg1;
+  IOInstanceName := AActionContext.SArg2;
   try
+    bP := Pos('@', AActionContext.SArg2);
+    if bP <= 1 then raise Exception.Create('');
+    IOAddress := StrToInt('$' + Copy(AActionContext.SArg2, 1, bP - 1));
+    IOInstanceName := Copy(AActionContext.SArg2, bP + 1, MaxInt);
     MemInfo := FMemInstanceDict[MemInstanceName];
     MemInfo.TargetPort := FPortInstanceDict[IOInstanceName].Port;
     MemInfo.TargetAddress := Word(IOAddress);
@@ -5612,9 +5640,16 @@ begin
     FProcInstanceDict.Clear;
     FMemInstanceDict.Clear;
     FPortInstanceDict.Clear;
-    SetLength(FSysBus.FIOPorts, 0);
-    SetLength(FSysBus.FMemories, 0);
-    SetLength(FSysBus.FCPUs, 0);
+    // remove all attached components from system bus
+    SimulationThread1.CPU := nil;
+    GlobalSimLock.Acquire;
+    try
+      SetLength(FSysBus.FIOPorts, 0);
+      SetLength(FSysBus.FMemories, 0);
+      SetLength(FSysBus.FCPUs, 0);
+    finally
+      GlobalSimLock.Release;
+    end;
     // close visual components
     for i := Screen.FormCount - 1 downto 0 do
       if (Screen.Forms[i] <> Application.MainForm) and
@@ -5745,9 +5780,16 @@ begin
     FProcInstanceDict.Clear;
     FMemInstanceDict.Clear;
     FPortInstanceDict.Clear;
-    SetLength(FSysBus.FIOPorts, 0);
-    SetLength(FSysBus.FMemories, 0);
-    SetLength(FSysBus.FCPUs, 0);
+    // remove all attached components from system bus
+    SimulationThread1.CPU := nil;
+    GlobalSimLock.Acquire;
+    try
+      SetLength(FSysBus.FIOPorts, 0);
+      SetLength(FSysBus.FMemories, 0);
+      SetLength(FSysBus.FCPUs, 0);
+    finally
+      GlobalSimLock.Release;
+    end;
     // clear content of the internal modules
     if Assigned(Form3) then Form3.Invalidate;                       // HexViewer
     if Assigned(Form4) then Form4.ClearContent;                     // RunLogger
@@ -5994,7 +6036,7 @@ begin
         then Enabled := StrToBool(Value)
 
       else if SameText(PropertyName, uproperties.MPropertyInfoArray[4].Name)
-             then BaseAddress := StrToInt(Value)
+             then BaseAddress := StrToInt('$' + Value)
 
       else if SameText(PropertyName, uproperties.MPropertyInfoArray[5].Name)
              then AddressRangeSize := StrToInt(Value)
@@ -6079,15 +6121,25 @@ end;
 // MOVE I/O MODUL PANEL
 procedure TForm1.IOMovePanelOperation(AActionContext: TActionContext);
 var
+  i:            Integer;
   InstanceName: string;
   Message:      string;
   PLeft, PTop:  Integer;
   PortInfo:     TPortInfo;
+  SepPos:       Integer;  
 begin
   InstanceName := AActionContext.SArg1;
   try
-    PLeft := StrToInt(Copy(AActionContext.SArg2, 1, Pos('-', AActionContext.SArg2) - 1));
-    PTop := StrToInt(Copy(AActionContext.SArg2, Pos('-', AActionContext.SArg2) + 1, MaxInt));
+    SepPos := 0;
+    for i := 2 to Length(AActionContext.SArg2) do
+      if AActionContext.SArg2[i] = '-' then
+      begin
+        SepPos := i;
+        Break;
+      end;
+    if SepPos = 0 then raise Exception.Create('');
+    PLeft := StrToInt(Copy(AActionContext.SArg2, 1, SepPos - 1));
+    PTop := StrToInt(Copy(AActionContext.SArg2, SepPos + 1, MaxInt));
   except
     Message := MSG01 + Format(MSG103, [AActionContext.SArg2]);
     ShowMessage(Message);
@@ -6171,46 +6223,56 @@ end;
 // ---- CREATE AND DESTROY EVENT HANDLERS ----
 
 // CPU EVENT HANDLER
+// called from SimulationThread
 procedure TForm1.CPUEventHandler(Sender: TObject; Event: TCPUEvent);
 begin
-  if (Event = ceInstructionBoundary) { and (Sender is TCPU) } then
+  if (Event = ceInstructionBoundary) then
     if SimulationThread1.Delay >= 100 then
     begin
-      // RunLogger
-      Form4.AppendRecord(TCPU(Sender).GetCurrentInstruction);
-      // RegViewer
-      if Assigned(Form11) and Form11.Visible and
-        (Form11.ProcInstance = TCPU(Sender)) then Form11.RefreshContent;
+      // RunLogger (thread-safe buffer, UI updated by RefreshTimer)
+      if Assigned(Form4)
+        then Form4.AppendRecord(TCPU(Sender).GetCurrentInstruction);
     end;
 end;
 
 // INTERRUPT HANDLER
+// called from UI thread / IO panels
 procedure TForm1.InterruptHandler(Sender: TIOPort; AVector: Byte);
 var
   IntLogRec: TIntLogRec;
-  Pair: specialize TPair<string, TPortInfo>;
+  HasCPU:    Boolean;
+  Pair:      specialize TPair<string, TPortInfo>;
 begin
-  if Length(FSysBus.FCPUs) > 0 then
-    if Assigned(FSysBus.FCPUs[0].CPU) then
+  HasCPU := False;
+  GlobalSimLock.Acquire;
+  try
+    if (Length(FSysBus.FCPUs) > 0) and Assigned(FSysBus.FCPUs[0].CPU) then
     begin
-      // current processor
       FSysBus.FCPUs[0].CPU.IRQ(AVector);
-      // IntLogger
       IntLogRec := FSysBus.FCPUs[0].CPU.GetCurrentInterrupt;
-      for Pair in FPortInstanceDict do
-        if Pair.Value.Port = Sender then
-        begin
-          IntLogRec.Sender := Pair.Key;
-          Break;
-        end;
-      if SimulationThread1.Delay >= 100 then
-      begin
-        if Assigned(Form8) and Form8.Visible then Form8.AppendRecord(IntLogRec);
-        // RegViewer
-        if Assigned(Form11) and Form11.Visible and
-          (Form11.ProcInstance = FSysBus.FCPUs[0].CPU) then Form11.RefreshContent;
-      end;
+      HasCPU := True;
     end;
+  finally
+    GlobalSimLock.Release;
+  end;
+
+  if HasCPU then
+  begin
+    for Pair in FPortInstanceDict do
+      if Pair.Value.Port = Sender then
+      begin
+        IntLogRec.Sender := Pair.Key;
+        Break;
+      end;
+    if SimulationThread1.Delay >= 100 then
+    begin
+      if Assigned(Form8) and Form8.Visible then Form8.AppendRecord(IntLogRec);
+      if Assigned(Form11) and Form11.Visible and
+         (Length(FSysBus.FCPUs) > 0) and
+         (Form11.ProcInstance = FSysBus.FCPUs[0].CPU)
+        then Form11.RefreshContent;
+    end;
+  end;
 end;
 
 // GLOBAL REFRESH TICK FOR LOGS AND OTHERS
@@ -6534,28 +6596,41 @@ end;
 // DESTROY EVENT
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
+  // stop UI refresh timer first
+  if Assigned(RefreshTimer) then RefreshTimer.Enabled := False;
+  // stop and destroy simulation thread BEFORE destroying modules and bus
+  if Assigned(SimulationThread1) then
+  begin
+    SimulationThread1.CPU := nil;
+    FreeAndNil(SimulationThread1);
+  end;
+  // detach all from bus before destroying modules
+  if Assigned(FSysBus) then
+  begin
+    SetLength(FSysBus.FIOPorts, 0);
+    SetLength(FSysBus.FMemories, 0);
+    SetLength(FSysBus.FCPUs, 0);
+  end;
   // destroy modules and theirs dictionaries
   DestroyAllModules(True);
   // destroy system bus
-  FSysBus.Free;
+  FreeAndNil(FSysBus);
   // clear and destroy breakpoint list
   if Assigned(FBreakpointList) then
   begin
     FBreakpointList.Clear;
-    FBreakpointList.Free;
+    FreeAndNil(FBreakpointList);
   end;
   // clear and destroy script buffer
   if Assigned(FScriptBuffer) then
   begin
     FScriptBuffer.Clear;
-    FScriptBuffer.Free;
+    FreeAndNil(FScriptBuffer);
   end;
-  // simulation thread
-  SimulationThread1.Free;
   // command interpreters
-  if Assigned(CommandEngine1) then CommandEngine1.Free;
-  if Assigned(CommandEngine2) then CommandEngine2.Free;
-  // unload plugins
+  FreeAndNil(CommandEngine1);
+  FreeAndNil(CommandEngine2);
+  // unload plugins last
   UnLoadAllPlugins;
 end;
 
