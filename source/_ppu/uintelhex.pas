@@ -21,13 +21,13 @@ const
 type
   { EIntelHexError }
   EIntelHexError = class(Exception);                       // own exception type
-  THexRecord = record                                   // Intel hex record type 
+  THexRecord = record                                   // Intel hex record type
     ByteCount:  Byte;
     Address:    Word;
     RecordType: Byte;
     Data:       array[0..255] of Byte;
     Checksum:   Byte;
-  end;  
+  end;
 
 function LoadFromIntelHex(AFilename: string; var ATargetArray: array of Byte): Byte;
 function SaveToIntelHex(AFilename: string; const ASourceArray: array of Byte): Byte;
@@ -36,15 +36,15 @@ function SaveToIntelHexFromStream(AFilename: string; ASourceStream: TStream): By
 
 implementation
 
-// LOAD DATA FROM INTEL HEX FORMAT FILE  
+// LOAD DATA FROM INTEL HEX FORMAT FILE
 function LoadFromIntelHex(AFilename: string; var ATargetArray: array of Byte): Byte;
 var
   StringList:      TStringList;
   i, j:            Integer;
   Line:            string;
   HexRecord:       THexRecord;
-  BaseAddress:     Integer;
-  AbsoluteAddress: Integer;
+  BaseAddress:     Int64;
+  AbsoluteAddress: Int64;
   Sum:             Integer;
 begin
   Result := 0;
@@ -62,6 +62,7 @@ begin
         if Line = '' then Continue;
         if Line[1] <> ':' then Continue;
         if Line = ':00000001FF' then Break;
+        if Length(Line) < 11 then raise EIntelHexError.Create('');
         // line checksum check (ok, if the sum of the all bytes mod 256 = 0)
         Sum := 0;
         for j := 1 to (Length(Line) - 1) div 2 do
@@ -76,7 +77,7 @@ begin
         // AAAA: 2 bytes address
         // TT:   1 byte record type
         // DD:   n byte(s) data
-        // CC:   2 bytes two-complements checksum
+        // CC:   1 byte two-complements checksum
 
         // fill record fields
         with HexRecord do
@@ -87,9 +88,7 @@ begin
         end;
         // get databytes from line
         for j := 0 to HexRecord.ByteCount - 1 do
-        begin
           HexRecord.Data[j] := StrToInt('$' + Copy(Line, 10 + (j * 2), 2));
-        end;
         // data processing
         case HexRecord.RecordType of
           $00: begin                                                     // data
@@ -103,21 +102,21 @@ begin
                end;
           $01: Break;                                                     // EOF
           $02: begin                  // extended segment address (x86, > 64 kB)
-                 if HexRecord.ByteCount = 2
-                   then BaseAddress := ((HexRecord.Data[0] shl 8) or
-                                         HexRecord.Data[1]) shl 4;
+                 if HexRecord.ByteCount = 2 then
+                   BaseAddress := ((Int64(HexRecord.Data[0]) shl 8) or
+                                    HexRecord.Data[1]) shl 4;
                end;
           $04: begin                                  // extended linear address
-                 if HexRecord.ByteCount = 2
-                   then BaseAddress := ((HexRecord.Data[0] shl 8) or
-                                         HexRecord.Data[1]) shl 16;
+                 if HexRecord.ByteCount = 2 then
+                   BaseAddress := ((Int64(HexRecord.Data[0]) shl 8) or
+                                    HexRecord.Data[1]) shl 16;
                end;
         end;
       end;
     except
       on E: EFOpenError do Result := 1;                       // file open error
       on E: EConvertError do Result := 2;                    // converting error
-      on E: EIntelHexError do Result := 3;                // line checksum error 
+      on E: EIntelHexError do Result := 3;                // line checksum error
       on E: Exception do Result := 255;                // other unexpected error
     end;
   finally
@@ -125,7 +124,7 @@ begin
   end;
 end;
 
-// SAVE DATA TO INTEL HEX FORMAT FILE  
+// SAVE DATA TO INTEL HEX FORMAT FILE
 function SaveToIntelHex(AFilename: string; const ASourceArray: array of Byte): Byte;
 var
   StringList:        TStringList;
@@ -212,10 +211,13 @@ var
   i, j:            Integer;
   Line:            string;
   HexRecord:       THexRecord;
-  BaseAddress:     Integer;
-  AbsoluteAddress: Integer;
+  BaseAddress:     Int64;
+  AbsoluteAddress: Int64;
+  GapSize, Chunk:  Int64;
+  FillBuf:         array[0..255] of Byte;
   Sum:             Integer;
 begin
+  if not Assigned(ATargetStream) then exit(255);
   Result := 0;
   BaseAddress := 0;
   StringList := TStringList.Create;
@@ -228,7 +230,8 @@ begin
         if Line = '' then Continue;
         if Line[1] <> ':' then Continue;
         if Line = ':00000001FF' then Break;
-        
+        if Length(Line) < 11 then raise EIntelHexError.Create('');
+
         Sum := 0;
         for j := 1 to (Length(Line) - 1) div 2 do
           Sum := Sum + StrToInt('$' + Copy(Line, j * 2, 2));
@@ -240,26 +243,39 @@ begin
           Address    := StrToInt('$' + Copy(Line, 4, 4));
           RecordType := StrToInt('$' + Copy(Line, 8, 2));
         end;
-        
+
         for j := 0 to HexRecord.ByteCount - 1 do
-        begin
           HexRecord.Data[j] := StrToInt('$' + Copy(Line, 10 + (j * 2), 2));
-        end;
-        
+
         case HexRecord.RecordType of
           $00: begin
                  AbsoluteAddress := BaseAddress + HexRecord.Address;
+                 if AbsoluteAddress > ATargetStream.Size then
+                 begin
+                   GapSize := AbsoluteAddress - ATargetStream.Size;
+                   FillChar(FillBuf, SizeOf(FillBuf), EMPTY_RAM_BYTE);
+                   ATargetStream.Position := ATargetStream.Size;
+                   while GapSize > 0 do
+                   begin
+                     Chunk := SizeOf(FillBuf);
+                     if Chunk > GapSize then Chunk := GapSize;
+                     ATargetStream.WriteBuffer(FillBuf[0], Chunk);
+                     Dec(GapSize, Chunk);
+                   end;
+                 end;
                  ATargetStream.Position := AbsoluteAddress;
                  ATargetStream.WriteBuffer(HexRecord.Data[0], HexRecord.ByteCount);
                end;
           $01: Break;
           $02: begin
                  if HexRecord.ByteCount = 2 then
-                   BaseAddress := ((HexRecord.Data[0] shl 8) or HexRecord.Data[1]) shl 4;
+                   BaseAddress := ((Int64(HexRecord.Data[0]) shl 8) or
+                                    HexRecord.Data[1]) shl 4;
                end;
           $04: begin
                  if HexRecord.ByteCount = 2 then
-                   BaseAddress := ((HexRecord.Data[0] shl 8) or HexRecord.Data[1]) shl 16;
+                   BaseAddress := ((Int64(HexRecord.Data[0]) shl 8) or
+                                    HexRecord.Data[1]) shl 16;
                end;
         end;
       end;
@@ -278,8 +294,8 @@ end;
 function SaveToIntelHexFromStream(AFilename: string; ASourceStream: TStream): Byte;
 var
   StringList:        TStringList;
-  i, j:              Integer;
-  BlockSize:         Integer;
+  i:                 Int64;
+  j, BlockSize:      Integer;
   IsEmpty:           Boolean;
   HighAddr, LowAddr: Word;
   LastHighAddr:      Integer;
@@ -287,6 +303,7 @@ var
   Sum, Checksum:     Integer;
   Buffer:            array[0..15] of Byte;
 begin
+  if not Assigned(ASourceStream) then exit(255);
   Result := 0;
   StringList := TStringList.Create;
   try
@@ -294,16 +311,16 @@ begin
       StringList.Capacity := (ASourceStream.Size div 16) + 4000;
       LastHighAddr := -1;
       i := 0;
-      
+
       while i < ASourceStream.Size do
       begin
         BlockSize := 16;
-        if i + BlockSize > ASourceStream.Size then 
-          BlockSize := ASourceStream.Size - i;
-          
+        if i + BlockSize > ASourceStream.Size
+          then BlockSize := ASourceStream.Size - i;
+
         ASourceStream.Position := i;
         ASourceStream.ReadBuffer(Buffer[0], BlockSize);
-        
+
         IsEmpty := True;
         for j := 0 to BlockSize - 1 do
         begin
@@ -313,12 +330,12 @@ begin
             Break;
           end;
         end;
-        
+
         if not IsEmpty then
         begin
           HighAddr := i shr 16;
           LowAddr  := i and $FFFF;
-          
+
           if HighAddr <> LastHighAddr then
           begin
             Sum := 2 + 0 + 0 + 4 + (HighAddr shr 8) + (HighAddr and $FF);
@@ -327,7 +344,7 @@ begin
             StringList.Add(Line);
             LastHighAddr := HighAddr;
           end;
-          
+
           DataStr := '';
           Sum := BlockSize + (LowAddr shr 8) + (LowAddr and $FF) + 0;
           for j := 0 to BlockSize - 1 do
@@ -341,7 +358,7 @@ begin
         end;
         Inc(i, BlockSize);
       end;
-      
+
       StringList.Add(':00000001FF');
       StringList.SaveToFile(AFilename);
     except

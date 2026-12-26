@@ -33,7 +33,7 @@ implementation
 
 { TBreakpoint }
 
-// CREATE TACTIONCONTEXT INSTANCE
+// CREATE TBREAKPOINT INSTANCE
 constructor TBreakpoint.Create;
 begin
   inherited Create;

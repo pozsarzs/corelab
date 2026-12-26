@@ -16,7 +16,7 @@ unit usysconsole;
 interface
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  LCLType;
+  LCLType, LazUTF8;
 const
   PROMPT = '> ';
 type
@@ -62,10 +62,10 @@ end;
 procedure TSysConsole.AddPrompt;
 begin
   // go to end of text
-  SelStart := Length(Text);
+  SelStart := UTF8Length(Text);
   if Text <> '' then SelText := sLineBreak + PROMPT else SelText := PROMPT;
   // end of the prompt
-  FPromptBorder := Length(Text);
+  FPromptBorder := UTF8Length(Text);
   // go to the character following the prompt
   SelStart := FPromptBorder;
 end;
@@ -99,10 +99,17 @@ begin
   begin
     // remove linebreak
     Key := 0;
-    Command := Copy(Text, FPromptBorder + 1, Length(Text));
+    Command := UTF8Copy(Text, FPromptBorder + 1, UTF8Length(Text));
     AddPrompt;
     // make command event
     if Assigned(FOnCommand) then FOnCommand(Self, Command);
+    exit;
+  end;
+  // [Home]
+  if Key = VK_HOME then
+  begin
+    Key := 0;
+    SelStart := FPromptBorder;
     exit;
   end;
   // protections against prompt deletion
@@ -111,7 +118,7 @@ begin
     if SelStart <= FPromptBorder then Key := 0;
   // [Del]
   if Key = VK_DELETE then
-    if SelStart < FPromptBorder then  Key := 0;
+    if SelStart < FPromptBorder then Key := 0;
   // delete and overwrite with select
   if (SelLength > 0) and (SelStart < FPromptBorder) then
     if not (Key in [VK_SHIFT, VK_CONTROL, VK_MENU, VK_CAPITAL, VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN])
@@ -137,6 +144,9 @@ end;
 procedure TSysConsole.ClearContent;
 begin
   Clear;
+  Text := PROMPT;
+  FPromptBorder := UTF8Length(Text);
+  SelStart := FPromptBorder;
 end;
 
 // CREATE COMPONENT
@@ -145,36 +155,41 @@ begin
   inherited Create(AOwner);
   Align := alClient;
   Clear;
-  Color := FBGColor;
   FBGColor := $001E1E1E;
   FFontColor := $00D4D4D4;
+  Color := FBGColor;
   Font.Color := FFontColor;
   Font.Name := 'Courier New';
   ScrollBars := ssAutoBoth;
   WordWrap := False;
   // show prompt
   if Text = '' then Text := PROMPT;
-  FPromptBorder := Length(Text);
+  FPromptBorder := UTF8Length(Text);
   SelStart := FPromptBorder;
 end;
 
 // WRITE MESSAGE TO CONSOLE
 procedure TSysConsole.WriteMessage(const AMsg: string);
 var
-  CurrentInput: string;
+  CurrentInput:     string;
   CurrentPosOffset: Integer;
 begin
   // save text after prompt and cursor position
-  CurrentInput := Copy(Text, FPromptBorder + 1, Length(Text));
+  CurrentInput := UTF8Copy(Text, FPromptBorder + 1, UTF8Length(Text));
   CurrentPosOffset := SelStart - FPromptBorder;
   // insert message before line of the prompt
-  Lines.Insert(Lines.Count - 1, AMsg);
+  if Lines.Count > 0 then Lines.Insert(Lines.Count - 1, AMsg)
+  else
+  begin
+    Lines.Add(AMsg);
+    Lines.Add(PROMPT + CurrentInput);
+  end;
   // recalculate prompt border
-  FPromptBorder := Length(Text) - Length(CurrentInput);
+  FPromptBorder := UTF8Length(Text) - UTF8Length(CurrentInput);
   // restore cursor position
   if CurrentPosOffset > 0
-  then SelStart := FPromptBorder + CurrentPosOffset
-  else SelStart := FPromptBorder;
+    then SelStart := FPromptBorder + CurrentPosOffset
+    else SelStart := FPromptBorder;
 end;
 
 initialization
