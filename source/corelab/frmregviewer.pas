@@ -66,20 +66,42 @@ begin
   if Sender = FProcInstance then
   begin
     FProcInstance := nil;
+    FRegCount := 0;
+    SetLength(FRegNames, 0);
+    SetLength(FRegValues, 0);
+    SetLength(FRegSize, 0);
+    ValueListEditor1.Clear;
     Hide;
   end;
 end;
 
 // SET INSTANCE
 procedure TForm11.SetFProcInstance(AProcInstance: TCPU);
+var
+  b: Byte;
 begin
-  if not Assigned(AProcInstance) then
+  if Assigned(FProcInstance) then FProcInstance.OnDestroy := nil;
+  FProcInstance := AProcInstance;
+  if not Assigned(FProcInstance) then
   begin
-    ShowMessage(MSG01 + MSG02);
+    FRegCount := 0;
+    SetLength(FRegNames, 0);
+    SetLength(FRegValues, 0);
+    SetLength(FRegSize, 0);
+    ValueListEditor1.Clear;
     Exit;
   end;
-  FProcInstance := AProcInstance;
   FProcInstance.OnDestroy := @ProcInstanceDestroy;
+  FRegCount := FProcInstance.GetRegisterCount;
+  SetLength(FRegNames, FRegCount);
+  SetLength(FRegValues, FRegCount);
+  SetLength(FRegSize, FRegCount);
+  for b := 0 to FRegCount - 1 do
+  begin
+    FRegNames[b] := FProcInstance.GetRegisterName(b);
+    FRegSize[b] := FProcInstance.GetRegisterSize(b);
+  end;
+  if Visible then Button3Click(nil);
 end;
 
 // ---- PUBLIC METHODS ----
@@ -101,23 +123,22 @@ end;
 // PUT VALUES TO PROCESSOR
 procedure TForm11.Button2Click(Sender: TObject);
 var
-  b: Byte;
+  b:   Byte;
+  Val: Integer;
 begin
   if not Assigned(FProcInstance) then Exit;
-  // -- start of the thread safe operation --
   GlobalSimLock.Acquire;
   try
     for b := 0 to FRegCount - 1 do
-    begin
-      // ValueListEditor1 to array
-      FRegValues[b] := StrToInt('$' + ValueListEditor1.Values[StrPas(FRegNames[b])]);
-      // array to registers
-      FProcInstance.SetRegister(FRegNames[b], FRegValues[b]);
-    end;
+      if TryStrToInt('$' + Trim(ValueListEditor1.Values[StrPas(FRegNames[b])]), Val) then
+      begin
+        FRegValues[b] := Word(Val);
+        FProcInstance.SetRegister(FRegNames[b], FRegValues[b]);
+      end;
   finally
     GlobalSimLock.Release;
   end;
-  // -- end of the thread safe operation --
+  Button3Click(nil);
 end;
 
 // GET VALUES FROM PROCESSOR
@@ -160,8 +181,6 @@ end;
 
 // SHOW FORM
 procedure TForm11.FormShow(Sender: TObject);
-var
-  b: Byte;
 begin
   // retrieve settings
   with uconfig.AppConfig.RegViewerConfig do
@@ -171,20 +190,6 @@ begin
     Form11.Height := height;
     Form11.Width := width;
     ValueListEditor1.ColWidths[0] := column0_width;
-  end;
-  if Assigned(FProcInstance) then
-  begin
-    // get number of registers
-    FRegCount := FProcInstance.GetRegisterCount;
-    SetLength(FRegNames, FRegCount);
-    SetLength(FRegValues, FRegCount);
-    SetLength(FRegSize, FRegCount);
-    // get registers' name
-    for b := 0 to FRegCount - 1 do
-    begin
-      FRegNames[b] := FProcInstance.GetRegisterName(b);
-      FRegSize[b] := FProcInstance.GetRegisterSize(b);
-    end;
   end;
   Button3Click(Sender);
 end;

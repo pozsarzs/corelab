@@ -77,16 +77,22 @@ end;
 // SET INSTANCE AND MEMORY SIZE (16 BYTES PER ROW)
 procedure TForm3.SetFMemInstance(AMemInstance: TMemory);
 begin
-  if not Assigned(AMemInstance) then
+  if Assigned(FMemInstance) then
+    FMemInstance.OnDestroy := nil;
+  FMemInstance := AMemInstance;
+  if not Assigned(FMemInstance) then
   begin
-    ShowMessage(MSG01 + MSG03);
+    FMemSize := 0;
+    DrawGrid1.RowCount := 1;
+    DrawGrid1.Invalidate;
     Exit;
   end;
-  FMemInstance := AMemInstance;
   FMemInstance.OnDestroy := @MemInstanceDestroy;
   FMemSize := FMemInstance.AddressRangeSize;
-  if FMemSize = 0 then Exit;
-  DrawGrid1.RowCount := ((FMemSize + 15) div 16) + 1;
+  if FMemSize = 0
+    then DrawGrid1.RowCount := 1
+    else DrawGrid1.RowCount := ((FMemSize + 15) div 16) + 1;
+  DrawGrid1.Invalidate;
 end;
 
 // ---- PUBLIC METHODS ----
@@ -105,17 +111,11 @@ begin
     DrawGrid1.Invalidate;
   end;
 end;
+
 // REFRESH GRID CONTENT
 procedure TForm3.RefreshContent;
 begin
-  // -- start of the thread safe operation --
-  GlobalSimLock.Acquire;
-  try
-    Form3.Invalidate;
-  finally
-    GlobalSimLock.Release;
-  end;
-  // -- end of the thread safe operation --
+  if Visible then DrawGrid1.Invalidate;
 end;
 
 // ---- EVENT HANDLER METHODS ----
@@ -136,27 +136,33 @@ var
   SText:         string;
   Style:         TTextStyle;
 begin
-  if aRow = 0 then Exit;
+  if (aRow = 0) or (not Assigned(FMemInstance)) then Exit;
 
-  BaseAddress := (aRow - 1) * 16;
+  BaseAddress := DWord(aRow - 1) * 16;
   SText := '';
 
   if aCol = 0 then
   begin
-    FormatHexValue(IntToHex(BaseAddress), 6, SText);
+    FormatHexValue(IntToHex(BaseAddress, 6), 6, SText);
   end
   else if (aCol >= 1) and (aCol <= 16) then
   begin
-    CellAddress := BaseAddress + aCol - 1;
+    CellAddress := BaseAddress + DWord(aCol - 1);
     if CellAddress < FMemSize then
     begin
-      // store original status and enable module
-      CurrentStatus := FMemInstance.Enabled;
-      FMemInstance.Enabled := True;
-      BData := FMemInstance.ReadMemory(CellAddress);
-      // restore original status
-      FMemInstance.Enabled := CurrentStatus;
-      FormatHexValue(IntToHex(BData), 2, SText);
+      GlobalSimLock.Acquire;
+      try
+        CurrentStatus := FMemInstance.Enabled;
+        FMemInstance.Enabled := True;
+        try
+          BData := FMemInstance.ReadMemory(CellAddress);
+        finally
+          FMemInstance.Enabled := CurrentStatus;
+        end;
+      finally
+        GlobalSimLock.Release;
+      end;
+      FormatHexValue(IntToHex(BData, 2), 2, SText);
     end;
   end;
 
@@ -184,42 +190,51 @@ begin
   end;
 end;
 
-// SEARCH IN DUMP
+// SEARCH IN DUMP (WRAP-AROUND)
 procedure TForm3.EditButton1ButtonClick(Sender: TObject);
 var
-  CurrentStatus:            Boolean;
-  BaseAddress, CellAddress: DWord;
-  BData:                    Byte;
-  r, c:                     Integer;
-  s, SAddress, SData:       string;
+  CurrentStatus:              Boolean;
+  BaseAddress, CellAddress:   DWord;
+  BData:                      Byte;
+  r, c, Step, RowCnt:         Integer;
+  s, SAddress, SData, Needle: string;
 begin
-  if Length(EditButton1.Text) > 0 then
-  for r := DrawGrid1.Row to DrawGrid1.RowCount - 1 do
+  Needle := LowerCase(Trim(EditButton1.Text));
+  RowCnt := DrawGrid1.RowCount - 1;
+  if (not Assigned(FMemInstance)) or (Needle = '') or (RowCnt <= 0) then Exit;
+
+  for Step := 1 to RowCnt do
   begin
-    BaseAddress := (r - 1) * 16;
+    r := ((DrawGrid1.Row - 1 + Step) mod RowCnt) + 1;
+    BaseAddress := DWord(r - 1) * 16;
     SAddress := '';
-    FormatHexValue(IntToHex(BaseAddress), 6, SAddress);
+    FormatHexValue(IntToHex(BaseAddress, 6), 6, SAddress);
     s := SAddress;
 
-    // store original status and enable module
-    CurrentStatus := FMemInstance.Enabled;
-    FMemInstance.Enabled := True;
-    for c := 0 to 15 do
-    begin
-      CellAddress := BaseAddress + c;
-      if CellAddress < FMemSize then
-      begin
-        BData := FMemInstance.ReadMemory(CellAddress);
-        SData := '';
-        FormatHexValue(IntToHex(BData), 2, SData);
-        s := s + #9 + SData;
+    GlobalSimLock.Acquire;
+    try
+      CurrentStatus := FMemInstance.Enabled;
+      FMemInstance.Enabled := True;
+      try
+        for c := 0 to 15 do
+        begin
+          CellAddress := BaseAddress + DWord(c);
+          if CellAddress < FMemSize then
+          begin
+            BData := FMemInstance.ReadMemory(CellAddress);
+            SData := '';
+            FormatHexValue(IntToHex(BData, 2), 2, SData);
+            s := s + #9 + SData;
+          end;
+        end;
+      finally
+        FMemInstance.Enabled := CurrentStatus;
       end;
+    finally
+      GlobalSimLock.Release;
     end;
-    // restore original status
-    FMemInstance.Enabled := CurrentStatus;
 
-    s := lowercase(s);
-    if Pos(LowerCase(EditButton1.Text), s) > 0 then
+    if Pos(Needle, LowerCase(s)) > 0 then
     begin
       DrawGrid1.Row := r;
       DrawGrid1.TopRow := r;
@@ -231,7 +246,7 @@ end;
 // ONACTIVATE
 procedure TForm3.FormActivate(Sender: TObject);
 begin
-  Form3.Invalidate;
+  DrawGrid1.Invalidate;
 end;
 
 // CREATE FORM
@@ -261,7 +276,8 @@ begin
     end;
     Color := FBGColorOddLines;
   end;
-  FMemSize := 1024;
+  FMemSize := 0;
+  DrawGrid1.RowCount := 1;
 end;
 
 // SHOW FORM
