@@ -23,8 +23,6 @@
     // RLC r; RLC (IX+r8)
     $00..$07:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -46,8 +44,6 @@
     // RRC r; RRC (IX+r8)
     $08..$0F:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -69,8 +65,6 @@
     // RL r; RL (IX+r8)
     $10..$17:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -82,7 +76,7 @@
            end;
            b3 := FBus.ReadMemory((FRegs.IX + ShortInt(offset)) and $FFFF);
            b1 := FRegs.F and $01;                                   // Old Carry
-           b2 := b3 shr 7;                                          // New Carry
+           b2 := b3 shr 7;                                          // new Carry
            b3 := ((b3 shl 1) or b1) and $FF;
            FBus.WriteMemory((FRegs.IX + ShortInt(offset)) and $FFFF, b3);
            if SourceRegIndex <> 6 then RegPointers[SourceRegIndex]^ := b3;
@@ -93,8 +87,6 @@
     // RR r; RR (IX+r8)
     $18..$1F:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -106,7 +98,7 @@
            end;
            b3 := FBus.ReadMemory((FRegs.IX + ShortInt(offset)) and $FFFF);
            b1 := FRegs.F and $01;                                   // Old Carry
-           b2 := b3 and $01;                                        // New Carry
+           b2 := b3 and $01;                                        // new Carry
            b3 := (b3 shr 1) or (b1 shl 7);
            FBus.WriteMemory((FRegs.IX + ShortInt(offset)) and $FFFF, b3);
            if SourceRegIndex <> 6 then RegPointers[SourceRegIndex]^ := b3;
@@ -117,8 +109,6 @@
     // SLA r; SLA (IX+r8)
     $20..$27:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -129,7 +119,7 @@
                else Mnemonic := 'SLA ' + RegNames[SourceRegIndex] + ', (IX+%.2X)';
            end;
            b1 := FBus.ReadMemory((FRegs.IX + ShortInt(offset)) and $FFFF);
-           b2 := b1 shr 7;                                          // New Carry
+           b2 := b1 shr 7;                                          // new Carry
            b1 := b1 shl 1;
            FBus.WriteMemory((FRegs.IX + ShortInt(offset)) and $FFFF, b1);
            if SourceRegIndex <> 6 then RegPointers[SourceRegIndex]^ := b1;
@@ -140,8 +130,6 @@
     // SRA r; SRA (IX+r8)
     $28..$2F:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -152,7 +140,7 @@
                else Mnemonic := 'SRA ' + RegNames[SourceRegIndex] + ', (IX+%.2X)';
            end;
            b1 := FBus.ReadMemory((FRegs.IX + ShortInt(offset)) and $FFFF);
-           b2 := b1 and 1;                                          // New Carry
+           b2 := b1 and 1;                                          // new Carry
            b1 := b1 shr 1;
            b1 := b1 or ((b1 and $40) shl 1);
            FBus.WriteMemory((FRegs.IX + ShortInt(offset)) and $FFFF, b1);
@@ -164,8 +152,6 @@
     // SLL r; SLL (IX+r8)
     $30..$37:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -176,7 +162,7 @@
                else Mnemonic := 'SLL ' + RegNames[SourceRegIndex] + ', (IX+%.2X)';
            end;
            b1 := FBus.ReadMemory((FRegs.IX + ShortInt(offset)) and $FFFF);
-           b2 := b1 shr 7;                                          // New Carry
+           b2 := b1 shr 7;                                          // new Carry
            b1 := (b1 shl 1) or 1;
            FBus.WriteMemory((FRegs.IX + ShortInt(offset)) and $FFFF, b1);
            if SourceRegIndex <> 6 then RegPointers[SourceRegIndex]^ := b1;
@@ -187,8 +173,6 @@
     // SRL r; SRL (IX+r8)
     $38..$3F:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            with FLastInstruction do
            begin
@@ -199,7 +183,7 @@
                else Mnemonic := 'SRL ' + RegNames[SourceRegIndex] + ', (IX+%.2X)';
            end;
            b1 := FBus.ReadMemory((FRegs.IX + ShortInt(offset)) and $FFFF);
-           b2 := b1 and 1;                                          // New Carry
+           b2 := b1 and 1;                                          // new Carry
            b1 := b1 shr 1;
            FBus.WriteMemory((FRegs.IX + ShortInt(offset)) and $FFFF, b1);
            if SourceRegIndex <> 6 then RegPointers[SourceRegIndex]^ := b1;
@@ -207,32 +191,29 @@
            UpdateFlags(w1, b1, 0, False, True);
            FLastInstruction.Cycles := 23;
          end;
-    // BIT n, r; BIT n, (IX+r8)
+    // BIT n, (IX+r8)
     $40..$7F:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
-           SourceRegIndex := AOC and $07;
            b2 := (AOC shr 3) and 7;                                 // bit index
            with FLastInstruction do
            begin
              NumOperand := 1;
-             Operands[NumOperand] := offset;
+             Operands[1] := offset;
              Mnemonic := 'BIT ' + IntToStr(b2) + ', (IX+%.2X)';
            end;
            b1 := FBus.ReadMemory((FRegs.IX + ShortInt(offset)) and $FFFF);
-           if (b1 and (1 shl b2)) > 0                                   // set Z
-             then FRegs.F := FRegs.F and $BF
-             else FRegs.F := FRegs.F or $40;
-           FRegs.F := FRegs.F or $10;                                   // H = 1
-           FRegs.F := FRegs.F and $FD;                                  // N = 0
+           if (b1 and (1 shl b2)) <> 0
+             then FRegs.F := FRegs.F and $BB                   // Z = 0, P/V = 0
+             else FRegs.F := FRegs.F or $44;                   // Z = 1, P/V = 1
+           if (b2 = 7) and ((b1 and $80) <> 0)
+             then FRegs.F := FRegs.F or $80
+             else FRegs.F := FRegs.F and $7F;
+           FRegs.F := (FRegs.F or $10) and $FD;                  // H = 1, N = 0
            FLastInstruction.Cycles := 20;
          end;
     // RES n, r; RES n, (IX+r8)
     $80..$BF:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            b2 := (AOC shr 3) and 7;                                 // bit index
            with FLastInstruction do
@@ -252,8 +233,6 @@
     // SET n, r; SET n, (IX+r8)
     $C0..$FF:
          begin
-           offset := FBus.ReadMemory(FRegs.PC);
-           Inc(FRegs.PC);
            SourceRegIndex := AOC and $07;
            b2 := (AOC shr 3) and 7;                                 // bit index
            with FLastInstruction do
