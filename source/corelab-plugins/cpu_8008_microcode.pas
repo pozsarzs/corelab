@@ -89,7 +89,7 @@
            if DestRegIndex = 7 then
            begin
              // LMI d8
-             FBus.WriteMemory((FRegs.H shl 8) or FRegs.L, b1);
+             FBus.WriteMemory(GetHLAddr, b1);
              FLastInstruction.Cycles := 18;
            end else
            begin
@@ -200,6 +200,7 @@
            b1 := FRegs.A;
            w2 := b1 + (w1 xor $FF) + 1;
            UpdateFlags(w2);
+           FFlags.C := not FFlags.C;
            FRegs.A := w2 and $00FF;
            FLastInstruction.Cycles := 16;
          end;
@@ -237,6 +238,7 @@
            b2 := Ord(FFlags.C);
            w2 := b1 + (w1 xor $FF) + (1 - b2);
            UpdateFlags(w2);
+           FFlags.C := not FFlags.C;
            FRegs.A := w2 and $00FF;
            FLastInstruction.Cycles := 16;
          end;
@@ -339,6 +341,7 @@
            b1 := FRegs.A;
            w2 := b1 + (w1 xor $FF) + 1;
            UpdateFlags(w2);
+           FFlags.C := not FFlags.C;
            FLastInstruction.Cycles := 16;
          end;
     // JFC a16
@@ -701,7 +704,7 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'AD' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then w1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then w1 := FBus.ReadMemory(GetHLAddr)
              else w1 := RegPointers[SourceRegIndex]^;
            b1 := FRegs.A;
            w2 := b1 + w1;
@@ -717,7 +720,7 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'AC' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then w1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then w1 := FBus.ReadMemory(GetHLAddr)
              else w1 := RegPointers[SourceRegIndex]^;
            b1 := FRegs.A;
            b2 := Ord(FFlags.C);
@@ -734,11 +737,12 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'SU' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then w1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then w1 := FBus.ReadMemory(GetHLAddr)
              else w1 := RegPointers[SourceRegIndex]^;
            b1 := FRegs.A;
            w2 := b1 + (w1 xor $FF) + 1;
            UpdateFlags(w2);
+           FFlags.C := not FFlags.C;
            FRegs.A := w2 and $00FF;
            if SourceRegIndex = 7
              then FLastInstruction.Cycles := 16
@@ -750,12 +754,13 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'SB' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then w1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then w1 := FBus.ReadMemory(GetHLAddr)
              else w1 := RegPointers[SourceRegIndex]^;
            b1 := FRegs.A;
            b2 := Ord(FFlags.C);
            w2 := b1 + (w1 xor $FF) + (1 - b2);
            UpdateFlags(w2);
+           FFlags.C := not FFlags.C;
            FRegs.A := w2 and $00FF;
            if SourceRegIndex = 7
              then FLastInstruction.Cycles := 16
@@ -765,11 +770,10 @@
     $A0..$A7:
          begin
            SourceRegIndex := AOC and $07;
-           FLastInstruction.Mnemonic := 'AN' + RegNames[SourceRegIndex];
+           FLastInstruction.Mnemonic := 'ND' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then b1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then b1 := FBus.ReadMemory(GetHLAddr)
              else b1 := RegPointers[SourceRegIndex]^;
-           b2 := FRegs.A;
            FRegs.A := FRegs.A and b1;
            UpdateFlags(FRegs.A);
            FFlags.C := False;
@@ -783,7 +787,7 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'XR' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then b1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then b1 := FBus.ReadMemory(GetHLAddr)
              else b1 := RegPointers[SourceRegIndex]^;
            b2 := FRegs.A;
            FRegs.A := FRegs.A xor b1;
@@ -799,7 +803,7 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'OR' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then b1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then b1 := FBus.ReadMemory(GetHLAddr)
              else b1 := RegPointers[SourceRegIndex]^;
            b2 := FRegs.A;
            FRegs.A := FRegs.A or b1;
@@ -815,11 +819,12 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'CP' + RegNames[SourceRegIndex];
            if SourceRegIndex = 7
-             then w1 := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L)
+             then w1 := FBus.ReadMemory(GetHLAddr)
              else w1 := RegPointers[SourceRegIndex]^;
            b1 := FRegs.A;
            w2 := b1 + (w1 xor $FF) + 1;
            UpdateFlags(w2);
+           FFlags.C := not FFlags.C;
            if SourceRegIndex = 7
              then FLastInstruction.Cycles := 16
              else FLastInstruction.Cycles := 10;
@@ -838,13 +843,13 @@
            if DestRegIndex = 7 then
            begin
              { r -> M }
-             FBus.WriteMemory((FRegs.H shl 8) or FRegs.L, RegPointers[SourceRegIndex]^);
+             FBus.WriteMemory(GetHLAddr, RegPointers[SourceRegIndex]^);
              FLastInstruction.Cycles := 14;
            end else
              if SourceRegIndex = 7 then
              begin
                { M -> r }
-               RegPointers[DestRegIndex]^ := FBus.ReadMemory((FRegs.H shl 8) or FRegs.L);
+               RegPointers[DestRegIndex]^ := FBus.ReadMemory(GetHLAddr);
                FLastInstruction.Cycles := 16;
              end else 
              begin
@@ -853,4 +858,9 @@
                FLastInstruction.Cycles := 10;
              end;
          end;
+  else
+    begin
+      FLastInstruction.Mnemonic := '???';
+      FLastInstruction.Cycles := 8;
+    end;
   end;

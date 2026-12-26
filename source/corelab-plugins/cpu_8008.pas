@@ -41,6 +41,7 @@ type
     FRegs:  T8008Registers;
     FFlags: T8008Flags;
     FStack: T8008Stack;
+    function GetHLAddr: Word; inline;
     procedure UpdateFlags(Value16: Word);
     procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0); override;
     procedure RunOpCode(AOC: Byte);
@@ -61,13 +62,19 @@ type
     function GetRegisterSize(AIndex: Byte): Byte; override;
   end;
 const
-  RegNames: array[0..7] of char = ('A', 'B', 'C', 'D', 'E', 'H', 'L', 'M');
-  PubRegNames: array[0..6] of PChar = ('A', 'B', 'C', 'D', 'E', 'H', 'L');
-  PubRegSize:  array[0..6] of Byte  = (2, 2, 2, 2, 2, 2, 2);
+  RegNames:    array[0..7] of char  = ('A', 'B', 'C', 'D', 'E', 'H', 'L', 'M');
+  PubRegNames: array[0..7] of PChar = ('A', 'B', 'C', 'D', 'E', 'H', 'L', 'PC');
+  PubRegSize:  array[0..7] of Byte  = (2, 2, 2, 2, 2, 2, 2, 4);
 
 { T8008CPU }
 
 // ---- PROTECTED METHODS ----
+
+// 14-BIT MEMORY ADDRESS FROM HL
+function T8008CPU.GetHLAddr: Word;
+begin
+  Result := ((Word(FRegs.H) shl 8) or FRegs.L) and $3FFF;
+end;
 
 // UPDATE FLAGS (CZSP)
 procedure T8008CPU.UpdateFlags(Value16: Word);
@@ -192,42 +199,52 @@ end;
 // LOAD SAVED STATE
 function T8008CPU.LoadState(AStream: TStream): Boolean;
 begin
-  Result := true;
+  if not Assigned(AStream) then exit(False);
+  Result := False;
   with AStream do
     try
       ReadBuffer(FEnabled, SizeOf(FEnabled));
       ReadBuffer(FRegs, SizeOf(FRegs));
       ReadBuffer(FFlags, SizeOf(FFlags));
       ReadBuffer(FStack, SizeOf(FStack));
+      if FStack.Pointer >= 7 then FStack.Pointer := 0;
       ReadBuffer(FLastInstruction, SizeOf(FLastInstruction));
       ReadBuffer(FRunning, SizeOf(FRunning));
       ReadBuffer(FHalted, SizeOf(FHalted));
+      ReadBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
       ReadBuffer(FIRQPending, SizeOf(FIRQPending));
+      ReadBuffer(FIRQVector, SizeOf(FIRQVector));
       ReadBuffer(FTotalCycles, SizeOf(FTotalCycles));
       ReadBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
+      Result := True;
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
 // SAVE ACTUAL STATE
 function T8008CPU.SaveState(AStream: TStream): Boolean;
 begin
-  Result := false;
+  if not Assigned(AStream) then exit(False);
+  Result := False;
   with AStream do
-  begin
-    WriteBuffer(FEnabled, SizeOf(FEnabled));
-    WriteBuffer(FRegs, SizeOf(FRegs));
-    WriteBuffer(FFlags, SizeOf(FFlags));
-    WriteBuffer(FStack, SizeOf(FStack));
-    WriteBuffer(FLastInstruction, SizeOf(FLastInstruction));
-    WriteBuffer(FRunning, SizeOf(FRunning));
-    WriteBuffer(FHalted, SizeOf(FHalted));
-    WriteBuffer(FIRQPending, SizeOf(FIRQPending));
-    WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
-    WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
-    Result := true;
-  end;
+    try
+      WriteBuffer(FEnabled, SizeOf(FEnabled));
+      WriteBuffer(FRegs, SizeOf(FRegs));
+      WriteBuffer(FFlags, SizeOf(FFlags));
+      WriteBuffer(FStack, SizeOf(FStack));
+      WriteBuffer(FLastInstruction, SizeOf(FLastInstruction));
+      WriteBuffer(FRunning, SizeOf(FRunning));
+      WriteBuffer(FHalted, SizeOf(FHalted));
+      WriteBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
+      WriteBuffer(FIRQPending, SizeOf(FIRQPending));
+      WriteBuffer(FIRQVector, SizeOf(FIRQVector));
+      WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
+      WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
+      Result := True;
+    except
+      Result := False;
+    end;
 end;
 
 // EXECUTING AN INSTRUCTION
@@ -235,7 +252,7 @@ procedure T8008CPU.Step;
 var
   OC: Byte;
 begin
-  if not FEnabled then exit;
+  if (not FEnabled) or (not Assigned(FBus)) then exit;
   if CheckInterrupts then exit;
   if FHalted then exit;
   OC := FBus.ReadMemory(FRegs.PC);
@@ -250,8 +267,8 @@ begin
   FRegs.PC := FRegs.PC and $3FFF;
   RunOpCode(OC);
   FTotalCycles := FTotalCycles + FLastInstruction.Cycles;
-  EmitEvent(ceInstructionBoundary);
   Inc(FTotalInstructions);
+  EmitEvent(ceInstructionBoundary);
 end;
 
 // QUERY FOR THE LAST STATEMENT
@@ -285,8 +302,16 @@ begin
   with Result do
   begin
     Sender := '';
-    Vector := IntToHex(FIRQVector[AMode], 2);
-    if FIRQPending[AMode] then Status := 'Pending' else Status := '';
+    Flag := '';
+    if AMode < Length(FIRQVector) then
+    begin
+      Vector := IntToHex(FIRQVector[AMode], 2);
+      if FIRQPending[AMode] then Status := 'Pending' else Status := '';
+    end else
+    begin
+      Vector := '';
+      Status := '';
+    end;
   end;
 end;
 
@@ -294,28 +319,32 @@ end;
 function T8008CPU.GetRegister(const RegName: PChar): Word;
 begin
   Result := 0;
-  case UpperCase(RegName) of
-    'A': Result := FRegs.A;
-    'B': Result := FRegs.B;
-    'C': Result := FRegs.C;
-    'D': Result := FRegs.D;
-    'E': Result := FRegs.E;
-    'H': Result := FRegs.H;
-    'L': Result := FRegs.L;
+  if (RegName = nil) or (RegName^ = #0) then exit;
+  case UpperCase(StrPas(RegName)) of
+    'A':  Result := FRegs.A;
+    'B':  Result := FRegs.B;
+    'C':  Result := FRegs.C;
+    'D':  Result := FRegs.D;
+    'E':  Result := FRegs.E;
+    'H':  Result := FRegs.H;
+    'L':  Result := FRegs.L;
+    'PC': Result := FRegs.PC;
   end;
 end;
 
 // SETTING REGISTERS
 procedure T8008CPU.SetRegister(const RegName: PChar; Value: Word);
 begin
-  case UpperCase(RegName) of
-    'A': FRegs.A := Value and $FF;
-    'B': FRegs.B := Value and $FF;
-    'C': FRegs.C := Value and $FF;
-    'D': FRegs.D := Value and $FF;
-    'E': FRegs.E := Value and $FF;
-    'H': FRegs.H := Value and $FF;
-    'L': FRegs.L := Value and $FF;
+  if (RegName = nil) or (RegName^ = #0) then exit;
+  case UpperCase(StrPas(RegName)) of
+    'A':  FRegs.A := Value and $FF;
+    'B':  FRegs.B := Value and $FF;
+    'C':  FRegs.C := Value and $FF;
+    'D':  FRegs.D := Value and $FF;
+    'E':  FRegs.E := Value and $FF;
+    'H':  FRegs.H := Value and $FF;
+    'L':  FRegs.L := Value and $FF;
+    'PC': FRegs.PC := Value and $3FFF;
   end;
 end;
 
