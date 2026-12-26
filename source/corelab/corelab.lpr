@@ -15,7 +15,7 @@ program corelab;
 {$MODE OBJFPC}{$H+}
 uses
   CMem, {$IFDEF WINDOWS}Windows,{$ENDIF} {$IFDEF UNIX} CThreads, {$ENDIF}
-  Dialogs, Interfaces, Forms, ModLCLTranslator, SysUtils, StdCtrls,
+  Dialogs, Forms, Interfaces, ModLCLTranslator, StdCtrls, SysUtils,
   breakpointframe, commandengine, convert, frmabout, frmbpmanager, frmbuslogger,
   frmcaption, frmclasslist, frmexdepmemory, frmhexviewer, frmintlogger,
   frmiomapping, frmloadsavememory, frmmain, frmmoduleexplorer, frmmodulelist,

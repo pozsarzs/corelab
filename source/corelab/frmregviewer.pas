@@ -15,7 +15,7 @@ unit frmregviewer;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
+  Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, StdCtrls, SysUtils,
   ValEdit, core_cpu, uconfig, ucommon;
 type
   { TForm11 }
@@ -89,7 +89,7 @@ begin
     SetLength(FRegValues, 0);
     SetLength(FRegSize, 0);
     ValueListEditor1.Clear;
-    Exit;
+    exit;
   end;
   FProcInstance.OnDestroy := @ProcInstanceDestroy;
   FRegCount := FProcInstance.GetRegisterCount;
@@ -126,7 +126,7 @@ var
   b:   Byte;
   Val: Integer;
 begin
-  if not Assigned(FProcInstance) then Exit;
+  if not Assigned(FProcInstance) then exit;
   GlobalSimLock.Acquire;
   try
     for b := 0 to FRegCount - 1 do
@@ -146,7 +146,7 @@ procedure TForm11.Button3Click(Sender: TObject);
 var
   b: Byte;
 begin
-  if not Assigned(FProcInstance) then Exit;
+  if not Assigned(FProcInstance) then exit;
   with ValueListEditor1 do
   begin
     Col := 0;

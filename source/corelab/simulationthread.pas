@@ -15,7 +15,7 @@ unit simulationthread;
 interface
 {$MODE OBJFPC}{$H+}
 uses
-  Classes, {$IFDEF UNIX} cthreads, {$ENDIF} syncobjs, core_cpu, ucommon;
+  Classes, {$IFDEF UNIX} CThreads, {$ENDIF} SyncObjs, core_cpu, ucommon;
 type
   // simulation state type
   TSimulationMode = (smNone, smCPURun, smCPUStep, smCPUStop);

@@ -15,8 +15,8 @@ unit usysconsole;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  LCLType, LazUTF8;
+  Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, LazUTF8, LCLType,
+  StdCtrls, SysUtils;
 const
   PROMPT = '> ';
 type

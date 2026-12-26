@@ -15,8 +15,8 @@ unit frmbpmanager;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  Buttons, breakpointframe, uconfig, ubreakpoint, ucommon;
+  Buttons, Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, StdCtrls,
+  SysUtils, breakpointframe, uconfig, ubreakpoint, ucommon;
 type
   { TForm10 }
   TForm10 = class(TForm)
@@ -53,7 +53,7 @@ var
   Breakpoint: TBreakpoint;
   i:          Integer;
 begin
-  if not Assigned(FBreakpointList) then Exit;
+  if not Assigned(FBreakpointList) then exit;
   FBreakpointList.Clear;
   for i := 0 to ScrollBox1.ControlCount - 1 do
   begin
@@ -102,7 +102,7 @@ begin
   // clear scrollbox
   while ScrollBox1.ControlCount > 0 do ScrollBox1.Controls[0].Free;
   // make lines
-  if not Assigned(FBreakpointList) then Exit else
+  if not Assigned(FBreakpointList) then exit else
   begin
     for i := 0 to FBreakpointList.Count - 1 do
     begin

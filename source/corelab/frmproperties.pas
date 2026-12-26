@@ -15,9 +15,9 @@ unit frmproperties;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  ValEdit, core_bus, core_cpu, core_memory, core_ioport, uconfig, uproperties,
-  Grids, Types;
+  Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, Grids, StdCtrls,
+  SysUtils, Types, ValEdit, core_bus, core_cpu, core_ioport, core_memory,
+  uconfig, uproperties;
 type
   { TForm15 }
   TForm15 = class(TForm)

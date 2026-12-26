@@ -15,8 +15,8 @@ unit frmexdepmemory;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  EditBtn, core_memory, ucommon;
+  Classes, Controls, Dialogs, EditBtn, ExtCtrls, Forms, Graphics, StdCtrls,
+  SysUtils, core_memory, ucommon;
 type
   { TForm5 }
   TForm5 = class(TForm)
@@ -136,7 +136,7 @@ begin
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton1.Text := PrevText;
-    Exit;
+    exit;
   end else
   begin
     EditButton1.Text := NewText;
@@ -145,7 +145,7 @@ begin
     if Address > MaxAddress then
     begin
       ShowMessage(MSG01 + Format(MSG04, [MaxAddress.ToString]));
-      Exit;
+      exit;
     end else Data := FMemInstance.ReadMemory(Address);
     if FormatHexValue(IntToHex(Data, 2), 2, NewText)
       then EditButton2.Text := NewText
@@ -169,7 +169,7 @@ begin
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton1.Text := PrevText;
-    Exit;
+    exit;
   end else
   begin
     EditButton1.Text := NewText;
@@ -179,7 +179,7 @@ begin
     begin
       ShowMessage(MSG01 + MSG03);
       EditButton2.Text := PrevText;
-      Exit;
+      exit;
     end else
     begin
       EditButton2.Text := NewText;
@@ -189,7 +189,7 @@ begin
       if Address > MaxAddress then
       begin
         ShowMessage(MSG01 + Format(MSG04, [MaxAddress.ToString]));
-        Exit;
+        exit;
       end else FMemInstance.WriteMemory(Address, Data);
     end;
   end;

@@ -15,8 +15,8 @@ unit frmsettings;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  ComCtrls, ColorBox, uconfig;
+  Classes, ColorBox,ComCtrls, Controls, Dialogs, ExtCtrls, Forms, Graphics,
+  StdCtrls, SysUtils, uconfig;
 type
   { TForm18 }
   TForm18 = class(TForm)

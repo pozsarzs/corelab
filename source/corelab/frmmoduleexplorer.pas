@@ -15,9 +15,9 @@ unit frmmoduleexplorer;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ComCtrls, EditBtn,
-  ExtCtrls, ValEdit, Menus, uconfig, Types, LCLType, core_bus, core_cpu,
-  core_ioport, core_memory, ucommon, uproperties;
+  Classes, ComCtrls, Controls, Dialogs, EditBtn, ExtCtrls, Forms, Graphics,
+  LCLType, Menus, SysUtils, Types, ValEdit, core_bus, core_cpu, core_ioport,
+  core_memory, ucommon, uconfig, uproperties;
 type
   { TForm9 }
   TForm9 = class(TForm)
@@ -203,11 +203,11 @@ begin
   MousePos := TreeView1.ScreenToClient(Mouse.CursorPos);
   Node := TreeView1.GetNodeAt(MousePos.X, MousePos.Y);
   // if it is not a Node then exit
-  if not Assigned(Node) then Exit;
+  if not Assigned(Node) then exit;
   // get node's parent
   ParentNode := Node.Parent;
   // if this node is a parent then exit
-  if not Assigned(ParentNode) then Exit;
+  if not Assigned(ParentNode) then exit;
   // fill table with node-depend data
   case ParentNode.Text of
     'I/O port & device': LoadIOProperties(Node);
@@ -228,7 +228,7 @@ begin
   if not Assigned(Node) then
   begin
     Handled := True;
-    Exit;
+    exit;
   end;
   // get node's parent
   ParentNode := Node.Parent;
@@ -236,7 +236,7 @@ begin
   if not Assigned(ParentNode) then
   begin
     Handled := True;
-    Exit;
+    exit;
   end;
   Node.Selected := True;
   // hide btMCS4 related items

@@ -15,8 +15,8 @@ unit frmbuslogger;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  EditBtn, Grids, Types, SyncObjs, core_bus, uconfig, ucommon;
+  Classes, Controls, Dialogs, EditBtn, ExtCtrls, Forms, Graphics, Grids,
+  StdCtrls, SyncObjs, SysUtils, Types, core_bus, uconfig, ucommon;
 const
   MAX_LOG = 32768;
 type
@@ -62,8 +62,8 @@ type
     destructor Destroy; override;
     procedure AppendRecord(ABusLogRec: TBusLogRec);
     procedure ClearContent;
-    procedure RefreshContent;
     procedure RefreshColors;
+    procedure RefreshContent;
   end;
 var
   Form14: TForm14;

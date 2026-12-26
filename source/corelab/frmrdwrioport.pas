@@ -15,7 +15,7 @@ unit frmrdwrioport;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, core_ioport,
+  Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, SysUtils, core_ioport,
   frmexdepmemory, ucommon;
 type
   { TForm51 }
@@ -72,7 +72,7 @@ begin
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton1.Text := PrevText;
-    Exit;
+    exit;
   end else
   begin
     EditButton1.Text := NewText;
@@ -81,7 +81,7 @@ begin
     if Address > MaxAddress then
     begin
       ShowMessage(MSG01 + Format(MSG06, [MaxAddress.ToString]));
-      Exit;
+      exit;
     end else Data := FPortInstance.ReadPort(Address);
     if FormatHexValue(IntToHex(Data, 2), 2, NewText)
       then EditButton2.Text := NewText
@@ -104,7 +104,7 @@ begin
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton1.Text := PrevText;
-    Exit;
+    exit;
   end else
   begin
     EditButton1.Text := NewText;
@@ -114,7 +114,7 @@ begin
     begin
       ShowMessage(MSG01 + MSG03);
       EditButton2.Text := PrevText;
-      Exit;
+      exit;
     end else
     begin
       EditButton2.Text := NewText;
@@ -124,7 +124,7 @@ begin
       if Address > MaxAddress then
       begin
         ShowMessage(MSG01 + Format(MSG06, [MaxAddress.ToString]));
-        Exit;
+        exit;
       end else FPortInstance.WritePort(Address, Data);
     end;
   end;

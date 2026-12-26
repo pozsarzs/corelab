@@ -8,8 +8,8 @@
         <Filename Value="corelab.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <TopLine Value="223"/>
-        <CursorPos X="25" Y="190"/>
+        <TopLine Value="7"/>
+        <CursorPos X="44" Y="16"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -20,8 +20,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="30"/>
-        <CursorPos X="43" Y="52"/>
+        <TopLine Value="94"/>
+        <CursorPos X="19" Y="108"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -31,8 +31,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="94"/>
-        <CursorPos Y="115"/>
+        <CursorPos X="3" Y="19"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -42,7 +41,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="38" Y="25"/>
+        <CursorPos X="47" Y="19"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -52,7 +51,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="26" Y="7"/>
+        <CursorPos X="13" Y="192"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -62,7 +61,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="5" Y="2"/>
+        <TopLine Value="63"/>
+        <CursorPos X="54" Y="83"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -71,10 +71,9 @@
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="1"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos Y="28"/>
         <UsageCount Value="206"/>
-        <Loaded Value="True"/>
-        <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="frmscripteditor.pas"/>
@@ -83,8 +82,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="83"/>
-        <CursorPos X="21" Y="98"/>
+        <TopLine Value="10"/>
+        <CursorPos X="47" Y="19"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -94,8 +93,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="13"/>
-        <CursorPos X="26" Y="13"/>
+        <CursorPos X="40" Y="18"/>
         <UsageCount Value="201"/>
       </Unit>
       <Unit>
@@ -105,34 +103,33 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos Y="186"/>
+        <CursorPos X="22" Y="19"/>
         <UsageCount Value="201"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/ucommon.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="26" Y="13"/>
+        <CursorPos X="46" Y="10"/>
         <UsageCount Value="203"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/uintelhex.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="34" Y="304"/>
+        <CursorPos X="56"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/uconfig.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="222"/>
+        <TopLine Value="209"/>
         <CursorPos X="69" Y="232"/>
         <UsageCount Value="202"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/uproject.pas"/>
-        <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="6"/>
         <CursorPos X="73" Y="31"/>
@@ -142,8 +139,7 @@
         <Filename Value="../_ppu/uplugin.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="50"/>
-        <CursorPos X="45" Y="62"/>
+        <CursorPos X="37" Y="20"/>
         <UsageCount Value="201"/>
       </Unit>
       <Unit>
@@ -157,8 +153,7 @@
         <Filename Value="../_ppu/usysconsole.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="133"/>
-        <CursorPos X="19" Y="153"/>
+        <CursorPos X="9" Y="113"/>
         <UsageCount Value="201"/>
       </Unit>
       <Unit>
@@ -168,8 +163,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="6"/>
-        <CursorPos X="14" Y="19"/>
+        <TopLine Value="3"/>
+        <CursorPos X="68" Y="18"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -179,15 +174,13 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="15"/>
-        <CursorPos X="52" Y="19"/>
+        <CursorPos X="12" Y="19"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
         <Filename Value="../_inc/define.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="19"/>
         <UsageCount Value="201"/>
       </Unit>
       <Unit>
@@ -197,7 +190,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="35" Y="46"/>
+        <CursorPos X="41" Y="18"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -207,8 +200,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="30"/>
-        <CursorPos X="28" Y="25"/>
+        <CursorPos X="67" Y="18"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -218,22 +210,20 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="105"/>
-        <CursorPos X="38" Y="113"/>
+        <CursorPos X="46" Y="20"/>
         <UsageCount Value="201"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/uactcontext.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="13" Y="4"/>
+        <CursorPos X="40" Y="11"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
         <Filename Value="commandengine/command.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="50"/>
         <CursorPos X="56" Y="68"/>
         <UsageCount Value="200"/>
       </Unit>
@@ -241,14 +231,14 @@
         <Filename Value="commandengine/commandparser.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="74"/>
-        <CursorPos X="31" Y="85"/>
+        <CursorPos X="37" Y="16"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
         <Filename Value="commandengine/commandengine.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <TopLine Value="173"/>
         <CursorPos X="6" Y="184"/>
         <UsageCount Value="200"/>
       </Unit>
@@ -256,8 +246,7 @@
         <Filename Value="commandengine/commandregistry.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="38"/>
-        <CursorPos Y="63"/>
+        <CursorPos X="37" Y="18"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -273,7 +262,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="28"/>
+        <TopLine Value="85"/>
+        <CursorPos X="65" Y="107"/>
         <UsageCount Value="202"/>
       </Unit>
       <Unit>
@@ -283,8 +273,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="85"/>
-        <CursorPos Y="108"/>
+        <CursorPos X="3" Y="19"/>
         <UsageCount Value="202"/>
       </Unit>
       <Unit>
@@ -294,14 +283,13 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="48" Y="456"/>
+        <CursorPos Y="20"/>
         <UsageCount Value="202"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/uproperties.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="189"/>
         <CursorPos X="13" Y="207"/>
         <UsageCount Value="200"/>
       </Unit>
@@ -312,16 +300,14 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Frame"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="26"/>
-        <CursorPos Y="51"/>
+        <CursorPos X="39" Y="18"/>
         <UsageCount Value="204"/>
       </Unit>
       <Unit>
         <Filename Value="scriptengine/scriptengine.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="64"/>
-        <CursorPos X="60" Y="75"/>
+        <CursorPos X="47" Y="19"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -332,7 +318,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="7"/>
-        <CursorPos X="46" Y="25"/>
+        <CursorPos X="23" Y="19"/>
         <UsageCount Value="205"/>
       </Unit>
       <Unit>
@@ -342,27 +328,27 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="13" Y="3"/>
+        <CursorPos X="66" Y="118"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
         <Filename Value="simulationthread.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos Y="45"/>
+        <TopLine Value="3"/>
+        <CursorPos X="50" Y="16"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
         <Filename Value="scriptengine/scriptruntime.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="223"/>
-        <CursorPos X="38" Y="233"/>
-        <UsageCount Value="147"/>
+        <TopLine Value="16"/>
+        <CursorPos X="52" Y="35"/>
+        <UsageCount Value="148"/>
       </Unit>
       <Unit>
         <Filename Value="projectengine/projectengine.pas"/>
-        <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="16"/>
         <CursorPos X="48" Y="27"/>
@@ -373,9 +359,9 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="CONVERT"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="212"/>
+        <TopLine Value="167"/>
         <CursorPos X="22" Y="219"/>
-        <UsageCount Value="80"/>
+        <UsageCount Value="81"/>
       </Unit>
       <Unit>
         <Filename Value="frmiomapping.pas"/>
@@ -384,7 +370,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="30"/>
+        <CursorPos X="77" Y="18"/>
+        <UsageCount Value="31"/>
       </Unit>
       <Unit>
         <Filename Value="commandengine/cmd-p.pas"/>
@@ -589,121 +576,10 @@
         <UsageCount Value="9"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="28">
-      <Position>
-        <Filename Value="frmmain.pas"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="453" Column="49" TopLine="434"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="690" TopLine="681"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="682" Column="19" TopLine="677"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="1276" Column="29" TopLine="1265"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="1276" Column="29" TopLine="1265"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="553" Column="31" TopLine="550"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="69" Column="17" TopLine="57"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="70" Column="17" TopLine="57"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="346" Column="27" TopLine="326"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="347" Column="27" TopLine="327"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="424" Column="25" TopLine="404"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="457" Column="27" TopLine="437"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="66" Column="13" TopLine="54"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="339" Column="23" TopLine="319"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="423" Column="21" TopLine="403"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="456" Column="23" TopLine="436"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="923" Column="59" TopLine="911"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="557" Column="65" TopLine="546"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="558" Column="61" TopLine="558"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="4" Column="17"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="498" Column="33" TopLine="479"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="2364" Column="18" TopLine="2344"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="3074" Column="18" TopLine="3054"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="4457" Column="2" TopLine="4438"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="4426" TopLine="4421"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="4427" Column="24" TopLine="4421"/>
-      </Position>
+    <JumpHistory>
       <Position>
         <Filename Value="corelab.lpr"/>
         <Caret Line="94" Column="19" TopLine="87"/>
-      </Position>
-      <Position>
-        <Filename Value="corelab.lpr"/>
-        <Caret Line="138" Column="24" TopLine="146"/>
       </Position>
     </JumpHistory>
     <RunParams>

@@ -5,7 +5,7 @@ object Form1: TForm1
   Width = 930
   ActiveControl = Panel1
   Caption = 'Form1'
-  ClientHeight = 135
+  ClientHeight = 133
   ClientWidth = 930
   Constraints.MinHeight = 160
   Constraints.MinWidth = 640
@@ -392,11 +392,11 @@ object Form1: TForm1
       TabOrder = 2
       object TabSheet1: TTabSheet
         Caption = 'Operation'
-        ClientHeight = 27
+        ClientHeight = 25
         ClientWidth = 677
         object ToolBar2: TToolBar
           Left = 0
-          Height = 27
+          Height = 25
           Top = 0
           Width = 677
           Align = alClient
@@ -485,11 +485,11 @@ object Form1: TForm1
       end
       object TabSheet2: TTabSheet
         Caption = 'Processor'
-        ClientHeight = 27
+        ClientHeight = 25
         ClientWidth = 677
         object ToolBar3: TToolBar
           Left = 0
-          Height = 27
+          Height = 25
           Top = 0
           Width = 677
           Align = alClient
@@ -563,11 +563,11 @@ object Form1: TForm1
       end
       object TabSheet3: TTabSheet
         Caption = 'Memory'
-        ClientHeight = 27
+        ClientHeight = 25
         ClientWidth = 677
         object ToolBar4: TToolBar
           Left = 0
-          Height = 27
+          Height = 25
           Top = 0
           Width = 677
           Align = alClient
@@ -687,11 +687,11 @@ object Form1: TForm1
       end
       object TabSheet4: TTabSheet
         Caption = 'I/O port'
-        ClientHeight = 27
+        ClientHeight = 25
         ClientWidth = 677
         object ToolBar5: TToolBar
           Left = 0
-          Height = 27
+          Height = 25
           Top = 0
           Width = 677
           Align = alClient
@@ -794,11 +794,11 @@ object Form1: TForm1
       end
       object TabSheet5: TTabSheet
         Caption = 'Script'
-        ClientHeight = 27
+        ClientHeight = 25
         ClientWidth = 677
         object ToolBar6: TToolBar
           Left = 0
-          Height = 27
+          Height = 25
           Top = 0
           Width = 677
           Align = alClient

@@ -16,13 +16,13 @@ unit frmmain;
 {$I define.pas}
 interface
 uses
-  CMem, Classes, DOM, SysUtils, Forms, Controls, Graphics, Dialogs, Menus,
-  ExtCtrls, ComCtrls, ActnList, StdCtrls, HelpIntfs, LazHelpCHM, LazHelpIntf,
-  SynEdit, Generics.Collections, Process, XMLRead, XMLWrite, frmabout,
-  frmclasslist, frmmodulelist, frmrunlogger, frmsettings, frmexdepmemory,
-  frmloadsavememory, frmhexviewer, frmregviewer, frmscripteditor,
-  frmscriptconsole, frmintlogger, frmcaption, frmproperties, frmmoduleexplorer,
-  frmbpmanager, frmbuslogger, frmrdwrioport, frmiomapping, command, commandengine,
+  ActnList, Classes, CMem, ComCtrls, Controls, Dialogs, DOM, ExtCtrls, Forms,
+  Generics.Collections, Graphics, HelpIntfs, LazHelpCHM, LazHelpIntf, Menus,
+  Process, StdCtrls, SynEdit, SysUtils, XMLRead, XMLWrite, frmabout, frmbpmanager,
+  frmbuslogger, frmcaption, frmclasslist, frmexdepmemory, frmhexviewer,
+  frmintlogger, frmiomapping, frmloadsavememory, frmmoduleexplorer,
+  frmmodulelist, frmproperties, frmrdwrioport, frmregviewer, frmrunlogger,
+  frmscriptconsole, frmscripteditor, frmsettings, command, commandengine,
   scriptengine, core_cpu, core_memory, core_ioport, core_gioport, core_bus,
   usysconsole, ucommon, uconfig, uplugin, uintelhex, uactcontext, uproperties,
   ubreakpoint, simulationthread;

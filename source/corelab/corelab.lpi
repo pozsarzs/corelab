@@ -142,10 +142,6 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="../_ppu/uproject.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit>
-      <Unit>
         <Filename Value="../_ppu/uplugin.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
@@ -279,10 +275,6 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="projectengine/projectengine.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit>
-      <Unit>
         <Filename Value="../_ext/convert/convert.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="CONVERT"/>
@@ -303,7 +295,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir);../_inc"/>
-      <OtherUnitFiles Value="../corelab-core;../corelab-plugins;../_ext/modlcltranslator;../_ext/modsynhighlighterany;../_ppu;../_inc;commandengine;projectengine;scriptengine;../_ext/convert"/>
+      <OtherUnitFiles Value="../corelab-core;../corelab-plugins;../_ext/modlcltranslator;../_ext/modsynhighlighterany;../_ppu;../_inc;commandengine;scriptengine;../_ext/convert"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

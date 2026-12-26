@@ -15,8 +15,8 @@ unit frmscripteditor;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  ComCtrls, SynEdit, MODSynHighlighterAny, uconfig, SynEditTypes;
+  Classes, ComCtrls, Controls, Dialogs, ExtCtrls, Forms, Graphics,
+  MODSynHighlighterAny, SynEdit, SynEditTypes, SysUtils, uconfig;
 type
   { TForm6 }
   TForm6 = class(TForm)

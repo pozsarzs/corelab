@@ -15,8 +15,8 @@ unit frmabout;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, LCLIntf, Forms, Controls, StdCtrls, Graphics, Dialogs,
-  ExtCtrls, ComCtrls;
+  Classes, ComCtrls, Controls, Dialogs, ExtCtrls, Forms, Graphics, LCLIntf,
+  StdCtrls, SysUtils;
 type
   { TForm2 }
   TAboutLabels = record
@@ -105,7 +105,7 @@ end;
 // OPEN BROWSER
 procedure TForm2.Label5Click(Sender: TObject);
 begin
-  if Length(Label8.Caption) > 0 then
+  if Length(Label5.Caption) > 0 then
     if not OpenURL(Label5.Caption) then ShowMessage(MSG01);
 end;
 

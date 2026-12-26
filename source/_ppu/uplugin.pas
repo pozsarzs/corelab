@@ -16,7 +16,7 @@ unit uplugin;
 {$I define.pas}
 interface
 uses
-  Classes, FileUtil, StrUtils, SysUtils, Generics.Collections, dynlibs, core_cpu,
+  Classes, DynLibs, FileUtil, Generics.Collections, StrUtils, SysUtils, core_cpu,
   core_memory, core_ioport;
 type
   // procedural types pointing to the plugin entry point

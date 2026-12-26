@@ -32,7 +32,7 @@ unit scriptruntime;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  SysUtils, Classes, Variants, Generics.Collections;
+  Classes, Generics.Collections, SysUtils, Variants;
 type
   TCallStack = specialize TStack<Integer>;     // stack type for subroutine call
   TLabelTable = specialize TDictionary<string, Integer>;     // label table type

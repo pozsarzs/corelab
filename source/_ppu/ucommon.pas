@@ -15,7 +15,7 @@ unit ucommon;
 {$MODE OBJFPC} {$H+} {$MACRO ON}
 interface
 uses
-  Generics.Collections, SysUtils, {$IFNDEF GO32V2} gettext, {$ENDIF}syncobjs,
+  Generics.Collections, SyncObjs, SysUtils, {$IFNDEF GO32V2} gettext, {$ENDIF}
   core_cpu, core_ioport, core_memory;
 type
   // allocated simulation objects and its types

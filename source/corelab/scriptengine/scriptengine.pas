@@ -15,7 +15,7 @@ unit scriptengine;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  SysUtils, Classes, Variants, command, commandengine, scriptruntime,
+  Classes, SysUtils, Variants, command, commandengine, scriptruntime,
   frmscriptconsole, uactcontext, ucommon, token, convert;
 type
   // type of read/write functions

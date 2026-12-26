@@ -15,8 +15,8 @@ unit frmloadsavememory;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  EditBtn, Spin, ucommon;
+  Classes, Controls, Dialogs, EditBtn, ExtCtrls, Forms, Graphics, Spin, StdCtrls,
+  SysUtils, ucommon;
 type
   { TForm7 }
   TForm7 = class(TForm)
@@ -80,7 +80,7 @@ end;
 // SET MEMORY SIZE
 procedure TForm7.SetFMemSize(AMemSize: DWord);
 begin
-  if AMemSize > 0 then FMemSize := AMemSize else Exit;
+  if AMemSize > 0 then FMemSize := AMemSize else exit;
 end;
 
 // UPDATE SPINEDIT DIFFERENCE

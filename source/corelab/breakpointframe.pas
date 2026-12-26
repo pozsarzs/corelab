@@ -15,7 +15,7 @@ unit breakpointframe;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, StdCtrls, ucommon;
+  Classes, Controls, Forms, StdCtrls, SysUtils, ucommon;
 type
   { TFrame1 }
   TFrame1 = class(TFrame)

@@ -15,8 +15,8 @@ unit frmrunlogger;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  Buttons, EditBtn, Grids, Types, core_cpu, uconfig, ucommon;
+  Buttons, Classes, Controls, Dialogs, EditBtn, ExtCtrls, Forms, Graphics,
+  Grids, StdCtrls, SyncObjs, SysUtils, Types, core_cpu, uconfig, ucommon;
 const
   MAX_LOG = 32768;
 type
@@ -50,6 +50,8 @@ type
     FBGColorOddLines:   TColor;                                     // Odd lines
     FBGColorEvenLines:  TColor;                                    // Even lines
     // others
+    FDirty:             Boolean;
+    FLogLock:           TCriticalSection;
     FRecordCount:       Integer;          // Number of valid items in the buffer
     FRingBuffer:        array[0..MAX_LOG - 1] of TLogRec;   // Log record buffer
     FWriteMarker:       Integer;         // Next empty place for write to buffer
@@ -57,6 +59,7 @@ type
     function ReadBuffer(ALine: Integer): TLogRec;
     procedure WriteBuffer(ALogRec: TLogRec);
   public
+    destructor Destroy; override;
     procedure AppendRecord(ALogRec: TLogRec);
     procedure ClearContent;
     procedure RefreshColors;
@@ -90,9 +93,11 @@ procedure TForm4.Reset;
 var
   i: Integer;
 begin
-  for i := 0 to MAX_LOG - 1 do
-    with FRingBuffer[i] do
-    begin
+  FLogLock.Acquire;
+  try
+    for i := 0 to MAX_LOG - 1 do
+      with FRingBuffer[i] do
+      begin
       InstCount := -1;
       Address := '';
       OpCode := '';
@@ -100,8 +105,12 @@ begin
       Cycles := 0;
       TotalCycles := 0;
     end;
-  FRecordCount := 0;
-  FWriteMarker := 0;
+    FRecordCount := 0;
+    FWriteMarker := 0;
+    FDirty := True;
+  finally
+    FLogLock.Release;
+  end;
 end;
 
 // READ A RECORD FROM RINGBUFFER
@@ -109,33 +118,51 @@ function TForm4.ReadBuffer(ALine: Integer): TLogRec;
 var
   PhysicalIndex: Integer;
 begin
-  if (ALine < 0) or (ALine >= FRecordCount) then
-  with Result do
-  begin
-    Address := '';
-    InstCount := -1;
-    Mnemonic := '';
-    OpCode := '';
-    Cycles := 0;
-    TotalCycles := 0;
-  end else
-  begin
-    if FRecordCount < MAX_LOG
-      then PhysicalIndex := ALine
-      else PhysicalIndex := (FWriteMarker + ALine) mod MAX_LOG;
-    Result := FRingBuffer[PhysicalIndex];
+  FLogLock.Acquire;
+  try
+    if (ALine < 0) or (ALine >= FRecordCount) then
+    with Result do
+    begin
+      Address := '';
+      InstCount := -1;
+      Mnemonic := '';
+      OpCode := '';
+      Cycles := 0;
+      TotalCycles := 0;
+    end else
+    begin
+      if FRecordCount < MAX_LOG
+        then PhysicalIndex := ALine
+        else PhysicalIndex := (FWriteMarker + ALine) mod MAX_LOG;
+      Result := FRingBuffer[PhysicalIndex];
+    end;
+  finally
+    FLogLock.Release;
   end;
 end;
 
 // WRITE RECORD TO RINGBUFFER
 procedure TForm4.WriteBuffer(ALogRec: TLogRec);
 begin
-  FRingBuffer[FWriteMarker] := ALogRec;
-  FWriteMarker := (FWriteMarker + 1) mod MAX_LOG;         // next empty position
-  if FRecordCount < MAX_LOG then Inc(FRecordCount);   // number of the all items
+  FLogLock.Acquire;
+  try
+    FRingBuffer[FWriteMarker] := ALogRec;
+    FWriteMarker := (FWriteMarker + 1) mod MAX_LOG;
+    if FRecordCount < MAX_LOG then Inc(FRecordCount);
+    FDirty := True;
+  finally
+    FLogLock.Release;
+  end;
 end;
 
 // ---- PUBLIC METHODS ----
+
+// DESTROY FORM
+destructor TForm4.Destroy;
+begin
+  FreeAndNil(FLogLock);
+  inherited Destroy;
+end;
 
 // APPEND A RECORD TO LOG
 procedure TForm4.AppendRecord(ALogRec: TLogRec);
@@ -170,16 +197,23 @@ end;
 
 // REFRESH CONTENT
 procedure TForm4.RefreshContent;
+var
+  RecCount: Integer;
+  NeedDraw: Boolean;
 begin
-  // -- start of the thread safe operation --
-  GlobalSimLock.Acquire;
+  if not Visible then exit;
+  FLogLock.Acquire;
   try
-    DrawGrid1.RowCount := FRecordCount + 1;
-    if DrawGrid1.RowCount > 1 then DrawGrid1.Row := DrawGrid1.RowCount - 1;
+    NeedDraw := FDirty;
+    RecCount := FRecordCount;
+    FDirty := False;
   finally
-    GlobalSimLock.Release;
+    FLogLock.Release;
   end;
-  // -- end of the thread safe operation --
+  if not NeedDraw then exit;
+  DrawGrid1.RowCount := RecCount + 1;
+  if DrawGrid1.RowCount > 1 then DrawGrid1.Row := DrawGrid1.RowCount - 1;
+  DrawGrid1.Invalidate;
 end;
 
 // ---- EVENT HANDLER METHODS ----
@@ -219,7 +253,7 @@ end;
 procedure TForm4.Button3Click(Sender: TObject);
 var
   Filename:    string;
-  i:           Integer;
+  i, RecCount: Integer;
   StringList1: TStringList;
 begin
   with SaveDialog1 do
@@ -231,21 +265,27 @@ begin
   if SaveDialog1.Execute then
   begin
     Filename := SaveDialog1.FileName;
+    FLogLock.Acquire;
     try
-      StringList1 := TStringList.Create();
+      RecCount := FRecordCount;
+    finally
+      FLogLock.Release;
+    end;
+    StringList1 := TStringList.Create;
+    try
       try
-        for i := 0 to FRecordCount -1 do
-        with ReadBuffer(i) do
-          StringList1.Add(
+        for i := 0 to RecCount - 1 do
+          with ReadBuffer(i) do
+            StringList1.Add(
             Format('%*.*d',[5, 5, InstCount]) + #9 +
             Address + #9 +
             OpCode + #9 +
             Mnemonic + #9 +
             Format('%u', [Cycles]) + #9 +
             Format('%u', [TotalCycles]));
-        StringList1.SaveToFile(Filename);
+          StringList1.SaveToFile(Filename);
       except
-        ShowMessage(MSG01 + Format(MSG03, [FileName]));
+        ShowMessage(MSG01 + Format(MSG03, [Filename]));
       end;
     finally
       StringList1.Free;
@@ -259,7 +299,7 @@ var
   LogRec: TLogRec;
   Style:  TTextStyle;
 begin
-  if aRow = 0 then Exit else LogRec := ReadBuffer(aRow - 1);
+  if aRow = 0 then exit else LogRec := ReadBuffer(aRow - 1);
   with DrawGrid1.Canvas do
   begin
     // background
@@ -295,8 +335,8 @@ begin
       1: TextRect(aRect, aRect.Left, aRect.Top, LogRec.Address);
       2: TextRect(aRect, aRect.Left + 4, aRect.Top, LogRec.OpCode);
       3: TextRect(aRect, aRect.Left + 4, aRect.Top, LogRec.Mnemonic);
-      4: TextRect(aRect, aRect.Left, aRect.Top, Format('%d',[LogRec.Cycles]));
-      5: TextRect(aRect, aRect.Left, aRect.Top, Format('%d',[LogRec.TotalCycles]));
+      4: TextRect(aRect, aRect.Left, aRect.Top, Format('%u',[LogRec.Cycles]));
+      5: TextRect(aRect, aRect.Left, aRect.Top, Format('%u',[LogRec.TotalCycles]));
     end;
   end;
 end;
@@ -304,12 +344,22 @@ end;
 // SEARCH IN LOG
 procedure TForm4.EditButton1ButtonClick(Sender: TObject);
 var
-  i: Integer;
-  s: string;
+  i, Step, StartIdx, RecCount: Integer;
+  Needle, s:                   string;
 begin
-  if (Length(EditButton1.Text) > 0) and (FRecordCount > 0) then
-  for i := DrawGrid1.Row to FRecordCount -1 do
+  Needle := LowerCase(Trim(EditButton1.Text));
+  if Needle = '' then exit;
+  FLogLock.Acquire;
+  try
+    RecCount := FRecordCount;
+  finally
+    FLogLock.Release;
+  end;
+  if RecCount <= 0 then exit;
+  if DrawGrid1.Row > 0 then StartIdx := DrawGrid1.Row else StartIdx := 0;
+  for Step := 0 to RecCount - 1 do
   begin
+    i := (StartIdx + Step) mod RecCount;
     with ReadBuffer(i) do
       s := LowerCase(
              Format('%*.*d',[5, 5, InstCount]) + #9 +
@@ -318,11 +368,11 @@ begin
              Mnemonic + #9 +
              Format('%u', [Cycles]) + #9 +
              Format('%u', [TotalCycles]));
-    if Pos(LowerCase(EditButton1.Text), s) > 0 then
+    if Pos(Needle, s) > 0 then
     begin
       DrawGrid1.Row := i + 1;
-      DrawGrid1.TopRow:= i + 1;
-      Exit;
+      DrawGrid1.TopRow := i + 1;
+      exit;
     end;
   end;
 end;
@@ -330,12 +380,13 @@ end;
 // ONACTIVATE
 procedure TForm4.FormActivate(Sender: TObject);
 begin
-  Form4.Invalidate;
+  DrawGrid1.Invalidate;
 end;
 
 // CREATE FORM
 procedure TForm4.FormCreate(Sender: TObject);
 begin
+  FLogLock := TCriticalSection.Create;
   Reset;
   with DrawGrid1 do
   begin
@@ -375,7 +426,8 @@ begin
     end;
   end;
   RefreshColors;
-  DrawGrid1.RowCount := FRecordCount + 1;
+  FDirty := True;
+  RefreshContent;
 end;
 
 // CLOSE FORM

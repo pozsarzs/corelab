@@ -15,8 +15,8 @@ unit frmintlogger;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  EditBtn, Grids, Types, core_cpu, uconfig, ucommon;
+  Classes, Controls, Dialogs, EditBtn, ExtCtrls, Forms, Graphics, Grids,
+  StdCtrls, SysUtils, Types, core_cpu, uconfig, ucommon;
 const
   MAX_LOG = 32768;
 type
@@ -246,7 +246,7 @@ var
   IntLogRec: TIntLogRec;
   Style:  TTextStyle;
 begin
-  if aRow = 0 then Exit else IntLogRec := ReadBuffer(aRow - 1);
+  if aRow = 0 then exit else IntLogRec := ReadBuffer(aRow - 1);
   with DrawGrid1.Canvas do
   begin
     // background
