@@ -31,6 +31,7 @@ type
     procedure EditButton1ButtonClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure RadioGroup1Click(Sender: TObject);
   private
     // colors
     FAddressColor:      TColor;                                // Address column
@@ -39,8 +40,8 @@ type
     FBGColorOddLines:   TColor;                                     // Odd lines
     FBGColorEvenLines:  TColor;                                    // Even lines
     // others
-    FArchitecture: TArchitecture;     // CPU architecture (arHarvard, arNeumann)
-    FMemSize: DWord;                                  // Size of emulated memory
+    FArchitecture:      TArchitecture;                       // CPU architecture
+    FMemSize:           DWord;                        // Size of emulated memory
   protected
     procedure SetAddressColor(AColor: TColor);
     procedure SetDataColor(AColor: TColor);
@@ -184,20 +185,24 @@ begin
   end;
 end;
 
-// SEARCH IN DUMP
+// SEARCH IN DUMP (WRAP-AROUND)
 procedure TForm3.EditButton1ButtonClick(Sender: TObject);
 var
-  s, SAddress, SData: string;
-  BaseAddress, CellAddress: DWord;
-  BData:       Byte;
-  r, c:        Integer;
+  s, SAddress, SData, Needle: string;
+  BaseAddress, CellAddress:   DWord;
+  BData:                      Byte;
+  r, c, Step, RowCnt:         Integer;
 begin
-  if Length(EditButton1.Text) > 0 then
-  for r := DrawGrid1.Row to DrawGrid1.RowCount - 1 do
+  Needle := LowerCase(Trim(EditButton1.Text));
+  RowCnt := DrawGrid1.RowCount - 1;
+  if (Needle = '') or (RowCnt <= 0) then Exit;
+
+  for Step := 1 to RowCnt do
   begin
+    r := ((DrawGrid1.Row - 1 + Step) mod RowCnt) + 1;
     BaseAddress := (r - 1) * 16;
     SAddress := '';
-    FormatHexValue(IntToHex(BaseAddress), 6, SAddress);
+    FormatHexValue(IntToHex(BaseAddress, 1), 6, SAddress);
     s := SAddress;
 
     for c := 0 to 15 do
@@ -209,13 +214,12 @@ begin
           then BData := Form1.GetMemoryCell(RadioGroup1.ItemIndex, CellAddress)
           else BData := Form1.GetMemoryCell(0, CellAddress);
         SData := '';
-        FormatHexValue(IntToHex(BData), 2, SData);
+        FormatHexValue(IntToHex(BData, 2), 2, SData);
         s := s + #9 + SData;
       end;
     end;
 
-    s := lowercase(s);
-    if Pos(LowerCase(EditButton1.Text), s) > 0 then
+    if Pos(Needle, LowerCase(s)) > 0 then
     begin
       DrawGrid1.Row := r;
       DrawGrid1.TopRow := r;
@@ -224,10 +228,16 @@ begin
   end;
 end;
 
+// REFRESH ON BANK CHANGE
+procedure TForm3.RadioGroup1Click(Sender: TObject);
+begin
+  DrawGrid1.Invalidate;
+end;
+
 // ONACTIVATE
 procedure TForm3.FormActivate(Sender: TObject);
 begin
-  Form3.Invalidate;
+  DrawGrid1.Invalidate;
 end;
 
 // CREATE FORM
@@ -263,7 +273,6 @@ begin
     end;
     Color := FBGColorOddLines;
   end;
-
   SetFMemSize(1024);
 end;
 

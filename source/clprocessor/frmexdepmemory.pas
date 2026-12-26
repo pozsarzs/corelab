@@ -40,6 +40,8 @@ type
   private
     FArchitecture: TArchitecture;     // CPU architecture (arHarvard, arNeumann)
     FMemSize:      DWord;                             // Size of emulated memory
+    FLastAddress:  string;                                       // Last address
+    FLastData:     string;                                          // Last data
   protected
     procedure SetFArchitecture(AArchitecture: TArchitecture);
   public
@@ -81,6 +83,7 @@ begin
   s := '';
   FormatHexValue('0', 6, s);
   EditButton1.Text := s;
+  FLastAddress := s;
 end;
 
 // ZEROIZE DATA VALUE
@@ -91,35 +94,40 @@ begin
   s := '';
   FormatHexValue('0', 2, s);
   EditButton2.Text := s;
+  FLastData := s;
 end;
 
 // VALIDATE ADDRESS VALUE
 procedure TForm5.EditButton1EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := EditButton1.Text;
   NewText := '';
-  if FormatHexValue(EditButton1.Text, 6, NewText)
-  then EditButton1.Text := NewText else
+  if FormatHexValue(EditButton1.Text, 6, NewText) then
+  begin
+    EditButton1.Text := NewText;
+    FLastAddress := NewText;
+  end else
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
+    EditButton1.Text := FLastAddress;
   end;
 end;
 
 // VALIDATE DATA VALUE
 procedure TForm5.EditButton2EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := EditButton2.Text;
   NewText := '';
-  if FormatHexValue(EditButton2.Text, 2, NewText)
-  then EditButton2.Text := NewText else
+  if FormatHexValue(EditButton2.Text, 2, NewText) then
+  begin
+    EditButton2.Text := NewText;
+    FLastData := NewText;
+  end else
   begin
     ShowMessage(MSG01 + MSG03);
-    EditButton2.Text := PrevText;
+    EditButton2.Text := FLastData;
   end;
 end;
 
@@ -128,35 +136,34 @@ procedure TForm5.Button3Click(Sender: TObject);
 var
   Address, MaxAddress: DWord;
   Data:                Byte;
-  PrevText, NewText:   string;
+  NewText:             string;
 begin
-  // set highest address
+  if FMemSize = 0 then Exit;
   MaxAddress := FMemSize - 1;
-  // validate address
-  PrevText := EditButton1.Text;
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
+    EditButton1.Text := FLastAddress;
     Exit;
-  end else
-  begin
-    EditButton1.Text := NewText;
-    // convert and store strings
-    Address := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-    if Address > MaxAddress then
-    begin
-      ShowMessage(MSG01 + Format(MSG04, [MaxAddress.ToString]));
-      Exit;
-    end;
-    if RadioGroup1.Enabled
-      then Data := Form1.GetMemoryCell(RadioGroup1.ItemIndex, Address)
-      else Data := Form1.GetMemoryCell(0, Address);
-    if FormatHexValue(IntToHex(Data, 2), 2, NewText)
-      then EditButton2.Text := NewText
-      else EditButton2ButtonClick(Sender);
   end;
+  EditButton1.Text := NewText;
+  FLastAddress := NewText;
+  Address := StrToDWord('$' + RemoveSpace(NewText));
+  if Address > MaxAddress then
+  begin
+    ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
+    Exit;
+  end;
+  if RadioGroup1.Enabled
+    then Data := Form1.GetMemoryCell(RadioGroup1.ItemIndex, Address)
+    else Data := Form1.GetMemoryCell(0, Address);
+  if FormatHexValue(IntToHex(Data, 2), 2, NewText) then
+  begin
+    EditButton2.Text := NewText;
+    FLastData := NewText;
+  end else
+    EditButton2ButtonClick(Sender);
 end;
 
 // SET DATA TO SPECIFIED MEMORY AND ADDRESS
@@ -164,44 +171,41 @@ procedure TForm5.Button4Click(Sender: TObject);
 var
   Address, MaxAddress: DWord;
   Data:                Byte;
-  PrevText, NewText:   string;
+  NewText:             string;
 begin
-  // set highest address
+  if FMemSize = 0 then Exit;
   MaxAddress := FMemSize - 1;
   // validate address
-  PrevText := EditButton1.Text;
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
+    EditButton1.Text := FLastAddress;
     Exit;
-  end else
-  begin
-    EditButton1.Text := NewText;
-    // validate data
-    PrevText := EditButton2.Text;
-    if not FormatHexValue(EditButton2.Text, 2, NewText) then
-    begin
-      ShowMessage(MSG01 + MSG03);
-      EditButton2.Text := PrevText;
-      Exit;
-    end else
-    begin
-      EditButton2.Text := NewText;
-      // convert and store strings
-      Address := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-      Data := StrToInt('$' + RemoveSpace(EditButton2.Text));
-      if Address > MaxAddress then
-      begin
-        ShowMessage(MSG01 + Format(MSG04, [MaxAddress.ToString]));
-        Exit;
-      end;
-      if RadioGroup1.Enabled
-        then Form1.SetMemoryCell(RadioGroup1.ItemIndex, Address, Data)
-        else Form1.SetMemoryCell(0, Address, Data);
-    end;
   end;
+  EditButton1.Text := NewText;
+  FLastAddress := NewText;
+  // validate data
+  NewText := '';
+  if not FormatHexValue(EditButton2.Text, 2, NewText) then
+  begin
+    ShowMessage(MSG01 + MSG03);
+    EditButton2.Text := FLastData;
+    Exit;
+  end;
+  EditButton2.Text := NewText;
+  FLastData := NewText;
+  // convert and store values
+  Address := StrToDWord('$' + RemoveSpace(EditButton1.Text));
+  Data := StrToInt('$' + RemoveSpace(EditButton2.Text));
+  if Address > MaxAddress then
+  begin
+    ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
+    Exit;
+  end;
+  if RadioGroup1.Enabled
+    then Form1.SetMemoryCell(RadioGroup1.ItemIndex, Address, Data)
+    else Form1.SetMemoryCell(0, Address, Data);
 end;
 
 // CLOSE
@@ -215,6 +219,10 @@ procedure TForm5.FormCreate(Sender: TObject);
 begin
   SetFArchitecture(arNeumann);
   FMemSize := 1024;
+  FormatHexValue('0', 6, FLastAddress);
+  FormatHexValue('0', 2, FLastData);
+  EditButton1.Text := FLastAddress;
+  EditButton2.Text := FLastData;
 end;
 
 end.

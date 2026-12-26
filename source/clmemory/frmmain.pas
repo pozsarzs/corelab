@@ -16,9 +16,9 @@ unit frmmain;
 {$I define.pas}
 interface
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Buttons, ValEdit,
-  ExtCtrls, EditBtn, ShellCtrls, DynLibs, Grids, Menus, ComCtrls, ActnList,
-  Types, Process, HelpIntfs, LazHelpCHM, LazHelpIntf, core_bus, core_memory,
+  ActnList, Buttons, Classes, ComCtrls, Controls, Dialogs, DynLibs, EditBtn,
+  ExtCtrls, Forms, Graphics, Grids, HelpIntfs, LazHelpCHM, LazHelpIntf, Menus,
+  Process, ShellCtrls, SysUtils, Types, ValEdit, core_bus, core_memory,
   frmabout, ucommon;
 type
   TPluginAttributes = record
@@ -494,7 +494,7 @@ procedure TForm1.MenuItem17Click(Sender: TObject);
 begin
   if DirectoryExists(MenuItem17.Caption, True)
     then PluginDirectory := MenuItem17.Caption
-    else MenuItem18.Enabled := False;
+    else MenuItem17.Enabled := False;
 end;
 
 procedure TForm1.MenuItem18Click(Sender: TObject);
@@ -721,7 +721,7 @@ var
   Filename: string;
   SaveStream: TMemoryStream;
 begin
-  if not (Assigned(CurrentMemory) and Assigned(LoadState)) then exit;
+  if not (Assigned(CurrentMemory) and Assigned(SaveState)) then exit;
   with SaveDialog1 do
   begin
     InitialDir := GetUserDir;

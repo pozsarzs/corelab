@@ -8,8 +8,6 @@
         <Filename Value="clmemory.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <TopLine Value="163"/>
-        <CursorPos X="7" Y="174"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -20,8 +18,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="513"/>
-        <CursorPos Y="529"/>
+        <CursorPos X="49" Y="24"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -32,10 +29,8 @@
         <ComponentName Value="Form2"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <UsageCount Value="183"/>
-        <Loaded Value="True"/>
-        <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="frmcaption.pas"/>
@@ -83,7 +78,7 @@
         <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="29">
+    <JumpHistory HistoryIndex="28">
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="565" Column="24" TopLine="546"/>
@@ -158,14 +153,6 @@
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
-        <Caret Line="276" Column="52" TopLine="292"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="314" Column="3" TopLine="325"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
         <Caret Line="846" TopLine="836"/>
       </Position>
       <Position>
@@ -203,6 +190,10 @@
       <Position>
         <Filename Value="clmemory.lpr"/>
         <Caret Line="107" Column="21" TopLine="83"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="513" TopLine="513"/>
       </Position>
     </JumpHistory>
     <RunParams>

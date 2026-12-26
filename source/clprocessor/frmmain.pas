@@ -18,11 +18,12 @@ unit frmmain;
 {$I define.pas}
 interface
 uses
-  CMem, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Buttons, ValEdit,
-  ExtCtrls, EditBtn, ShellCtrls, DynLibs, Grids, Menus, ComCtrls, ActnList,
-  Types, Process, HelpIntfs, LazHelpCHM, LazHelpIntf, StdCtrls, core_cpu,
-  core_bus, core_ioport, frmabout, frmhexviewer, frmrunlogger, frmexdepmemory,
-  frmloadsavememory, ioport_console, ioport_standard, ucommon, uintelhex;
+  ActnList, Buttons, Classes, CMem, ComCtrls, Controls, Dialogs, DynLibs,
+  EditBtn, ExtCtrls, Forms, Graphics, Grids, HelpIntfs, LazHelpCHM, LazHelpIntf,
+  Menus, Process, ShellCtrls, StdCtrls, SysUtils, Types, ValEdit, core_cpu,
+  core_bus, core_ioport, frmabout, frmexdepmemory,  frmhexviewer,
+  frmloadsavememory, frmrunlogger, ioport_console, ioport_standard, ucommon,
+  uintelhex;
 const
   MEM_SIZE =      1024;
   IOADD_CONSOLE = $A0;
@@ -256,8 +257,10 @@ type
     procedure InterruptHandler(Sender: TIOPort; AVector: Byte);
     procedure RefreshProperties(Direction: TOpDirection);
     procedure RefreshRegisters(Direction: TOpDirection);
+    procedure ResetPluginUI;
     procedure SetIgnoreHelp(AIgnoreHelp: Boolean);
     procedure SetPluginDirectory(APluginDirectory: string);
+    procedure UnloadCurrentPlugin;
   public
     function GetMemoryCell(ABank: Integer; AAddress: DWord): Byte;
     procedure SetMemoryCell(ABank: Integer; AAddress: DWord; AValue: Byte);
@@ -333,11 +336,10 @@ end;
 // READ PORT METHOD OF THE SYSTEM BUS
 function TTestSysBus.ReadPort(APort: DWord): Byte;
 begin
+  Result := 0;
   case APort of
-    IOADD_CONSOLE: Result := Form1.FPortConsole.ReadPort(0);
-    IOADD_STDPORT: Result := Form1.FPortStandard.ReadPort(0);
-  else
-    Result := 0;
+    IOADD_CONSOLE: if Assigned(Form1.FPortConsole) then Result := Form1.FPortConsole.ReadPort(0);
+    IOADD_STDPORT: if Assigned(Form1.FPortStandard) then Result := Form1.FPortStandard.ReadPort(0);
   end;
 end;
 
@@ -345,8 +347,8 @@ end;
 procedure TTestSysBus.WritePort(APort: DWord; AValue: Byte);
 begin
   case APort of
-    IOADD_CONSOLE: Form1.FPortConsole.WritePort(APort, AValue);
-    IOADD_STDPORT: Form1.FPortStandard.WritePort(APort, AValue);
+    IOADD_CONSOLE: if Assigned(Form1.FPortConsole) then Form1.FPortConsole.WritePort(0, AValue);
+    IOADD_STDPORT: if Assigned(Form1.FPortStandard) then Form1.FPortStandard.WritePort(0, AValue);
   end;
 end;
 
@@ -516,12 +518,42 @@ begin
   end;
 end;
 
+// RESET UI
+procedure TForm1.ResetPluginUI;
+begin
+  ValueListEditor1.Clear;
+  ValueListEditor2.Clear;
+  with ValueListEditor2 do
+  begin
+    TitleCaptions.Strings[0] := MSG11;
+    TitleCaptions.Strings[1] := MSG17;
+    Cells[0, 1] := '';
+  end;
+  ValueListEditor1.Enabled := False;
+  ValueListEditor2.Enabled := False;
+  LoadRegisterValuesFromCPU.Enabled := False;
+  SaveRegisterValuesToCPU.Enabled := False;
+  Reset.Enabled := False;
+  NMI.Enabled := False;
+  IRQ.Enabled := False;
+  Step.Enabled := False;
+  Run.Enabled := False;
+  Stop.Enabled := False;
+  LoadStatus.Enabled := False;
+  SaveStatus.Enabled := False;
+  Form1.Caption := Application.Title;
+  StatusBar1.Panels.Items[1].Text := '';
+  StatusBar1.Panels.Items[2].Text := '';
+end;
+
 // SET HELP SYSTEM
 procedure TForm1.SetIgnoreHelp(AIgnoreHelp: Boolean);
 var
   CHMFile, CHMViewer: string;
   CHMFileExists, CHMViewerExists: boolean;
 begin
+  CHMFileExists := False;
+  CHMViewerExists := False;
   FIgnoreHelp := AIgnoreHelp;
   if not FIgnoreHelp then
   begin
@@ -580,18 +612,49 @@ begin
   RefreshPluginList.Execute;
 end;
 
+// UNLOAD PLUGIN
+procedure TForm1.UnloadCurrentPlugin;
+begin
+  Timer2.Enabled := False;
+  if Assigned(CurrentProcessor) then
+  begin
+    CurrentProcessor.Stop;
+    CurrentProcessor.OnEvent := nil;
+    if Assigned(DestroyProcessor) then DestroyProcessor(CurrentProcessor);
+    CurrentProcessor := nil;
+  end;
+  FTestSysBus := nil;
+  if LibHandle <> NilHandle then
+  begin
+    UnloadLibrary(LibHandle);
+    LibHandle := NilHandle;
+  end;
+  CreateProcessor := nil;
+  DestroyProcessor := nil;
+  LoadState := nil;
+  SaveState := nil;
+  RegCount := 0;
+  SetLength(RegNames, 0);
+  SetLength(RegValues, 0);
+  SetLength(RegSize, 0);
+  LoadedPlugin := Default(TPluginAttributes);
+end;
+
 // ---- PUBLIC METHODS ----
 
 // GET DATA FROM A CELL OF THE EMULATED MEMORY
 function TForm1.GetMemoryCell(ABank: Integer; AAddress: DWord): Byte;
 begin
-  Result := FMemory[ABank, AAddress];
+  if (ABank in [0..1]) and (AAddress < MEM_SIZE)
+    then Result := FMemory[ABank, AAddress]
+    else Result := 0;
 end;
 
 // SET DATA TO A CELL OF THE EMULATED MEMORY
 procedure TForm1.SetMemoryCell(ABank: Integer; AAddress: DWord; AValue: Byte);
 begin
-  FMemory[ABank, AAddress] := AValue;
+  if (ABank in [0..1]) and (AAddress < MEM_SIZE)
+    then FMemory[ABank, AAddress] := AValue;
 end;
 
 // ---- EVENT HANDLER METHODS ----
@@ -606,9 +669,13 @@ end;
 // RUN TIMER
 procedure TForm1.Timer2Timer(Sender: TObject);
 begin
+  if not Assigned(CurrentProcessor) then
+  begin
+    Timer2.Enabled := False;
+    exit;
+  end;
   CurrentProcessor.Step;
   RefreshRegisters(opVar2List);
-  Timer2.Enabled := True;
 end;
 
 // CHANGE DELAY
@@ -653,6 +720,7 @@ var
   b:                      Byte;
   i:                      Integer;
 begin
+  HexDigits := 0;
   if aCol = 1 then
   begin
     NewValue := Trim(NewValue);
@@ -704,7 +772,7 @@ procedure TForm1.MenuItem17Click(Sender: TObject);
 begin
   if DirectoryExists(MenuItem17.Caption, True)
     then PluginDirectory := MenuItem17.Caption
-    else MenuItem18.Enabled := False;
+    else MenuItem17.Enabled := False;
 end;
 
 procedure TForm1.MenuItem18Click(Sender: TObject);
@@ -735,6 +803,7 @@ begin
     try
       Root := DirectoryEdit1.Directory;
       LoadChangePlugin.Enabled := True;
+      ShellListView1.Sort;
     except
       ShowMessage(MSG01 + Format(MSG03, [DirectoryEdit1.Directory]));
       Root := '.';
@@ -751,70 +820,39 @@ begin
   if ShellListView1.Selected <> nil then
   begin
     SelectedFile := ShellListView1.GetPathFromItem(ShellListView1.Selected);
-    // remove previous loaded module
-    // device
-    if Assigned(CurrentProcessor) then
-    begin
-      DestroyProcessor(CurrentProcessor);
-      CurrentProcessor := nil;
-    end;
-    if LibHandle <> NilHandle then
-    begin
-      // UnloadLibrary(LibHandle);
-      LibHandle := NilHandle;
-      // processor
-      CreateProcessor := nil;
-      DestroyProcessor := nil;
-      // module
-      LoadState := nil;
-      SaveState := nil;
-    end;
+    UnloadCurrentPlugin;
     // load new module
     LibHandle := LoadLibrary(SelectedFile);
     if LibHandle = NilHandle then
     begin
       ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, GetLoadErrorStr]));
+      ResetPluginUI;
       exit;
     end;
     // search exported function and instantiation
-    // processor
     Pointer(CreateProcessor) := GetProcedureAddress(LibHandle, 'cpu_create');
     Pointer(DestroyProcessor) := GetProcedureAddress(LibHandle, 'cpu_destroy');
-    // module
     Pointer(LoadState) := GetProcedureAddress(LibHandle, 'cpu_loadstate');
     Pointer(SaveState) := GetProcedureAddress(LibHandle, 'cpu_savestate');
     // load data
-    if (Assigned(CreateProcessor)) and (Assigned(DestroyProcessor)) then
+    if Assigned(CreateProcessor) and Assigned(DestroyProcessor) then
     begin
-      // instantiate processor
       CurrentProcessor := CreateProcessor();
+      if not Assigned(CurrentProcessor) then
+      begin
+        ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, 'CreateProcessor returned nil']));
+        UnloadCurrentPlugin;
+        ResetPluginUI;
+        exit;
+      end;
       CurrentProcessor.OnEvent := @CPUEventHandler;
-      // instantiate and connect system bus
       FTestSysBus := TTestSysBus.Create;
       CurrentProcessor.ConnectBus(FTestSysBus);
-      // get filename
       LoadedPlugin.PFilename := SelectedFile;
-      // get properties
       ImpExpProperties(opPlugin2Var);
-      // show properties
       RefreshProperties(opVar2List);
-      ValueListEditor1.Enabled := True;
-      // show registers
       RefreshRegisters(opVar2List);
-      ValueListEditor2.Enabled := True;
-      // enable/disable actions
-      LoadRegisterValuesFromCPU.Enabled := True;
-      SaveRegisterValuesToCPU.Enabled := True;
-      Reset.Enabled := True;
-      NMI.Enabled := True;
-      IRQ.Enabled := True;
-      Step.Enabled := True;
-      Run.Enabled := True;
-      Stop.Enabled := True;
-      LoadStatus.Enabled := True;
-      SaveStatus.Enabled := True;
-      // show info
-      Form1.Caption := Application.Title + ' - ' + LoadedPlugin.PModName;
+      Form1.Caption := Application.Title + ' - ' + LoadedPlugin.PModname;
       Inc(FLoadCounter);
       with StatusBar1.Panels do
       begin
@@ -826,49 +864,39 @@ begin
       if (LoadedPlugin.PBusType <> btStandard) or
          (LoadedPlugin.PArchitecture <> arNeumann) then
       begin
-        with ActionList1 do
-        begin
-          LoadRegisterValuesFromCPU.Enabled := False;
-          SaveRegisterValuesToCPU.Enabled := False;
-          Reset.Enabled := False;
-          NMI.Enabled := False;
-          IRQ.Enabled := False;
-          Step.Enabled := False;
-          Run.Enabled := False;
-          Stop.Enabled := False;
-          LoadStatus.Enabled := False;
-          SaveStatus.Enabled := False;
-        end;
+        ValueListEditor1.Enabled := False;
+        ValueListEditor2.Enabled := False;
+        LoadRegisterValuesFromCPU.Enabled := False;
+        SaveRegisterValuesToCPU.Enabled := False;
+        Reset.Enabled := False;
+        NMI.Enabled := False;
+        IRQ.Enabled := False;
+        Step.Enabled := False;
+        Run.Enabled := False;
+        Stop.Enabled := False;
+        LoadStatus.Enabled := False;
+        SaveStatus.Enabled := False;
         ShowMessage(MSG40);
+      end else
+      begin
+        ValueListEditor1.Enabled := True;
+        ValueListEditor2.Enabled := True;
+        LoadRegisterValuesFromCPU.Enabled := True;
+        SaveRegisterValuesToCPU.Enabled := True;
+        Reset.Enabled := True;
+        NMI.Enabled := True;
+        IRQ.Enabled := True;
+        Step.Enabled := True;
+        Run.Enabled := True;
+        Stop.Enabled := True;
+        LoadStatus.Enabled := Assigned(LoadState);
+        SaveStatus.Enabled := Assigned(SaveState);
       end;
     end else
     begin
-      // loading error
       ShowMessage(MSG01 + MSG05);
-      ValueListEditor1.Clear;
-      ValueListEditor2.Clear;
-      with ValueListEditor2 do
-      begin
-        TitleCaptions.Strings[0] := MSG11;
-        TitleCaptions.Strings[1] := MSG17;
-        Cells[0, 1] := '';
-        Enabled := False;
-      end;
-      UnloadLibrary(LibHandle);
-      LibHandle := NilHandle;
-      ValueListEditor1.Enabled := False;
-      ValueListEditor2.Enabled := False;
-      // enable/disable actions
-      LoadRegisterValuesFromCPU.Enabled := False;
-      SaveRegisterValuesToCPU.Enabled := False;
-      Reset.Enabled := False;
-      NMI.Enabled := False;
-      IRQ.Enabled := False;
-      Step.Enabled := False;
-      Run.Enabled := False;
-      Stop.Enabled := False;
-      LoadStatus.Enabled := False;
-      SaveStatus.Enabled := False;
+      UnloadCurrentPlugin;
+      ResetPluginUI;
     end;
   end;
 end;
@@ -915,6 +943,7 @@ end;
 // RESET PROCESSOR
 procedure TForm1.ResetExecute(Sender: TObject);
 begin
+  if not Assigned(CurrentProcessor) then exit;
   CurrentProcessor.Reset;
   RefreshRegisters(opVar2List);
 end;
@@ -922,6 +951,7 @@ end;
 // REQUEST NMI
 procedure TForm1.NMIExecute(Sender: TObject);
 begin
+  if not Assigned(CurrentProcessor) then exit;
   CurrentProcessor.NMI;
   RefreshRegisters(opVar2List);
 end;
@@ -929,20 +959,20 @@ end;
 // REQUEST IRQ
 procedure TForm1.IRQExecute(Sender: TObject);
 begin
+  if not Assigned(CurrentProcessor) then exit;
+  StatusBar1.Panels.Items[2].Text := Format(MSG12, [IntToHex(FPortIntVector, 2)]);
+  Timer1.Enabled := True;
+  if Assigned(CurrentProcessor) then
   begin
-    StatusBar1.Panels.Items[2].Text := Format(MSG12, [IntToHex(FPortIntVector, 2)]);
-    Timer1.Enabled := True;
-    if Assigned(CurrentProcessor) then
-    begin
-      CurrentProcessor.IRQ(FPortIntVector);
-      RefreshRegisters(opVar2List);
-    end;
+    CurrentProcessor.IRQ(FPortIntVector);
+    RefreshRegisters(opVar2List);
   end;
 end;
 
 // RUN PROGRAM BY STEP
 procedure TForm1.StepExecute(Sender: TObject);
 begin
+  if not Assigned(CurrentProcessor) then exit;
   CurrentProcessor.Step;
   RefreshRegisters(opVar2List);
 end;
@@ -950,15 +980,23 @@ end;
 // RUN PROGRAM
 procedure TForm1.RunExecute(Sender: TObject);
 begin
-  RefreshRegisters(opVar2List);
-  Timer2.Enabled := True;
+  if Assigned(CurrentProcessor) then
+  begin
+    CurrentProcessor.Run;
+    RefreshRegisters(opVar2List);
+    Timer2.Enabled := CurrentProcessor.Running;
+  end;
 end;
 
 // STOP PROGRAM
 procedure TForm1.StopExecute(Sender: TObject);
 begin
   Timer2.Enabled := False;
-  RefreshRegisters(opVar2List);
+  if Assigned(CurrentProcessor) then
+  begin
+    CurrentProcessor.Stop;
+    RefreshRegisters(opVar2List);
+  end;
 end;
 
 // LOAD PLUGIN STATUS
@@ -967,6 +1005,7 @@ var
   Filename: string;
   LoadStream: TMemoryStream;
 begin
+  if not (Assigned(CurrentProcessor) and Assigned(LoadState)) then exit;
   with OpenDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -1001,6 +1040,7 @@ var
   Filename: string;
   SaveStream: TMemoryStream;
 begin
+  if not (Assigned(CurrentProcessor) and Assigned(SaveState)) then exit;
   with SaveDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -1070,6 +1110,7 @@ begin
             LoadStream.Position := 0;
             for i := Form7.AddressFrom to Form7.AddressTo do
             begin
+              if LoadStream.Position >= LoadStream.Size then Break;
               LoadStream.ReadBuffer(Data, 1);
               Form1.FMemory[Form7.Bank, i] := Data;
             end;
@@ -1111,7 +1152,7 @@ begin
     else Form7.Architecture := arNeumann;
   Form7.Direction := false;
   Form7.MemSize := MEM_SIZE;
-  if Form7.ShowModal = mrCancel then Exit else
+  if Form7.ShowModal = mrCancel then exit else
   begin
     with SaveDialog1 do
     begin
@@ -1165,48 +1206,50 @@ end;
 
 // CLEAR BANK0 (Neumann and Harvard code memory)
 procedure TForm1.ClearCodeMemoryExecute(Sender: TObject);
-var
-  i: integer;
 begin
-  for i := 0 to Length(FMemory) - 1 do FMemory[0, i] := 0;
+  FillChar(FMemory[0, 0], MEM_SIZE, 0);
 end;
 
 // CLEAR BANK1 (Harvard data memory)
 procedure TForm1.ClearDataMemoryExecute(Sender: TObject);
-var
-  i: integer;
 begin
-  for i := 0 to Length(FMemory) - 1 do FMemory[1, i] := 0;
+  FillChar(FMemory[1, 0], MEM_SIZE, 0);
 end;
 
 // SHOW ASCII CONSOLE
 procedure TForm1.ASCIIConsoleExecute(Sender: TObject);
 begin
-  if not Assigned(FPortConsole) then FPortConsole := TConsole.Create;
-  with FPortConsole do
+  if not Assigned(FPortConsole) then
   begin
-    CreatePanel;
-    ShowPanel;
-    FPortConsoleCap := Format(MSG33,[IntToHex(IOADD_CONSOLE, 2)]);
-    RenamePanel(PChar(FPortConsoleCap));
-    FPortConsole.OnInterrupt:= @InterruptHandler;
-    FPortConsole.IntVector := FPortIntVector;
-    Enabled := true;
+    FPortConsole := TConsole.Create;
+    with FPortConsole do
+    begin
+      CreatePanel;
+      FPortConsoleCap := Format(MSG33, [IntToHex(IOADD_CONSOLE, 2)]);
+      RenamePanel(PChar(FPortConsoleCap));
+      OnInterrupt := @InterruptHandler;
+      IntVector := FPortIntVector;
+      Enabled := True;
+    end;
   end;
+  FPortConsole.ShowPanel;
 end;
 
 // SHOW STANDARD I/O PORT
 procedure TForm1.StandardPortExecute(Sender: TObject);
 begin
-  if not Assigned(FPortStandard) then FPortStandard := TStandardPort.Create;
-  with FPortStandard do
+  if not Assigned(FPortStandard) then
   begin
-    CreatePanel;
-    ShowPanel;
-    FPortStandardCap := Format(MSG34,[IntToHex(IOADD_STDPORT, 2)]);
-    RenamePanel(PChar(FPortStandardCap));
-    Enabled := true;
+    FPortStandard := TStandardPort.Create;
+    with FPortStandard do
+    begin
+      CreatePanel;
+      FPortStandardCap := Format(MSG34, [IntToHex(IOADD_STDPORT, 2)]);
+      RenamePanel(PChar(FPortStandardCap));
+      Enabled := True;
+    end;
   end;
+  FPortStandard.ShowPanel;
 end;
 
 // ENABLE/DISABLE INTERRUPT REQUEST FROM I/O PORT
@@ -1225,7 +1268,7 @@ end;
 // HELP
 procedure TForm1.HelpExecute(Sender: TObject);
 begin
-  ShowHelpOrErrorForKeyword('','html/applications/cprocessor.html');
+  ShowHelpOrErrorForKeyword('','html/applications/clprocessor.html');
 end;
 
 // ABOUT
@@ -1237,25 +1280,31 @@ end;
 // CPU EVENT HANDLER
 procedure TForm1.CPUEventHandler(Sender: TObject; Event: TCPUEvent);
 begin
-  if Event = ceInstructionBoundary then
-    Form4.AppendRecord(CurrentProcessor.GetCurrentInstruction);
+  case Event of
+    ceInstructionBoundary:
+      if Assigned(CurrentProcessor) then
+        Form4.AppendRecord(CurrentProcessor.GetCurrentInstruction);
+    ceHalt:
+      Timer2.Enabled := False;
+  end;
 end;
 
 // VALIDATE VECTOR VALUE
 procedure TForm1.Edit1EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := Edit1.Text;
   NewText := '';
   if FormatHexValue(Edit1.Text, 2, NewText) then
   begin
     Edit1.Text := NewText;
     FPortIntVector := StrToInt('$' + Edit1.Text);
+    if Assigned(FPortConsole) then
+      FPortConsole.IntVector := FPortIntVector;
   end else
   begin
     ShowMessage(MSG01 + MSG02);
-    Edit1.Text := PrevText;
+    Edit1.Text := IntToHex(FPortIntVector, 2);
   end;
 end;
 
@@ -1313,10 +1362,10 @@ begin
   LoadStatus.Enabled := False;
   SaveStatus.Enabled := False;
   // enable/disable menuitems
-  if not DirectoryExists(MenuItem15.Caption, True) then MenuItem15.Free;
-  if not DirectoryExists(MenuItem16.Caption, True) then MenuItem16.Free;
-  if not DirectoryExists(MenuItem17.Caption, True) then MenuItem17.Free;
-  if not DirectoryExists(MenuItem18.Caption, True) then MenuItem18.Free;
+  if not DirectoryExists(MenuItem15.Caption, True) then MenuItem15.Visible := False;
+  if not DirectoryExists(MenuItem16.Caption, True) then MenuItem16.Visible := False;
+  if not DirectoryExists(MenuItem17.Caption, True) then MenuItem17.Visible := False;
+  if not DirectoryExists(MenuItem18.Caption, True) then MenuItem18.Visible := False;
   // default i/o irq vector value
   FPortIntVector := IVECT_CONSOLE;
   Edit1.Text := IntToHex(FPortIntVector, 2);
@@ -1344,24 +1393,7 @@ begin
       Free;
       FPortStandard := nil;
     end;
-  // processor
-  if Assigned(CurrentProcessor) then
-  begin
-    DestroyProcessor(CurrentProcessor);
-    CurrentProcessor := nil;
-  end;
-  // module
-  if LibHandle <> NilHandle then
-  begin
-    UnloadLibrary(LibHandle);
-    LibHandle := NilHandle;
-    // processor
-    CreateProcessor := nil;
-    DestroyProcessor := nil;
-    // module
-    LoadState := nil;
-    SaveState := nil;
-  end;
+  UnloadCurrentPlugin;
 end;
 
 end.

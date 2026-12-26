@@ -120,14 +120,14 @@ var
   NewSize: DWord;
   NewSelected: Boolean;
 begin
-  if not Assigned(AStream) then Exit(False);
+  if not Assigned(AStream) then exit(False);
   Result := False;
   try
     AStream.ReadBuffer(NewEnabled, SizeOf(NewEnabled));
     AStream.ReadBuffer(NewMode, SizeOf(NewMode));
     AStream.ReadBuffer(NewSize, SizeOf(NewSize));
-    if NewSize <> 256 then Exit(False);
-    if AStream.Size - AStream.Position < Int64(256) + SizeOf(NewSelected) then Exit(False);
+    if NewSize <> 256 then exit(False);
+    if AStream.Size - AStream.Position < Int64(256) + SizeOf(NewSelected) then exit(False);
     SetFAddressRangeSize(256);
     FEnabled := NewEnabled;
     FMemoryMode := mmROM;

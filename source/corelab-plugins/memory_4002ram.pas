@@ -132,16 +132,16 @@ var
   NewActiveReg: Byte;
   NewActiveChar: Byte;
 begin
-  if not Assigned(AStream) then Exit(False);
+  if not Assigned(AStream) then exit(False);
   Result := False;
   try
     AStream.ReadBuffer(NewEnabled, SizeOf(NewEnabled));
     AStream.ReadBuffer(NewMode, SizeOf(NewMode));
     AStream.ReadBuffer(NewSize, SizeOf(NewSize));
-    if NewSize <> RAMSize then Exit(False);
+    if NewSize <> RAMSize then exit(False);
     if AStream.Size - AStream.Position <
        Int64(RAMSize) + SizeOf(NewSelected) + SizeOf(NewActiveReg) + SizeOf(NewActiveChar) then
-      Exit(False);
+      exit(False);
     SetFAddressRangeSize(RAMSize);
     FEnabled := NewEnabled;
     FMemoryMode := mmRAM;

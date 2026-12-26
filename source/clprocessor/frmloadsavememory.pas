@@ -44,6 +44,8 @@ type
     FArchitecture: TArchitecture;     // CPU architecture (arHarvard, arNeumann)
     FBank:         Byte;                            // Number of the memory bank
     FDirection:    Boolean;                                  // 0: save, 1: load
+    FLastAddrFrom: string;                                     // Last addresses
+    FLastAddrTo:   string;
     FMemSize:      DWord;                             // Size of emulated memory
     procedure SetFArchitecture(AArchitecture: TArchitecture);
     procedure SetFMemSize(AMemSize: DWord);
@@ -103,21 +105,23 @@ procedure TForm7.UpdateDifference;
 var
   StartAddr, EndAddr: DWord;
 begin
-  try
-    StartAddr := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-    EndAddr := StrToDWord('$' + RemoveSpace(EditButton2.Text));
-    SpinEdit1.OnChange := nil;                                  // Disable event
-    if EndAddr >= StartAddr
-      then SpinEdit1.Value := EndAddr - StartAddr + 1
-      else SpinEdit1.Value := 1;
-  finally
-    SpinEdit1.OnChange := @SpinEdit1Change;                      // Enable event
+  if TryStrToDWord('$' + RemoveSpace(EditButton1.Text), StartAddr) and
+     TryStrToDWord('$' + RemoveSpace(EditButton2.Text), EndAddr) then
+  begin
+    SpinEdit1.OnChange := nil;
+    try
+      if EndAddr >= StartAddr
+        then SpinEdit1.Value := EndAddr - StartAddr + 1
+        else SpinEdit1.Value := 1;
+    finally
+      SpinEdit1.OnChange := @SpinEdit1Change;
+    end;
   end;
 end;
 
 // ---- EVENT HANDLER METHODS ----
 
-// ZEROIZE ADDRESS VALUE
+// ZEROIZE START ADDRESS
 procedure TForm7.EditButton1ButtonClick(Sender: TObject);
 var
   s: string;
@@ -125,10 +129,11 @@ begin
   s := '';
   FormatHexValue('0', 6, s);
   EditButton1.Text := s;
+  FLastAddrFrom := s;
   UpdateDifference;
 end;
 
-// ZEROIZE DATA VALUE
+// ZEROIZE END ADDRESS
 procedure TForm7.EditButton2ButtonClick(Sender: TObject);
 var
   s: string;
@@ -136,42 +141,43 @@ begin
   s := '';
   FormatHexValue('0', 6, s);
   EditButton2.Text := s;
+  FLastAddrTo := s;
   UpdateDifference;
 end;
 
-// VALIDATE ADDRESS VALUE
+// VALIDATE START ADDRESS
 procedure TForm7.EditButton1EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := EditButton1.Text;
   NewText := '';
   if FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     EditButton1.Text := NewText;
+    FLastAddrFrom := NewText;
     UpdateDifference;
   end else
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
+    EditButton1.Text := FLastAddrFrom;
   end;
 end;
 
-// VALIDATE DATA VALUE
+// VALIDATE END ADDRESS
 procedure TForm7.EditButton2EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := EditButton2.Text;
   NewText := '';
   if FormatHexValue(EditButton2.Text, 6, NewText) then
   begin
     EditButton2.Text := NewText;
+    FLastAddrTo := NewText;
     UpdateDifference;
   end else
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton2.Text := PrevText;
+    EditButton2.Text := FLastAddrTo;
   end;
 end;
 
@@ -181,14 +187,15 @@ var
   StartAddr, NewEndAddr: DWord;
   s:                     string;
 begin
-  try
-    StartAddr := StrToDWord('$' + RemoveSpace(EditButton1.Text));
+  if (SpinEdit1.Value < 1) or (FMemSize = 0) then Exit;
+  if TryStrToDWord('$' + RemoveSpace(EditButton1.Text), StartAddr) then
+  begin
     NewEndAddr := StartAddr + DWord(SpinEdit1.Value - 1);
+    if NewEndAddr >= FMemSize then NewEndAddr := FMemSize - 1;
     s := '';
     FormatHexValue(IntToHex(NewEndAddr, 1), 6, s);
     EditButton2.Text := s;
-  except
-    // No update at bad data
+    FLastAddrTo := s;
   end;
 end;
 
@@ -201,20 +208,40 @@ end;
 // SET PUBLIC FIELDS AND CLOSE
 procedure TForm7.Button5Click(Sender: TObject);
 var
-  Swap: DWord;
+  Swap:    DWord;
+  NewText: string;
 begin
-  // convert and check start address
-  FAddressFrom := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-  if FAddressFrom > FMemSize - 1 then
+  if FMemSize = 0 then Exit;
+  // validate and convert start address
+  NewText := '';
+  if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
-    ShowMessage(MSG01 + Format(MSG03, [IntToStr(FMemSize - 1)]));
+    ShowMessage(MSG01 + MSG02);
+    EditButton1.Text := FLastAddrFrom;
     Exit;
   end;
-  // convert and check end address
-  FAddressTo := StrToDWord('$' + RemoveSpace(EditButton2.Text));
+  EditButton1.Text := NewText;
+  FLastAddrFrom := NewText;
+  FAddressFrom := StrToDWord('$' + RemoveSpace(NewText));
+  if FAddressFrom > FMemSize - 1 then
+  begin
+    ShowMessage(MSG01 + Format(MSG03, [IntToHex(FMemSize - 1, 6)]));
+    Exit;
+  end;
+  // validate and convert end address
+  NewText := '';
+  if not FormatHexValue(EditButton2.Text, 6, NewText) then
+  begin
+    ShowMessage(MSG01 + MSG02);
+    EditButton2.Text := FLastAddrTo;
+    Exit;
+  end;
+  EditButton2.Text := NewText;
+  FLastAddrTo := NewText;
+  FAddressTo := StrToDWord('$' + RemoveSpace(NewText));
   if FAddressTo > FMemSize - 1 then
   begin
-    ShowMessage(MSG01 + Format(MSG03, [IntToStr(FMemSize - 1)]));
+    ShowMessage(MSG01 + Format(MSG03, [IntToHex(FMemSize - 1, 6)]));
     Exit;
   end;
   // value swap if necessary
@@ -231,9 +258,13 @@ end;
 // ONCREATE
 procedure TForm7.FormCreate(Sender: TObject);
 begin
-  SetFDirection(true);
+  SetFDirection(True);
   SetFArchitecture(arNeumann);
-  SetFMemSize(0);
+  SetFMemSize(1024);
+  FormatHexValue('0', 6, FLastAddrFrom);
+  FormatHexValue('0', 6, FLastAddrTo);
+  EditButton1.Text := FLastAddrFrom;
+  EditButton2.Text := FLastAddrTo;
   SpinEdit1.OnChange := @SpinEdit1Change;
 end;
 

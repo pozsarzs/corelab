@@ -7,7 +7,8 @@
       <Unit>
         <Filename Value="clprocessor.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="5" Y="3"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="26" Y="12"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -17,9 +18,8 @@
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="17" Y="27"/>
+        <CursorPos X="19" Y="5"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -31,7 +31,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="13"/>
+        <CursorPos X="19" Y="107"/>
         <UsageCount Value="204"/>
       </Unit>
       <Unit>
@@ -41,7 +41,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="7" Y="253"/>
+        <CursorPos X="52" Y="44"/>
         <UsageCount Value="201"/>
       </Unit>
       <Unit>
@@ -51,8 +51,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="284"/>
-        <CursorPos X="74" Y="360"/>
+        <CursorPos X="14" Y="7"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -62,7 +61,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="35" Y="22"/>
+        <TopLine Value="205"/>
+        <CursorPos Y="229"/>
         <UsageCount Value="233"/>
       </Unit>
       <Unit>
@@ -72,6 +72,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
+        <CursorPos X="9" Y="4"/>
         <UsageCount Value="205"/>
       </Unit>
       <Unit>
@@ -172,30 +173,109 @@
         <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="5">
+    <JumpHistory HistoryIndex="25">
       <Position>
         <Filename Value="frmmain.pas"/>
-        <Caret Line="493" TopLine="476"/>
+        <Caret Line="968" TopLine="958"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
-        <Caret Line="494" TopLine="476"/>
+        <Caret Line="1269" TopLine="1158"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
-        <Caret Line="495" TopLine="476"/>
+        <Caret Line="1335" Column="6" TopLine="1315"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
-        <Caret Line="496" TopLine="476"/>
+        <Caret Line="125" Column="8" TopLine="114"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
-        <Caret Line="497" TopLine="476"/>
+        <Caret Line="200" Column="18" TopLine="180"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>
-        <Caret Line="482" Column="27" TopLine="479"/>
+        <Caret Line="820" Column="10" TopLine="800"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="845" Column="14" TopLine="825"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="876" Column="10" TopLine="856"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="567" TopLine="567"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="263" Column="15" TopLine="246"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="805" Column="13" TopLine="785"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="810" Column="13" TopLine="790"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="815" TopLine="796"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="835" Column="21" TopLine="815"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="83" Column="14" TopLine="72"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="193" Column="24" TopLine="173"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="542" Column="12" TopLine="522"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="877" Column="18" TopLine="857"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="892" Column="18" TopLine="872"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="1044" Column="3" TopLine="1078"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="1396" TopLine="1374"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="222" Column="44" TopLine="211"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="723" Column="23" TopLine="673"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="210" Column="39" TopLine="190"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="1117" TopLine="1105"/>
       </Position>
     </JumpHistory>
     <RunParams>
@@ -214,15 +294,6 @@
     </HistoryLists>
   </ProjectSession>
   <Debugging>
-    <BreakPoints>
-      <Item>
-        <Kind Value="bpkSource"/>
-        <WatchScope Value="wpsLocal"/>
-        <WatchKind Value="wpkWrite"/>
-        <Source Value="frmmain.pas"/>
-        <Line Value="798"/>
-      </Item>
-    </BreakPoints>
     <Watches>
       <Item/>
       <Item>

@@ -196,7 +196,11 @@ end;
 procedure TForm4.AppendRecord(ALogRec: TLogRec);
 begin
   WriteBuffer(ALogRec);
-  if Form4.Visible then DrawGrid1.RowCount := FRecordCount + 1;
+  if Form4.Visible then
+  begin
+    DrawGrid1.RowCount := FRecordCount + 1;
+    DrawGrid1.Invalidate;
+  end;
 end;
 
 // ---- EVENT HANDLER METHODS ----
@@ -231,16 +235,16 @@ begin
   if SaveDialog1.Execute then
   begin
     Filename := SaveDialog1.FileName;
+    StringList1 := TStringList.Create;
     try
-      StringList1 := TStringList.Create();
       try
-        for i := 0 to FRecordCount -1 do
-        with ReadBuffer(i) do
-          StringList1.Add(
-            Format('%*.*d',[5, 5, InstCount]) + #9 +
-            Address + #9 +
-            OpCode + #9 +
-            Mnemonic);
+        for i := 0 to FRecordCount - 1 do
+          with ReadBuffer(i) do
+            StringList1.Add(
+              Format('%*.*d', [5, 5, InstCount]) + #9 +
+              Address + #9 +
+              OpCode + #9 +
+              Mnemonic);
         StringList1.SaveToFile(Filename);
       except
         ShowMessage(MSG01 + Format(MSG03, [FileName]));
@@ -293,25 +297,29 @@ begin
   end;
 end;
 
-// SEARCH IN LOG
+// SEARCH IN LOG (0-BASED, WRAP-AROUND)
 procedure TForm4.EditButton1ButtonClick(Sender: TObject);
 var
-  i: Integer;
-  s: string;
+  Step, Idx, StartIdx: Integer;
+  s, Needle:           string;
 begin
-  if (Length(EditButton1.Text) > 0) and (FRecordCount > 0) then
-  for i := DrawGrid1.Row to FRecordCount -1 do
+  Needle := LowerCase(Trim(EditButton1.Text));
+  if (Needle = '') or (FRecordCount = 0) then Exit;
+
+  if DrawGrid1.Row > 0 then StartIdx := DrawGrid1.Row - 1 else StartIdx := -1;
+  for Step := 1 to FRecordCount do
   begin
-    with ReadBuffer(i) do
+    Idx := (StartIdx + Step) mod FRecordCount;
+    with ReadBuffer(Idx) do
       s := LowerCase(
-             Format('%*.*d',[5, 5, InstCount]) + #9 +
+             Format('%*.*d', [5, 5, InstCount]) + #9 +
              Address + #9 +
              OpCode + #9 +
              Mnemonic);
-    if Pos(LowerCase(EditButton1.Text), s) > 0 then
+    if Pos(Needle, s) > 0 then
     begin
-      DrawGrid1.Row := i + 1;
-      DrawGrid1.TopRow:= i + 1;
+      DrawGrid1.Row := Idx + 1;
+      DrawGrid1.TopRow := Idx + 1;
       Exit;
     end;
   end;
@@ -320,7 +328,8 @@ end;
 // ONACTIVATE
 procedure TForm4.FormActivate(Sender: TObject);
 begin
-  Form4.Invalidate;
+  DrawGrid1.RowCount := FRecordCount + 1;
+  DrawGrid1.Invalidate;
 end;
 
 // CREATE FORM

@@ -104,7 +104,7 @@ end;
 // OPEN BROWSER
 procedure TForm2.Label5Click(Sender: TObject);
 begin
-  if Length(Label8.Caption) > 0 then
+  if Length(Label5.Caption) > 0 then
     if not OpenURL(Label5.Caption) then ShowMessage(MSG01);
 end;
 

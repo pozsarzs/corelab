@@ -399,7 +399,7 @@ object Form3: TForm3
     AnchorSideTop.Control = Owner
     AnchorSideRight.Control = RadioGroup1
     Left = 8
-    Height = 34
+    Height = 36
     Hint = 'Search in dump'
     Top = 8
     Width = 316
@@ -426,8 +426,8 @@ object Form3: TForm3
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 205
-    Top = 50
+    Height = 203
+    Top = 52
     Width = 467
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8
@@ -450,7 +450,7 @@ object Form3: TForm3
     AnchorSideBottom.Control = EditButton1
     AnchorSideBottom.Side = asrBottom
     Left = 336
-    Height = 34
+    Height = 36
     Hint = 'Select memory type of the Harvard architecture'
     Top = 8
     Width = 139
@@ -465,7 +465,7 @@ object Form3: TForm3
     ChildSizing.ShrinkVertical = crsScaleChilds
     ChildSizing.Layout = cclLeftToRightThenTopToBottom
     ChildSizing.ControlsPerLine = 2
-    ClientHeight = 32
+    ClientHeight = 34
     ClientWidth = 137
     Columns = 2
     Enabled = False
@@ -474,6 +474,7 @@ object Form3: TForm3
       'Code'
       'Data'
     )
+    OnClick = RadioGroup1Click
     ParentBidiMode = False
     ParentShowHint = False
     ShowHint = True
