@@ -241,7 +241,7 @@
          end;
     // SHLD a16
     $22: begin
-           FLastInstruction.Mnemonic:='SHLD';
+           FLastInstruction.Mnemonic := 'SHLD';
            FLastInstruction.NumOperand := 1;
            w1 := FBus.ReadMemory(FRegs.PC);
            Inc(FRegs.PC);
@@ -249,7 +249,7 @@
            Inc(FRegs.PC);
            FLastInstruction.Operands[FLastInstruction.NumOperand] := w1;
            FBus.WriteMemory(w1, FRegs.L);
-           FBus.WriteMemory(w1 + 1, FRegs.H);
+           FBus.WriteMemory((w1 + 1) and $FFFF, FRegs.H);
            FLastInstruction.Cycles := 16;
          end;
     // INX H
@@ -258,6 +258,20 @@
            Inc(FRegs.HL);
            FLastInstruction.Cycles := 5;
          end;
+    // DAA
+    $27: begin
+           FLastInstruction.Mnemonic := 'DAA';
+           b1 := FRegs.A;
+           b2 := 0;
+           w2 := FRegs.F and $01;                                { store Carry }
+           if ((b1 and $0F) > 9) or ((FRegs.F and $10) <> 0) then b2 := b2 or $06;
+           if (b1 > $99) or (w2 <> 0) then b2 := b2 or $60;
+           w1 := b1 + b2;
+           FRegs.A := w1 and $00FF;
+           UpdateFlags(w1, b1, b2);
+           if w2 <> 0 then FRegs.F := FRegs.F or $01;      { keep Carry if set }
+           FLastInstruction.Cycles := 4;
+         end;
     // NOP
     $28: begin
            FLastInstruction.Mnemonic := 'NOP';
@@ -265,7 +279,7 @@
          end;
     // LHLD a16
     $2A: begin
-           FLastInstruction.Mnemonic:='LHLD';
+           FLastInstruction.Mnemonic := 'LHLD';
            FLastInstruction.NumOperand := 1;
            w1 := FBus.ReadMemory(FRegs.PC);
            Inc(FRegs.PC);
@@ -273,7 +287,7 @@
            Inc(FRegs.PC);
            FLastInstruction.Operands[FLastInstruction.NumOperand] := w1;
            FRegs.L := FBus.ReadMemory(w1);
-           FRegs.H := FBus.ReadMemory(w1 + 1);
+           FRegs.H := FBus.ReadMemory((w1 + 1) and $FFFF);
            FLastInstruction.Cycles := 16;
          end;
     // DCX H
@@ -410,7 +424,7 @@
            b2 := FRegs.F and $01;
            w2 := b1 + w1 + b2;
            FRegs.A := w2 and $00FF;
-           UpdateFlags(w2, b1, w1 + b2);
+           UpdateFlags(w2, b1, w1);
            if AOC = $8E
              then FLastInstruction.Cycles := 7
              else FLastInstruction.Cycles := 4;
@@ -444,7 +458,8 @@
            b2 := FRegs.F and $01;
            w2 := b1 - w1 - b2;
            FRegs.A := w2 and $00FF;
-           UpdateFlags(b1 + (((w1 + b2) and $FF) xor $FF) + 1, b1, ((w1 + b2) and $FF) xor $FF);           FRegs.F := FRegs.F xor $01;
+           UpdateFlags(b1 + (w1 xor $FF) + (1 - b2), b1, w1 xor $FF);
+           FRegs.F := FRegs.F xor $01;
            if AOC = $9E
              then FLastInstruction.Cycles := 7
              else FLastInstruction.Cycles := 4;
@@ -455,12 +470,13 @@
            SourceRegIndex := AOC and $07;
            FLastInstruction.Mnemonic := 'ANA ' + RegNames[SourceRegIndex];
            if SourceRegIndex = 6
-             then b1 := FBus.ReadMemory(FRegs.HL) 
+             then b1 := FBus.ReadMemory(FRegs.HL)
              else b1 := RegPointers[SourceRegIndex]^;
            b2 := FRegs.A;
            FRegs.A := FRegs.A and b1;
            UpdateFlags(FRegs.A, b2, b2);
-           FRegs.F := (FRegs.F and $FE) or $10;
+           FRegs.F := FRegs.F and $EE;
+           if ((b2 or b1) and $08) <> 0 then FRegs.F := FRegs.F or $10;
            if AOC = $A6
              then FLastInstruction.Cycles := 7
              else FLastInstruction.Cycles := 4;
@@ -570,7 +586,8 @@
            FLastInstruction.Cycles := 10;
          end;
     // JMP a16
-    $C3: begin
+    $C3, $CB:
+         begin
            FLastInstruction.Mnemonic := 'JMP';
            FLastInstruction.NumOperand := 1;
            w1 := FBus.ReadMemory(FRegs.PC);
@@ -620,7 +637,7 @@
            w1 := b2 + b1;
            Fregs.A := w1 and $00FF;
            UpdateFlags(w1, b2, b1);
-           FLastInstruction.Cycles := 8;
+           FLastInstruction.Cycles := 7;
          end;
     // RST n
     $C7, $CF, $D7, $DF, $E7, $EF, $F7, $FF:
@@ -715,7 +732,7 @@
            b2 := FRegs.F and $01;
            w2 := b1 + w1 + b2;
            FRegs.A := w2 and $00FF;
-           UpdateFlags(w2, b1, w1 + b2);
+           UpdateFlags(w2, b1, w1);
            FLastInstruction.Cycles := 7;
          end;
     // RNC
@@ -895,7 +912,7 @@
            b2 := FRegs.F and $01;
            w2 := b1 - w1 - b2;
            FRegs.A := w2 and $00FF;
-           UpdateFlags(b1 + (((w1 + b2) and $FF) xor $FF) + 1, b1, ((w1 + b2) and $FF) xor $FF);
+           UpdateFlags(b1 + (w1 xor $FF) + (1 - b2), b1, w1 xor $FF);
            FRegs.F := FRegs.F xor $01;
            FLastInstruction.Cycles := 7;
          end;
@@ -969,9 +986,10 @@
            Inc(FRegs.PC);
            FLastInstruction.Operands[FLastInstruction.NumOperand] := b1;
            b2 := FRegs.A;
-           Fregs.A := Fregs.A and b1;
+           FRegs.A := FRegs.A and b1;
            UpdateFlags(FRegs.A, b2, b2);
-           FRegs.F := (FRegs.F and $FE) or $10;
+           FRegs.F := FRegs.F and $EE;
+           if ((b2 or b1) and $08) <> 0 then FRegs.F := FRegs.F or $10;
            FLastInstruction.Cycles := 7;
          end;
     // RPE
@@ -991,7 +1009,7 @@
     $E9: begin
            FLastInstruction.Mnemonic := 'PCHL';
            Fregs.PC := Fregs.HL;
-           FLastInstruction.Cycles := 10;
+           FLastInstruction.Cycles := 5;
          end;
     // JPE a16
     $EA: begin
@@ -1063,13 +1081,13 @@
              w1 := w1 + FBus.ReadMemory(FRegs.SP) * 256;
              Inc(FRegs.SP);
              FRegs.PC := w1;
-             FLastInstruction.Cycles := 17;
+             FLastInstruction.Cycles := 11;
            end else FLastInstruction.Cycles := 5;
          end;
     // POP PSW
     $F1: begin
            FLastInstruction.Mnemonic := 'POP PSW';
-           FRegs.F := FBus.ReadMemory(FRegs.SP);
+           FRegs.F := (FBus.ReadMemory(FRegs.SP) and $D5) or $02;
            Inc(FRegs.SP);
            FRegs.A := FBus.ReadMemory(FRegs.SP);
            Inc(FRegs.SP);
@@ -1084,7 +1102,7 @@
            w1 := w1 + FBus.ReadMemory(FRegs.PC) * 256;
            Inc(FRegs.PC);
            FLastInstruction.Operands[FLastInstruction.NumOperand] := w1;
-           if (FRegs.F and $10) = 0 then FRegs.PC := w1;
+           if (FRegs.F and $80) = 0 then FRegs.PC := w1;
            FLastInstruction.Cycles := 10;
          end;
     // DI
@@ -1137,7 +1155,7 @@
     // RM
     $F8: begin
            FLastInstruction.Mnemonic := 'RM';
-           if (FRegs.F and $80) = 0 then
+           if (FRegs.F and $80) > 0 then
            begin
              w1 := FBus.ReadMemory(FRegs.SP);
              Inc(FRegs.SP);
@@ -1162,7 +1180,7 @@
            w1 := w1 + FBus.ReadMemory(FRegs.PC) * 256;
            Inc(FRegs.PC);
            FLastInstruction.Operands[FLastInstruction.NumOperand] := w1;
-           if (FRegs.F and $10) > 0 then FRegs.PC := w1;
+           if (FRegs.F and $80) > 0 then FRegs.PC := w1;
            FLastInstruction.Cycles := 10;
          end;
     // EI
@@ -1218,4 +1236,9 @@
            FRegs.F := FRegs.F xor $01;
            FLastInstruction.Cycles := 7;
          end;
+  else
+    begin
+      FLastInstruction.Mnemonic := '???';
+      FLastInstruction.Cycles := 4;
+    end;
   end;

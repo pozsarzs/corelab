@@ -14,8 +14,9 @@
   // store prefix for log
   with FLastInstruction do
   begin
-    NumPrefix := 1;
-    Prefixes[NumPrefix] := OpCode
+    NumPrefix := 2;
+    Prefixes[1] := $FD;
+    Prefixes[2] := $CB;
   end;
   // instructions
   case AOC of

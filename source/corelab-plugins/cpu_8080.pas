@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | cpu_8080.pas                                                             | }
-{ | Intel 8080 CPU module                                                   | }
+{ | Intel 8080 CPU module                                                    | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -186,6 +186,7 @@ begin
   FTotalInstructions := 0;
   // Others
   FillChar(FRegs, SizeOf(FRegs), 0);
+  FRegs.F := $02;
   FRegs.PC := 0;
   FRegs.SP := $FFFF;
   EmitEvent(ceReset);
@@ -200,6 +201,7 @@ end;
 // LOAD SAVED STATE
 function T8080CPU.LoadState(AStream: TStream): Boolean;
 begin
+  if not Assigned(AStream) then Exit(False);
   Result := true;
   with AStream do
     try
@@ -213,6 +215,7 @@ begin
       ReadBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
       ReadBuffer(FIRQPending, SizeOf(FIRQPending));
       ReadBuffer(FNMIPending, SizeOf(FNMIPending));
+      ReadBuffer(FIRQVector, SizeOf(FIRQVector));
       ReadBuffer(FTotalCycles, SizeOf(FTotalCycles));
       ReadBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
     except
@@ -223,23 +226,27 @@ end;
 // SAVE ACTUAL STATE
 function T8080CPU.SaveState(AStream: TStream): Boolean;
 begin
+  if not Assigned(AStream) then Exit(False);
   Result := false;
   with AStream do
-  begin
-    // common fields
-    WriteBuffer(FEnabled, SizeOf(FEnabled));
-    // common fields related to CPU
-    WriteBuffer(FRegs, SizeOf(FRegs));
-    WriteBuffer(FLastInstruction, SizeOf(FLastInstruction));
-    WriteBuffer(FRunning, SizeOf(FRunning));
-    WriteBuffer(FHalted, SizeOf(FHalted));
-    WriteBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
-    WriteBuffer(FIRQPending, SizeOf(FIRQPending));
-    WriteBuffer(FNMIPending, SizeOf(FNMIPending));
-    WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
-    WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
-    Result := true;
-  end;
+    try
+      // common fields
+      WriteBuffer(FEnabled, SizeOf(FEnabled));
+      // common fields related to CPU
+      WriteBuffer(FRegs, SizeOf(FRegs));
+      WriteBuffer(FLastInstruction, SizeOf(FLastInstruction));
+      WriteBuffer(FRunning, SizeOf(FRunning));
+      WriteBuffer(FHalted, SizeOf(FHalted));
+      WriteBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
+      WriteBuffer(FIRQPending, SizeOf(FIRQPending));
+      WriteBuffer(FNMIPending, SizeOf(FNMIPending));
+      WriteBuffer(FIRQVector, SizeOf(FIRQVector));
+      WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
+      WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
+      Result := true;
+    except
+      Result := False;
+    end;
 end;
 
 // EXECUTING AN INSTRUCTION
@@ -247,9 +254,8 @@ procedure T8080CPU.Step;
 var
   OC: Byte;
 begin
-  if not FEnabled then exit;
-  if CheckInterrupts then exit;
-  if FHalted then exit;
+  if (not FEnabled) or (not Assigned(FBus)) then exit;
+  if CheckInterrupts or FHalted then exit;
   OC := FBus.ReadMemory(FRegs.PC);                     // Fetch opcode from (PC)
   with FLastInstruction do
   begin
@@ -261,8 +267,8 @@ begin
   Inc(FRegs.PC);                                    // Increment Program Counter
   RunOpcode(OC);
   FTotalCycles := FTotalCycles + FLastInstruction.Cycles;
+  Inc(FTotalInstructions);                      // Increment Instruction Counter
   EmitEvent(ceInstructionBoundary);              // Notify debugger/trace system
-  Inc(FTotalInstructions);                           // Increment Instruction Counter
 end;
 
 // QUERY FOR THE LAST STATEMENT
@@ -296,9 +302,16 @@ begin
   with Result do
   begin
     Sender := '';
-    Vector := IntToHex(FIRQVector[AMode], 2);
     if FInterruptEnabled then Flag := 'EI' else Flag := 'DI';
-    if FIRQPending[AMode] then Status := 'Pending' else Status := '';
+    if AMode < Length(FIRQVector) then
+    begin
+      Vector := IntToHex(FIRQVector[AMode], 2);
+      if FIRQPending[AMode] then Status := 'Pending' else Status := '';
+    end else
+    begin
+      Vector := '';
+      Status := '';
+    end;
   end;
 end;
 
@@ -306,14 +319,15 @@ end;
 function T8080CPU.GetRegister(const RegName: PChar): Word;
 begin
   Result := 0;
-  case UpperCase(RegName) of
-    'A': Result := FRegs.A;
-    'B': Result := FRegs.B;
-    'C': Result := FRegs.C;
-    'D': Result := FRegs.D;
-    'E': Result := FRegs.E;
-    'H': Result := FRegs.H;
-    'L': Result := FRegs.L;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
+  case UpperCase(StrPas(RegName)) of
+    'A':  Result := FRegs.A;
+    'B':  Result := FRegs.B;
+    'C':  Result := FRegs.C;
+    'D':  Result := FRegs.D;
+    'E':  Result := FRegs.E;
+    'H':  Result := FRegs.H;
+    'L':  Result := FRegs.L;
     'F':  Result := FRegs.F;
     'PC': Result := FRegs.PC;
     'SP': Result := FRegs.SP;
@@ -323,15 +337,16 @@ end;
 // SETTING REGISTERS
 procedure T8080CPU.SetRegister(const RegName: PChar; Value: Word);
 begin
-  case UpperCase(RegName) of
-    'A': FRegs.A := Value and $FF;
-    'B': FRegs.B := Value and $FF;
-    'C': FRegs.C := Value and $FF;
-    'D': FRegs.D := Value and $FF;
-    'E': FRegs.E := Value and $FF;
-    'H': FRegs.H := Value and $FF;
-    'L': FRegs.L := Value and $FF;
-    'F': FRegs.F := Value and $FF;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
+  case UpperCase(StrPas(RegName)) of
+    'A':  FRegs.A := Value and $FF;
+    'B':  FRegs.B := Value and $FF;
+    'C':  FRegs.C := Value and $FF;
+    'D':  FRegs.D := Value and $FF;
+    'E':  FRegs.E := Value and $FF;
+    'H':  FRegs.H := Value and $FF;
+    'L':  FRegs.L := Value and $FF;
+    'F':  FRegs.F := Value and $FF;
     'PC': FRegs.PC := Value and $FFFF;
     'SP': FRegs.SP := Value and $FFFF;
   end;
@@ -367,7 +382,7 @@ end;
 function CreateCPU: TCPU; CALLTYPE; export;
 begin
   try
-    Result := T8008CPU.Create;
+    Result := T8080CPU.Create;
   except
     Result := nil;
   end;

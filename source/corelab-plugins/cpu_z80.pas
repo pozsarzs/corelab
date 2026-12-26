@@ -37,16 +37,15 @@ type
     end;
   { TZ80CPU }
   TZ80CPU = class(TCPU)
-  private
   protected
-    RegPointers: array[0..7] of PByte;         // pointers to register variables
-    FBus:        IStandardBus;                         // Connected external bus
-    FRegs:       TZ80Registers;
-    FInterruptMode: Byte;                                      // interrupt mode
-    FInterruptEnabled2:  Boolean;           // global interrupt enable flag IFF2
+    RegPointers:        array[0..7] of PByte;  // pointers to register variables
+    FBus:               IStandardBus;                  // Connected external bus
+    FRegs:              TZ80Registers;
+    FInterruptMode:     Byte;                                  // interrupt mode
+    FInterruptEnabled2: Boolean;            // global interrupt enable flag IFF2
     procedure UpdateFlags(Value16: Word; OldValue, ValueToAdd: Byte; N: Boolean = False; P: Boolean = False);
     procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0); override;
-    procedure RunOpCode(AOC: Byte; APrefix: Byte = 0);
+    procedure RunOpCode(AOC: Byte; APrefix: Byte = 0; AOffset: Byte = 0);
   public
     constructor Create; override;
     function CheckInterrupts: Boolean; override;
@@ -154,32 +153,26 @@ procedure TZ80CPU.DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0);
 var
   IntVectorAddress: Word;
 begin
-  // send event to host
-  inherited DoInterrupt(AEvent, AMode); 
+  inherited DoInterrupt(AEvent, AMode);
   if AEvent = ceInterrupt then
   begin
-    // If is not NMI then disable more interrupt requests
     if AMode <> imNMI then
     begin
-      FInterruptEnabled := false; 
-      FInterruptEnabled2 := false; 
+      FInterruptEnabled := False;
+      FInterruptEnabled2 := False;
     end;
-    // save return address to stack
     Dec(FRegs.SP);
-    FBus.WriteMemory(FRegs.SP, (FRegs.PC shr 8) and $FF); // PCH
+    FBus.WriteMemory(FRegs.SP, (FRegs.PC shr 8) and $FF);
     Dec(FRegs.SP);
-    FBus.WriteMemory(FRegs.SP, FRegs.PC and $FF);         // PCL
-    // NMI
+    FBus.WriteMemory(FRegs.SP, FRegs.PC and $FF);
     if AMode = imNMI then
     begin
       FRegs.PC := $0066;
       FTotalCycles := FTotalCycles + 11;
-      exit;
+      Exit;
     end;
-    // maskable INTs
     case FInterruptMode of
       0: begin
-           // IM 0
            if (FIRQVector[AMode] >= $C0) and ((FIRQVector[AMode] and $07) = $07) then
            begin
              FRegs.PC := ((FIRQVector[AMode] shr 3) and $07) * 8;
@@ -187,15 +180,13 @@ begin
            end;
          end;
       1: begin
-           // IM 1: fixed jump to $0038
            FRegs.PC := $0038;
            FTotalCycles := FTotalCycles + 13;
          end;
       2: begin
-           // IM 2: address based on the I register and the fetched vector
-           IntVectorAddress := (FRegs.I shl 8) or FIRQVector[AMode];
+           IntVectorAddress := (Word(FRegs.I) shl 8) or FIRQVector[AMode];
            FRegs.PC := FBus.ReadMemory(IntVectorAddress) or
-                       (FBus.ReadMemory(IntVectorAddress + 1) shl 8);
+                       (Word(FBus.ReadMemory((IntVectorAddress + 1) and $FFFF)) shl 8);
            FTotalCycles := FTotalCycles + 19;
          end;
     end;
@@ -203,7 +194,7 @@ begin
 end;
 
 // RUN SPECIFIED OPCODE
-procedure TZ80CPU.RunOpCode(AOC: Byte; APrefix: Byte = 0);
+procedure TZ80CPU.RunOpCode(AOC: Byte; APrefix: Byte = 0; AOffset: Byte = 0);
 var
   b1, b2, b3:                   Byte;
   dw1:                          Cardinal;
@@ -212,6 +203,7 @@ var
   SourceRegIndex, DestRegIndex: Byte;
   w1, w2:                       Word;
 begin
+  offset := AOffset;
   case APrefix of
     prNone: begin {$I cpu_z80_microcode.pas} end;
     prCB:   begin {$I cpu_z80_microcode_cbxx.pas} end;
@@ -294,17 +286,15 @@ procedure TZ80CPU.Reset;
 var
   b: Byte;
 begin
-  // Initial execution state
-  FRunning := false;
-  FHalted := false;
-  FInterruptEnabled := false;
-  // interrupts
-  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := false;
-  FNMIPending := false;
-  // Clear counters
+  FRunning := False;
+  FHalted := False;
+  FInterruptEnabled := False;
+  FInterruptEnabled2 := False;
+  FInterruptMode := 0;
+  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := False;
+  FNMIPending := False;
   FTotalCycles := 0;
   FTotalInstructions := 0;
-  // Others
   FillChar(FRegs, SizeOf(FRegs), 0);
   FRegs.PC := 0;
   FRegs.SP := $FFFF;
@@ -314,12 +304,11 @@ end;
 // LOAD SAVED STATE
 function TZ80CPU.LoadState(AStream: TStream): Boolean;
 begin
-  Result := true;
+  if not Assigned(AStream) then Exit(False);
+  Result := False;
   with AStream do
     try
-      // common fields
       ReadBuffer(FEnabled, SizeOf(FEnabled));
-      // common fields related to CPU
       ReadBuffer(FRegs, SizeOf(FRegs));
       ReadBuffer(FLastInstruction, SizeOf(FLastInstruction));
       ReadBuffer(FRunning, SizeOf(FRunning));
@@ -327,37 +316,42 @@ begin
       ReadBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
       ReadBuffer(FInterruptEnabled2, SizeOf(FInterruptEnabled2));
       ReadBuffer(FInterruptMode, SizeOf(FInterruptMode));
+      if FInterruptMode > 2 then FInterruptMode := 0;
       ReadBuffer(FIRQPending, SizeOf(FIRQPending));
+      ReadBuffer(FIRQVector, SizeOf(FIRQVector));
       ReadBuffer(FNMIPending, SizeOf(FNMIPending));
       ReadBuffer(FTotalCycles, SizeOf(FTotalCycles));
       ReadBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
+      Result := True;
     except
-      Result := false;
+      Result := False;
     end;
 end;
-  
+
 // SAVE ACTUAL STATE
 function TZ80CPU.SaveState(AStream: TStream): Boolean;
 begin
-  Result := false;
+  if not Assigned(AStream) then Exit(False);
+  Result := False;
   with AStream do
-  begin
-    // common fields
-    WriteBuffer(FEnabled, SizeOf(FEnabled));
-    // common fields related to CPU
-    WriteBuffer(FRegs, SizeOf(FRegs));
-    WriteBuffer(FLastInstruction, SizeOf(FLastInstruction));
-    WriteBuffer(FRunning, SizeOf(FRunning));
-    WriteBuffer(FHalted, SizeOf(FHalted));
-    WriteBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
-    WriteBuffer(FInterruptEnabled2, SizeOf(FInterruptEnabled2));
-    WriteBuffer(FInterruptMode, SizeOf(FInterruptMode));
-    WriteBuffer(FIRQPending, SizeOf(FIRQPending));
-    WriteBuffer(FNMIPending, SizeOf(FNMIPending));
-    WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
-    WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
-    Result := true;
-  end;
+    try
+      WriteBuffer(FEnabled, SizeOf(FEnabled));
+      WriteBuffer(FRegs, SizeOf(FRegs));
+      WriteBuffer(FLastInstruction, SizeOf(FLastInstruction));
+      WriteBuffer(FRunning, SizeOf(FRunning));
+      WriteBuffer(FHalted, SizeOf(FHalted));
+      WriteBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
+      WriteBuffer(FInterruptEnabled2, SizeOf(FInterruptEnabled2));
+      WriteBuffer(FInterruptMode, SizeOf(FInterruptMode));
+      WriteBuffer(FIRQPending, SizeOf(FIRQPending));
+      WriteBuffer(FIRQVector, SizeOf(FIRQVector));
+      WriteBuffer(FNMIPending, SizeOf(FNMIPending));
+      WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
+      WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
+      Result := True;
+    except
+      Result := False;
+    end;
 end;
 
 // SIGNAL NON-MASKABLE INTERRUPT
@@ -373,11 +367,11 @@ end;
 // EXECUTING AN INSTRUCTION
 procedure TZ80CPU.Step;
 var
-  OC, Prefix: Byte;
+  OC, Prefix, PrefixCount: Byte;
+  ExtraCycles:             Byte;
 begin
-  if not FEnabled then exit;
-  if CheckInterrupts then exit;
-  if FHalted then exit;
+  if (not FEnabled) or (not Assigned(FBus)) then Exit;
+  if CheckInterrupts or FHalted then Exit;
   with FLastInstruction do
   begin
     Address := FRegs.PC;
@@ -386,26 +380,39 @@ begin
     NumOperand := 0;
   end;
   Prefix := prNone;
-  while True do
+  PrefixCount := 0;
+  ExtraCycles := 0;
+  while PrefixCount < 16 do
   begin
     OC := FBus.ReadMemory(FRegs.PC);
     Inc(FRegs.PC);
     if OC = $DD then
     begin
+      if Prefix <> prNone then Inc(ExtraCycles, 4);
       Prefix := prDD;
-      Inc(FLastInstruction.Cycles, 4);
+      Inc(PrefixCount);
+    end else if OC = $FD then
+    begin
+      if Prefix <> prNone then Inc(ExtraCycles, 4);
+      Prefix := prFD;
+      Inc(PrefixCount);
     end else
-      if OC = $FD then
-      begin
-        Prefix := prFD;
-        Inc(FLastInstruction.Cycles, 4);
-      end else Break;
+      Break;
   end;
-  FLastInstruction.Opcode := OC;
-  RunOpcode(OC, Prefix);
+  if PrefixCount = 16 then
+  begin
+    FLastInstruction.Opcode := OC;
+    FLastInstruction.Mnemonic := 'NOP';
+    FLastInstruction.Cycles := ExtraCycles + 4;
+  end else
+  begin
+    FLastInstruction.Opcode := OC;
+    RunOpCode(OC, Prefix);
+    FLastInstruction.Cycles := FLastInstruction.Cycles + ExtraCycles;
+  end;
   FTotalCycles := FTotalCycles + FLastInstruction.Cycles;
-  EmitEvent(ceInstructionBoundary);
   Inc(FTotalInstructions);
+  EmitEvent(ceInstructionBoundary);
 end;
 
 // QUERY FOR THE LAST STATEMENT
@@ -449,9 +456,16 @@ begin
   with Result do
   begin
     Sender := '';
-    Vector := IntToHex(FIRQVector[AMode], 2);
     if FInterruptEnabled then Flag := 'EI' else Flag := 'DI';
-    if FIRQPending[AMode] then Status := 'Pending' else Status := '';
+    if AMode < Length(FIRQVector) then
+    begin
+      Vector := IntToHex(FIRQVector[AMode], 2);
+      if FIRQPending[AMode] then Status := 'Pending' else Status := '';
+    end else
+    begin
+      Vector := '';
+      Status := '';
+    end;
   end;
 end;
 
@@ -459,42 +473,44 @@ end;
 function TZ80CPU.GetRegister(const RegName: PChar): Word;
 begin
   Result := 0;
-  case UpperCase(RegName) of
-    'A': Result := FRegs.A;
-    'B': Result := FRegs.B;
-    'C': Result := FRegs.C;
-    'D': Result := FRegs.D;
-    'E': Result := FRegs.E;
-    'H': Result := FRegs.H;
-    'L': Result := FRegs.L;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
+  case UpperCase(StrPas(RegName)) of
+    'A':  Result := FRegs.A;
+    'B':  Result := FRegs.B;
+    'C':  Result := FRegs.C;
+    'D':  Result := FRegs.D;
+    'E':  Result := FRegs.E;
+    'H':  Result := FRegs.H;
+    'L':  Result := FRegs.L;
     'F':  Result := FRegs.F;
     'PC': Result := FRegs.PC;
     'SP': Result := FRegs.SP;
     'IX': Result := FRegs.IX;
     'IY': Result := FRegs.IY;
-    'I': Result := FRegs.I;
-    'R': Result := FRegs.R;
+    'I':  Result := FRegs.I;
+    'R':  Result := FRegs.R;
   end;
 end;
 
 // SETTING REGISTERS
 procedure TZ80CPU.SetRegister(const RegName: PChar; Value: Word);
 begin
-  case UpperCase(RegName) of
-    'A': FRegs.A := Value and $FF;
-    'B': FRegs.B := Value and $FF;
-    'C': FRegs.C := Value and $FF;
-    'D': FRegs.D := Value and $FF;
-    'E': FRegs.E := Value and $FF;
-    'H': FRegs.H := Value and $FF;
-    'L': FRegs.L := Value and $FF;
-    'F': FRegs.F := Value and $FF;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
+  case UpperCase(StrPas(RegName)) of
+    'A':  FRegs.A := Value and $FF;
+    'B':  FRegs.B := Value and $FF;
+    'C':  FRegs.C := Value and $FF;
+    'D':  FRegs.D := Value and $FF;
+    'E':  FRegs.E := Value and $FF;
+    'H':  FRegs.H := Value and $FF;
+    'L':  FRegs.L := Value and $FF;
+    'F':  FRegs.F := Value and $FF;
     'PC': FRegs.PC := Value and $FFFF;
     'SP': FRegs.SP := Value and $FFFF;
     'IX': FRegs.IX := Value and $FFFF;
     'IY': FRegs.IY := Value and $FFFF;
-    'I': FRegs.I := Value and $FF;
-    'R': FRegs.R := Value and $FF;
+    'I':  FRegs.I := Value and $FF;
+    'R':  FRegs.R := Value and $FF;
   end;
 end;
 
@@ -524,26 +540,39 @@ end;
 
 function CreateCPU: TCPU; CALLTYPE; export;
 begin
-  Result := TZ80CPU.Create;
+  try
+    Result := TZ80CPU.Create;
+  except
+    Result := nil;
+  end;
 end;
 
-procedure DestroyCPU(APort: TCPU); CALLTYPE; export;
+procedure DestroyCPU(ACPU: TCPU); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(ACPU) then ACPU.Free;
+  except
+  end;
 end;
 
-function LoadState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function LoadState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
-function SaveState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function SaveState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

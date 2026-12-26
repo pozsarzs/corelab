@@ -15,7 +15,7 @@
   with FLastInstruction do
   begin
     NumPrefix := 1;
-    Prefixes[NumPrefix] := OpCode
+    Prefixes[1] := $ED;
   end;
   // instructions
   case AOC of
@@ -204,7 +204,6 @@
            w1 := w1 + FBus.ReadMemory(FRegs.SP) * 256;
            Inc(FRegs.SP);
            FRegs.PC := w1;
-           FInterruptEnabled := FInterruptEnabled2;
            FLastInstruction.Cycles := 14;
          end;
     // LD R, A
@@ -386,12 +385,11 @@
              then FRegs.F := FRegs.F or $80
              else FRegs.F := FRegs.F and $7F;
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
-           i1 := b1 + ((FRegs.C + 1) and $FF);                          // set H
+           i1 := b1 + ((FRegs.C + 1) and $FF);                       // set H, C
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
-           b2 := Byte(i1) xor FRegs.B;                                  // set P
-           b3 := b2 xor (b2 shr 4);
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
+           b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P           b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);
            b3 := b3 xor (b3 shr 1);
            if (b3 and 1) = 0
@@ -416,8 +414,8 @@
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
            i1 := b1 + FRegs.L;                                          // set H
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
            b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P
            b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);
@@ -491,11 +489,11 @@
              then FRegs.F := FRegs.F or $80
              else FRegs.F := FRegs.F and $7F;
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
-           i1 := b1 + ((FRegs.C - 1) and $FF);                          // set H
+           i1 := b1 + ((FRegs.C - 1) and $FF);                       // set H, C
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
-           b2 := Byte(i1) xor FRegs.B;                                  // set P
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
+           b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P           b3 := b2 xor (b2 shr 4);
            b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);
            b3 := b3 xor (b3 shr 1);
@@ -521,8 +519,8 @@
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
            i1 := b1 + FRegs.L;                                          // set H
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
            b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P
            b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);
@@ -604,11 +602,11 @@
              then FRegs.F := FRegs.F or $80
              else FRegs.F := FRegs.F and $7F;
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
-           i1 := b1 + ((FRegs.C + 1) and $FF);                          // set H
+           i1 := b1 + ((FRegs.C + 1) and $FF);                       // set H, C
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
-           b2 := Byte(i1) xor FRegs.B;                                  // set P
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
+           b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P           b3 := b2 xor (b2 shr 4);
            b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);
            b3 := b3 xor (b3 shr 1);
@@ -638,8 +636,8 @@
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
            i1 := b1 + FRegs.L;                                          // set H
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
            b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P
            b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);
@@ -725,12 +723,11 @@
              then FRegs.F := FRegs.F or $80
              else FRegs.F := FRegs.F and $7F;
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
-           i1 := b1 + ((FRegs.C - 1) and $FF);                          // set H
+           i1 := b1 + ((FRegs.C - 1) and $FF);                       // set H, C
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
-           b2 := Byte(i1) xor FRegs.B;                                  // set P
-           b3 := b2 xor (b2 shr 4);
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
+           b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P           b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);
            b3 := b3 xor (b3 shr 1);
            if (b3 and 1) = 0
@@ -759,8 +756,8 @@
            FRegs.F := (FRegs.F and $D7) or (FRegs.B and $28);     // set X and Y
            i1 := b1 + FRegs.L;                                          // set H
            if i1 > 255
-             then FRegs.F := FRegs.F or $10
-             else FRegs.F := FRegs.F and $EF;
+             then FRegs.F := FRegs.F or $11
+             else FRegs.F := FRegs.F and $EE;
            b2 := (Byte(i1) and 7) xor FRegs.B;                          // set P
            b3 := b2 xor (b2 shr 4);
            b3 := b3 xor (b3 shr 2);

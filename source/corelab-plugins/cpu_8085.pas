@@ -30,7 +30,6 @@ type
     procedure Reset; override;
     function LoadState(AStream: TStream): Boolean; override;
     function SaveState(AStream: TStream): Boolean; override;
-    procedure Step; override;
   end;
 const
   imINTR   = 0;
@@ -43,14 +42,13 @@ const
                                            
 // ---- PROTECTED METHODS ----
 
-// INTERRUPT HANDLER
 procedure T8085CPU.DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0);
 begin
   // send event to host
-  inherited DoInterrupt(AEvent, AMode);                  // T8080CPU.DoInterrupt
+  EmitEvent(AEvent);
   if AEvent = ceInterrupt then
   begin
-    FInterruptEnabled := false; 
+    FInterruptEnabled := False;
     // NMI (TRAP)
     if AMode = imNMI then
     begin
@@ -59,7 +57,7 @@ begin
       Dec(FRegs.SP);
       FBus.WriteMemory(FRegs.SP, FRegs.PC and $FF);
       FRegs.PC := $0024;
-      exit;
+      Exit;
     end;
     // RST 5.5, 6.5, 7.5
     if AMode in [imRST5_5, imRST6_5, imRST7_5] then
@@ -73,7 +71,7 @@ begin
         imRST6_5: FRegs.PC := $0034;
         imRST7_5: FRegs.PC := $003C;
       end;
-      exit;
+      Exit;
     end;
     // INTR
     if AMode = imINTR then RunOpCode(FIRQVector[AMode]);
@@ -92,36 +90,45 @@ begin
     with FLastInstruction do
       case AOC of
         // Jcc
-        $C2, $CA, $D2, $DA, $E2, $EA, $F2, $FA: if FRegs.PC = (Address + 3) then
-                                                  Cycles := 7
-                                                else
-                                                  Cycles := 10;
+        $C2, $CA, $D2, $DA, $E2, $EA, $F2, $FA:
+          if FRegs.PC = ((Address + 3) and $FFFF) then
+            Cycles := 7
+          else
+            Cycles := 10;
         // Ccc
-        $C4, $CC, $D4, $DC, $E4, $EC, $F4, $FC: case Cycles of
-                                                  11: Cycles := 9;
-                                                  17: Cycles := 18;
-                                                else
-                                                  Cycles := 12;
-                                                end;
+        $C4, $CC, $D4, $DC, $E4, $EC, $F4, $FC:
+          case Cycles of
+            11: Cycles := 9;
+            17: Cycles := 18;
+          else
+            Cycles := 12;
+          end;
         // Rcc
-        $C0, $C8, $D0, $D8, $E0, $E8, $F0, $F8: case Cycles of
-                                                  5: Cycles := 6;
-                                                  11: Cycles := 12;
-                                                else
-                                                  Cycles := 12;
-                                                end;
+        $C0, $C8, $D0, $D8, $E0, $E8, $F0, $F8:
+          case Cycles of
+            5:  Cycles := 6;
+            11: Cycles := 12;
+          else
+            Cycles := 12;
+          end;
         // CALL a16
-        $CD:                                    Cycles := 18;
-        // INR r
-        $04, $0C, $14, $1C, $24, $2C, $3C:      Cycles := 4;
-        // DCR r
-        $05, $0D, $15, $1D, $25, $2D, $3D:      Cycles := 4;
-        // INX r
-        $03, $13, $23, $33:                     Cycles := 6;
-        // DCX r
-        $0B, $1B, $2B, $3B:                     Cycles := 6;
+        $CD, $DD, $ED, $FD:                      Cycles := 18;
+        // INR r / DCR r
+        $04, $0C, $14, $1C, $24, $2C, $3C,
+        $05, $0D, $15, $1D, $25, $2D, $3D:       Cycles := 4;
+        // INX rp / DCX rp / PCHL / SPHL
+        $03, $13, $23, $33,
+        $0B, $1B, $2B, $3B,
+        $E9, $F9:                                Cycles := 6;
+        // HLT
+        $76:                                     Cycles := 5;
+        // PUSH rp / RST n
+        $C5, $D5, $E5, $F5,
+        $C7, $CF, $D7, $DF, $E7, $EF, $F7, $FF:  Cycles := 12;
+        // XTHL
+        $E3:                                     Cycles := 16;
       end;
-  end;  
+  end;
 end;
 
 // ---- PUBLIC METHODS ----
@@ -148,93 +155,38 @@ end;
 
 // RESET CPU
 procedure T8085CPU.Reset;
-var
-  b: Byte;
 begin
-  // initial execution state
-  FRunning := false;
-  FHalted := false;
-  FInterruptEnabled := false;
-  // interrupts
-  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := false;
   FIRQMask := $07;
-  FNMIPending := false;
-  // clear counters
-  FTotalCycles := 0;
-  FTotalInstructions := 0;
-  // others
-  FillChar(FRegs, SizeOf(FRegs), 0);
-  FRegs.PC := 0;
-  FRegs.SP := $FFFF;
-  EmitEvent(ceReset);
+  inherited Reset;
 end;
 
 // LOAD SAVED STATE
 function T8085CPU.LoadState(AStream: TStream): Boolean;
 begin
-  Result := true;
+  if not inherited LoadState(AStream) then Exit(False);
+  Result := False;
   with AStream do
     try
-      // common fields
-      ReadBuffer(FEnabled, SizeOf(FEnabled));
-      // common fields related to CPU
-      ReadBuffer(FRegs, SizeOf(FRegs));
-      ReadBuffer(FRunning, SizeOf(FRunning));
-      ReadBuffer(FHalted, SizeOf(FHalted));
-      ReadBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
       ReadBuffer(FIRQMask, SizeOf(FIRQMask));
-      ReadBuffer(FIRQPending, SizeOf(FIRQPending));
-      ReadBuffer(FNMIPending, SizeOf(FNMIPending));
-      ReadBuffer(FTotalCycles, SizeOf(FTotalCycles));
-      ReadBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
+      FIRQMask := FIRQMask and $07;
+      Result := True;
     except
-      Result := false;
+      Result := False;
     end;
 end;
   
 // SAVE ACTUAL STATE
 function T8085CPU.SaveState(AStream: TStream): Boolean;
 begin
-  Result := false;
+  if not inherited SaveState(AStream) then Exit(False);
+  Result := False;
   with AStream do
-  begin
-    // common fields
-    WriteBuffer(FEnabled, SizeOf(FEnabled));
-    // common fields related to CPU
-    WriteBuffer(FRegs, SizeOf(FRegs));
-    WriteBuffer(FRunning, SizeOf(FRunning));
-    WriteBuffer(FHalted, SizeOf(FHalted));
-    WriteBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
-    WriteBuffer(FIRQMask, SizeOf(FIRQMask));
-    WriteBuffer(FIRQPending, SizeOf(FIRQPending));
-    WriteBuffer(FNMIPending, SizeOf(FNMIPending));
-    WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
-    WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
-    Result := true;
-  end;
-end;
-
-// EXECUTING AN INSTRUCTION
-procedure T8085CPU.Step;
-var
-  OC: Byte;
-begin
-  if not FEnabled then exit;
-  if CheckInterrupts then exit;
-  if FHalted then exit;
-  OC := FBus.ReadMemory(FRegs.PC);                     // fetch opcode from (PC)
-  with FLastInstruction do
-  begin
-    Address := FRegs.PC;
-    Cycles := 0;
-    Opcode := OC;
-    NumOperand := 0;
-  end;
-  Inc(FRegs.PC);                                    // increment Program Counter
-  RunOpcode(OC);  
-  FTotalCycles := FTotalCycles + FLastInstruction.Cycles;
-  EmitEvent(ceInstructionBoundary);              // notify debugger/trace system
-  Inc(FTotalInstructions);                      // increment Instruction Counter
+    try
+      WriteBuffer(FIRQMask, SizeOf(FIRQMask));
+      Result := True;
+    except
+      Result := False;
+    end;
 end;
 
 // CHECK PENDING INTERRUPT
@@ -275,26 +227,39 @@ end;
 
 function CreateCPU: TCPU; CALLTYPE; export;
 begin
-  Result := T8085CPU.Create;
+  try
+    Result := T8085CPU.Create;
+  except
+    Result := nil;
+  end;
 end;
 
-procedure DestroyCPU(APort: TCPU); CALLTYPE; export;
+procedure DestroyCPU(ACPU: TCPU); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(ACPU) then ACPU.Free;
+  except
+  end;
 end;
 
-function LoadState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function LoadState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
-function SaveState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function SaveState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----
