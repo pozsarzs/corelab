@@ -15,13 +15,8 @@ unit ucommon;
 {$MODE OBJFPC} {$H+} {$MACRO ON}
 interface
 uses
-  Generics.Collections, {$IFNDEF GO32V2} gettext, {$ENDIF} SysUtils, syncobjs,
-  core_cpu, core_memory, core_ioport;
-{$IFDEF WINDOWS}
-  const
-    CSIDL_PROFILE = 40;
-    SHGFP_TYPE_CURRENT = 0;
-{$ENDIF}
+  Generics.Collections, SysUtils, {$IFNDEF GO32V2} gettext, {$ENDIF}syncobjs,
+  core_cpu, core_memory, core_memory;
 type
   // allocated simulation objects and its types
   TProcInfo = record
@@ -70,21 +65,6 @@ function RemoveSpace(const AString: string): string;
 function FormatHexValue(const AValue: string; ADigit: Byte; var AResult: string): Boolean;
 
 implementation
-
-{$IFDEF WINDOWS}
-  function SHGetFolderPath(hwndOwner: HWND; nFolder: Integer; hToken: THandle;
-           dwFlags: DWORD; pszPath: LPTSTR): HRESULT; stdcall;
-           external 'Shell32.dll' name 'SHGetFolderPathA';
-
-  function GetUserProfile: string;
-  var
-    Buffer: array[0..MAX_PATH] of Char;
-  begin
-    FillChar(Buffer, SizeOf(Buffer), 0);
-    ShGetFolderPath(0, CSIDL_PROFILE, 0, SHGFP_TYPE_CURRENT, buffer);
-    Result := string(PChar(@buffer));
-  end;
-{$ENDIF}
 
 // GET SYSTEM LANGUAGE
 function GetLang: string;

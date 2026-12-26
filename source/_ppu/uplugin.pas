@@ -16,8 +16,8 @@ unit uplugin;
 {$I define.pas}
 interface
 uses
-  Classes, FileUtil, StrUtils, SysUtils, Generics.Collections, dynlibs, core_cpu,
-  core_memory, core_ioport;
+  Classes, FileUtil, Generics.Collections, StrUtils, SysUtils, dynlibs, core_cpu,
+  core_ioport, core_memory;
 type
   // procedural types pointing to the plugin entry point
   TIOPortCreateFunc = function: TIOPort; CALLTYPE;

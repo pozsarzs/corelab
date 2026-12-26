@@ -132,7 +132,7 @@ var
   begin
     with AINIFile do
       if not IsSave
-        then AValue := StringToColor(ReadString(ASection, AKey, ADefault))
+        then AValue := StringToColorDef(ReadString(ASection, AKey, ADefault), StringToColor(ADefault))
         else WriteString(ASection, AKey, ColorToString(AValue));
   end;
 
@@ -289,11 +289,15 @@ var
   INIFile: TINIFile;
 begin
   Result := True;
-  INIFile := TINIFile.Create(AFilename);
   try
-    Result := INIFileHandler(INIFILE, AppConfig, False);
-  finally
-    INIFile.Free;
+    INIFile := TINIFile.Create(AFilename);
+    try
+      Result := INIFileHandler(INIFILE, AppConfig, False);
+    finally
+      INIFile.Free;
+    end;
+  except
+    Result := False;
   end;
 end;
 

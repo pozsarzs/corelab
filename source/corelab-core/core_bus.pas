@@ -28,13 +28,14 @@ type
     Status:     string[31];
   end;
   // Type of system bus
-  TBusType = (btStandard, btMCS4);
+  TBusType = (btStandard, btMCS4, btMPI);
   TBusTypeHelper = type helper for TBusType
     function ToString: string;
     function FromString(const Value: string): TBusType;
   end;
   { IStandardBus }
   IStandardBus = interface
+    // standard bus
     ['{A5E6D0B3-4A8B-4C6A-8F51-8D37B1C81234}']
     // memory functions
     function ReadMemory(AAddress: DWord): Byte;
@@ -45,6 +46,7 @@ type
   end;
   { IMCS4Bus }
   IMCS4Bus = interface
+    // Intel MCS-4 bus
     ['{923A5391-77FD-41FB-B935-046D62F45C18}']
     // common addressing
     procedure SendSRC(AAddress: Byte);
@@ -59,6 +61,15 @@ type
     function ReadROMIOPort: Byte;
     procedure WriteROMIOPort(AData: Byte);
   end;
+  { IMPIBus }
+  IMPIBus = interface
+    // Магистраль параллельного интерфейса
+    ['{59B65CA4-D9B2-44FB-A85A-A2C25006DCED}']
+    // memory and memory mapped I/O functions
+    function ReadByte(AAddress: DWord; out AReply: Boolean; AHaltMode: Boolean = False): Byte;
+    procedure WriteByte(AAddress: DWord; AValue: Byte; out AReply: Boolean; AHaltMode: Boolean = False);
+    function ReadWord(AAddress: DWord; out AReply: Boolean; AHaltMode: Boolean = False): Word;
+    procedure WriteWord(AAddress: DWord; AValue: Word; out AReply: Boolean; AHaltMode: Boolean = False);  end;
 
 implementation
 

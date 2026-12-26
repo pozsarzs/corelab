@@ -172,8 +172,15 @@
         <CursorPos X="5" Y="211"/>
         <UsageCount Value="10"/>
       </Unit>
+      <Unit>
+        <Filename Value="../corelab-core/core_bus.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="52"/>
+        <CursorPos X="5" Y="64"/>
+        <UsageCount Value="10"/>
+      </Unit>
     </Units>
-    <JumpHistory HistoryIndex="25">
+    <JumpHistory HistoryIndex="24">
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="968" TopLine="958"/>
@@ -249,10 +256,6 @@
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="892" Column="18" TopLine="872"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="1044" Column="3" TopLine="1078"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>

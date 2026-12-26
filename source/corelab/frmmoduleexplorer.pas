@@ -29,13 +29,13 @@ type
     MenuItem5:        TMenuItem;
     MenuItem6:        TMenuItem;
     MenuItem7:        TMenuItem;
-    MenuItem8: TMenuItem;
-    MenuItem9: TMenuItem;
+    MenuItem8:        TMenuItem;
+    MenuItem9:        TMenuItem;
     PopupMenu1:       TPopupMenu;
     Separator1:       TMenuItem;
     Separator2:       TMenuItem;
     Separator3:       TMenuItem;
-    Separator4: TMenuItem;
+    Separator4:       TMenuItem;
     Splitter1:        TSplitter;
     TreeView1:        TTreeView;
     ValueListEditor1: TValueListEditor;

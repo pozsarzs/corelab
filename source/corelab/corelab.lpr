@@ -14,14 +14,15 @@
 program corelab;
 {$MODE OBJFPC}{$H+}
 uses
-  CMem, cthreads, Dialogs, Interfaces, Forms, ModLCLTranslator,
-  SysUtils, StdCtrls, lhelpcontrolpkg, {crt,} convert, breakpointframe,
-  commandengine, frmabout, frmbpmanager, frmbuslogger, frmcaption, frmclasslist,
-  frmexdepmemory, frmhexviewer, frmintlogger, frmiomapping, frmloadsavememory,
-  frmmain, frmmoduleexplorer, frmmodulelist, frmproperties, frmrdwrioport,
-  frmregviewer, frmrunlogger, frmscriptconsole, frmscripteditor, frmsettings,
-  scriptengine, scriptruntime, simulationthread, ucommon, uconfig, uintelhex,
-  uplugin, uproperties, usysconsole;
+  CMem, {$IFDEF WINDOWS}Windows,{$ENDIF} {$IFDEF UNIX} CThreads, {$ENDIF}
+  Dialogs, Interfaces, Forms, ModLCLTranslator, SysUtils, StdCtrls,
+  breakpointframe, commandengine, convert, frmabout, frmbpmanager, frmbuslogger,
+  frmcaption, frmclasslist, frmexdepmemory, frmhexviewer, frmintlogger,
+  frmiomapping, frmloadsavememory, frmmain, frmmoduleexplorer, frmmodulelist,
+  frmproperties, frmrdwrioport, frmregviewer, frmrunlogger, frmscriptconsole,
+  frmscripteditor, frmsettings, lhelpcontrolpkg, scriptengine, scriptruntime,
+  simulationthread, ucommon, uconfig, uintelhex, uplugin, uproperties,
+  usysconsole;
 const
   PRGCOPY = 'Copyright (C) 2026 Pozsar Zsolt';
   PRGHOME = 'https://pozsarzs.github.io/corelab';
@@ -76,18 +77,19 @@ var
 begin
   if Mode then Message := MSG07 else
   begin
-    Message := MSG08 + ':' + #13 + #10;
-    Message := Message + ' ' + ExeName + MSG09 + ' ' + MSG10 + #13 + #10 + #13 + #10;
+    Message := MSG08 + ':' + LineEnding;
+    Message := Message + ' ' + ExeName + MSG09 + MSG10 + LineEnding + LineEnding;
     Message := Message + MSG11;
     for b := Low(PARAMS) to High(PARAMS) do
-      Message := Message + #13 + #10 + '  ' +
+      Message := Message + LineEnding + '  ' +
                  PARAMS[b, 1] + ', ' + PARAMS[b, 2] + ': ' + PARAMS[b, 3];
   end;
   {$IFDEF UNIX}
     writeln(Message);
   {$ELSE}
     Caption := MSG01;
-    Application.MessageBox(PChar(Message), PChar(Caption));
+    MessageBoxW(0, PWideChar(UTF8Decode(Message)), PWideChar(UTF8Decode(Caption)),
+      MB_OK or MB_ICONINFORMATION);
   {$ENDIF}
 end;
 
@@ -105,7 +107,7 @@ var
   {$ENDIF}
 begin
   Message := PRGNAME + ' v' + PRGVERS + ' * ' + MSG01 + LineEnding;
-  Message := Message + PRGCOPY + '<' + PRGHOME + '>' + LineEnding + LineEnding;
+  Message := Message + PRGCOPY + ' <' + PRGHOME + '>' + LineEnding + LineEnding;
   Message := Message +  MSG02 + {$I %DATE%} + ' ' + {$I %TIME%} + LineEnding;
   if Length(Username) > 0 then
   begin
@@ -120,7 +122,8 @@ begin
     writeln(Message);
   {$ELSE}
     Caption := MSG01;
-    Application.MessageBox(PChar(Message), PChar(Caption));
+    MessageBoxW(0, PWideChar(UTF8Decode(Message)), PWideChar(UTF8Decode(Caption)),
+      MB_OK or MB_ICONINFORMATION);
   {$ENDIF}
 end;
 
@@ -153,7 +156,7 @@ begin
         end else
         if (ParamStr(i) = PARAMS[3, 1]) or (ParamStr(i) = PARAMS[3, 2]) then
         begin
-          if i < ParamCount then
+          if (i < ParamCount) and (Copy(ParamStr(i + 1), 1, 1) <> '-') then
           begin
             Inc(i);
             if DirectoryExists(ParamStr(i), True) then PluginDir := ParamStr(i);

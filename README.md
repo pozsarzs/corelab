@@ -64,9 +64,9 @@ The second release is planned to include the following changes:
 - [ ] MOS Technology 6502 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O).
 
 Experimental things:
-- [ ] 16-bit data bus in addition to the existing two,
-- [ ] К1801ВМ1 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O),
-- [ ] К1801ВМ2 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O),
+- [ ] 16-bit data bus in addition to the existing two (Магистраль параллельного интерфейса)
+- [ ] К1801ВМ1 processor class and plugin (16 bit Neumann, little-endian, memory-mapped I/O),
+- [ ] К1801ВМ2 processor class and plugin (16 bit Neumann, little-endian, memory-mapped I/O),
 - [ ] К1801ВП1-033 PIO interface class and plugin,
 - [ ] К1801ВП1-035 PIO interface class and plugin.
 

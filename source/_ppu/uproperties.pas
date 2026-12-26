@@ -34,7 +34,6 @@ implementation
 initialization
   // I/O port
   SetLength(IOPropertyInfoArray, 17);
-begin
   with IOPropertyInfoArray[0] do
   begin
     Name := 'ModName';
@@ -191,7 +190,7 @@ begin
   SetLength(PPropertyInfoArray, 14);
   with PPropertyInfoArray[0] do
   begin
-    Name := 'Modname';
+    Name := 'ModName';
     DataType := dtPChar;
     Writable := False;
   end;
