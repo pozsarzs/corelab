@@ -46,5 +46,4 @@ begin
   inherited Destroy;
 end;
 
-begin
 end.

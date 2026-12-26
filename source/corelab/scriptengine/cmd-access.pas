@@ -19,6 +19,7 @@ var
   VAddress: Variant;
   WAddress: DWord;
 begin
+  if not Assigned(FReadPortFunc) then exit;
   with AActionContext do
   begin
     HasError := True;
@@ -29,23 +30,19 @@ begin
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
-      // read data from port via SysBus
-      Data := FReadPortFunc(DWord(WAddress));
-      // store in accumulator
-      if not FScriptRuntime.SetRegister('A', Data, False) then Exit;
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then Exit;
-      // read data from port via SysBus
-      Data := FReadPortFunc(WAddress);
-      // store in accumulator
-      if not FScriptRuntime.SetRegister('A', Data, False) then Exit;
+      if not TryStrToDWord(SArg1, WAddress) then exit;
     end;
+    // read data from port via SysBus
+    Data := FReadPortFunc(WAddress);
+    // store in accumulator
+    if not FScriptRuntime.SetRegister('A', Data, False) then exit;
     HasError := False;
   end;
 end;
@@ -57,6 +54,7 @@ var
   VAddress: Variant;
   WAddress: DWord;
 begin
+  if not Assigned(FWritePortFunc) then exit;
   with AActionContext do
   begin
     HasError := True;
@@ -68,27 +66,21 @@ begin
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
-      // data in accumulator
-      if not FScriptRuntime.GetRegister('A', Data) then Exit;
-      // check data type
-      if not TryStrToInt(VarToStr(Data), IData) then Exit;
-      // write data to port via SysBus
-      FWritePortProc(WAddress, Byte(IData));
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then Exit;
-      // data in accumulator
-      if not FScriptRuntime.GetRegister('A', Data) then Exit;
-      // check data type
-      if not TryStrToInt(VarToStr(Data), IData) then Exit;
-      // write data to port via SysBus
-      FWritePortProc(WAddress, Byte(IData));
+      if not TryStrToDWord(SArg1, WAddress) then exit;
     end;
+    // data in accumulator
+    if not FScriptRuntime.GetRegister('A', Data) then exit;
+    // check data type
+    if not TryStrToInt(VarToStr(Data), IData) then exit;
+    // write data to port via SysBus
+    FWritePortProc(WAddress, Byte(IData));
     HasError := False;
   end;
 end;
@@ -109,22 +101,22 @@ begin
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
       // read data from memory via SysBus
       Data := FReadMemoryFunc(WAddress);
       // store in accumulator
-      if not FScriptRuntime.SetRegister('A', Data, False) then Exit;
+      if not FScriptRuntime.SetRegister('A', Data, False) then exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then Exit;
+      if not TryStrToDWord(SArg1, WAddress) then exit;
       // read data from memory via SysBus
       Data := FReadMemoryFunc(WAddress);
       // store in accumulator
-      if not FScriptRuntime.SetRegister('A', Data, False) then Exit;
+      if not FScriptRuntime.SetRegister('A', Data, False) then exit;
     end;
     HasError := False;
   end;
@@ -148,24 +140,24 @@ begin
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
       // data in accumulator
-      if not FScriptRuntime.GetRegister('A', Data) then Exit;
+      if not FScriptRuntime.GetRegister('A', Data) then exit;
       // check value type
-      if not TryStrToInt(VarToStr(Data), IData) then Exit;
+      if not TryStrToInt(VarToStr(Data), IData) then exit;
       // write data to memory via SysBus
       FWriteMemoryProc(WAddress, Byte(IData));
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then Exit;
+      if not TryStrToDWord(SArg1, WAddress) then exit;
       // data in accumulator
-      if not FScriptRuntime.GetRegister('A', Data) then Exit;
+      if not FScriptRuntime.GetRegister('A', Data) then exit;
       // check value type
-      if not TryStrToInt(VarToStr(Data), IData) then Exit;
+      if not TryStrToInt(VarToStr(Data), IData) then exit;
       // write data to memory via SysBus
       FWriteMemoryProc(WAddress, Byte(IData));
     end;
@@ -182,16 +174,16 @@ begin
     HasError := True;
     Data := 0;
     // get and check arguments
-    if not ChkRegName(SArg1, False) then Exit;
+    if not ChkRegName(SArg1, False) then exit;
     if ChkRegName(SArg2, True) then
     begin
       // register 2 -> register 1
-      if not FScriptRuntime.GetRegister(SArg2[3], Data) then Exit;
-      if not FScriptRuntime.SetRegister(SArg1[2], Data, False) then Exit;
+      if not FScriptRuntime.GetRegister(SArg2[3], Data) then exit;
+      if not FScriptRuntime.SetRegister(SArg1[2], Data, False) then exit;
     end else
     begin
       // value -> register 1
-      if not FScriptRuntime.SetRegister(SArg1[2], SArg2, False) then Exit;
+      if not FScriptRuntime.SetRegister(SArg1[2], SArg2, False) then exit;
     end;
     HasError := False;
   end;
@@ -207,12 +199,12 @@ begin
     Temp1 := 0;
     Temp2 := 0;
     // get and check arguments
-    if not (ChkRegName(SArg1, True) and ChkRegName(SArg2, True)) then Exit;
+    if not (ChkRegName(SArg1, True) and ChkRegName(SArg2, True)) then exit;
     // swap register content
-    if not FScriptRuntime.GetRegister(SArg1[3], Temp1) then Exit;
-    if not FScriptRuntime.GetRegister(SArg2[3], Temp2) then Exit;
-    if not FScriptRuntime.SetRegister(SArg1[3], Temp2, False) then Exit;
-    if not FScriptRuntime.SetRegister(SArg2[3], Temp1, False) then Exit;
+    if not FScriptRuntime.GetRegister(SArg1[3], Temp1) then exit;
+    if not FScriptRuntime.GetRegister(SArg2[3], Temp2) then exit;
+    if not FScriptRuntime.SetRegister(SArg1[3], Temp2, False) then exit;
+    if not FScriptRuntime.SetRegister(SArg2[3], Temp1, False) then exit;
     HasError := False;
   end;
 end;

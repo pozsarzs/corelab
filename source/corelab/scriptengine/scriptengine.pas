@@ -25,6 +25,7 @@ type
   TScriptEngine = class(TCommandEngine)
   private
     function ChkRegName(var ARegName: string; ARepr: Boolean): Boolean;
+    function StripInlineComment(const ALine: string): string;
   protected
     // access
     procedure CmdRDIO(AActionContext: TActionContext);
@@ -86,16 +87,55 @@ function TScriptEngine.ChkRegName(var ARegName: string; ARepr: Boolean): Boolean
 const
   NL = 2;
   NP = 'R';
+var
+  s: string;
 begin
   Result := False;
+  s := UpperCase(ARegName);
   if ARepr then
   begin
-    if Length(ARegName) = (NL + 1) then
-      if (ARegName[1] + ARegName[2] = '$' + NP) then Result := True;
+    if Length(s) = (NL + 1) then
+      if (s[1] = '$') and (s[2] = NP) and (s[3] in ['0'..'9', 'A'..'F']) then
+        Result := True;
   end else
   begin
-    if Length(ARegName) = NL then
-      if ARegName[1] = NP then Result := True;
+    if Length(s) = NL then
+      if (s[1] = NP) and (s[2] in ['0'..'9', 'A'..'F']) then
+        Result := True;
+  end;
+end;
+
+// REMOVE INLINE COMMENT OUTSIDE QUOTES
+function TScriptEngine.StripInlineComment(const ALine: string): string;
+var
+  i:           Integer;
+  InQuote:     Boolean;
+  InQuoteChar: Char;
+begin
+  Result := ALine;
+  InQuote := False;
+  InQuoteChar := #0;
+  for i := 1 to Length(Result) do
+  begin
+    if InQuote then
+    begin
+      if Result[i] = InQuoteChar then
+      begin
+        InQuote := False;
+        InQuoteChar := #0;
+      end;
+    end else
+    begin
+      if (Result[i] = '''') or (Result[i] = '"') then
+      begin
+        InQuote := True;
+        InQuoteChar := Result[i];
+      end else if Result[i] = ';' then
+      begin
+        Delete(Result, i, MaxInt);
+        Break;
+      end;
+    end;
   end;
 end;
 
@@ -128,6 +168,7 @@ end;
 // DESTROY TSCRIPTENGINE INSTANCE
 destructor TScriptEngine.Destroy;
 begin
+  FScriptRuntime.Free;
   inherited Destroy;
 end;
 
@@ -144,132 +185,130 @@ var
   Tokens:        TTokenList;
 begin
   Result := 0;
-  // empty line or comment
-  if (Trim(ALine) = '') or (ALine[1] = '#') or (ALine[1] = ';') then exit;
-  // remove comment at end of line
-  Line := ALine;
-  i := Pos(';', Line);
-  if i > 0 then Delete(Line, i, MaxInt);
-  // get tokens to a TTokenList instance
-  Tokens := FParser.Tokenize(Line);
   try
-    // if no any token
-    if Tokens.Count = 0 then exit;
-    // get name of command
-    CommandName := LowerCase(Tokens[0].RawText);
-    // some internal commands
-    {...}
-    // LABEL: labels
-    if CommandName[Length(CommandName)] = ':' then
-    begin
-      Result := 0;
-      Exit;
-    end;
-    // HELP command
-    if CommandName = 'help' then
-    begin
-      // command list
-      if Tokens.Count = 1 then
+    // empty line or full-line comment
+    Line := Trim(ALine);
+    if (Line = '') or (Line[1] = '#') or (Line[1] = ';') then exit;
+    // remove inline comment outside quotes
+    Line := StripInlineComment(Line);
+    // get tokens to a TTokenList instance
+    Tokens := FParser.Tokenize(Line);
+    try
+      // if no any token
+      if Tokens.Count = 0 then exit;
+      // get name of command
+      CommandName := LowerCase(Tokens[0].RawText);
+      // LABEL: labels
+      if CommandName[Length(CommandName)] = ':' then
       begin
-        InfoList := TStringList.Create;
-        try
-          for Command in FRegistry.Commands.Values do
-            InfoList.Add(Format('%-10s %s', [Command.Name, Command.Description]));
-          InfoList.Sort;
-          for i := 0 to InfoList.Count -1 do
-            Form12.WriteMessage(InfoList.Strings[i]);
-          Result := 0;
-          Exit;
-        finally
-          InfoList.Free
-        end;
+        Result := 0;
+        exit;
       end;
-      // command info
-      Command := FRegistry.FindCommand(Tokens[1].RawText);
+      // HELP command
+      if CommandName = 'help' then
+      begin
+        // command list
+        if Tokens.Count = 1 then
+        begin
+          InfoList := TStringList.Create;
+          try
+            for Command in FRegistry.Commands.Values do
+              InfoList.Add(Format('%-10s %s', [Command.Name, Command.Description]));
+            InfoList.Sort;
+            for i := 0 to InfoList.Count - 1 do
+              Form12.WriteMessage(InfoList.Strings[i]);
+            Result := 0;
+            exit;
+          finally
+            InfoList.Free;
+          end;
+        end;
+        // command info
+        Command := FRegistry.FindCommand(Tokens[1].RawText);
+        if Command = nil then
+        begin
+          Result := -1;
+          exit;
+        end;
+        with Command do
+        begin
+          InfoText := Name + LineEnding +
+                      '  ' + Description + LineEnding +
+                      '  Syntax: ' + Syntax + LineEnding;
+          if Scope = [csCommandLine, csScript]
+            then InfoText := InfoText + '  Scope:  Everywhere'
+            else if Scope = [csScript]
+              then InfoText := InfoText + '  Scope:  Script only'
+              else if Scope = [csCommandLine]
+                then InfoText := InfoText + '  Scope:  Interactive only';
+        end;
+        Form12.WriteMessage(InfoText);
+        Result := 0;
+        exit;
+      end;
+      // find command object in CommandRegistry
+      Command := FRegistry.FindCommand(CommandName);
+      // unknown command
       if Command = nil then
       begin
         Result := -1;
-        Exit;
+        exit;
       end;
-      with Command do
+      // cannot be used in script
+      if not (csScript in Command.Scope) then
       begin
-        InfoText := Name + LineEnding +
-                    '  ' + Description + LineEnding +
-                    '  Syntax: ' + Syntax + LineEnding;
-        if Scope = [csCommandLine, csScript]
-          then InfoText := InfoText + '  Scope:  Everywhere'
+        Result := -3;
+        exit;
+      end;
+      // argument number error
+      if (Tokens.Count - 1) < Command.RequiredArgs then
+      begin
+        Result := -4;
+        exit;
+      end;
+      // cannot run under simulation
+      if not ((Form1.SimulationThread1.Mode = smNone) or
+             ((Form1.SimulationThread1.Mode <> smNone) and Command.AllowedUnderCPURun)) then
+      begin
+        Result := -5;
+        exit;
+      end;
+      // cannot be used in script operation mode
+      if not (omScript in Command.AllowedOpModes) then
+      begin
+        Result := -7;
+        exit;
+      end;
+      // arguments and calling
+      ActionContext := TActionContext.Create;
+      try
+        // set caller
+        ActionContext.ActionSource := asScript;
+        // arguments
+        with ActionContext do
+        begin
+          SArg1 := '';
+          SArg2 := '';
+          DArg1 := 0;
+          DArg2 := 0;
+          if Tokens.Count > 1 then SArg1 := Tokens[1].RawText;
+          if Tokens.Count > 2 then SArg2 := Tokens[2].RawText;
+          if Assigned(Command.Operation) then
+            Command.Operation(ActionContext)
           else
-            if Scope = [csScript]
-              then InfoText := InfoText + '  Scope:  Script only'
-              else
-                if Scope = [csCommandLine]
-                  then InfoText := InfoText + '  Scope:  Interactive only';
-      end;
-      Form12.WriteMessage(InfoText);
-      Result := 0;
-      Exit;
-    end;
-    // find command object in CommandRegistry
-    Command := FRegistry.FindCommand(CommandName);
-    // unknown command
-    if Command = nil then
-    begin
-      Result := -1;
-      Exit;
-    end;
-    // cannot be used in script
-    if not (csScript in Command.Scope) then
-    begin
-      Result := -3;
-      Exit;
-    end;
-    // argument number error
-    if (Tokens.Count - 1) < Command.RequiredArgs then
-    begin
-      Result := -4;
-      Exit;
-    end;
-    // cannot run under simulation
-    if not ((Form1.SimulationThread1.Mode = smNone) or
-           ((Form1.SimulationThread1.Mode <> smNone) and Command.AllowedUnderCPURun))
-    then
-    begin
-      Result := -5;
-      Exit;
-    end;
-    // cannot be used in script operation mode
-    if not (omScript in Command.AllowedOpModes) then
-    begin
-      Result := -7;
-      Exit;
-    end;
-    // arguments and calling
-    ActionContext := TActionContext.Create;
-    try
-      // set caller
-      ActionContext.ActionSource := asScript;
-      // arguments
-      with ActionContext do
-      begin
-        SArg1 := '';
-        SArg2 := '';
-        DArg1 := 0;
-        DArg2 := 0;
-        if Tokens.Count > 1 then SArg1 := Tokens[1].RawText;
-        if Tokens.Count > 2 then SArg2 := Tokens[2].RawText;
-        // for debug only
-        // Form12.WriteMessage(Tokens[0].RawText + ' ' + SArg1 + ' ' + SArg2);
-        Command.Operation(ActionContext);
-        // command run error
-        if HasError then Result := -8 else Result := 0;
+            HasError := True;
+          // command run error
+          if HasError then Result := -8 else Result := 0;
+        end;
+      finally
+        ActionContext.Free;
       end;
     finally
-      ActionContext.Free;
+      Tokens.Free;
     end;
   finally
-    Tokens.Free;
+    FLastexitCode := Result;
   end;
-  FLastExitCode := Result;
 end;
 
 // PREPARE RUNNING
@@ -279,24 +318,29 @@ var
   s: string;
 begin
   Result := True;
+  BadLabel := '';
   FScriptRuntime.ClearLabelTable;
   // collecting labels
   for i := 0 to AScriptBuffer.Count - 1 do
   begin
-    s := UpperCase(Trim(AScriptBuffer[i]));
+    s := Trim(AScriptBuffer[i]);
+    if (s = '') or (s[1] = '#') or (s[1] = ';') then Continue;
+    s := UpperCase(Trim(StripInlineComment(s)));
     if (s <> '') and (Pos(':', s) = Length(s)) then
     begin
-      if (Pos(#32, s) > 0) or (Pos(#9, s) > 0) then
+      if (Length(s) = 1) or (Pos(#32, s) > 0) or (Pos(#9, s) > 0) then
       begin
         // bad label name
+        BadLabel := s;
         Result := False;
-        Exit;
+        exit;
       end;
       if not FScriptRuntime.AddLabel(Copy(s, 1, Length(s) - 1), i) then
       begin
         // duplicated label name
+        BadLabel := Copy(s, 1, Length(s) - 1);
         Result := False;
-        Exit;
+        exit;
       end;
     end;
   end;

@@ -27,7 +27,7 @@
   |:--:|--------|-------------------|
   | C  |Carry   |Overflow or carry. |
   | Z  |Zero    |The result is zero.| }
-  
+
 unit scriptruntime;
 {$MODE OBJFPC}{$H+}
 interface
@@ -44,7 +44,7 @@ type
     FCallStack:    TCallStack;                                          // stack
     FLabelTable:   TLabelTable;                                        // labels
     FMainEnded:    Boolean;                 // disable inst. execution after END
-    FScriptExited: Boolean;                // disable inst. execution after EXIT
+    FScriptexited: Boolean;                // disable inst. execution after EXIT
   public
     constructor Create; virtual;
     destructor Destroy; override;
@@ -61,15 +61,15 @@ type
     function PushCallStack(ALine: Integer): Boolean;
     function PopCallStack(out ALine: Integer): Boolean;
     property MainEnded: Boolean read FMainEnded write FMainEnded;
-    property ScriptExited: Boolean read FScriptExited write FScriptExited;
+    property Scriptexited: Boolean read FScriptexited write FScriptexited;
   end;
 const
   FlagNames:         string[8] = '000000CZ';
   FGenRegsWriteable: array['0'..'9'] of Boolean = (true, true, true, true,
-                                                  true, true, true, true,
-                                                  true, true);
+                                                   true, true, true, true,
+                                                   true, true);
   FSysRegsWriteable: array['A'..'F'] of Boolean = (true, false, false, false,
-                                                  false, false);
+                                                   false, false);
 
 implementation
 
@@ -79,6 +79,8 @@ implementation
 constructor TScriptRuntime.Create;
 begin
   inherited Create;
+  FMainEnded := False;
+  FScriptexited := False;
   ClearRegisters;
   FCallStack := TCallStack.Create;
   FLabelTable := TLabelTable.Create;
@@ -101,11 +103,11 @@ end;
 // GET FLAG
 function TScriptRuntime.GetFlag(const ARegName: Char; var ATarget: Boolean): Boolean;
 var
-  i, bit:   Integer;
-  v:        Variant;
+  i, bit: Integer;
+  v:      Variant;
 begin
   Result := False;
-  if ARegName = '0' then Exit;
+  if ARegName = '0' then exit;
   bit := -1;
   // search flag
   for i := 1 to 8 do
@@ -117,7 +119,7 @@ begin
     end;
   end;
   // no such flag
-  if bit < 0 then Exit;
+  if bit < 0 then exit;
   // return with flag status
   if GetRegister('F', v) then
     if VarType(v) in [varByte] then
@@ -130,11 +132,11 @@ end;
 // SET FLAG
 function TScriptRuntime.SetFlag(const ARegName: Char; AState: Boolean): Boolean;
 var
-  i, bit:   Integer;
-  v:        Variant;
+  i, bit: Integer;
+  v:      Variant;
 begin
   Result := False;
-  if ARegName = '0' then Exit;
+  if ARegName = '0' then exit;
   bit := -1;
   // search flag
   for i := 1 to 8 do
@@ -146,7 +148,7 @@ begin
     end;
   end;
   // no such flag
-  if bit < 0 then Exit;
+  if bit < 0 then exit;
   // set flag status
   if GetRegister('F', v) then
     if VarType(v) in [varByte] then
@@ -154,7 +156,7 @@ begin
       if AState
         then v := v or (1 shl bit)
         else v := v and not (1 shl bit);
-        if SetRegister('F', Byte(v), True) then Result := True;
+      if SetRegister('F', Byte(v), True) then Result := True;
     end;
 end;
 
@@ -164,10 +166,10 @@ var
   c: Char;
 begin
   // R0-9
-  for c:='0' to '9' do FGenRegs[c] := '';
+  for c := '0' to '9' do FGenRegs[c] := '';
   // RA-F
-  for c:='A' to 'B' do FSysRegs[c] := '';
-  for c:='C' to 'E' do FSysRegs[c] := 0;
+  for c := 'A' to 'B' do FSysRegs[c] := '';
+  for c := 'C' to 'E' do FSysRegs[c] := 0;
   ClearFlags;
 end;
 
@@ -178,8 +180,8 @@ var
 begin
   Result := False;
   c := UpCase(ARegName);
-  if not (c in ['0'..'9', 'A'..'F']) then Exit;
-  if c = 'E' then FSysRegs['E'] := Random(256);
+  if not (c in ['0'..'9', 'A'..'F']) then exit;
+  if c = 'E' then FSysRegs['E'] := Byte(Random(256));
   if c < 'A' then ATarget := FGenRegs[c] else ATarget := FSysRegs[c];
   Result := True;
 end;
@@ -191,18 +193,23 @@ var
 begin
   Result := False;
   c := UpCase(ARegName);
-  if not (c in ['0'..'9', 'A'..'F']) then Exit;
-  if c <> 'E' then
+  if not (c in ['0'..'9', 'A'..'F']) then exit;
+  if c = 'E' then exit;
+  if c < 'A' then
   begin
-    if c < 'A' then
+    if AForce or FGenRegsWriteable[c] then
     begin
-      if AForce or FGenRegsWriteable[c] then FGenRegs[c] := AValue;
-    end else
+      FGenRegs[c] := AValue;
+      Result := True;
+    end;
+  end else
+  begin
+    if AForce or FSysRegsWriteable[c] then
     begin
-      if AForce or FSysRegsWriteable[c] then FSysRegs[c] := AValue;
+      FSysRegs[c] := AValue;
+      Result := True;
     end;
   end;
-  Result := True;
 end;
 
 // CLEAR LABEL TABLE
@@ -219,7 +226,7 @@ var
 begin
   LabelName := UpperCase(AName);
   Result := not FLabelTable.TryGetValue(LabelName, i);
-  if Result then FlabelTable.Add(LabelName, ALine);
+  if Result then FLabelTable.Add(LabelName, ALine);
 end;
 
 // FIND LABEL IN TABLE

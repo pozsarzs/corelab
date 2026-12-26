@@ -15,14 +15,14 @@ unit commandengine;
 {$MODE OBJFPC}{$H+}
 interface
 uses
-  SysUtils, Classes, base64, command, commandparser, commandregistry, uactcontext,
+  Classes, SysUtils, base64, command, commandparser, commandregistry, uactcontext,
   ucommon, token;
 type
   { TCommandEngine }
   TCommandEngine = class
   protected
-    FExitRequested: Boolean;
-    FLastExitCode:  Integer;
+    FexitRequested: Boolean;
+    FLastexitCode:  Integer;
     FOpMode:        TOpMode;
     FParser:        TCommandParser;
     FRegistry:      TCommandRegistry;
@@ -30,11 +30,11 @@ type
   public
     constructor Create; virtual;
     destructor Destroy; override;
-    function ExecuteLine(const ALine: string): Integer;  virtual;
-    property ExitRequested: Boolean read FExitRequested;
+    function ExecuteLine(const ALine: string): Integer; virtual;
+    property exitRequested: Boolean read FexitRequested;
     property OpMode: TOpMode write FOpMode;
     property Registry: TCommandRegistry read FRegistry write FRegistry;
-    property LastExitCode: Integer read FLastExitCode;
+    property LastexitCode: Integer read FLastexitCode;
     property RunningMode: TCommandScope read FRunningMode write FRunningMode;
   end;
 
@@ -48,6 +48,9 @@ uses
 constructor TCommandEngine.Create;
 begin
   inherited Create;
+  FexitRequested := False;
+  FLastexitCode := 0;
+  FOpMode := omInteractive;
   FRegistry := TCommandRegistry.Create;
   // commands
   with FRegistry do
@@ -75,9 +78,11 @@ end;
 function TCommandEngine.ExecuteLine(const ALine: string): Integer;
 var
   ActionContext: TActionContext;
-  Command:       TCommand;  
+  Command:       TCommand;
   CommandName:   string;
   i:             Integer;
+  InQuote:       Boolean;
+  InQuoteChar:   Char;
   InfoText:      string;
   InfoList:      TStringList;
   Line:          string;
@@ -87,141 +92,167 @@ const
   line2 = 'IHdobyBkZWRpY2F0ZWQgYSBncmVhdCBkZWFsIG9mIHZhbHVhYmxlIHRpbWUgdG8gbWUgYmVmb3JlIGhpcyByZXRpcmVtZW50Lg==';
 begin
   Result := 0;
-  // empty line or comment
-  if (Trim(ALine) = '') or (ALine[1] = '#') or (ALine[1] = ';') then exit;
-  // remove comment at end of line
-  Line := ALine;
-  i := Pos(';', Line);
-  if i > 0 then Delete(Line, i, MaxInt);
-  // get tokens to a TTokenList instance
-  Tokens := FParser.Tokenize(Line);
   try
-    // if no any token
-    if Tokens.Count = 0 then exit;
-    // get name of command
-    CommandName := LowerCase(Tokens[0].RawText);
-    // some internal commands
-    if CommandName = 'gato' then
+    // empty line or full-line comment
+    Line := Trim(ALine);
+    if (Line = '') or (Line[1] = '#') or (Line[1] = ';') then exit;
+
+    // remove inline comment outside quotes
+    InQuote := False;
+    InQuoteChar := #0;
+    for i := 1 to Length(Line) do
     begin
-      Infotext := LineEnding + '  /\_/\' + LineEnding +' ( o.o )' + LineEnding +
-                  '  > ^ <' + LineEnding +'  /   \' +  LineEnding;
-      Form1.SysConsole1.WriteMessage(InfoText);
-      Result := 0;
-      Exit;
-    end;
-    if CommandName = 'jani' then
-    begin
-      Infotext :=  LineEnding +
-       DecodeStringBase64(line1) + LineEnding +
-       DecodeStringBase64(line2) + LineEnding;
-      Form1.SysConsole1.WriteMessage(InfoText);
-      Result := 0;
-      Exit;
-    end;
-    // at HELP command
-    if CommandName = 'help' then
-    begin
-      // command list
-      if Tokens.Count = 1 then
+      if InQuote then
       begin
-        InfoList := TStringList.Create;
-        try
-          for Command in FRegistry.Commands.Values do
-            InfoList.Add(Format('%-10s %s', [Command.Name, Command.Description]));
-          InfoList.Sort;
-          for i := 0 to InfoList.Count -1 do
-            Form1.SysConsole1.WriteMessage(InfoList.Strings[i]);
-          Result := 0;
-          Exit;
-        finally
-          InfoList.Free
+        if Line[i] = InQuoteChar then
+        begin
+          InQuote := False;
+          InQuoteChar := #0;
+        end;
+      end else
+      begin
+        if (Line[i] = '''') or (Line[i] = '"') then
+        begin
+          InQuote := True;
+          InQuoteChar := Line[i];
+        end else if Line[i] = ';' then
+        begin
+          Delete(Line, i, MaxInt);
+          Break;
         end;
       end;
-      // command info
-      Command := FRegistry.FindCommand(Tokens[1].RawText);
+    end;
+
+    // get tokens to a TTokenList instance
+    Tokens := FParser.Tokenize(Line);
+    try
+      // if no any token
+      if Tokens.Count = 0 then exit;
+      // get name of command
+      CommandName := LowerCase(Tokens[0].RawText);
+      // some internal commands
+      if CommandName = 'gato' then
+      begin
+        InfoText := LineEnding + '  /\_/\' + LineEnding + ' ( o.o )' + LineEnding +
+                    '  > ^ <' + LineEnding + '  /   \' + LineEnding;
+        Form1.SysConsole1.WriteMessage(InfoText);
+        Result := 0;
+        exit;
+      end;
+      if CommandName = 'jani' then
+      begin
+        InfoText := LineEnding +
+                    DecodeStringBase64(line1) + LineEnding +
+                    DecodeStringBase64(line2) + LineEnding;
+        Form1.SysConsole1.WriteMessage(InfoText);
+        Result := 0;
+        exit;
+      end;
+      // at HELP command
+      if CommandName = 'help' then
+      begin
+        // command list
+        if Tokens.Count = 1 then
+        begin
+          InfoList := TStringList.Create;
+          try
+            for Command in FRegistry.Commands.Values do
+              InfoList.Add(Format('%-10s %s', [Command.Name, Command.Description]));
+            InfoList.Sort;
+            for i := 0 to InfoList.Count - 1 do
+              Form1.SysConsole1.WriteMessage(InfoList.Strings[i]);
+            Result := 0;
+            exit;
+          finally
+            InfoList.Free;
+          end;
+        end;
+        // command info
+        Command := FRegistry.FindCommand(Tokens[1].RawText);
+        if Command = nil then
+        begin
+          Result := -1;
+          exit;
+        end;
+        with Command do
+        begin
+          InfoText := Name + LineEnding +
+                      '  ' + Description + LineEnding +
+                      '  Syntax: ' + Syntax + LineEnding;
+          if Scope = [csCommandLine, csScript]
+            then InfoText := InfoText + '  Scope:  Everywhere'
+            else if Scope = [csScript]
+              then InfoText := InfoText + '  Scope:  Script only'
+              else if Scope = [csCommandLine]
+                then InfoText := InfoText + '  Scope:  Command line only';
+        end;
+        Form1.SysConsole1.WriteMessage(InfoText);
+        Result := 0;
+        exit;
+      end;
+      // find command object in CommandRegistry
+      Command := FRegistry.FindCommand(CommandName);
+      // unknown command
       if Command = nil then
       begin
         Result := -1;
-        Exit;
+        exit;
       end;
-      with Command do
+      // cannot be used in command line
+      if not (csCommandLine in Command.Scope) then
       begin
-        InfoText := Name + LineEnding +
-                    '  ' + Description + LineEnding +
-                    '  Syntax: ' + Syntax + LineEnding;
-        if Scope = [csCommandLine, csScript]
-          then InfoText := InfoText + '  Scope:  Everywhere'
-          else
-            if Scope = [csScript]
-              then InfoText := InfoText + '  Scope:  Script only'
-              else
-                if Scope = [csCommandLine]
-                  then InfoText := InfoText + '  Scope:  Command line only';
+        Result := -2;
+        exit;
       end;
-      Form1.SysConsole1.WriteMessage(InfoText);
-      Result := 0;
-      Exit;
-    end;
-    // find command object in CommandRegistry
-    Command := FRegistry.FindCommand(CommandName);
-    // unknown command
-    if Command = nil then
-    begin
-      Result := -1;              
-      Exit;
-    end;    
-    // cannot be used in command line
-    if not (csCommandLine in Command.Scope) then
-    begin
-      Result := -2;
-      Exit;
-    end;
-    // argument number error
-    if (Tokens.Count - 1) <> Command.RequiredArgs then
-    begin
-      Result := -4;
-      Exit;
-    end;
-    // cannot run under simulation
-    if not ((Form1.SimulationThread1.Mode = smNone) or
-           ((Form1.SimulationThread1.Mode <> smNone) and Command.AllowedUnderCPURun))
-      then 
+      // argument number error
+      if (Tokens.Count - 1) <> Command.RequiredArgs then
+      begin
+        Result := -4;
+        exit;
+      end;
+      // cannot run under simulation
+      if not ((Form1.SimulationThread1.Mode = smNone) or
+             ((Form1.SimulationThread1.Mode <> smNone) and
+               Command.AllowedUnderCPURun)) then
       begin
         Result := -5;
-        Exit;
+        exit;
       end;
-    // cannot be used in interactive operation mode
-    if (not (omInteractive in Command.AllowedOpModes)) and
-       (FOpMode = omInteractive) then
-    begin
-      Result := -6;
-      Exit;
-    end;
-    // arguments and calling
-    ActionContext := TActionContext.Create;
-    try
-      // set caller 
-      ActionContext.ActionSource := asSysConsole;
-      // arguments
-      with ActionContext do
+      // cannot be used in current operation mode
+      if not (FOpMode in Command.AllowedOpModes) then
       begin
-        SArg1 := '';
-        SArg2 := '';
-        DArg1 := 0;
-        DArg2 := 0;
-        if Tokens.Count > 1 then SArg1 := Tokens[1].RawText;
-        if Tokens.Count > 2 then SArg2 := Tokens[2].RawText;
-        Command.Operation(ActionContext);
-        // command run error
-        if HasError then Result := -8 else Result := 0;
+        Result := -6;
+        exit;
+      end;
+      // arguments and calling
+      ActionContext := TActionContext.Create;
+      try
+        // set caller
+        ActionContext.ActionSource := asSysConsole;
+        // arguments
+        with ActionContext do
+        begin
+          SArg1 := '';
+          SArg2 := '';
+          DArg1 := 0;
+          DArg2 := 0;
+          if Tokens.Count > 1 then SArg1 := Tokens[1].RawText;
+          if Tokens.Count > 2 then SArg2 := Tokens[2].RawText;
+          if Assigned(Command.Operation)
+            then Command.Operation(ActionContext)
+            else HasError := True;
+          // command run error
+          if HasError then Result := -8 else Result := 0;
+        end;
+      finally
+        ActionContext.Free;
       end;
     finally
-      ActionContext.Free;
+      Tokens.Free;
     end;
   finally
-    Tokens.Free;
+    FLastexitCode := Result;
   end;
-  FLastExitCode := Result;
 end;
 
 end.

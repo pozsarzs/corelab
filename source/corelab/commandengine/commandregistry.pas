@@ -48,6 +48,7 @@ var
   Command: TCommand;
 begin
   for Command in FCommands.Values do Command.Free;
+  FCommands.Free;
   inherited Destroy;
 end;
 
@@ -64,5 +65,4 @@ begin
   FCommands.Add(LowerCase(ACommand.Name), ACommand);
 end;
 
-begin
 end.
