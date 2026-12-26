@@ -45,7 +45,7 @@ type
   public
     procedure RefreshColors;
     procedure RefreshContent;
-    property MemInstance: TMemory write SetFMemInstance;
+    property MemInstance: TMemory read FMemInstance write SetFMemInstance;
   end;
 var
   Form3: TForm3;

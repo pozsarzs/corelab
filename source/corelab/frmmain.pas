@@ -1186,6 +1186,8 @@ var
   ProcInfo: TProcInfo;
   MemInfo:  TMemInfo;
 begin
+  if Assigned(Form3) then Form3.MemInstance := nil;
+  if Assigned(Form11) then Form11.ProcInstance := nil;
   // destroy I/O port modules and theirs dictionary
   if Assigned(FPortInstanceDict) then
   begin
@@ -2296,12 +2298,13 @@ begin
   begin
     // create
     try
-      if Assigned(FProcPluginDict[ModuleType].FCreate) then
-      begin
-        ProcInfo.Processor := FProcPluginDict[ModuleType].FCreate();
-        ProcInfo.ModuleName := ModuleType;
-        ProcInfo.AttachedToBus := False;
-      end;
+      if not Assigned(FProcPluginDict[ModuleType].FCreate)
+        then raise Exception.Create('');
+      ProcInfo.Processor := FProcPluginDict[ModuleType].FCreate();
+      if not Assigned(ProcInfo.Processor)
+        then raise Exception.Create('');
+      ProcInfo.ModuleName := ModuleType;
+      ProcInfo.AttachedToBus := False;
     except
       // error
       Message := MSG01 + Format(MSG90, ['processor', InstanceName]);
@@ -2388,8 +2391,15 @@ var
   ProcInfo:     TProcInfo;
 begin
   InstanceName := AActionContext.SArg1;
+  if not FProcInstanceDict.TryGetValue(InstanceName, ProcInfo) then
+  begin
+    Message := MSG01 + Format(MSG101, [InstanceName]);
+    ShowMessage(Message);
+    SysConsole1.WriteMessage(Message);
+    AActionContext.HasError := True;
+    Exit;
+  end;
   // check attach
-  ProcInfo := FProcInstanceDict[InstanceName];
   if ProcInfo.AttachedToBus then
   begin
     // error
@@ -2401,6 +2411,11 @@ begin
   end;
   try
     // destroy
+    if Assigned(Form11) and (Form11.ProcInstance = ProcInfo.Processor) then
+    begin
+      Form11.ProcInstance := nil;
+      Form11.Close;
+    end;
     FProcPluginDict[ProcInfo.ModuleName].FDestroy(ProcInfo.Processor);
   except
     // error
@@ -3006,14 +3021,15 @@ begin
   begin
     // create
     try
-      if Assigned(FMemPluginDict[ModuleType].FCreate) then
-      begin
-        MemInfo.Memory := FMemPluginDict[ModuleType].FCreate();
-        MemInfo.ModuleName := ModuleType;
-        MemInfo.AttachedToBus := False;
-        MemInfo.TargetPort := nil;
-        MemInfo.TargetAddress := 0;
-      end;
+      if not Assigned(FMemPluginDict[ModuleType].FCreate)
+        then raise Exception.Create('');
+      MemInfo.Memory := FMemPluginDict[ModuleType].FCreate();
+      if not Assigned(MemInfo.Memory)
+        then raise Exception.Create('');
+      MemInfo.ModuleName := ModuleType;
+      MemInfo.AttachedToBus := False;
+      MemInfo.TargetPort := nil;
+      MemInfo.TargetAddress := 0;
     except
       // error
       Message := MSG01 + Format(MSG90, ['memory', InstanceName]);
@@ -3100,8 +3116,15 @@ var
   Message:      string;
 begin
   InstanceName := AActionContext.SArg1;
+  if not FMemInstanceDict.TryGetValue(InstanceName, MemInfo) then
+  begin
+    Message := MSG01 + Format(MSG101, [InstanceName]);
+    ShowMessage(Message);
+    SysConsole1.WriteMessage(Message);
+    AActionContext.HasError := True;
+    Exit;
+  end;
   // check attach
-  MemInfo := FMemInstanceDict[InstanceName];
   if MemInfo.AttachedToBus then
   begin
     // error
@@ -3113,6 +3136,11 @@ begin
   end;
   try
     // destroy
+    if Assigned(Form3) and (Form3.MemInstance = MemInfo.Memory) then
+    begin
+      Form3.MemInstance := nil;
+      Form3.Close;
+    end;
     FMemPluginDict[MemInfo.ModuleName].FDestroy(MemInfo.Memory);
   except
     // error
@@ -3564,22 +3592,21 @@ end;
 // MEMORY/MAP I/O PORT ACTION --------------------------------------------------
 procedure TForm1.MMapIOPortExecute(Sender: TObject);
 var
-  Caller:         TComponent;
-  KeyName:        string;
-  ActionContext:  TActionContext;
-  StringList1:    TStringList;
-  StringList2:    TStringList;
-  Tree:           TTreeView;
+  Caller:        TComponent;
+  KeyName:       string;
+  ActionContext: TActionContext;
+  StringList1:   TStringList;
+  StringList2:   TStringList;
+  Tree:          TTreeView;
 begin
-  StringList1 := TStringList.Create;
-  StringList2 := TStringList.Create;
   if ActionNotAllowedUnderCPURun('MPME') then Exit;
   ActionContext := TActionContext.Create;
+  StringList1 := TStringList.Create;
+  StringList2 := TStringList.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
     with ActionContext do
     begin
-      // detect action source object
       if (Caller is TMenuItem) then
       begin
         if (TMenuItem(Caller).GetParentMenu = Form9.PopupMenu1)
@@ -3587,62 +3614,36 @@ begin
         if (TMenuItem(Caller).GetParentMenu = Form1.MainMenu1)
           then ActionSource := asMainMenu;
       end else ActionSource := asToolBar;
+
       if ActionSource = asModuleExplorer then
       begin
-        // call from Module Explorer
-        if Form9.PopupMenu1.PopupComponent is TTreeView then
-        begin
-          Tree := TTreeView(Form9.PopupMenu1.PopupComponent);
-          try
-            // specified or preselected MCS-4 bus type memory module instance
-            if Assigned(Tree.Selected) then StringList1.Add(Tree.Selected.Text);
-            // all I/O port instances
-            for KeyName in FPortInstanceDict.Keys do StringList2.Add(KeyName);
-            with Form19 do
-            begin
-              OKButtonCaption := MSG20;
-              MemModuleList := StringList1;
-              IOModuleList := StringList2;
-              if ShowModal = mrOk then
-              begin
-                SArg1 := MemSelectedKey;
-                SArg2 := IOAddress + '@' + IOSelectedKey;
-              end else Exit;
-            end;
-          finally
-            StringList1.Free;
-            StringList2.Free;
-          end;
-        end;
+        if not (Form9.PopupMenu1.PopupComponent is TTreeView) then Exit;
+        Tree := TTreeView(Form9.PopupMenu1.PopupComponent);
+        if Assigned(Tree.Selected) then StringList1.Add(Tree.Selected.Text);
       end else
       begin
-        // call from others
-        try
-          // all MCS-4 bus type memory module instances
-          for KeyName in FMemInstanceDict.Keys do
-            if FMemInstanceDict[KeyName].Memory.BusType = btMCS4 then
-              StringList1.Add(KeyName);
-          // all I/O port instances
-          for KeyName in FPortInstanceDict.Keys do StringList2.Add(KeyName);
-          with Form19 do
-          begin
-            OKButtonCaption := MSG20;
-            MemModuleList := StringList1;
-            IOModuleList := StringList2;
-            if ShowModal = mrOk then
-            begin
-              SArg1 := MemSelectedKey;
-              SArg2 := IOAddress + '@' + IOSelectedKey;
-            end else Exit;
-          end;
-        finally
-          StringList1.Free;
-          StringList2.Free;
-        end;
+        for KeyName in FMemInstanceDict.Keys do
+          if FMemInstanceDict[KeyName].Memory.BusType = btMCS4
+            then StringList1.Add(KeyName);
+      end;
+
+      for KeyName in FPortInstanceDict.Keys do StringList2.Add(KeyName);
+      with Form19 do
+      begin
+        OKButtonCaption := MSG20;
+        MemModuleList := StringList1;
+        IOModuleList := StringList2;
+        if ShowModal = mrOk then
+        begin
+          SArg1 := MemSelectedKey;
+          SArg2 := IOAddress + '@' + IOSelectedKey;
+        end else Exit;
       end;
       MMapIOPortOperation(ActionContext);
     end;
   finally
+    StringList2.Free;
+    StringList1.Free;
     ActionContext.Free;
   end;
 end;
@@ -4275,27 +4276,24 @@ var
   Message:       string;
 begin
   InstanceName := AActionContext.SArg1;
+  if not FMemInstanceDict.TryGetValue(InstanceName, MemInfo) then
+  begin
+    Message := MSG01 + Format(MSG101, [InstanceName]);
+    ShowMessage(Message);
+    SysConsole1.WriteMessage(Message);
+    AActionContext.HasError := True;
+    Exit;
+  end;
+  CurrentStatus := MemInfo.Memory.Enabled;
+  MemInfo.Memory.Enabled := True;
   try
-    MemInfo := FMemInstanceDict[InstanceName];
-    // store original status and enable module
-    CurrentStatus := MemInfo.Memory.Enabled;
-    MemInfo.Memory.Enabled := True;
-    // examine/deposit
     with Form5 do
     begin
       MemInstance := MemInfo.Memory;
       ShowModal;
     end;
-    // restore original status
+  finally
     MemInfo.Memory.Enabled := CurrentStatus;
-  except
-    // error
-    Message := MSG01 + Format(MSG93, [InstanceName]);
-    ShowMessage(Message);
-    SysConsole1.WriteMessage(Message);
-    MemInfo.Memory.Enabled := CurrentStatus;
-    AActionContext.HasError := True;
-    Exit;
   end;
 end;
 
@@ -4359,16 +4357,20 @@ begin
   begin
     // create
     try
-      if Assigned(FPortPluginDict[ModuleType].FCreate) then
+      if not Assigned(FPortPluginDict[ModuleType].FCreate)
+        then raise Exception.Create('');
+      PortInfo.Port := FPortPluginDict[ModuleType].FCreate();
+      if not Assigned(PortInfo.Port)
+        then raise Exception.Create('');
+      PortInfo.ModuleName := ModuleType;
+      PortInfo.AttachedToBus := False;
+      // create and show panel
+      if PortInfo.Port.HasPanel then
       begin
-        PortInfo.Port := FPortPluginDict[ModuleType].FCreate();
-        PortInfo.ModuleName := ModuleType;
-        PortInfo.AttachedToBus := False;
-        // create and show panel
-        if PortInfo.Port.HasPanel
-          then FPortPluginDict[ModuleType].FCreatePanel(PortInfo.Port);
-        if PortInfo.Port.HasPanel
-          then FPortPluginDict[ModuleType].FShowPanel(PortInfo.Port);
+        if Assigned(FPortPluginDict[ModuleType].FCreatePanel) then
+          FPortPluginDict[ModuleType].FCreatePanel(PortInfo.Port);
+        if Assigned(FPortPluginDict[ModuleType].FShowPanel) then
+          FPortPluginDict[ModuleType].FShowPanel(PortInfo.Port);
       end;
     except
       // error
@@ -4459,8 +4461,15 @@ var
   PortInfo:     TPortInfo;
 begin
   InstanceName := AActionContext.SArg1;
+  if not FPortInstanceDict.TryGetValue(InstanceName, PortInfo) then
+  begin
+    Message := MSG01 + Format(MSG101, [InstanceName]);
+    ShowMessage(Message);
+    SysConsole1.WriteMessage(Message);
+    AActionContext.HasError := True;
+    Exit;
+  end;
   // check attach
-  PortInfo := FPortInstanceDict[InstanceName];
   if PortInfo.AttachedToBus then
   begin
     // error
@@ -4490,6 +4499,9 @@ begin
   end;
   try
     // destroy
+    if PortInfo.Port.HasPanel and
+       Assigned(FPortPluginDict[PortInfo.ModuleName].FFreePanel)
+      then FPortPluginDict[PortInfo.ModuleName].FFreePanel(PortInfo.Port);
     FPortPluginDict[PortInfo.ModuleName].FDestroy(PortInfo.Port);
   except
     // error
@@ -5078,10 +5090,18 @@ begin
     // store original status and enable module
     CurrentStatus := PortInfo.Port.Enabled;
     PortInfo.Port.Enabled := True;
+    try
+      with Form51 do
+      begin
+        PortInstance := PortInfo.Port;
+        ShowModal;
+      end;
+    finally
+      PortInfo.Port.Enabled := CurrentStatus;
+    end;
     // read/write
     with Form51 do
     begin
-      PortInstance := PortInfo.Port;
       ShowModal;
     end;
     // restore original status
