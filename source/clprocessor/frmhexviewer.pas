@@ -119,7 +119,7 @@ end;
 // SET MEMORY SIZE (16 BYTES PER ROW)
 procedure TForm3.SetFMemSize(AMemSize: DWord);
 begin
-  if AMemSize > 0 then FMemSize := AMemSize else Exit;
+  if AMemSize > 0 then FMemSize := AMemSize else exit;
   DrawGrid1.RowCount := ((FMemSize + 15) div 16) + 1;
 end;
 
@@ -140,7 +140,7 @@ var
   SText:       string;
   Style:       TTextStyle;
 begin
-  if aRow = 0 then Exit;
+  if aRow = 0 then exit;
 
   BaseAddress := (aRow - 1) * 16;
   SText := '';
@@ -195,7 +195,7 @@ var
 begin
   Needle := LowerCase(Trim(EditButton1.Text));
   RowCnt := DrawGrid1.RowCount - 1;
-  if (Needle = '') or (RowCnt <= 0) then Exit;
+  if (Needle = '') or (RowCnt <= 0) then exit;
 
   for Step := 1 to RowCnt do
   begin
@@ -223,7 +223,7 @@ begin
     begin
       DrawGrid1.Row := r;
       DrawGrid1.TopRow := r;
-      Exit;
+      exit;
     end;
   end;
 end;

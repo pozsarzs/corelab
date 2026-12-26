@@ -13,7 +13,7 @@
 
 library ioport_disp17seg;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, Controls, ExtCtrls, Forms, Interfaces, StdCtrls, SysUtils,
   core_ioport, core_gioport, display_til302;

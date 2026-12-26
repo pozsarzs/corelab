@@ -13,7 +13,7 @@
 
 library ioport_realport;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, {$IFDEF UNIX} Ports, {$ENDIF} SysUtils,
   {$IFDEF WINDOWS} Windows, {$ENDIF} core_ioport;

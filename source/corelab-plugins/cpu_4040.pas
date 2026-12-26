@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | cpu_4040.pas                                                             | }
-{ | Intel 4040 CPU implementation module                                     | }
+{ | Intel 4040 CPU module                                                    | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -13,7 +13,7 @@
 
 library cpu_4040;
 {$MODE OBJFPC}{$H+}{$Q-}{$R-}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, SysUtils, core_cpu, cpu_4004;
 type
@@ -21,14 +21,16 @@ type
   T4040CPU = class(T4004CPU)
   private
   protected
+    FRegBank: Byte;
+    procedure ApplyRegBank;
     procedure DoInterrupt(AEvent: TCPUEvent; AMode: Byte = 0); override;
     procedure RunOpCode(AOC: Byte); override;
   public
     constructor Create; override;
     procedure Reset; override;
+    function LoadState(AStream: TStream): Boolean; override;
+    function SaveState(AStream: TStream): Boolean; override;
     procedure Step; override;
-    function GetRegister(const RegName: PChar): Word; override;
-    procedure SetRegister(const RegName: PChar; Value: Word); override;
     function GetRegisterCount: Byte; override;
     function GetRegisterName(AIndex: Byte): PChar; override;
     function GetRegisterSize(AIndex: Byte): Byte; override;
@@ -44,8 +46,7 @@ const
   PubRegSize4040:  array[0..25] of Byte  = (1, 1, 1, 1, 1, 1, 1, 1,
                                             1, 1, 1, 1, 1, 1, 1, 1,
                                             1, 1, 1, 1, 1, 1, 1, 1,
-                                            1, 3);
-
+                                            1, 4);
 { T4040CPU }
                                            
 // ---- PROTECTED METHODS ----
@@ -67,16 +68,25 @@ begin
   end;
 end;
 
+// APPLY SELECTED REGISTER BANK
+procedure T4040CPU.ApplyRegBank;
+var
+  b: Byte;
+begin
+  if FRegBank = 0 then
+    for b := 0 to 7 do RegPointers[b] := @FRegs.R[b]
+  else
+    for b := 0 to 7 do RegPointers[b] := @FRegs.R[16 + b];
+end;
+
 // RUN SPECIFIED OPCODE
 procedure T4040CPU.RunOpCode(AOC: Byte);
-var
-  b1: Byte;
 begin
   case AOC of
     {$I cpu_4040_microcode.pas}
   else
     inherited RunOpCode(AOC);
-  end;  
+  end;
 end;
 
 // ---- PUBLIC METHODS ----
@@ -115,62 +125,56 @@ end;
 
 // RESET CPU
 procedure T4040CPU.Reset;
-var
-  b: Byte;
 begin
   inherited Reset;
   FROMBank := 0;
+  FRegBank := 0;
   FInterruptEnabled := False;
-  // reset pointers
-  for b := 0 to 7 do RegPointers[b] := @FRegs.R[b];
+  ApplyRegBank;
+end;
+
+// LOAD SAVED STATE
+function T4040CPU.LoadState(AStream: TStream): Boolean;
+begin
+  if not inherited LoadState(AStream) then exit(False);
+  Result := False;
+  with AStream do
+    try
+      ReadBuffer(FROMBank, SizeOf(FROMBank));
+      ReadBuffer(FRegBank, SizeOf(FRegBank));
+      ReadBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
+      FROMBank := FROMBank and 1;
+      FRegBank := FRegBank and 1;
+      ApplyRegBank;
+      Result := True;
+    except
+      Result := False;
+    end;
+end;
+
+// SAVE ACTUAL STATE
+function T4040CPU.SaveState(AStream: TStream): Boolean;
+begin
+  if not inherited SaveState(AStream) then exit(False);
+  Result := False;
+  with AStream do
+    try
+      WriteBuffer(FROMBank, SizeOf(FROMBank));
+      WriteBuffer(FRegBank, SizeOf(FRegBank));
+      WriteBuffer(FInterruptEnabled, SizeOf(FInterruptEnabled));
+      Result := True;
+    except
+      Result := False;
+    end;
 end;
 
 // EXECUTING AN INSTRUCTION
 procedure T4040CPU.Step;
 begin
-  if not FEnabled then Exit;
-  CheckInterrupts; 
-  if FHalted then Exit;
+  if (not FEnabled) or (not Assigned(FBus)) then exit;
+  CheckInterrupts;
+  if FHalted then exit;
   inherited Step;
-end;
-
-// QUERYING REGISTERS
-function T4040CPU.GetRegister(const RegName: PChar): Word;
-var
-  b: Byte;
-  s: string[3];
-begin
-  Result := 0;
-  s := UpperCase(StrPas(RegName));
-  if s = 'A' then Result := FRegs.A else
-    if s = 'PC' then Result := FRegs.PC else
-    begin
-      if s[1] = 'R' then
-      begin
-        Delete(s, 1, 1);
-        for b := 0 to FRegCount - 1 do
-          if StrToInt(s) = b then Result := FRegs.R[b];
-      end;
-    end;
-end;
-
-// SETTING REGISTER
-procedure T4040CPU.SetRegister(const RegName: PChar; Value: Word);
-var
-  b: Byte;
-  s: string[3];
-begin
-  s := UpperCase(StrPas(RegName));
-  if s = 'A' then FRegs.A := Byte(Value) and $0F else
-    if s = 'PC' then FRegs.PC := Value and FPCMask else
-    begin
-      if s[1] = 'R' then
-      begin
-        Delete(s, 1, 1);
-        for b := 0 to FRegCount - 1 do
-          if StrToInt(s) = b then FRegs.R[b] := Byte(Value) and $0F;
-      end;
-    end;
 end;
 
 // QUERYING NUMBER OF THE ALL REGISTERS
@@ -199,26 +203,39 @@ end;
 
 function CreateCPU: TCPU; CALLTYPE; export;
 begin
-  Result := T4040CPU.Create;
+  try
+    Result := T4040CPU.Create;
+  except
+    Result := nil;
+  end;
 end;
 
-procedure DestroyCPU(APort: TCPU); CALLTYPE; export;
+procedure DestroyCPU(ACPU: TCPU); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(ACPU) then ACPU.Free;
+  except
+  end;
 end;
 
-function LoadState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function LoadState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.LoadState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
-function SaveState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function SaveState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort)
-    then Result := APort.SaveState(AStream)
-    else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

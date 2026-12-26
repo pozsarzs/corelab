@@ -19,7 +19,7 @@ library cpu_8080;
 {$ENDIF}
 
 {$MODE OBJFPC}{$H+}{$Q-}{$R-}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, SysUtils, core_cpu, core_bus;
 type
@@ -247,9 +247,9 @@ procedure T8080CPU.Step;
 var
   OC: Byte;
 begin
-  if not FEnabled then Exit;
-  if CheckInterrupts then Exit;
-  if FHalted then Exit;
+  if not FEnabled then exit;
+  if CheckInterrupts then exit;
+  if FHalted then exit;
   OC := FBus.ReadMemory(FRegs.PC);                     // Fetch opcode from (PC)
   with FLastInstruction do
   begin

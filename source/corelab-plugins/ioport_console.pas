@@ -19,7 +19,7 @@ library ioport_console;
 {$ENDIF}
 
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   {$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT} CMem, {$ENDIF}
   Classes, ComCtrls, Controls, Graphics, Interfaces, ExtCtrls, Forms,

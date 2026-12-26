@@ -13,7 +13,7 @@
 
 library ioport_ledgreen64mux;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, Controls, ExtCtrls, Forms, Graphics, Interfaces, StdCtrls,
   SysUtils, core_ioport, core_gioport, core_led, led_square;

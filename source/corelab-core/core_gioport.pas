@@ -161,7 +161,7 @@ var
   l: Byte;
   SaveCaption: string;
 begin
-  if not Assigned(AStream) then Exit(False);
+  if not Assigned(AStream) then exit(False);
   Result := inherited SaveState(AStream);
   SyncPanelBounds;
   if Result then

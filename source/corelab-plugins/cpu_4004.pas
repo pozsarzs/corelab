@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | cpu_4004.pas                                                             | }
-{ | Intel 4004 CPU implementation module                                     | }
+{ | Intel 4004 CPU module                                                    | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -19,7 +19,7 @@ library cpu_4004;
 {$ENDIF}
 
 {$MODE OBJFPC}{$H+}{$Q-}{$R-}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, SysUtils, core_cpu, core_bus;
 type
@@ -167,7 +167,8 @@ end;
 // LOAD SAVED STATE
 function T4004CPU.LoadState(AStream: TStream): Boolean;
 begin
-  Result := true;
+  if not Assigned(AStream) then exit(False);
+  Result := False;
   with AStream do
     try
       ReadBuffer(FEnabled, SizeOf(FEnabled));
@@ -179,6 +180,7 @@ begin
       ReadBuffer(FFlags, SizeOf(FFlags));
       // stack
       ReadBuffer(FStack.Pointer, SizeOf(FStack.Pointer));
+      if FStack.Pointer >= FStackSize then FStack.Pointer := 0;
       if FStackSize > 0 then ReadBuffer(FStack.Regs[0], FStackSize * SizeOf(Word));
       // others
       ReadBuffer(FLastInstruction, SizeOf(FLastInstruction));
@@ -186,15 +188,17 @@ begin
       ReadBuffer(FHalted, SizeOf(FHalted));
       ReadBuffer(FTotalCycles, SizeOf(FTotalCycles));
       ReadBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
+      Result := True;
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
 // SAVE ACTUAL STATE
 function T4004CPU.SaveState(AStream: TStream): Boolean;
 begin
-  Result := false;
+  if not Assigned(AStream) then exit(False);
+  Result := False;
   with AStream do
     try
       WriteBuffer(FEnabled, SizeOf(FEnabled));
@@ -207,25 +211,24 @@ begin
       // stack
       WriteBuffer(FStack.Pointer, SizeOf(FStack.Pointer));
       if FStackSize > 0 then WriteBuffer(FStack.Regs[0], FStackSize * SizeOf(Word));
-      // others      
+      // others
       WriteBuffer(FLastInstruction, SizeOf(FLastInstruction));
       WriteBuffer(FRunning, SizeOf(FRunning));
       WriteBuffer(FHalted, SizeOf(FHalted));
       WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
       WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
-      Result := true;
+      Result := True;
     except
-      Result := false;
+      Result := False;
     end;
 end;
+
 // EXECUTING AN INSTRUCTION
 procedure T4004CPU.Step;
 var
   OC: Byte;
 begin
-  if not FEnabled then Exit;
-  if FHalted then Exit;
-  OC := 0;
+  if (not FEnabled) or FHalted or (not Assigned(FBus)) then exit;
   OC := FBus.ReadROM(FRegs.PC);
   with FLastInstruction do
   begin
@@ -238,8 +241,8 @@ begin
   FRegs.PC := FRegs.PC and FPCMask;
   RunOpCode(OC);
   FTotalCycles := FTotalCycles + FLastInstruction.Cycles;
-  EmitEvent(ceInstructionBoundary);
   Inc(FTotalInstructions);
+  EmitEvent(ceInstructionBoundary);
 end;
 
 // QUERY FOR THE LAST STATEMENT
@@ -270,40 +273,38 @@ end;
 // QUERYING REGISTERS
 function T4004CPU.GetRegister(const RegName: PChar): Word;
 var
-  b: Byte;
-  s: string[3];
+  Idx: Integer;
+  s:   string;
 begin
   Result := 0;
-  s := UpperCase(RegName);
-  if s = 'A' then Result := FRegs.A else
-    if s = 'PC' then Result := FRegs.PC else
-    begin
-      if s[1] = 'R' then
-      begin
-        Delete(s, 1, 1);
-        for b := 0 to FRegCount - 1 do
-          if StrToInt(s) = b then Result := FRegs.R[b];
-      end;
-    end;
+  if (RegName = nil) or (RegName^ = #0) then exit;
+  s := UpperCase(StrPas(RegName));
+  if s = 'A' then Result := FRegs.A
+  else if s = 'PC' then Result := FRegs.PC
+  else if (Length(s) >= 2) and (s[1] = 'R') then
+  begin
+    Delete(s, 1, 1);
+    if TryStrToInt(s, Idx) and (Idx >= 0) and (Idx < FRegCount) then
+      Result := FRegs.R[Idx];
+  end;
 end;
 
 // SETTING REGISTERS
 procedure T4004CPU.SetRegister(const RegName: PChar; Value: Word);
 var
-  b: Byte;
-  s: string[3];
+  Idx: Integer;
+  s:   string;
 begin
+  if (RegName = nil) or (RegName^ = #0) then exit;
   s := UpperCase(StrPas(RegName));
-  if s = 'A' then FRegs.A := Byte(Value) and $0F else
-    if s = 'PC' then FRegs.PC := Value and FPCMask else
-    begin
-      if s[1] = 'R' then
-      begin
-        Delete(s, 1, 1);
-        for b := 0 to FRegCount - 1 do
-          if StrToInt(s) = b then FRegs.R[b] := Byte(Value) and $0F;
-      end;
-    end;
+  if s = 'A' then FRegs.A := Byte(Value) and $0F
+  else if s = 'PC' then FRegs.PC := Value and FPCMask
+  else if (Length(s) >= 2) and (s[1] = 'R') then
+  begin
+    Delete(s, 1, 1);
+    if TryStrToInt(s, Idx) and (Idx >= 0) and (Idx < FRegCount) then
+      FRegs.R[Idx] := Byte(Value) and $0F;
+  end;
 end;
 
 // QUERYING NUMBER OF THE ALL REGISTERS
@@ -335,22 +336,39 @@ end;
 
 function CreateCPU: TCPU; CALLTYPE; export;
 begin
-  Result := T4004CPU.Create;
+  try
+    Result := T4004CPU.Create;
+  except
+    Result := nil;
+  end;
 end;
 
-procedure DestroyCPU(APort: TCPU); CALLTYPE; export;
+procedure DestroyCPU(ACPU: TCPU); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(ACPU) then ACPU.Free;
+  except
+  end;
 end;
 
-function LoadState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function LoadState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort) then Result := APort.LoadState(AStream) else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
-function SaveState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function SaveState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort) then Result := APort.SaveState(AStream) else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

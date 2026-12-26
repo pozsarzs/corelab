@@ -13,7 +13,7 @@
 
 library cpu_8085;
 {$MODE OBJFPC}{$H+}{$Q-}{$R-}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, SysUtils, core_cpu, cpu_8080;
 type
@@ -59,7 +59,7 @@ begin
       Dec(FRegs.SP);
       FBus.WriteMemory(FRegs.SP, FRegs.PC and $FF);
       FRegs.PC := $0024;
-      Exit;
+      exit;
     end;
     // RST 5.5, 6.5, 7.5
     if AMode in [imRST5_5, imRST6_5, imRST7_5] then
@@ -73,7 +73,7 @@ begin
         imRST6_5: FRegs.PC := $0034;
         imRST7_5: FRegs.PC := $003C;
       end;
-      Exit;
+      exit;
     end;
     // INTR
     if AMode = imINTR then RunOpCode(FIRQVector[AMode]);
@@ -219,9 +219,9 @@ procedure T8085CPU.Step;
 var
   OC: Byte;
 begin
-  if not FEnabled then Exit;
-  if CheckInterrupts then Exit;
-  if FHalted then Exit;
+  if not FEnabled then exit;
+  if CheckInterrupts then exit;
+  if FHalted then exit;
   OC := FBus.ReadMemory(FRegs.PC);                     // fetch opcode from (PC)
   with FLastInstruction do
   begin
@@ -249,7 +249,7 @@ begin
     FHalted := false;                                             // Wake-up CPU
     DoInterrupt(ceInterrupt, imNMI);              // Call the instance's handler
     Result := true;
-    Exit;
+    exit;
   end;
   // priority: RST 7.5 -> RST 6.5 -> RST 5.5 -> INTR
   for b := 3 downto 0 do 
@@ -266,7 +266,7 @@ begin
       FHalted := false;                                           // wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
       Result := true;
-      Exit;                                 // One check - one interrupt calling
+      exit;                                 // One check - one interrupt calling
     end;
   end;
 end;

@@ -13,7 +13,7 @@
 
 library ioport_button16bcd;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Buttons, Classes, Forms, Interfaces, StdCtrls, SysUtils, core_ioport,
   core_gioport;

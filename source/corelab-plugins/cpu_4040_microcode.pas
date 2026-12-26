@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | cpu_4040_microcode.pas                                                   | }
-{ | Microcode for Intel 4040 CPU implementation module                       | }
+{ | Microcode for Intel 4040 CPU module                                      | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -27,7 +27,8 @@
              if Pointer = 0 then Pointer := FStackSize - 1 else Dec(Pointer);
              FRegs.PC := Regs[Pointer];
            end;
-           FInterruptEnabled := True; 
+           FROMBank := (FRegs.PC shr 12) and 1;
+           FInterruptEnabled := True;
            FLastInstruction.Cycles := 8;
          end;
     // LCR
@@ -64,26 +65,26 @@
     $08: begin
            FLastInstruction.Mnemonic := 'DB0';
            FROMBank := 0;
-           FRegs.PC := FRegs.PC and $0FFF;
            FLastInstruction.Cycles := 8;
          end;
     // DB1
     $09: begin
            FLastInstruction.Mnemonic := 'DB1';
            FROMBank := 1;
-           FRegs.PC := FRegs.PC or $1000;
            FLastInstruction.Cycles := 8;
          end;
     // SB0
     $0A: begin
            FLastInstruction.Mnemonic := 'SB0';
-           for b1 := 0 to 7 do RegPointers[b1] := @FRegs.R[b1];
+           FRegBank := 0;
+           ApplyRegBank;
            FLastInstruction.Cycles := 8;
          end;
     // SB1
     $0B: begin
            FLastInstruction.Mnemonic := 'SB1';
-           for b1 := 0 to 7 do RegPointers[b1] := @FRegs.R[16 + b1];
+           FRegBank := 1;
+           ApplyRegBank;
            FLastInstruction.Cycles := 8;
          end;
     // DIN

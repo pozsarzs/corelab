@@ -19,7 +19,7 @@ library ioport_standard;
 {$ENDIF}
 
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   {$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT} CMem, {$ENDIF}
   Classes, Forms, Interfaces, StdCtrls, SysUtils, core_ioport, core_gioport;

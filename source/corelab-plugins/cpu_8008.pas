@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | cpu_8008.pas                                                             | }
-{ | Intel 8008 CPU implementation module                                     | }
+{ | Intel 8008 CPU module                                                    | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -13,7 +13,7 @@
 
 library cpu_8008;
 {$MODE OBJFPC}{$H+}{$Q-}{$R-}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, SysUtils, core_cpu, core_bus;
 type
@@ -155,7 +155,7 @@ begin
       FHalted := false;                                           // Wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
       Result := true;
-      Exit;                                 // One check - one interrupt calling
+      exit;                                 // One check - one interrupt calling
     end;
   end;
 end;
@@ -235,9 +235,9 @@ procedure T8008CPU.Step;
 var
   OC: Byte;
 begin
-  if not FEnabled then Exit;
-  if CheckInterrupts then Exit;
-  if FHalted then Exit;
+  if not FEnabled then exit;
+  if CheckInterrupts then exit;
+  if FHalted then exit;
   OC := FBus.ReadMemory(FRegs.PC);
   with FLastInstruction do
   begin
@@ -341,22 +341,39 @@ end;
 
 function CreateCPU: TCPU; CALLTYPE; export;
 begin
-  Result := T8008CPU.Create;
+  try
+    Result := T8008CPU.Create;
+  except
+    Result := nil;
+  end;
 end;
 
-procedure DestroyCPU(APort: TCPU); CALLTYPE; export;
+procedure DestroyCPU(ACPU: TCPU); CALLTYPE; export;
 begin
-  if Assigned(APort) then APort.Free;
+  try
+    if Assigned(ACPU) then ACPU.Free;
+  except
+  end;
 end;
 
-function LoadState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function LoadState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort) then Result := APort.LoadState(AStream) else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.LoadState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
-function SaveState(APort: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
+function SaveState(ACPU: TCPU; AStream: TStream): Boolean; CALLTYPE; export;
 begin
-  if Assigned(APort) then Result := APort.SaveState(AStream) else Result := false;
+  Result := False;
+  try
+    if Assigned(ACPU) then Result := ACPU.SaveState(AStream);
+  except
+    Result := False;
+  end;
 end;
 
 // ---- EXPORTED FUNCTIONS AND PROCEDURES ----

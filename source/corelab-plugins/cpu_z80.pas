@@ -174,7 +174,7 @@ begin
     begin
       FRegs.PC := $0066;
       FTotalCycles := FTotalCycles + 11;
-      Exit;
+      exit;
     end;
     // maskable INTs
     case FInterruptMode of
@@ -273,7 +273,7 @@ begin
     FHalted := false;                                             // Wake-up CPU
     DoInterrupt(ceInterrupt, imNMI);              // Call the instance's handler
     Result := true;
-    Exit;
+    exit;
   end;
   // Check maskable INTs
   for b := 0 to Length(FIRQPending) - 1 do
@@ -284,7 +284,7 @@ begin
       FHalted := false;                                           // Wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
       Result := true;
-      Exit;                                 // One check - one interrupt calling
+      exit;                                 // One check - one interrupt calling
     end;
   end;
 end;
@@ -363,7 +363,7 @@ end;
 // SIGNAL NON-MASKABLE INTERRUPT
 procedure TZ80CPU.NMI;
 begin
-  if not FEnabled then Exit;
+  if not FEnabled then exit;
   FNMIPending := true;                                   // set pending NMI flag
   FInterruptEnabled2 := FInterruptEnabled;     // save maskable interrupt status
   FInterruptEnabled := false;                      // disable maskable interrupt
@@ -375,9 +375,9 @@ procedure TZ80CPU.Step;
 var
   OC, Prefix: Byte;
 begin
-  if not FEnabled then Exit;
-  if CheckInterrupts then Exit;
-  if FHalted then Exit;
+  if not FEnabled then exit;
+  if CheckInterrupts then exit;
+  if FHalted then exit;
   with FLastInstruction do
   begin
     Address := FRegs.PC;

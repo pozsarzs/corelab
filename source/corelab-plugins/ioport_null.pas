@@ -13,7 +13,7 @@
 
 library ioport_null;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, core_ioport;
 type

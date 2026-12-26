@@ -2,7 +2,7 @@
 { | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
 { | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
 { | cpu_4004_microcode.pas                                                   | }
-{ | Microcode for Intel 4004 CPU implementation module                       | }
+{ | Microcode for Intel 4004 CPU module                                      | }
 { +--------------------------------------------------------------------------+ }
 { This program is free software: you can redistribute it and/or modify it
   under the terms of the European Union Public License 1.2 version.
@@ -25,6 +25,8 @@
            FRegs.PC := (FRegs.PC + 1) and FPCMask;
            b2 := AOC and $0F;
            FLastInstruction.Mnemonic := 'JCN ' + IntToStr(b2);
+           FLastInstruction.NumOperand := 1;
+           FLastInstruction.Operands[1] := b1;
            bool1 := False;
            // Bit 2: Jump if the Accumulator is 0 (JZ).
            if ((b2 and $04) = $04) and (FRegs.A = 0) then bool1 := True;
@@ -387,4 +389,9 @@
            FRegs.CCR := FRegs.A and $7;
            FLastInstruction.Cycles := 8;
          end;
+  else
+    begin
+      FLastInstruction.Mnemonic := '???';
+      FLastInstruction.Cycles := 8;
+    end;
   end;

@@ -261,7 +261,7 @@ var
   LogRec: TLogRec;
   Style:  TTextStyle;
 begin
-  if aRow = 0 then Exit else LogRec := ReadBuffer(aRow - 1);
+  if aRow = 0 then exit else LogRec := ReadBuffer(aRow - 1);
   with DrawGrid1.Canvas do
   begin
     // background
@@ -304,7 +304,7 @@ var
   s, Needle:           string;
 begin
   Needle := LowerCase(Trim(EditButton1.Text));
-  if (Needle = '') or (FRecordCount = 0) then Exit;
+  if (Needle = '') or (FRecordCount = 0) then exit;
 
   if DrawGrid1.Row > 0 then StartIdx := DrawGrid1.Row - 1 else StartIdx := -1;
   for Step := 1 to FRecordCount do
@@ -320,7 +320,7 @@ begin
     begin
       DrawGrid1.Row := Idx + 1;
       DrawGrid1.TopRow := Idx + 1;
-      Exit;
+      exit;
     end;
   end;
 end;

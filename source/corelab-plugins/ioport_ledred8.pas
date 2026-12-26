@@ -13,7 +13,7 @@
 
 library ioport_ledred4;
 {$MODE OBJFPC}{$H+}
-{$I DEFINE.PAS}
+{$I define.pas}
 uses
   CMem, Classes, Controls, Forms, Graphics, Interfaces, StdCtrls, ExtCtrls,
   SysUtils, core_ioport, core_gioport, core_led, led_round;

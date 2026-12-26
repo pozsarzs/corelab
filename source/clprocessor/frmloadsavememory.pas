@@ -97,7 +97,7 @@ end;
 // SET MEMORY SIZE
 procedure TForm7.SetFMemSize(AMemSize: DWord);
 begin
-  if AMemSize > 0 then FMemSize := AMemSize else Exit;
+  if AMemSize > 0 then FMemSize := AMemSize else exit;
 end;
 
 // UPDATE SPINEDIT DIFFERENCE
@@ -187,7 +187,7 @@ var
   StartAddr, NewEndAddr: DWord;
   s:                     string;
 begin
-  if (SpinEdit1.Value < 1) or (FMemSize = 0) then Exit;
+  if (SpinEdit1.Value < 1) or (FMemSize = 0) then exit;
   if TryStrToDWord('$' + RemoveSpace(EditButton1.Text), StartAddr) then
   begin
     NewEndAddr := StartAddr + DWord(SpinEdit1.Value - 1);
@@ -211,14 +211,14 @@ var
   Swap:    DWord;
   NewText: string;
 begin
-  if FMemSize = 0 then Exit;
+  if FMemSize = 0 then exit;
   // validate and convert start address
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton1.Text := FLastAddrFrom;
-    Exit;
+    exit;
   end;
   EditButton1.Text := NewText;
   FLastAddrFrom := NewText;
@@ -226,7 +226,7 @@ begin
   if FAddressFrom > FMemSize - 1 then
   begin
     ShowMessage(MSG01 + Format(MSG03, [IntToHex(FMemSize - 1, 6)]));
-    Exit;
+    exit;
   end;
   // validate and convert end address
   NewText := '';
@@ -234,7 +234,7 @@ begin
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton2.Text := FLastAddrTo;
-    Exit;
+    exit;
   end;
   EditButton2.Text := NewText;
   FLastAddrTo := NewText;
@@ -242,7 +242,7 @@ begin
   if FAddressTo > FMemSize - 1 then
   begin
     ShowMessage(MSG01 + Format(MSG03, [IntToHex(FMemSize - 1, 6)]));
-    Exit;
+    exit;
   end;
   // value swap if necessary
   if FAddressFrom > FAddressTo then

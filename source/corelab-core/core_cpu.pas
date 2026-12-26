@@ -265,7 +265,7 @@ end;
 // START CPU EXECUTION
 procedure TCPU.Run;
 begin
-  if not FEnabled then Exit;
+  if not FEnabled then exit;
   FRunning := true;
 end;
 
@@ -278,7 +278,7 @@ end;
 // SIGNAL MASKABLE INTERRUPT
 procedure TCPU.IRQ(AVector: Byte; AMode: Byte = 0);
 begin
-  if not FEnabled then Exit;
+  if not FEnabled then exit;
   FIRQVector[AMode] := AVector;
   FIRQPending[AMode] := true;                            // Set pending IRQ flag
   EmitEvent(ceInterrupt);                             // Notify host application
@@ -287,7 +287,7 @@ end;
 // SIGNAL NON-MASKABLE INTERRUPT
 procedure TCPU.NMI;
 begin
-  if not FEnabled then Exit;
+  if not FEnabled then exit;
   FNMIPending := true;                                   // Set pending NMI flag
   EmitEvent(ceInterrupt);                             // Notify host application
 end;
@@ -304,7 +304,7 @@ begin
     FHalted := false;                                             // Wake-up CPU
     DoInterrupt(ceInterrupt);                     // Call the instance's handler
     Result := true;
-    Exit;
+    exit;
   end;
   for b := 0 to Length(FIRQPending) - 1 do
   begin
@@ -314,7 +314,7 @@ begin
       FHalted := false;                                           // Wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
       Result := true;
-      Exit;                                 // One check - one interrupt calling
+      exit;                                 // One check - one interrupt calling
     end;
   end;
 end;

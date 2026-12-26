@@ -138,14 +138,14 @@ var
   Data:                Byte;
   NewText:             string;
 begin
-  if FMemSize = 0 then Exit;
+  if FMemSize = 0 then exit;
   MaxAddress := FMemSize - 1;
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton1.Text := FLastAddress;
-    Exit;
+    exit;
   end;
   EditButton1.Text := NewText;
   FLastAddress := NewText;
@@ -153,7 +153,7 @@ begin
   if Address > MaxAddress then
   begin
     ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
-    Exit;
+    exit;
   end;
   if RadioGroup1.Enabled
     then Data := Form1.GetMemoryCell(RadioGroup1.ItemIndex, Address)
@@ -173,7 +173,7 @@ var
   Data:                Byte;
   NewText:             string;
 begin
-  if FMemSize = 0 then Exit;
+  if FMemSize = 0 then exit;
   MaxAddress := FMemSize - 1;
   // validate address
   NewText := '';
@@ -181,7 +181,7 @@ begin
   begin
     ShowMessage(MSG01 + MSG02);
     EditButton1.Text := FLastAddress;
-    Exit;
+    exit;
   end;
   EditButton1.Text := NewText;
   FLastAddress := NewText;
@@ -191,7 +191,7 @@ begin
   begin
     ShowMessage(MSG01 + MSG03);
     EditButton2.Text := FLastData;
-    Exit;
+    exit;
   end;
   EditButton2.Text := NewText;
   FLastData := NewText;
@@ -201,7 +201,7 @@ begin
   if Address > MaxAddress then
   begin
     ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
-    Exit;
+    exit;
   end;
   if RadioGroup1.Enabled
     then Form1.SetMemoryCell(RadioGroup1.ItemIndex, Address, Data)

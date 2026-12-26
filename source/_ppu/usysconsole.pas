@@ -103,7 +103,7 @@ begin
     AddPrompt;
     // make command event
     if Assigned(FOnCommand) then FOnCommand(Self, Command);
-    Exit;
+    exit;
   end;
   // protections against prompt deletion
   // [Left][Up][Backspace]
