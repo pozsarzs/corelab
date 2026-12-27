@@ -7,6 +7,7 @@
 
 include ../../Makefile.global
 
+logfile=../../build.log
 project=lhelp
 
 all:

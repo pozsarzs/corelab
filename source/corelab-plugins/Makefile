@@ -24,7 +24,7 @@ all:
 	    else \
 	      $(fpc) $(fpcargs) $$x; \
 	    fi; \
-	    $(call addtobuildlog,$$x.pas,$$?); \
+	    $(call addtobuildlog,$$x,$$?); \
 	  fi; \
 	done
 

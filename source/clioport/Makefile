@@ -8,6 +8,7 @@
 include ../../Makefile.global
 
 project=clioport
+logfile=../../build.log
 HOSTNAME=$(shell hostname)
 export HOSTNAME
 

@@ -8,6 +8,7 @@
 include ../../Makefile.global
 
 project=corelab
+logfile=../../build.log
 HOSTNAME=$(shell hostname)
 export HOSTNAME
 
@@ -15,6 +16,7 @@ all:
 	@mkdir -p $(outdir)/
 	@if [ -f $(project).lpr ]; then \
 	    $(fpc) $(fpcargs) $(project).lpr; \
+            $(call addtobuildlog,$(project).lpr,$$?); \
 	  echo ""; \
 	fi
 	@mkdir -p $(podir)/
