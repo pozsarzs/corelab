@@ -52,23 +52,24 @@ implementation
 // LOAD PLUGIN LIST TO LISTBOX
 procedure TForm16.SetFPluginList(AStringList: TStringList);
 begin
-  FPluginList := AStringList;
   ListBox1.Clear;
-  ListBox1.Items.Assign(FPluginList);
-  if ListBox1.Items.Count > 0
-    then Button5.Enabled := True
-    else Button5.Enabled := False;
+  if Assigned(AStringList) then ListBox1.Items.Assign(AStringList);
+  Button5.Enabled := ListBox1.Items.Count > 0;
+  if ListBox1.Items.Count > 0 then ListBox1.ItemIndex := 0;
 end;
 
 // ---- EVENT HANDLER METHODS ----
 
 // SELECT ITEM
 procedure TForm16.Button5Click(Sender: TObject);
+var
+  InstName: string;
 begin
-  if (ListBox1.ItemIndex > -1) and (Length(Edit1.Text) > 0) then
+  InstName := Trim(Edit1.Text);
+  if (ListBox1.ItemIndex > -1) and (Length(InstName) > 0) then
   begin
     FSelectedKey := ListBox1.Items[ListBox1.ItemIndex];
-    FSelectedName := Edit1.Text;
+    FSelectedName := InstName;
     ModalResult := mrOk;
   end;
 end;
@@ -76,8 +77,9 @@ end;
 // SHOW FORM
 procedure TForm16.FormShow(Sender: TObject);
 begin
+  FSelectedKey := '';
+  FSelectedName := '';
   Edit1.Clear;
 end;
 
 end.
-

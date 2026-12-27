@@ -55,6 +55,8 @@ begin
   begin
     Form12.FBGColor := bg_color;
     Form12.FFontColor := font_color;
+    Memo1.Color := FBGColor;
+    Memo1.Font.Color := FFontColor;
     Memo1.Invalidate;
   end;
 end;
@@ -69,7 +71,7 @@ end;
 procedure TForm12.WriteMessage(const AText: string);
 begin
   Memo1.Lines.Add(AText);
-  Memo1.SelStart := Length(Memo1.Text);
+  Memo1.CaretPos := Point(0, Memo1.Lines.Count - 1);
 end;
 
 // ---- EVENT HANDLER METHODS ----
@@ -86,17 +88,23 @@ begin
   Close;
 end;
 
-//CREATE FORM
+// CREATE FORM
 procedure TForm12.FormCreate(Sender: TObject);
 begin
   Memo1 := TSysConsole.Create(Self);
   with Memo1 do
   begin
     Parent := Form12;
-    BorderSpacing.Around:=8;
-    Align := alTop;
+    BorderSpacing.Around := 8;
+    Align := alNone;
     ReadOnly := True;
-    Anchors := [akBottom];
+    Anchors := [akTop, akLeft, akRight, akBottom];
+    AnchorSide[akTop].Control := Form12;
+    AnchorSide[akTop].Side := asrTop;
+    AnchorSide[akLeft].Control := Form12;
+    AnchorSide[akLeft].Side := asrLeft;
+    AnchorSide[akRight].Control := Form12;
+    AnchorSide[akRight].Side := asrRight;
     AnchorSide[akBottom].Control := Bevel1;
     AnchorSide[akBottom].Side := asrTop;
   end;

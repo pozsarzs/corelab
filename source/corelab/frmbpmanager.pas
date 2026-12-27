@@ -33,6 +33,7 @@ type
   private
     FBreakpointList: TBreakpointList;
   public
+    destructor Destroy; override;
     property BreakpointList: TBreakpointList write FBreakpointList;
   end;
 var
@@ -44,27 +45,45 @@ implementation
 
 { TForm10 }
 
+// ---- PUBLIC METHODS ----
+
+// DESTROY FORM
+destructor TForm10.Destroy;
+begin
+  while ScrollBox1.ControlCount > 0 do ScrollBox1.Controls[0].Free;
+  inherited Destroy;
+end;
+
 // ---- EVENT HANDLER METHODS ----
 
 // APPLY
 procedure TForm10.Button1Click(Sender: TObject);
 var
+  Addr:       DWord;
   BPLine:     TFrame1;
   Breakpoint: TBreakpoint;
   i:          Integer;
+  s:          string;
 begin
-  if not Assigned(FBreakpointList) then exit;
-  FBreakpointList.Clear;
-  for i := 0 to ScrollBox1.ControlCount - 1 do
-  begin
-    BPLine := ScrollBox1.Controls[i] as TFrame1;
-    Breakpoint := TBreakpoint.Create;
-    if Length(BPLine.Edit1.Text) > 0 then
+  if not Assigned(FBreakpointList) then Exit;
+  GlobalSimLock.Acquire;
+  try
+    FBreakpointList.Clear;
+    for i := 0 to ScrollBox1.ControlCount - 1 do
     begin
-      Breakpoint.Address := StrToDWord('$' + RemoveSpace(BPLine.Edit1.Text));
-      Breakpoint.Enabled := BPLine.CheckBox1.Checked;
-      FBreakpointList.Add(Breakpoint);
+      if not (ScrollBox1.Controls[i] is TFrame1) then Continue;
+      BPLine := TFrame1(ScrollBox1.Controls[i]);
+      s := RemoveSpace(Trim(BPLine.Edit1.Text));
+      if (Length(s) > 0) and TryStrToDWord('$' + s, Addr) then
+      begin
+        Breakpoint := TBreakpoint.Create;
+        Breakpoint.Address := Addr;
+        Breakpoint.Enabled := BPLine.CheckBox1.Checked;
+        FBreakpointList.Add(Breakpoint);
+      end;
     end;
+  finally
+    GlobalSimLock.Release;
   end;
   Close;
 end;
@@ -76,13 +95,8 @@ var
 begin
   BPLine := TFrame1.Create(nil);
   BPLine.Parent := ScrollBox1;
+  BPLine.Top := MaxInt;
   BPLine.Align := alTop;
-end;
-
-// CLOSE
-procedure TForm10.Button3Click(Sender: TObject);
-begin
-  Close;
 end;
 
 // SHOW FORM
@@ -90,6 +104,7 @@ procedure TForm10.FormShow(Sender: TObject);
 var
   i:      Integer;
   BPLine: TFrame1;
+  s:      string;
 begin
   // retrieve settings
   with uconfig.AppConfig.BPManagerConfig do
@@ -102,17 +117,25 @@ begin
   // clear scrollbox
   while ScrollBox1.ControlCount > 0 do ScrollBox1.Controls[0].Free;
   // make lines
-  if not Assigned(FBreakpointList) then exit else
+  if not Assigned(FBreakpointList) then Exit;
+  for i := 0 to FBreakpointList.Count - 1 do
   begin
-    for i := 0 to FBreakpointList.Count - 1 do
-    begin
-      BPLine := TFrame1.Create(nil);
-      BPLine.Edit1.Text := IntToHex(FBreakpointList.Items[i].Address, 6);
-      BPLine.CheckBox1.Checked := FBreakpointList.Items[i].Enabled;
-      BPLine.Parent := ScrollBox1;
-      BPLine.Align := alTop;
-    end;
+    BPLine := TFrame1.Create(nil);
+    s := '';
+    if FormatHexValue(IntToHex(FBreakpointList.Items[i].Address, 6), 6, s)
+      then BPLine.Edit1.Text := s
+      else BPLine.Edit1.Text := '00 00 00';
+    BPLine.CheckBox1.Checked := FBreakpointList.Items[i].Enabled;
+    BPLine.Parent := ScrollBox1;
+    BPLine.Top := MaxInt;
+    BPLine.Align := alTop;
   end;
+end;
+
+// CLOSE
+procedure TForm10.Button3Click(Sender: TObject);
+begin
+  Close;
 end;
 
 // CLOSE FORM

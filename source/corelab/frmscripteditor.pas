@@ -69,7 +69,6 @@ var
   Form6: TForm6;
 
 implementation
-uses frmmain;
 
 {$R *.lfm}
 
@@ -174,30 +173,29 @@ end;
 // CREATE FORM
 procedure TForm6.FormCreate(Sender: TObject);
 var
-  b: Byte;
+  i: Integer;
 begin
   // other default settings
   FLineNumber := True;
   FSyntax := True;
   FExtBuffer := nil;
-  // set syntax highlightning for the script editor
+  // set syntax highlighting for the script editor
   with SynAnySyn1 do
   begin
     ActiveDot := False;
     Comments := [csAsmStyle];
     CommentAttri.Foreground := clLime;
-    for b := 0 to Length(SEConstants) - 1 do Constants.Add(SEConstants[b]);
+    for i := 0 to Length(SEConstants) - 1 do Constants.Add(SEConstants[i]);
     ConstantAttri.Foreground := clRed;
-    VariableAttri.Foreground := clRed;
-    DetectPreprocessor := false;
-    DollarVariables := true;
+    DetectPreprocessor := False;
+    DollarVariables := True;
     KeyAttri.Foreground := clWhite;
-    for b := 0 to Length(SEKeyWords) - 1 do Constants.Add(SEKeyWords[b]);
+    for i := 0 to Length(SEKeyWords) - 1 do KeyWords.Add(SEKeyWords[i]);
     Markup := False;
     StringAttri.Foreground := clYellow;
     StringAttri.Style := [fsItalic];
     StringDelim := sdDoubleQuote;
-    VariableAttri.Foreground := clNone;
+    VariableAttri.Foreground := clRed;
   end;
 end;
 
@@ -213,9 +211,10 @@ begin
     Form6.Width := width;
   end;
   RefreshColors;
+  StatusBar1.Panels[1].Text := IntToStr(SynEdit1.CaretY) + ':' + IntToStr(SynEdit1.CaretX);
   if SynEdit1.InsertMode
-   then StatusBar1.Panels[1].Text := 'INS'
-   else StatusBar1.Panels[1].Text := 'OVR';
+    then StatusBar1.Panels[2].Text := 'INS'
+    else StatusBar1.Panels[2].Text := 'OVR';
 end;
 
 //HIDE FORM

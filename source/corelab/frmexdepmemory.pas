@@ -38,6 +38,9 @@ type
   private
     FMemInstance: TMemory;
     procedure SetMemInstance(AMemInstance: TMemory);
+  protected
+    FLastAddress: string;                                         // Last values
+    FLastData:    string;
   public
     property MemInstance: TMemory write SetMemInstance;
   end;
@@ -61,9 +64,18 @@ resourcestring
 
 procedure TForm5.SetMemInstance(AMemInstance: TMemory);
 begin
-  if Assigned(AMemInstance) then FMemInstance := AMemInstance else
-  begin
+  FMemInstance := AMemInstance;
+  if not Assigned(FMemInstance) then
     ShowMessage(MSG01 + MSG05);
+  if FLastAddress = '' then
+  begin
+    FormatHexValue('0', 6, FLastAddress);
+    EditButton1.Text := FLastAddress;
+  end;
+  if FLastData = '' then
+  begin
+    FormatHexValue('0', 2, FLastData);
+    EditButton2.Text := FLastData;
   end;
 end;
 
@@ -77,6 +89,7 @@ begin
   s := '';
   FormatHexValue('0', 6, s);
   EditButton1.Text := s;
+  FLastAddress := s;
 end;
 
 // ZEROIZE DATA VALUE
@@ -87,35 +100,40 @@ begin
   s := '';
   FormatHexValue('0', 2, s);
   EditButton2.Text := s;
+  FLastData := s;
 end;
 
 // VALIDATE ADDRESS VALUE
 procedure TForm5.EditButton1EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := EditButton1.Text;
   NewText := '';
-  if FormatHexValue(EditButton1.Text, 6, NewText)
-  then EditButton1.Text := NewText else
+  if FormatHexValue(EditButton1.Text, 6, NewText) then
+  begin
+    EditButton1.Text := NewText;
+    FLastAddress := NewText;
+  end else
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
+    EditButton1.Text := FLastAddress;
   end;
 end;
 
 // VALIDATE DATA VALUE
 procedure TForm5.EditButton2EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := EditButton2.Text;
   NewText := '';
-  if FormatHexValue(EditButton2.Text, 2, NewText)
-  then EditButton2.Text := NewText else
+  if FormatHexValue(EditButton2.Text, 2, NewText) then
+  begin
+    EditButton2.Text := NewText;
+    FLastData := NewText;
+  end else
   begin
     ShowMessage(MSG01 + MSG03);
-    EditButton2.Text := PrevText;
+    EditButton2.Text := FLastData;
   end;
 end;
 
@@ -124,33 +142,38 @@ procedure TForm5.Button3Click(Sender: TObject);
 var
   Address, MaxAddress: DWord;
   Data:                Byte;
-  PrevText, NewText:   string;
-
+  NewText:             string;
 begin
-  // set highest address
+  if (not Assigned(FMemInstance)) or (FMemInstance.AddressRangeSize = 0) then Exit;
   MaxAddress := FMemInstance.AddressRangeSize - 1;
-  // validate address
-  PrevText := EditButton1.Text;
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
-    exit;
-  end else
-  begin
-    EditButton1.Text := NewText;
-    // convert and store strings
-    Address := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-    if Address > MaxAddress then
-    begin
-      ShowMessage(MSG01 + Format(MSG04, [MaxAddress.ToString]));
-      exit;
-    end else Data := FMemInstance.ReadMemory(Address);
-    if FormatHexValue(IntToHex(Data, 2), 2, NewText)
-      then EditButton2.Text := NewText
-      else EditButton2ButtonClick(Sender);
+    EditButton1.Text := FLastAddress;
+    Exit;
   end;
+  EditButton1.Text := NewText;
+  FLastAddress := NewText;
+  Address := StrToDWord('$' + RemoveSpace(NewText));
+  if Address > MaxAddress then
+  begin
+    ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
+    Exit;
+  end;
+  GlobalSimLock.Acquire;
+  try
+    Data := FMemInstance.ReadMemory(Address);
+  finally
+    GlobalSimLock.Release;
+  end;
+  NewText := '';
+  if FormatHexValue(IntToHex(Data, 2), 2, NewText) then
+  begin
+    EditButton2.Text := NewText;
+    FLastData := NewText;
+  end else
+    EditButton2ButtonClick(Sender);
 end;
 
 // SET DATA TO SPECIFIED MEMORY AND ADDRESS
@@ -158,40 +181,40 @@ procedure TForm5.Button4Click(Sender: TObject);
 var
   Address, MaxAddress: DWord;
   Data:                Byte;
-  PrevText, NewText:   string;
+  NewText:             string;
 begin
-  // set highest address
+  if (not Assigned(FMemInstance)) or (FMemInstance.AddressRangeSize = 0) then Exit;
   MaxAddress := FMemInstance.AddressRangeSize - 1;
-  // validate address
-  PrevText := EditButton1.Text;
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
-    exit;
-  end else
+    EditButton1.Text := FLastAddress;
+    Exit;
+  end;
+  EditButton1.Text := NewText;
+  FLastAddress := NewText;
+  Address := StrToDWord('$' + RemoveSpace(NewText));
+  if Address > MaxAddress then
   begin
-    EditButton1.Text := NewText;
-    // validate data
-    PrevText := EditButton2.Text;
-    if not FormatHexValue(EditButton2.Text, 2, NewText) then
-    begin
-      ShowMessage(MSG01 + MSG03);
-      EditButton2.Text := PrevText;
-      exit;
-    end else
-    begin
-      EditButton2.Text := NewText;
-      // convert and store strings
-      Address := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-      Data := StrToInt('$' + RemoveSpace(EditButton2.Text));
-      if Address > MaxAddress then
-      begin
-        ShowMessage(MSG01 + Format(MSG04, [MaxAddress.ToString]));
-        exit;
-      end else FMemInstance.WriteMemory(Address, Data);
-    end;
+    ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
+    Exit;
+  end;
+  NewText := '';
+  if not FormatHexValue(EditButton2.Text, 2, NewText) then
+  begin
+    ShowMessage(MSG01 + MSG03);
+    EditButton2.Text := FLastData;
+    Exit;
+  end;
+  EditButton2.Text := NewText;
+  FLastData := NewText;
+  Data := StrToInt('$' + RemoveSpace(NewText));
+  GlobalSimLock.Acquire;
+  try
+    FMemInstance.WriteMemory(Address, Data);
+  finally
+    GlobalSimLock.Release;
   end;
 end;
 

@@ -17,7 +17,7 @@ interface
 uses
   Classes, Controls, Dialogs, ExtCtrls, Forms, Graphics, Grids, StdCtrls,
   SysUtils, Types, ValEdit, core_bus, core_cpu, core_ioport, core_memory,
-  uconfig, uproperties;
+  ucommon, uconfig, uproperties;
 type
   { TForm15 }
   TForm15 = class(TForm)
@@ -72,111 +72,110 @@ resourcestring
 // SETTERS
 procedure TForm15.SetMemInstance(AMemInstance: TMemory);
 begin
-  if Assigned(AMemInstance) then
-  begin
-    FMemInstance := AMemInstance;
-    FSelectModuleType := 1;
-  end else
-  begin
-    FSelectModuleType := 0;
-    ShowMessage(MSG01 + MSG02);
-  end;
+  FMemInstance := AMemInstance;
+  if Assigned(FMemInstance) then FSelectModuleType := 1 else FSelectModuleType := 0;
 end;
 
 procedure TForm15.SetProcInstance(AProcInstance: TCPU);
 begin
-  if Assigned(AProcInstance) then
-  begin
-    FProcInstance := AProcInstance;
-    FSelectModuleType := 2;
-  end else
-  begin
-    FSelectModuleType := 0;
-    ShowMessage(MSG01 + MSG02);
-  end;
+  FProcInstance := AProcInstance;
+  if Assigned(FProcInstance) then FSelectModuleType := 2 else FSelectModuleType := 0;
 end;
 
 procedure TForm15.SetPortInstance(APortInstance: TIOPort);
 begin
-  if Assigned(APortInstance) then
-  begin
-    FPortInstance := APortInstance;
-    FSelectModuleType := 3;
-  end else
-  begin
-    FSelectModuleType := 0;
-    ShowMessage(MSG01 + MSG02);
-  end;
+  FPortInstance := APortInstance;
+  if Assigned(FPortInstance) then FSelectModuleType := 3 else FSelectModuleType := 0;
 end;
 
 // ---- EVENT HANDLER METHODS ----
 
 // APPLY AND CLOSE FORM
 procedure TForm15.Button1Click(Sender: TObject);
+var
+  SaveOK: Boolean;
 
-  // SAVE TO I/O PORT MODULE
-  procedure SaveIOProperties(APortInstance: TIOPort);
+  function SaveIOProperties(APortInstance: TIOPort): Boolean;
   var
     lm: TLineMode;
   begin
+    Result := False;
+    if not Assigned(APortInstance) then Exit;
+    GlobalSimLock.Acquire;
     try
-      // save properties
-      with ValueListEditor1 do
-      begin
-        APortInstance.BaseAddress := StrToInt('$' + Values['BaseAddress']);
-        APortInstance.IntVector := StrToInt('$' + Values['IntVector']);
-        APortInstance.Enabled := StrToBool(Values['Enabled']);
-        APortInstance.DataInMode := lm.fromString(Values['DataInMode']);
-        APortInstance.DataInNegation := StrToBool(Values['DataInNegation']);
-        APortInstance.DataOutMode := lm.fromString(Values['DataOutMode']);
-        APortInstance.DataOutNegation := StrToBool(Values['DataOutNegation']);
-        APortInstance.SelMode := lm.fromString(Values['SelMode']);
-        APortInstance.SelNegation := StrToBool(Values['SelNegation']);
+      try
+        with ValueListEditor1 do
+        begin
+          APortInstance.BaseAddress := StrToInt('$' + Values['BaseAddress']);
+          APortInstance.IntVector := StrToInt('$' + Values['IntVector']);
+          APortInstance.Enabled := StrToBool(Values['Enabled']);
+          APortInstance.DataInMode := lm.fromString(Values['DataInMode']);
+          APortInstance.DataInNegation := StrToBool(Values['DataInNegation']);
+          APortInstance.DataOutMode := lm.fromString(Values['DataOutMode']);
+          APortInstance.DataOutNegation := StrToBool(Values['DataOutNegation']);
+          APortInstance.SelMode := lm.fromString(Values['SelMode']);
+          APortInstance.SelNegation := StrToBool(Values['SelNegation']);
+        end;
+        Result := True;
+      except
+        ShowMessage(MSG01 + MSG06);
       end;
-    except
-      ShowMessage(MSG01 + MSG06);
+    finally
+      GlobalSimLock.Release;
     end;
   end;
 
-  // SAVE TO MEMORY MODULE
-  procedure SaveMProperties(AMemInstance: TMemory);
+  function SaveMProperties(AMemInstance: TMemory): Boolean;
   var
-     mm: TMemoryMode;
+    mm: TMemoryMode;
   begin
+    Result := False;
+    if not Assigned(AMemInstance) then Exit;
+    GlobalSimLock.Acquire;
     try
-      // save properties
-      with ValueListEditor1 do
-      begin
-        AMemInstance.Enabled := StrToBool(Values['Enabled']);
-        AMemInstance.AddressRangeSize := StrToInt(Values['AddressRangeSize']);
-        AMemInstance.BaseAddress := StrToInt('$' + Values['BaseAddress']);
-        AMemInstance.MemoryMode := mm.fromString(Values['MemoryMode']);
+      try
+        with ValueListEditor1 do
+        begin
+          AMemInstance.Enabled := StrToBool(Values['Enabled']);
+          AMemInstance.AddressRangeSize := StrToInt(Values['AddressRangeSize']);
+          AMemInstance.BaseAddress := StrToInt('$' + Values['BaseAddress']);
+          AMemInstance.MemoryMode := mm.fromString(Values['MemoryMode']);
+        end;
+        Result := True;
+      except
+        ShowMessage(MSG01 + MSG06);
       end;
-    except
-      ShowMessage(MSG01 + MSG06);
+    finally
+      GlobalSimLock.Release;
     end;
   end;
 
-  // SAVE TO PROCESSOR MODULE
-  procedure SavePProperties(AProcInstance: TCPU);
+  function SavePProperties(AProcInstance: TCPU): Boolean;
   begin
+    Result := False;
+    if not Assigned(AProcInstance) then Exit;
+    GlobalSimLock.Acquire;
     try
-      // save properties
-      with ValueListEditor1 do
-        AProcInstance.Enabled := StrToBool(Values['Enabled']);
-    except
-      ShowMessage(MSG01 + MSG06);
+      try
+        with ValueListEditor1 do
+          AProcInstance.Enabled := StrToBool(Values['Enabled']);
+        Result := True;
+      except
+        ShowMessage(MSG01 + MSG06);
+      end;
+    finally
+      GlobalSimLock.Release;
     end;
   end;
 
 begin
-  // save properties
+  SaveOK := False;
   case FSelectModuleType of
-    1: SaveMProperties(FMemInstance);
-    2: SavePProperties(FProcInstance);
-    3: SaveIOProperties(FPortInstance);
+    1: SaveOK := SaveMProperties(FMemInstance);
+    2: SaveOK := SavePProperties(FProcInstance);
+    3: SaveOK := SaveIOProperties(FPortInstance);
   end;
-  ModalResult := mrOk;
+  if SaveOK then ModalResult := mrOk;
 end;
 
 // CANCEL AND CLOSE FORM
@@ -333,7 +332,7 @@ procedure TForm15.FormShow(Sender: TObject);
               ReadOnly := True;
             end;
           end;
-        if AMemInstance.BusType = btMCS4 then
+        if (AMemInstance.BusType = btMCS4) and (AMemInstance.AddressRangeSize > 0) then
         begin
           InsertRow('ChipID', IntToHex(AMemInstance.BaseAddress div AMemInstance.AddressRangeSize, 2), True);
           ItemProps['ChipID'].ReadOnly := True;
@@ -374,7 +373,7 @@ procedure TForm15.FormShow(Sender: TObject);
         InsertRow(uproperties.PPropertyInfoArray[12].Name, AProcInstance.BusType.ToString, True);
         ItemProps[uproperties.PPropertyInfoArray[12].Name].ReadOnly := not uproperties.PPropertyInfoArray[12].Writable;
         InsertRow(uproperties.PPropertyInfoArray[13].Name, IntToStr(AProcInstance.DefaultClockFreq div 1000) + 'kHz', True);
-        ItemProps[uproperties.PPropertyInfoArray[13].Name].ReadOnly := not uproperties.IOPropertyInfoArray[13].Writable;
+        ItemProps[uproperties.PPropertyInfoArray[13].Name].ReadOnly := not uproperties.PPropertyInfoArray[13].Writable;
         InsertRow(uproperties.PPropertyInfoArray[7].Name, AProcInstance.Endianness.ToString, True);
         ItemProps[uproperties.PPropertyInfoArray[7].Name].ReadOnly := not uproperties.PPropertyInfoArray[7].Writable;
         InsertRow(uproperties.PPropertyInfoArray[8].Name, BoolToStr(AProcInstance.HasSeparateIOBus, 'true', 'false'), True);
@@ -465,7 +464,8 @@ begin
         NewValue := Trim(NewValue);
         if NewValue = '' then NewValue := '0';
         try
-          if StrToInt('$' + NewValue) > (1 shl 24) then
+          if (StrToInt('$' + NewValue) < 0) or
+             (StrToInt('$' + NewValue) >= (1 shl 24)) then
           begin
             ShowMessage(MSG01 + MSG07);
             NewValue := OldValue;

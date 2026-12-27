@@ -48,9 +48,18 @@ resourcestring
 
 procedure TForm51.SetPortInstance(APortInstance: TIOPort);
 begin
-  if Assigned(APortInstance) then FPortInstance := APortInstance else
-  begin
+  FPortInstance := APortInstance;
+  if not Assigned(FPortInstance) then
     ShowMessage(MSG01 + MSG07);
+  if FLastAddress = '' then
+  begin
+    FormatHexValue('0', 6, FLastAddress);
+    EditButton1.Text := FLastAddress;
+  end;
+  if FLastData = '' then
+  begin
+    FormatHexValue('0', 2, FLastData);
+    EditButton2.Text := FLastData;
   end;
 end;
 
@@ -61,72 +70,79 @@ procedure TForm51.Button3Click(Sender: TObject);
 var
   Address, MaxAddress: DWord;
   Data:                Byte;
-  PrevText, NewText:   string;
+  NewText:             string;
 begin
-  // set highest address
+  if (not Assigned(FPortInstance)) or (FPortInstance.AddressRangeSize = 0) then Exit;
   MaxAddress := FPortInstance.AddressRangeSize - 1;
-  // validate address
-  PrevText := EditButton1.Text;
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
-    exit;
-  end else
-  begin
-    EditButton1.Text := NewText;
-    // convert and store strings
-    Address := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-    if Address > MaxAddress then
-    begin
-      ShowMessage(MSG01 + Format(MSG06, [MaxAddress.ToString]));
-      exit;
-    end else Data := FPortInstance.ReadPort(Address);
-    if FormatHexValue(IntToHex(Data, 2), 2, NewText)
-      then EditButton2.Text := NewText
-      else EditButton2ButtonClick(Sender);
+    EditButton1.Text := FLastAddress;
+    Exit;
   end;
+  EditButton1.Text := NewText;
+  FLastAddress := NewText;
+  Address := StrToDWord('$' + RemoveSpace(NewText));
+  if Address > MaxAddress then
+  begin
+    ShowMessage(MSG01 + Format(MSG06, [IntToHex(MaxAddress, 6)]));
+    Exit;
+  end;
+  GlobalSimLock.Acquire;
+  try
+    Data := FPortInstance.ReadPort(Address);
+  finally
+    GlobalSimLock.Release;
+  end;
+  NewText := '';
+  if FormatHexValue(IntToHex(Data, 2), 2, NewText) then
+  begin
+    EditButton2.Text := NewText;
+    FLastData := NewText;
+  end else
+    EditButton2ButtonClick(Sender);
 end;
 
 // WRITE DATA TO PORT
 procedure TForm51.Button4Click(Sender: TObject);
 var
   Address, MaxAddress: DWord;
-  Data:                             Byte;
-  PrevText, NewText:                string;
+  Data:                Byte;
+  NewText:             string;
 begin
+  if (not Assigned(FPortInstance)) or (FPortInstance.AddressRangeSize = 0) then Exit;
   MaxAddress := FPortInstance.AddressRangeSize - 1;
-  // validate address
-  PrevText := EditButton1.Text;
   NewText := '';
   if not FormatHexValue(EditButton1.Text, 6, NewText) then
   begin
     ShowMessage(MSG01 + MSG02);
-    EditButton1.Text := PrevText;
-    exit;
-  end else
+    EditButton1.Text := FLastAddress;
+    Exit;
+  end;
+  EditButton1.Text := NewText;
+  FLastAddress := NewText;
+  Address := StrToDWord('$' + RemoveSpace(NewText));
+  if Address > MaxAddress then
   begin
-    EditButton1.Text := NewText;
-    // validate data
-    PrevText := EditButton2.Text;
-    if not FormatHexValue(EditButton2.Text, 2, NewText) then
-    begin
-      ShowMessage(MSG01 + MSG03);
-      EditButton2.Text := PrevText;
-      exit;
-    end else
-    begin
-      EditButton2.Text := NewText;
-      // convert and store strings
-      Address := StrToDWord('$' + RemoveSpace(EditButton1.Text));
-      Data := StrToInt('$' + RemoveSpace(EditButton2.Text));
-      if Address > MaxAddress then
-      begin
-        ShowMessage(MSG01 + Format(MSG06, [MaxAddress.ToString]));
-        exit;
-      end else FPortInstance.WritePort(Address, Data);
-    end;
+    ShowMessage(MSG01 + Format(MSG06, [IntToHex(MaxAddress, 6)]));
+    Exit;
+  end;
+  NewText := '';
+  if not FormatHexValue(EditButton2.Text, 2, NewText) then
+  begin
+    ShowMessage(MSG01 + MSG03);
+    EditButton2.Text := FLastData;
+    Exit;
+  end;
+  EditButton2.Text := NewText;
+  FLastData := NewText;
+  Data := StrToInt('$' + RemoveSpace(NewText));
+  GlobalSimLock.Acquire;
+  try
+    FPortInstance.WritePort(Address, Data);
+  finally
+    GlobalSimLock.Release;
   end;
 end;
 

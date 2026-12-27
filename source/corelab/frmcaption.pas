@@ -47,7 +47,7 @@ implementation
 // GET VALUES
 function TForm13.GetCaption: string;
 begin
-  Result := Edit1.Text;
+  Result := Trim(Edit1.Text);
 end;
 
 // SET VALUE

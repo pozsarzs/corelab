@@ -119,9 +119,9 @@ var
         InsertRow(uproperties.IOPropertyInfoArray[7].Name, IntToHex(PortInfo.Port.IntVector, 2), True);
         InsertRow(uproperties.IOPropertyInfoArray[8].Name, PortInfo.Port.DataInMode.ToString, True);
         InsertRow(uproperties.IOPropertyInfoArray[9].Name, BoolToStr(PortInfo.Port.DataInNegation, True), True);
-        InsertRow(uproperties.IOPropertyInfoArray[10].Name, PortInfo.Port.DataInMode.ToString, True);
+        InsertRow(uproperties.IOPropertyInfoArray[10].Name, PortInfo.Port.DataOutMode.ToString, True);
         InsertRow(uproperties.IOPropertyInfoArray[11].Name, BoolToStr(PortInfo.Port.DataOutNegation, True), True);
-        InsertRow(uproperties.IOPropertyInfoArray[12].Name, PortInfo.Port.DataInMode.ToString, True);
+        InsertRow(uproperties.IOPropertyInfoArray[12].Name, PortInfo.Port.SelMode.ToString, True);
         InsertRow(uproperties.IOPropertyInfoArray[13].Name, BoolToStr(PortInfo.Port.SelNegation, True), True);
         InsertRow(uproperties.IOPropertyInfoArray[14].Name, BoolToStr(PortInfo.Port.LatchedOutput, True), True);
         InsertRow(uproperties.IOPropertyInfoArray[15].Name, BoolToStr(PortInfo.Port.ReadBackOutput, True), True);
@@ -155,11 +155,14 @@ var
         InsertRow(uproperties.MPropertyInfoArray[6].Name, MemInfo.Memory.MemoryMode.ToString, True);
         InsertRow('Attached to bus', BoolToStr(MemInfo.AttachedToBus, 'true', 'false'), True);
         if MemInfo.Memory.BusType = btMCS4 then
-          InsertRow('ChipID', IntToHex(MemInfo.Memory.BaseAddress div MemInfo.Memory.AddressRangeSize, 2), True);
+        begin
+          if MemInfo.Memory.AddressRangeSize > 0
+            then InsertRow('ChipID', IntToHex(MemInfo.Memory.BaseAddress div MemInfo.Memory.AddressRangeSize, 2), True);
           PortName := Form1.GetPortInstanceName(MemInfo.TargetPort);
           if PortName = '' then PortName := 'nil';
           InsertRow('Target port', PortName, True);
           InsertRow('Target address', IntToHex(MemInfo.TargetAddress, 4), True);
+        end;
         ValueListEditor1.TopRow := 1;
       end;
     except
@@ -182,7 +185,7 @@ var
         InsertRow(uproperties.PPropertyInfoArray[1].Name, StrPas(ProcInfo.Processor.Description), True);
         InsertRow(uproperties.PPropertyInfoArray[2].Name, ProcInfo.Processor.Version.ToString, True);
         InsertRow(uproperties.PPropertyInfoArray[3].Name, BoolToStr(ProcInfo.Processor.Enabled, 'true', 'false'), True);
-        InsertRow(uproperties.MPropertyInfoArray[5].Name, IntToStr(ProcInfo.Processor.AddressWidth), True);
+        InsertRow(uproperties.PPropertyInfoArray[5].Name, IntToStr(ProcInfo.Processor.AddressWidth), True);
         InsertRow(uproperties.PPropertyInfoArray[6].Name, ProcInfo.Processor.Architecture.ToString, True);
         InsertRow(uproperties.PPropertyInfoArray[12].Name, ProcInfo.Processor.BusType.ToString, True);
         InsertRow(uproperties.PPropertyInfoArray[13].Name, IntToStr(ProcInfo.Processor.DefaultClockFreq div 1000) + 'kHz', True);
@@ -219,6 +222,7 @@ end;
 // SET AND SHOW POPUP MENU
 procedure TForm9.TreeView1ContextPopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
 var
+  MemInfo:          TMemInfo;
   Node, ParentNode: TTreeNode;
 begin
   TreeView1Click(Sender);
@@ -265,7 +269,8 @@ begin
                            MenuItem5.Action := Form1.MAttachToBus;
                            MenuItem6.Action := Form1.MDetachFromBus;
                            MenuItem7.Action := Form1.MProperties;
-                           if Form1.FMemInstanceDict[Node.Text].Memory.BusType = btMCS4 then
+                           if Form1.FMemInstanceDict.TryGetValue(Node.Text, MemInfo) and
+                              (MemInfo.Memory.BusType = btMCS4) then
                            begin
                              MenuItem8.Action := Form1.MMapIOPort;
                              MenuItem9.Action := Form1.MUnMapIOPort;
@@ -296,7 +301,11 @@ begin
   if Length(EditButton1.Text) > 0 then
   begin
     Node := TreeView1.Items.FindNodeWithText(EditButton1.Text);
-    if Node <> nil then Node.Selected := True;
+    if Node <> nil then
+    begin
+      Node.MakeVisible;
+      Node.Selected := True;
+    end;
   end;
 end;
 

@@ -37,7 +37,8 @@ implementation
 // DESTROY LINE
 procedure TFrame1.Button3Click(Sender: TObject);
 begin
-  Free;
+  Parent := nil;
+  Application.ReleaseComponent(Self);
 end;
 
 // VALIDATE ADDRESS VALUE

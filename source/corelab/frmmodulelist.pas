@@ -55,12 +55,13 @@ end;
 // LOAD PLUGIN LIST TO LISTBOX
 procedure TForm17.SetFModuleList(AStringList: TStringList);
 begin
-  FModuleList := AStringList;
+  FSelectedKey := '';
   ListBox1.Clear;
-  ListBox1.Items.Assign(FModuleList);
-  if ListBox1.Items.Count > 0
-    then Button5.Enabled := True
-    else Button5.Enabled := False;
+  if Assigned(AStringList) then
+    ListBox1.Items.Assign(AStringList);
+  Button5.Enabled := ListBox1.Items.Count > 0;
+  if ListBox1.Items.Count > 0 then
+    ListBox1.ItemIndex := 0;
 end;
 
 // ---- EVENT HANDLER METHODS ----

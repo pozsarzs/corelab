@@ -65,8 +65,8 @@ type
     ColorBox33:   TColorBox;
     ColorBox34:   TColorBox;
     ColorBox35:   TColorBox;
-    ColorBox36: TColorBox;
-    ColorBox37: TColorBox;
+    ColorBox36:   TColorBox;
+    ColorBox37:   TColorBox;
     ColorBox4:    TColorBox;
     ColorBox5:    TColorBox;
     ColorBox6:    TColorBox;
@@ -102,8 +102,8 @@ type
     Label33:      TLabel;
     Label34:      TLabel;
     Label35:      TLabel;
-    Label36: TLabel;
-    Label37: TLabel;
+    Label36:      TLabel;
+    Label37:      TLabel;
     Label4:       TLabel;
     Label5:       TLabel;
     Label6:       TLabel;
@@ -190,8 +190,8 @@ begin
     // ScriptConsole
     with ScriptConsoleConfig do
     begin
-      ColorBox25.Selected := font_color;
-      ColorBox26.Selected := bg_color;
+      font_color := ColorBox25.Selected;
+      bg_color := ColorBox26.Selected;
     end;
     // ScriptEditor
     with ScriptEditorConfig do
@@ -286,6 +286,14 @@ begin
       ColorBox17.Selected := gutterfont_color;
       CheckBox1.Checked := linenumber;
       CheckBox2.Checked := syntax;
+    end;
+    // Settings
+    with SettingsConfig do
+    begin
+      Form18.Top := top;
+      Form18.Left := left;
+      Form18.Height := height;
+      Form18.Width := width;
     end;
     // SysConsole
     with SysConsoleConfig do

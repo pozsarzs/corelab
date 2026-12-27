@@ -37,9 +37,8 @@ type
     procedure Edit1EditingDone(Sender: TObject);
   private
     FIOAddress:      string;
-    FIOModuleList:   TStringList;
     FIOSelectedKey:  string;
-    FMemModuleList:  TStringList;
+    FLastAddress:    string;
     FMemSelectedKey: string;
     procedure SetOKButtonCaption(ACaption: string);
     procedure SetFIOModuleList(AStringList: TStringList);
@@ -76,64 +75,60 @@ end;
 // LOAD PLUGIN LIST TO LISTBOXES
 procedure TForm19.SetFMemModuleList(AStringList: TStringList);
 begin
-  FMemModuleList := AStringList;
   ListBox1.Clear;
-  ListBox1.Items.Assign(FMemModuleList);
-  if (ListBox1.Items.Count > 0) and
-     (ListBox2.Items.Count > 0) and
-     (Length(Edit1.Text) > 0)
-    then Button5.Enabled := True
-    else Button5.Enabled := False;
+  if Assigned(AStringList) then
+    ListBox1.Items.Assign(AStringList);
+  if ListBox1.Items.Count > 0 then ListBox1.ItemIndex := 0;
+  Button5.Enabled := (ListBox1.Items.Count > 0) and (ListBox2.Items.Count > 0);
 end;
 
 procedure TForm19.SetFIOModuleList(AStringList: TStringList);
 begin
-  FIOModuleList := AStringList;
   ListBox2.Clear;
-  ListBox2.Items.Assign(FIOModuleList);
-  if (ListBox1.Items.Count > 0) and
-     (ListBox2.Items.Count > 0) and
-     (Length(Edit1.Text) > 0)
-    then Button5.Enabled := True
-    else Button5.Enabled := False;
+  if Assigned(AStringList) then
+    ListBox2.Items.Assign(AStringList);
+  if ListBox2.Items.Count > 0 then ListBox2.ItemIndex := 0;
+  Button5.Enabled := (ListBox1.Items.Count > 0) and (ListBox2.Items.Count > 0);
 end;
 
 // ---- EVENT HANDLER METHODS ----
 
 // SELECT ITEMS
 procedure TForm19.Button5Click(Sender: TObject);
+var
+  NewText: string;
 begin
-  if ListBox1.ItemIndex > -1 then
+  if (ListBox1.ItemIndex < 0) or (ListBox2.ItemIndex < 0) then Exit;
+  NewText := '';
+  if not FormatHexValue(Edit1.Text, 6, NewText) then
   begin
-    FMemSelectedKey := ListBox1.Items[ListBox1.ItemIndex];
-    if ListBox2.ItemIndex > -1 then
-    begin
-      FIOSelectedKey := ListBox2.Items[ListBox2.ItemIndex];
-      if Length(Edit1.Text) > 0 then
-      begin
-        FIOAddress := StringReplace(Edit1.Text, ' ', '', [rfReplaceAll]);
-        ModalResult := mrOk;
-      end;
-    end;
+    ShowMessage(MSG01 + MSG02);
+    Edit1.Text := FLastAddress;
+    Exit;
   end;
+  Edit1.Text := NewText;
+  FLastAddress := NewText;
+  FMemSelectedKey := ListBox1.Items[ListBox1.ItemIndex];
+  FIOSelectedKey := ListBox2.Items[ListBox2.ItemIndex];
+  FIOAddress := RemoveSpace(NewText);
+  ModalResult := mrOk;
 end;
 
 // VALIDATE ADDRESS VALUE
 procedure TForm19.Edit1EditingDone(Sender: TObject);
 var
-  PrevText, NewText: string;
+  NewText: string;
 begin
-  PrevText := Edit1.Text;
   NewText := '';
   if FormatHexValue(Edit1.Text, 6, NewText) then
   begin
     Edit1.Text := NewText;
+    FLastAddress := NewText;
   end else
   begin
     ShowMessage(MSG01 + MSG02);
-    Edit1.Text := PrevText;
+    Edit1.Text := FLastAddress;
   end;
 end;
 
 end.
-
