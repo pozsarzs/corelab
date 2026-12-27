@@ -152,7 +152,7 @@ begin
   SetFAddressRangeSize(1024);
   FBaseAddress := 0;
   FBusType := btStandard;
-  FEnabled := false;
+  FEnabled := False;
   FMemoryMode := mmRAM;
   FModname := PChar('RAM/ROM');
   FDescription := PChar('Standard memory with 8 bit data width.');
@@ -205,14 +205,14 @@ var
   NewMode: TMemoryMode;
   NewSize: DWord;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := False;
   try
     AStream.ReadBuffer(NewEnabled, SizeOf(NewEnabled));
     AStream.ReadBuffer(NewMode, SizeOf(NewMode));
     AStream.ReadBuffer(NewSize, SizeOf(NewSize));
-    if (NewSize < 16) or (NewSize > (1 shl 24)) then exit(False);
-    if AStream.Size - AStream.Position < NewSize then exit(False);
+    if (NewSize < 16) or (NewSize > (1 shl 24)) then Exit(False);
+    if AStream.Size - AStream.Position < NewSize then Exit(False);
     SetFAddressRangeSize(NewSize);
     FEnabled := NewEnabled;
     FMemoryMode := NewMode;
@@ -226,7 +226,7 @@ end;
 // SAVE ACTUAL STATE
 function TMemory.SaveState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := False;
   try
     AStream.WriteBuffer(FEnabled, SizeOf(FEnabled));
@@ -243,17 +243,17 @@ end;
 // LOAD MEMORY CONTENT FROM STREAM
 procedure TMemory.LoadFromStream(AStream: TStream; AAddress, ACount: DWord);
 begin
-  if (not FEnabled) or (not Assigned(AStream)) or (ACount = 0) then exit;
-  if (AAddress > FAddressRangeSize) or (ACount > FAddressRangeSize - AAddress) then exit;
-  if AStream.Size - AStream.Position < ACount then exit;
+  if (not FEnabled) or (not Assigned(AStream)) or (ACount = 0) then Exit;
+  if (AAddress > FAddressRangeSize) or (ACount > FAddressRangeSize - AAddress) then Exit;
+  if AStream.Size - AStream.Position < ACount then Exit;
   AStream.ReadBuffer(FMemCells[AAddress], ACount);
 end;
 
 // SAVE MEMORY CONTENT TO STREAM
 procedure TMemory.SaveToStream(AStream: TStream; AAddress, ACount: DWord);
 begin
-  if (not FEnabled) or (not Assigned(AStream)) or (ACount = 0) then exit;
-  if (AAddress > FAddressRangeSize) or (ACount > FAddressRangeSize - AAddress) then exit;
+  if (not FEnabled) or (not Assigned(AStream)) or (ACount = 0) then Exit;
+  if (AAddress > FAddressRangeSize) or (ACount > FAddressRangeSize - AAddress) then Exit;
   AStream.WriteBuffer(FMemCells[AAddress], ACount);
 end;
 

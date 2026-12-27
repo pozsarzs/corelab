@@ -22,13 +22,13 @@ type
     I: Byte;
     R: Byte;
     case boolean of
-      true: (
+      True: (
         BC, DE, HL, AF:     Word;
         BC_, DE_, HL_, AF_: Word;
         PC, SP:             Word;
         IX, IY:             Word;
       );
-      false: (
+      False: (
         C, B, E, D, L, H, F, A:         Byte;
         C_, B_, E_, D_, L_, H_, F_, A_: Byte;
         PCL, PCH, SPL, SPH:             Byte;
@@ -113,7 +113,7 @@ begin
   if P then
   begin
     // parity (at logical operations)
-    l := true;
+    l := True;
     for b := 0 to 7 do
       if (Value8 and (1 shl b)) <> 0 then l := not l;
     if l 
@@ -231,7 +231,7 @@ begin
   FMaxMemAddress := $FFFF;                  // the highest (data) memory address
   FMaxCodeAddress := $FFFF;                   // the highest code memory address
   FMaxIOPortAddress := $00FF;                    // the highest I/O port address
-  FHasSeparateIOBus := true;          // indicates separate memory and I/O buses
+  FHasSeparateIOBus := True;          // indicates separate memory and I/O buses
   FDefaultClockFreq := 2500000; {2.5 MHz}            // original clock frequency
   // set register pointers
   RegPointers[0] := @FRegs.B;
@@ -257,26 +257,26 @@ function TZ80CPU.CheckInterrupts: Boolean;
 var
   b: Byte;
 begin
-  Result := false;
+  Result := False;
   // Check NMI
   if FNMIPending then
   begin
-    FNMIPending := false;                                          // Accept NMI
-    FHalted := false;                                             // Wake-up CPU
+    FNMIPending := False;                                          // Accept NMI
+    FHalted := False;                                             // Wake-up CPU
     DoInterrupt(ceInterrupt, imNMI);              // Call the instance's handler
-    Result := true;
-    exit;
+    Result := True;
+    Exit;
   end;
   // Check maskable INTs
   for b := 0 to Length(FIRQPending) - 1 do
   begin
     if FIRQPending[b] and FInterruptEnabled then
     begin
-      FIRQPending[b] := false;                                     // Accept IRQ
-      FHalted := false;                                           // Wake-up CPU
+      FIRQPending[b] := False;                                     // Accept IRQ
+      FHalted := False;                                           // Wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
-      Result := true;
-      exit;                                 // One check - one interrupt calling
+      Result := True;
+      Exit;                                 // One check - one interrupt calling
     end;
   end;
 end;
@@ -357,10 +357,10 @@ end;
 // SIGNAL NON-MASKABLE INTERRUPT
 procedure TZ80CPU.NMI;
 begin
-  if not FEnabled then exit;
-  FNMIPending := true;                                   // set pending NMI flag
+  if not FEnabled then Exit;
+  FNMIPending := True;                                   // set pending NMI flag
   FInterruptEnabled2 := FInterruptEnabled;     // save maskable interrupt status
-  FInterruptEnabled := false;                      // disable maskable interrupt
+  FInterruptEnabled := False;                      // disable maskable interrupt
   EmitEvent(ceInterrupt);                             // notify host application
 end;
 

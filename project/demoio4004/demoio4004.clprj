@@ -36,7 +36,7 @@
       <AttachedToBus>true</AttachedToBus>
     </TIOPort>
     <TMemory id="4001" type="memory_4001rom">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>256</AddressRangeSize>
       <MemoryMode>mmROM</MemoryMode>
       <Enabled>true</Enabled>
@@ -44,7 +44,7 @@
       <MappedIOPort>0000@Button0</MappedIOPort>
     </TMemory>
     <TMemory id="4002" type="memory_4002ram">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>

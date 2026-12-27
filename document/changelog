@@ -1,3 +1,12 @@
+corelab (0.1.0-alpha2) unstable; urgency=low
+
+  * Code Polish Pre-release.
+    AI-assisted code review and documentation improvements have been completed.
+    The `bus-core.pas` unit has also been extended with a 16-bit MPI interface,
+    which is not yet in use.
+
+ -- Pozsár Zsolt <pozsarzs@gmail.com> xxx, 00 dec 2026 00:00:00
+
 corelab (0.1.0-alpha1) unstable; urgency=low
 
   * Feature Freeze Pre-release.

@@ -83,8 +83,8 @@ begin
   FModname := '8-digit hexadecimal multiplexed display with BCD input';
   FDescription := 'TIL311 style display; A0: low nibble: BCD input, high nibble: 0-blank-ldp-rdp., A1: select.';
   FAddressRangeSize:= 2;
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   FSelLine := 0;
   for b := 0 to MAXX do
   begin
@@ -174,7 +174,7 @@ end;
 // CREATE PANEL
 procedure TDisp8HexMUXBCD.CreatePanel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin

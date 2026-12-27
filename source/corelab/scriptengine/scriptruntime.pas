@@ -65,11 +65,11 @@ type
   end;
 const
   FlagNames:         string[8] = '000000CZ';
-  FGenRegsWriteable: array['0'..'9'] of Boolean = (true, true, true, true,
-                                                   true, true, true, true,
-                                                   true, true);
-  FSysRegsWriteable: array['A'..'F'] of Boolean = (true, false, false, false,
-                                                   false, false);
+  FGenRegsWriteable: array['0'..'9'] of Boolean = (True, True, True, True,
+                                                   True, True, True, True,
+                                                   True, True);
+  FSysRegsWriteable: array['A'..'F'] of Boolean = (True, False, False, False,
+                                                   False, False);
 
 implementation
 
@@ -107,7 +107,7 @@ var
   v:      Variant;
 begin
   Result := False;
-  if ARegName = '0' then exit;
+  if ARegName = '0' then Exit;
   bit := -1;
   // search flag
   for i := 1 to 8 do
@@ -119,7 +119,7 @@ begin
     end;
   end;
   // no such flag
-  if bit < 0 then exit;
+  if bit < 0 then Exit;
   // return with flag status
   if GetRegister('F', v) then
     if VarType(v) in [varByte] then
@@ -136,7 +136,7 @@ var
   v:      Variant;
 begin
   Result := False;
-  if ARegName = '0' then exit;
+  if ARegName = '0' then Exit;
   bit := -1;
   // search flag
   for i := 1 to 8 do
@@ -148,7 +148,7 @@ begin
     end;
   end;
   // no such flag
-  if bit < 0 then exit;
+  if bit < 0 then Exit;
   // set flag status
   if GetRegister('F', v) then
     if VarType(v) in [varByte] then
@@ -180,7 +180,7 @@ var
 begin
   Result := False;
   c := UpCase(ARegName);
-  if not (c in ['0'..'9', 'A'..'F']) then exit;
+  if not (c in ['0'..'9', 'A'..'F']) then Exit;
   if c = 'E' then FSysRegs['E'] := Byte(Random(256));
   if c < 'A' then ATarget := FGenRegs[c] else ATarget := FSysRegs[c];
   Result := True;
@@ -193,8 +193,8 @@ var
 begin
   Result := False;
   c := UpCase(ARegName);
-  if not (c in ['0'..'9', 'A'..'F']) then exit;
-  if c = 'E' then exit;
+  if not (c in ['0'..'9', 'A'..'F']) then Exit;
+  if c = 'E' then Exit;
   if c < 'A' then
   begin
     if AForce or FGenRegsWriteable[c] then

@@ -426,11 +426,11 @@ begin
       ItemProps['Modname'].ReadOnly := True;
       InsertRow('Description', LoadedPlugin.PDescription, True);
       ItemProps['Description'].ReadOnly := True;
-      InsertRow('Enabled', BoolToStr(LoadedPlugin.PEnabled, 'true', 'false'), True);
+      InsertRow('Enabled', BoolToStr(LoadedPlugin.PEnabled, 'True', 'False'), True);
       with ItemProps['Enabled'] do
       begin
         EditStyle := esPickList;
-        PickList.CommaText := 'true,false';
+        PickList.CommaText := 'True,False';
         ReadOnly := True;
       end;
       InsertRow('BusType', LoadedPlugin.PBusType.ToString, True);
@@ -443,7 +443,7 @@ begin
       ItemProps['Architecture'].ReadOnly := True;
       InsertRow('Endianness', LoadedPlugin.PEndianness.ToString, True);
       ItemProps['Endianness'].ReadOnly := True;
-      InsertRow('HasSeparateIOBus', BoolToStr(LoadedPlugin.PHasSeparateIOBus, 'true', 'false'), True);
+      InsertRow('HasSeparateIOBus', BoolToStr(LoadedPlugin.PHasSeparateIOBus, 'True', 'False'), True);
       ItemProps['HasSeparateIOBus'].ReadOnly := True;
       InsertRow('MaxCodeAddress', IntToHex(LoadedPlugin.PMaxCodeAddress, 6), True);
       ItemProps['MaxCodeAddress'].ReadOnly := True;
@@ -583,13 +583,13 @@ begin
         CreateLCLHelpSystem;
         with CHMHelpDatabase1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           Filename := CHMFile;
           KeywordPrefix := 'html'
         end;
         with LHelpConnector1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           LHelpPath := CHMViewer;
         end;
       except
@@ -672,7 +672,7 @@ begin
   if not Assigned(CurrentProcessor) then
   begin
     Timer2.Enabled := False;
-    exit;
+    Exit;
   end;
   CurrentProcessor.Step;
   RefreshRegisters(opVar2List);
@@ -827,7 +827,7 @@ begin
     begin
       ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, GetLoadErrorStr]));
       ResetPluginUI;
-      exit;
+      Exit;
     end;
     // search exported function and instantiation
     Pointer(CreateProcessor) := GetProcedureAddress(LibHandle, 'cpu_create');
@@ -843,7 +843,7 @@ begin
         ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, 'CreateProcessor returned nil']));
         UnloadCurrentPlugin;
         ResetPluginUI;
-        exit;
+        Exit;
       end;
       CurrentProcessor.OnEvent := @CPUEventHandler;
       FTestSysBus := TTestSysBus.Create;
@@ -943,7 +943,7 @@ end;
 // RESET PROCESSOR
 procedure TForm1.ResetExecute(Sender: TObject);
 begin
-  if not Assigned(CurrentProcessor) then exit;
+  if not Assigned(CurrentProcessor) then Exit;
   CurrentProcessor.Reset;
   RefreshRegisters(opVar2List);
 end;
@@ -951,7 +951,7 @@ end;
 // REQUEST NMI
 procedure TForm1.NMIExecute(Sender: TObject);
 begin
-  if not Assigned(CurrentProcessor) then exit;
+  if not Assigned(CurrentProcessor) then Exit;
   CurrentProcessor.NMI;
   RefreshRegisters(opVar2List);
 end;
@@ -959,7 +959,7 @@ end;
 // REQUEST IRQ
 procedure TForm1.IRQExecute(Sender: TObject);
 begin
-  if not Assigned(CurrentProcessor) then exit;
+  if not Assigned(CurrentProcessor) then Exit;
   StatusBar1.Panels.Items[2].Text := Format(MSG12, [IntToHex(FPortIntVector, 2)]);
   Timer1.Enabled := True;
   if Assigned(CurrentProcessor) then
@@ -972,7 +972,7 @@ end;
 // RUN PROGRAM BY STEP
 procedure TForm1.StepExecute(Sender: TObject);
 begin
-  if not Assigned(CurrentProcessor) then exit;
+  if not Assigned(CurrentProcessor) then Exit;
   CurrentProcessor.Step;
   RefreshRegisters(opVar2List);
 end;
@@ -1005,7 +1005,7 @@ var
   Filename: string;
   LoadStream: TMemoryStream;
 begin
-  if not (Assigned(CurrentProcessor) and Assigned(LoadState)) then exit;
+  if not (Assigned(CurrentProcessor) and Assigned(LoadState)) then Exit;
   with OpenDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -1021,7 +1021,7 @@ begin
         LoadStream.LoadFromFile(FileName);
       except
         ShowMessage(MSG01 + Format(MSG24, [FileName]));
-        exit;
+        Exit;
       end;
       if not LoadState(CurrentProcessor, LoadStream) then ShowMessage(MSG01 + MSG25) else
       begin
@@ -1040,7 +1040,7 @@ var
   Filename: string;
   SaveStream: TMemoryStream;
 begin
-  if not (Assigned(CurrentProcessor) and Assigned(SaveState)) then exit;
+  if not (Assigned(CurrentProcessor) and Assigned(SaveState)) then Exit;
   with SaveDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -1096,9 +1096,9 @@ begin
     if Assigned(CurrentProcessor)
       then Form7.Architecture := CurrentProcessor.Architecture
       else Form7.Architecture := arNeumann;
-    Form7.Direction := true;
+    Form7.Direction := True;
     Form7.MemSize := MEM_SIZE;
-    if Form7.ShowModal = mrCancel then exit else
+    if Form7.ShowModal = mrCancel then Exit else
     begin
       LoadStream := TMemoryStream.Create;
       try
@@ -1150,9 +1150,9 @@ begin
   if Assigned(CurrentProcessor)
     then Form7.Architecture := CurrentProcessor.Architecture
     else Form7.Architecture := arNeumann;
-  Form7.Direction := false;
+  Form7.Direction := False;
   Form7.MemSize := MEM_SIZE;
-  if Form7.ShowModal = mrCancel then exit else
+  if Form7.ShowModal = mrCancel then Exit else
   begin
     with SaveDialog1 do
     begin
@@ -1320,7 +1320,7 @@ begin
   LoadState := nil;
   SaveState := nil;
   // general
-  FIgnoreHelp := false;
+  FIgnoreHelp := False;
   FLoadCounter := 0;
   FEXEDirectory := GetExeDir;
   FPluginDirectory := '.';

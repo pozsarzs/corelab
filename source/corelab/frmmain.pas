@@ -780,7 +780,7 @@ begin
   try
     ReadXMLFile(ProjectFile, AFilename);
   except
-    exit;
+    Exit;
   end;
   ActionContext := TActionContext.Create;
   try
@@ -804,8 +804,8 @@ begin
             Node := NodeList.Item[i];
             {
               <TCPU id="Processor" type="cpu_8080">
-                <Enabled>true</Enabled>
-                <AttachedToBus>true</AttachedToBus>
+                <Enabled>True</Enabled>
+                <AttachedToBus>True</AttachedToBus>
               </TCPU>
             }
             // create instance
@@ -824,7 +824,7 @@ begin
                 if Assigned(ChildNode) and Assigned(ChildNode.FirstChild) then
                 begin
                   case j of
-                    1: if SameText(string(ChildNode.FirstChild.NodeValue), 'true') then
+                    1: if SameText(string(ChildNode.FirstChild.NodeValue), 'True') then
                        begin
                          ActionContext.SArg1 := InstanceName;
                          ActionContext.SArg2 := '';
@@ -874,7 +874,7 @@ begin
                     9:  VRenameIOPanelOperation(ActionContext);
                     10: IOResizePanelOperation(ActionContext);
                     11: IOMovePanelOperation(ActionContext);
-                    12: if SameText(ActionContext.SArg2, 'true') then IOAttachToBusOperation(ActionContext);
+                    12: if SameText(ActionContext.SArg2, 'True') then IOAttachToBusOperation(ActionContext);
                   else
                     IOConfigureOperation(ActionContext);
                   end;
@@ -914,7 +914,7 @@ begin
                 begin
                   ActionContext.SArg2 := string(ChildNode.FirstChild.NodeValue);
                   case j of
-                    4: if SameText(ActionContext.SArg2, 'true') then MAttachToBusOperation(ActionContext);
+                    4: if SameText(ActionContext.SArg2, 'True') then MAttachToBusOperation(ActionContext);
                     5: MMapIOPortOperation(ActionContext);
                   else
                     MConfigureOperation(ActionContext);
@@ -975,8 +975,8 @@ begin
       ProcInfo := FProcInstanceDict[KeyName];
       Node.SetAttribute('id', DOMString(KeyName));
       Node.SetAttribute('type', DOMString(ProcInfo.ModuleName));
-      AppendChildElement(Node, CPUProperties[0], BoolToStr(ProcInfo.Processor.Enabled, 'true', 'false'));
-      AppendChildElement(Node, CPUProperties[1], BoolToStr(ProcInfo.AttachedToBus, 'true', 'false'));
+      AppendChildElement(Node, CPUProperties[0], BoolToStr(ProcInfo.Processor.Enabled, 'True', 'False'));
+      AppendChildElement(Node, CPUProperties[1], BoolToStr(ProcInfo.AttachedToBus, 'True', 'False'));
       ModulesNode.AppendChild(Node);
     end;
     // <TIOPort>
@@ -988,13 +988,13 @@ begin
       Node.SetAttribute('type', DOMString(PortInfo.ModuleName));
       AppendChildElement(Node, IOPortProperties[0], IntToHex(PortInfo.Port.BaseAddress, 6));
       AppendChildElement(Node, IOPortProperties[1], PortInfo.Port.DataInMode.ToString);
-      AppendChildElement(Node, IOPortProperties[2], BoolToStr(PortInfo.Port.DataInNegation, 'true', 'false'));
+      AppendChildElement(Node, IOPortProperties[2], BoolToStr(PortInfo.Port.DataInNegation, 'True', 'False'));
       AppendChildElement(Node, IOPortProperties[3], PortInfo.Port.DataOutMode.ToString);
-      AppendChildElement(Node, IOPortProperties[4], BoolToStr(PortInfo.Port.DataOutNegation, 'true', 'false'));
-      AppendChildElement(Node, IOPortProperties[5], BoolToStr(PortInfo.Port.Enabled, 'true', 'false'));
+      AppendChildElement(Node, IOPortProperties[4], BoolToStr(PortInfo.Port.DataOutNegation, 'True', 'False'));
+      AppendChildElement(Node, IOPortProperties[5], BoolToStr(PortInfo.Port.Enabled, 'True', 'False'));
       AppendChildElement(Node, IOPortProperties[6], IntToHex(PortInfo.Port.IntVector, 2));
       AppendChildElement(Node, IOPortProperties[7], PortInfo.Port.SelMode.ToString);
-      AppendChildElement(Node, IOPortProperties[8], BoolToStr(PortInfo.Port.SelNegation, 'true', 'false'));
+      AppendChildElement(Node, IOPortProperties[8], BoolToStr(PortInfo.Port.SelNegation, 'True', 'False'));
       if PortInfo.Port.HasPanel then
       begin
         TGIOPort(PortInfo.Port).GetPanelBounds;
@@ -1004,7 +1004,7 @@ begin
         AppendChildElement(Node, IOPortProperties[11], IntToStr(TGIOPort(PortInfo.Port).PanelLeft) + '-' +
                                                        IntToStr(TGIOPort(PortInfo.Port).PanelTop));
       end;
-      AppendChildElement(Node, IOPortProperties[12], BoolToStr(PortInfo.AttachedToBus, 'true', 'false'));
+      AppendChildElement(Node, IOPortProperties[12], BoolToStr(PortInfo.AttachedToBus, 'True', 'False'));
       ModulesNode.AppendChild(Node);
     end;
     // <TMemory>
@@ -1017,8 +1017,8 @@ begin
       AppendChildElement(Node, MemoryProperties[0], IntToHex(MemInfo.Memory.BaseAddress, 6));
       AppendChildElement(Node, MemoryProperties[1], IntToStr(MemInfo.Memory.AddressRangeSize));
       AppendChildElement(Node, MemoryProperties[2], MemInfo.Memory.MemoryMode.ToString);
-      AppendChildElement(Node, MemoryProperties[3], BoolToStr(MemInfo.Memory.Enabled, 'true', 'false'));
-      AppendChildElement(Node, MemoryProperties[4], BoolToStr(MemInfo.AttachedToBus, 'true', 'false'));
+      AppendChildElement(Node, MemoryProperties[3], BoolToStr(MemInfo.Memory.Enabled, 'True', 'False'));
+      AppendChildElement(Node, MemoryProperties[4], BoolToStr(MemInfo.AttachedToBus, 'True', 'False'));
       if (MemInfo.Memory.BusType = btMCS4) and Assigned(MemInfo.TargetPort)
         then AppendChildElement(Node, MemoryProperties[5],
                IntToHex(MemInfo.TargetAddress, 4) + '@' + GetPortInstanceName(MemInfo.TargetPort));
@@ -1028,7 +1028,7 @@ begin
     try
       WriteXMLFile(ProjectFile, AFileName);
     except
-      exit;
+      Exit;
     end;
   finally
     ProjectFile.Free;
@@ -1043,7 +1043,7 @@ var
 begin
   Result := False;
   // forced change
-  if (FOpMode = AOpMode) and (not AForced) then exit;
+  if (FOpMode = AOpMode) and (not AForced) then Exit;
   // change
   if ACheck then
   begin
@@ -1052,12 +1052,12 @@ begin
     begin
       if not FActualProjectIsSaved then
         if MessageDlg(MSG43, MSG57, mtConfirmation, [mbYes, mbNo], 0) = mrNo
-          then exit;
+          then Exit;
     end else
     begin
       if Form6.Modified then
         if MessageDlg(MSG43, MSG50, mtConfirmation, [mbYes, mbNo], 0) = mrNo
-          then exit;
+          then Exit;
     end;
   end;
   // stop running script or simulation
@@ -1255,13 +1255,13 @@ begin
         CreateLCLHelpSystem;
         with CHMHelpDatabase1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           Filename := CHMFile;
           KeywordPrefix := 'html'
         end;
         with LHelpConnector1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           LHelpPath := CHMViewer;
         end;
       except
@@ -1290,12 +1290,12 @@ var
   KeyName: string;
 begin
   Result := '';
-  if not Assigned(APort) then exit;
+  if not Assigned(APort) then Exit;
   for KeyName in FPortInstanceDict.Keys do
     if FPortInstanceDict[KeyName].Port = APort then
     begin
       Result := KeyName;
-      exit;
+      Exit;
     end;
 end;
 
@@ -1335,7 +1335,7 @@ begin
       Message := MSG01 + Format(MSG48, [FStartupScript]);
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
-      exit;
+      Exit;
     end;
     FActualScript := FStartupScript;
     Form1.Caption := Application.Title + ' - ' + ExtractFilename(FActualScript);
@@ -1353,21 +1353,21 @@ end;
 // FILE/SWITCH TO INTERACTIVE MODE ACTION ======================================
 procedure TForm1.FSwitchToInteractiveModeExecute(Sender: TObject);
 begin
-  if ActionNotAllowedUnderCPURun('NWPR') then exit;
+  if ActionNotAllowedUnderCPURun('NWPR') then Exit;
   ChangeOpMode(omInteractive, False, True);
 end;
 
 // FILE/SWITCH TO SCRIPT MODE ACTION -------------------------------------------
 procedure TForm1.FSwitchToScriptModeExecute(Sender: TObject);
 begin
-  if ActionNotAllowedUnderCPURun('NWSC') then exit;
+  if ActionNotAllowedUnderCPURun('NWSC') then Exit;
   ChangeOpMode(omScript, False, True);
 end;
 
 // FILE/CREATE NEW PROJECT ACTION ----------------------------------------------
 procedure TForm1.FNewProjectExecute(Sender: TObject);
 begin
-  if ActionNotAllowedUnderCPURun('NWPR') then exit;
+  if ActionNotAllowedUnderCPURun('NWPR') then Exit;
   ChangeOpMode(omInteractive, True, True)
 end;
 
@@ -1384,7 +1384,7 @@ var
   Caller:        TComponent;
   OpenDialog:    TOpenDialog;
 begin
-  if ActionNotAllowedUnderCPURun('LDPR') then exit;
+  if ActionNotAllowedUnderCPURun('LDPR') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1408,7 +1408,7 @@ begin
           Title := MSG53;
           Filter := MSG52;
         end;
-        if OpenDialog.Execute then SArg1 := OpenDialog.FileName else exit;
+        if OpenDialog.Execute then SArg1 := OpenDialog.FileName else Exit;
       finally
         OpenDialog.Free;
       end;
@@ -1437,7 +1437,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
   FActualProject := Filename;                                   // with filename
   FActualProjectIsSaved := True;                              // no need to save
@@ -1449,8 +1449,8 @@ procedure TForm1.FSaveProjectExecute(Sender: TObject);
 var
   Message: string;
 begin
-  if ActionNotAllowedUnderCPURun('SVPR') then exit;
-  if FActualProjectIsSaved then exit;
+  if ActionNotAllowedUnderCPURun('SVPR') then Exit;
+  if FActualProjectIsSaved then Exit;
   if Length(FActualProject) = 0 then FSaveProjectAsExecute(Sender) else
   begin
     // create backup
@@ -1465,7 +1465,7 @@ begin
       Message := MSG01 + Format(MSG56, [FActualProject]);
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
-      exit;
+      Exit;
     end else SysConsole1.WriteMessage(Format(MSG81, [FActualProject]));
     FActualProjectIsSaved := True;                            // no need to save
   end;
@@ -1478,7 +1478,7 @@ var
   Caller:        TComponent;
   SaveDialog:    TSaveDialog;
 begin
-  if ActionNotAllowedUnderCPURun('SVPR') then exit;
+  if ActionNotAllowedUnderCPURun('SVPR') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1502,7 +1502,7 @@ begin
           Title := MSG54;
           Filter := MSG52;
         end;
-        if SaveDialog.Execute then SArg1 := SaveDialog.FileName else exit;
+        if SaveDialog.Execute then SArg1 := SaveDialog.FileName else Exit;
       finally
         SaveDialog.Free;
       end;
@@ -1533,7 +1533,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   SysConsole1.WriteMessage(Format(MSG81, [Filename]));
   FActualProject := Filename;                                           // named
@@ -1548,7 +1548,7 @@ var
   Caller:                TComponent;
   SelectDirectoryDialog: TSelectDirectoryDialog;
 begin
-  if ActionNotAllowedUnderCPURun('CHWD') then exit;
+  if ActionNotAllowedUnderCPURun('CHWD') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1572,7 +1572,7 @@ begin
           Title := MSG108;
         end;
         if SelectDirectoryDialog.Execute
-          then SArg1 := SelectDirectoryDialog.FileName else exit;
+          then SArg1 := SelectDirectoryDialog.FileName else Exit;
       finally
         SelectDirectoryDialog.Free;
       end;
@@ -1621,7 +1621,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('RSAP') then exit;
+  if ActionNotAllowedUnderCPURun('RSAP') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1664,7 +1664,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('EXAP') then exit;
+  if ActionNotAllowedUnderCPURun('EXAP') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1698,7 +1698,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SHME') then exit;
+  if ActionNotAllowedUnderCPURun('SHME') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1733,7 +1733,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SHBM') then exit;
+  if ActionNotAllowedUnderCPURun('SHBM') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1768,7 +1768,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SHBL') then exit;
+  if ActionNotAllowedUnderCPURun('SHBL') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1803,7 +1803,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SHRL') then exit;
+  if ActionNotAllowedUnderCPURun('SHRL') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1838,7 +1838,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SHIL') then exit;
+  if ActionNotAllowedUnderCPURun('SHIL') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -1875,7 +1875,7 @@ var
   ActionContext:  TActionContext;
   StringList:     TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('SHRV') then exit;
+  if ActionNotAllowedUnderCPURun('SHRV') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -1897,7 +1897,7 @@ begin
         begin
           OKButtonCaption := MSG79;
           ModuleList := StringList;
-          if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+          if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
         end;
       finally
         StringList.Free;
@@ -1925,7 +1925,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // show HexViewer
   Form11.ProcInstance := ProcInfo.Processor;
@@ -1940,7 +1940,7 @@ var
   ActionContext:  TActionContext;
   StringList:     TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('SHHV') then exit;
+  if ActionNotAllowedUnderCPURun('SHHV') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -1962,7 +1962,7 @@ begin
         begin
           OKButtonCaption := MSG79;
           ModuleList := StringList;
-          if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+          if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
         end;
       finally
         StringList.Free;
@@ -1990,7 +1990,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // show HexViewer
   Form3.MemInstance := MemInfo.Memory;
@@ -2003,7 +2003,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SHSE') then exit;
+  if ActionNotAllowedUnderCPURun('SHSE') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -2032,7 +2032,7 @@ begin
   begin
     // warning
     SysConsole1.WriteMessage(MSG02 + MSG100);
-    exit;
+    Exit;
   end;
   Form6.ExtBuffer := FScriptBuffer;
   Form6.CopyBufferToEditor;
@@ -2046,7 +2046,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SHSC') then exit;
+  if ActionNotAllowedUnderCPURun('SHSC') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -2075,7 +2075,7 @@ begin
   begin
     // warning
     SysConsole1.WriteMessage(MSG02 + MSG100);
-    exit;
+    Exit;
   end;
   Form12.Show;
   Form12.BringToFront;
@@ -2109,12 +2109,12 @@ begin
         begin
           OKButtonCaption := MSG76;
           ModuleList := StringList;
-          if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+          if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           // rename panel
           with Form13 do
           begin
             PanelCaption := SelectedKey;
-            if ShowModal = mrOk then SArg2 := PanelCaption else exit;
+            if ShowModal = mrOk then SArg2 := PanelCaption else Exit;
           end;
         end;
       finally
@@ -2153,7 +2153,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
 end;
 
@@ -2185,7 +2185,7 @@ begin
         begin
           OKButtonCaption := MSG79;
           ModuleList := StringList;
-          if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+          if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
         end;
       finally
         StringList.Free;
@@ -2216,7 +2216,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
 end;
 
@@ -2228,7 +2228,7 @@ var
   ActionContext:  TActionContext;
   StringList:     TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('CRPU') then exit;
+  if ActionNotAllowedUnderCPURun('CRPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -2252,7 +2252,7 @@ begin
           with Form16 do
           begin
             PluginList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
             SArg2 := Edit1.Text;
           end;
         finally
@@ -2293,7 +2293,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
     // store
     FProcInstanceDict.Add(InstanceName, ProcInfo);
@@ -2320,7 +2320,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DSPU') then exit;
+  if ActionNotAllowedUnderCPURun('DSPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -2352,7 +2352,7 @@ begin
           begin
             OKButtonCaption := MSG59;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -2379,7 +2379,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // check attach
   if ProcInfo.AttachedToBus then
@@ -2389,7 +2389,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   try
     // destroy
@@ -2405,7 +2405,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // remove from dict
   FProcInstanceDict.Remove(InstanceName);
@@ -2426,7 +2426,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('RSPU') then exit;
+  if ActionNotAllowedUnderCPURun('RSPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -2458,7 +2458,7 @@ begin
           begin
             OKButtonCaption := MSG61;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -2489,7 +2489,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // RegViewer refresh
   if Assigned(Form11) and Form11.Visible and
@@ -2507,7 +2507,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('ENPU') then exit;
+  if ActionNotAllowedUnderCPURun('ENPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -2539,7 +2539,7 @@ begin
           begin
             OKButtonCaption := MSG63;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -2570,7 +2570,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG64, [InstanceName]));
@@ -2586,7 +2586,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DIPU') then exit;
+  if ActionNotAllowedUnderCPURun('DIPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -2618,7 +2618,7 @@ begin
           begin
             OKButtonCaption := MSG65;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -2649,7 +2649,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG66, [InstanceName]));
@@ -2665,7 +2665,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('ATPU') then exit;
+  if ActionNotAllowedUnderCPURun('ATPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -2697,7 +2697,7 @@ begin
           begin
             OKButtonCaption := MSG67;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -2727,21 +2727,21 @@ begin
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
       2: begin
            Message := MSG01 + Format(MSG105, [InstanceName]);
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
       3: begin
            Message := MSG01 + Format(MSG107, [InstanceName]);
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
     else
       ProcInfo.Processor.ConnectBus(FSysBus);
@@ -2755,7 +2755,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG68, [InstanceName]));
@@ -2771,7 +2771,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DTPU') then exit;
+  if ActionNotAllowedUnderCPURun('DTPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -2803,7 +2803,7 @@ begin
           begin
             OKButtonCaption := MSG69;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -2832,14 +2832,14 @@ begin
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
       2: begin
            Message := MSG01 + Format(MSG106, [InstanceName]);
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
     else
       SimulationThread1.CPU := nil;
@@ -2854,7 +2854,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG70, [InstanceName]));
@@ -2870,7 +2870,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('CFPU') then exit;
+  if ActionNotAllowedUnderCPURun('CFPU') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -2902,7 +2902,7 @@ begin
           begin
             OKButtonCaption := MSG71;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -2931,7 +2931,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
     // show properties
     with Form15 do
@@ -2951,7 +2951,7 @@ var
   ActionContext:  TActionContext;
   StringList:     TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('CRME') then exit;
+  if ActionNotAllowedUnderCPURun('CRME') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -2975,7 +2975,7 @@ begin
           with Form16 do
           begin
             PluginList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
             SArg2 := Edit1.Text;
           end;
         finally
@@ -3018,7 +3018,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
     // store
     FMemInstanceDict.Add(InstanceName, MemInfo);
@@ -3045,7 +3045,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DSME') then exit;
+  if ActionNotAllowedUnderCPURun('DSME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3077,7 +3077,7 @@ begin
           begin
             OKButtonCaption := MSG59;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3104,7 +3104,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // check attach
   if MemInfo.AttachedToBus then
@@ -3114,7 +3114,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   try
     // destroy
@@ -3130,7 +3130,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // remove from dict
   FMemInstanceDict.Remove(InstanceName);
@@ -3151,7 +3151,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('RSME') then exit;
+  if ActionNotAllowedUnderCPURun('RSME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3183,7 +3183,7 @@ begin
           begin
             OKButtonCaption := MSG61;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3214,7 +3214,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG62, [InstanceName]));
@@ -3229,7 +3229,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('ENME') then exit;
+  if ActionNotAllowedUnderCPURun('ENME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3261,7 +3261,7 @@ begin
           begin
             OKButtonCaption := MSG63;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3292,7 +3292,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG64, [InstanceName]));
@@ -3308,7 +3308,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DIME') then exit;
+  if ActionNotAllowedUnderCPURun('DIME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3340,7 +3340,7 @@ begin
           begin
             OKButtonCaption := MSG65;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3371,7 +3371,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG66, [InstanceName]));
@@ -3387,7 +3387,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('ATME') then exit;
+  if ActionNotAllowedUnderCPURun('ATME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3419,7 +3419,7 @@ begin
           begin
             OKButtonCaption := MSG67;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3449,14 +3449,14 @@ begin
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
       2: begin
            Message := MSG01 + Format(MSG105, [InstanceName]);
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
     else
       MemInfo.AttachedToBus := True;
@@ -3468,7 +3468,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG68, [InstanceName]));
@@ -3484,7 +3484,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DTME') then exit;
+  if ActionNotAllowedUnderCPURun('DTME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3516,7 +3516,7 @@ begin
           begin
             OKButtonCaption := MSG69;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3545,14 +3545,14 @@ begin
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
       2: begin
            Message := MSG01 + Format(MSG106, [InstanceName]);
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
     else
       MemInfo.AttachedToBus := False;
@@ -3564,7 +3564,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG70, [InstanceName]));
@@ -3581,7 +3581,7 @@ var
   StringList2:   TStringList;
   Tree:          TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('MPME') then exit;
+  if ActionNotAllowedUnderCPURun('MPME') then Exit;
   ActionContext := TActionContext.Create;
   StringList1 := TStringList.Create;
   StringList2 := TStringList.Create;
@@ -3599,7 +3599,7 @@ begin
 
       if ActionSource = asModuleExplorer then
       begin
-        if not (Form9.PopupMenu1.PopupComponent is TTreeView) then exit;
+        if not (Form9.PopupMenu1.PopupComponent is TTreeView) then Exit;
         Tree := TTreeView(Form9.PopupMenu1.PopupComponent);
         if Assigned(Tree.Selected) then StringList1.Add(Tree.Selected.Text);
       end else
@@ -3619,7 +3619,7 @@ begin
         begin
           SArg1 := MemSelectedKey;
           SArg2 := IOAddress + '@' + IOSelectedKey;
-        end else exit;
+        end else Exit;
       end;
       MMapIOPortOperation(ActionContext);
     end;
@@ -3660,7 +3660,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG24, [IOInstanceName, MemInstanceName]));
@@ -3676,7 +3676,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('UMME') then exit;
+  if ActionNotAllowedUnderCPURun('UMME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3710,7 +3710,7 @@ begin
           begin
             OKButtonCaption := MSG21;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3743,7 +3743,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG25, [InstanceName]));
@@ -3759,7 +3759,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('CFME') then exit;
+  if ActionNotAllowedUnderCPURun('CFME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3791,7 +3791,7 @@ begin
           begin
             OKButtonCaption := MSG71;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -3820,7 +3820,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
     // show properties
     with Form15 do
@@ -3843,7 +3843,7 @@ var
   StringList:    TStringList;
   KeyName:       string;
 begin
-  if ActionNotAllowedUnderCPURun('LDME') then exit;
+  if ActionNotAllowedUnderCPURun('LDME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -3864,7 +3864,7 @@ begin
           OKButtonCaption := MSG72;
           ModuleList := StringList;
         end;
-        if Form17.ShowModal <> mrOk then  exit;
+        if Form17.ShowModal <> mrOk then  Exit;
         SArg1 := Form17.SelectedKey;
       finally
         StringList.Free;
@@ -3883,7 +3883,7 @@ begin
             Title := MSG30;
             Filter := MSG32;
           end;
-          if not OpenDialog1.Execute then exit;
+          if not OpenDialog1.Execute then Exit;
           SArg2 := OpenDialog1.FileName;
           // HEX: load complete file from address 0
           if SArg2.EndsWith('.hex', True) then
@@ -3895,7 +3895,7 @@ begin
             // BIN: select address range
             Form7.Direction := True;
             Form7.MemSize := MemInfo.Memory.AddressRangeSize;
-            if Form7.ShowModal <> mrOk then exit;
+            if Form7.ShowModal <> mrOk then Exit;
             DArg1 := Form7.AddressFrom;
             DArg2 := Form7.AddressTo - Form7.AddressFrom + 1;
           end;
@@ -3939,7 +3939,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
   end;
   LoadStream := TMemoryStream.Create;
@@ -3974,7 +3974,7 @@ begin
         ShowMessage(Message);
         SysConsole1.WriteMessage(Message);
         AActionContext.HasError := True;
-        exit;
+        Exit;
       end;
     end else
     begin
@@ -3986,28 +3986,28 @@ begin
              ShowMessage(Message);
              SysConsole1.WriteMessage(Message);
              AActionContext.HasError := True;
-             exit;
+             Exit;
            end;
         2: begin
              Message := MSG01 + MSG37;
              ShowMessage(Message);
              SysConsole1.WriteMessage(Message);
              AActionContext.HasError := True;
-             exit;
+             Exit;
            end;
         3: begin
              Message := MSG01 + MSG38;
              ShowMessage(Message);
              SysConsole1.WriteMessage(Message);
              AActionContext.HasError := True;
-             exit;
+             Exit;
            end;
       255: begin
              Message := MSG01 + MSG39;
              ShowMessage(Message);
              SysConsole1.WriteMessage(Message);
              AActionContext.HasError := True;
-             exit;
+             Exit;
            end;
       end;
       LoadStream.Position := 0;
@@ -4037,7 +4037,7 @@ var
   SaveDialog1:   TSaveDialog;
   StringList:    TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('SVME') then exit;
+  if ActionNotAllowedUnderCPURun('SVME') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4058,7 +4058,7 @@ begin
           OKButtonCaption := MSG74;
           ModuleList := StringList;
         end;
-        if Form17.ShowModal <> mrOk then exit;
+        if Form17.ShowModal <> mrOk then Exit;
         SArg2 := Form17.SelectedKey;
       finally
         StringList.Free;
@@ -4073,7 +4073,7 @@ begin
           Title := MSG28;
           Filter := MSG32;
         end;
-        if not SaveDialog1.Execute then exit;
+        if not SaveDialog1.Execute then Exit;
         SArg1 := SaveDialog1.FileName;
         // .hex: complete memory, no address selection
         if SArg1.EndsWith('.hex', True) then
@@ -4085,7 +4085,7 @@ begin
           // .bin: select address range
           Form7.Direction := False;
           Form7.MemSize := MemInfo.Memory.AddressRangeSize;
-          if Form7.ShowModal <> mrOk then exit;
+          if Form7.ShowModal <> mrOk then Exit;
           DArg1 := Form7.AddressFrom;
           DArg2 := Form7.AddressTo - Form7.AddressFrom + 1;
         end;
@@ -4127,7 +4127,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
   end;
   CurrentStatus := MemInfo.Memory.Enabled;
@@ -4171,7 +4171,7 @@ begin
             ShowMessage(Message);
             SysConsole1.WriteMessage(Message);
             AActionContext.HasError := True;
-            exit;
+            Exit;
           end;
         end;
       end else
@@ -4185,14 +4185,14 @@ begin
                ShowMessage(Message);
                SysConsole1.WriteMessage(Message);
                AActionContext.HasError := True;
-               exit;
+               Exit;
              end;
         255: begin
                Message := MSG01 + MSG39;
                ShowMessage(Message);
                SysConsole1.WriteMessage(Message);
                AActionContext.HasError := True;
-               exit;
+               Exit;
              end;
         end;
       end;
@@ -4215,7 +4215,7 @@ var
   ActionContext:  TActionContext;
   StringList:     TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('EDME') then exit;
+  if ActionNotAllowedUnderCPURun('EDME') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -4237,7 +4237,7 @@ begin
         begin
           OKButtonCaption := MSG79;
           ModuleList := StringList;
-          if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+          if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
         end;
       finally
         StringList.Free;
@@ -4264,7 +4264,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   CurrentStatus := MemInfo.Memory.Enabled;
   MemInfo.Memory.Enabled := True;
@@ -4287,7 +4287,7 @@ var
   ActionContext:  TActionContext;
   StringList:     TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('CRIO') then exit;
+  if ActionNotAllowedUnderCPURun('CRIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -4311,7 +4311,7 @@ begin
           with Form16 do
           begin
             PluginList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
             SArg2 := Edit1.Text;
           end;
         finally
@@ -4360,7 +4360,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
     // store
     FPortInstanceDict.Add(InstanceName, PortInfo);
@@ -4387,7 +4387,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DSIO') then exit;
+  if ActionNotAllowedUnderCPURun('DSIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4419,7 +4419,7 @@ begin
           begin
             OKButtonCaption := MSG59;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -4449,7 +4449,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // check attach
   if PortInfo.AttachedToBus then
@@ -4459,7 +4459,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // unmap from memory modules referencing this port
   MappedList := TStringList.Create;
@@ -4491,7 +4491,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // remove from dict
   FPortInstanceDict.Remove(InstanceName);
@@ -4512,7 +4512,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('RSIO') then exit;
+  if ActionNotAllowedUnderCPURun('RSIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4544,7 +4544,7 @@ begin
           begin
             OKButtonCaption := MSG61;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -4575,7 +4575,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG62, [InstanceName]));
@@ -4590,7 +4590,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('ENIO') then exit;
+  if ActionNotAllowedUnderCPURun('ENIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4622,7 +4622,7 @@ begin
           begin
             OKButtonCaption := MSG63;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -4653,7 +4653,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG64, [InstanceName]));
@@ -4669,7 +4669,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DIIO') then exit;
+  if ActionNotAllowedUnderCPURun('DIIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4701,7 +4701,7 @@ begin
           begin
             OKButtonCaption := MSG65;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -4732,7 +4732,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG66, [InstanceName]));
@@ -4748,7 +4748,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('ATIO') then exit;
+  if ActionNotAllowedUnderCPURun('ATIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4780,7 +4780,7 @@ begin
           begin
             OKButtonCaption := MSG67;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -4810,14 +4810,14 @@ begin
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
       end;
       2: begin
            Message := MSG01 + Format(MSG105, [InstanceName]);
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
     else
       PortInfo.AttachedToBus := True;
@@ -4830,7 +4830,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG68, [InstanceName]));
@@ -4846,7 +4846,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('DTIO') then exit;
+  if ActionNotAllowedUnderCPURun('DTIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4878,7 +4878,7 @@ begin
           begin
             OKButtonCaption := MSG69;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -4907,14 +4907,14 @@ begin
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
       2: begin
            Message := MSG01 + Format(MSG106, [InstanceName]);
            ShowMessage(Message);
            SysConsole1.WriteMessage(Message);
            AActionContext.HasError := True;
-           exit;
+           Exit;
          end;
     else
       PortInfo.AttachedToBus := False;
@@ -4927,7 +4927,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG70, [InstanceName]));
@@ -4943,7 +4943,7 @@ var
   StringList:     TStringList;
   Tree:           TTreeView;
 begin
-  if ActionNotAllowedUnderCPURun('CFIO') then exit;
+  if ActionNotAllowedUnderCPURun('CFIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     Caller := (Sender as TAction).ActionComponent;
@@ -4975,7 +4975,7 @@ begin
           begin
             OKButtonCaption := MSG71;
             ModuleList := StringList;
-            if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+            if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
           end;
         finally
           StringList.Free;
@@ -5004,7 +5004,7 @@ begin
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
       AActionContext.HasError := True;
-      exit;
+      Exit;
     end;
     // show properties
     with Form15 do
@@ -5024,7 +5024,7 @@ var
   ActionContext:  TActionContext;
   StringList:     TStringList;
 begin
-  if ActionNotAllowedUnderCPURun('RWIO') then exit;
+  if ActionNotAllowedUnderCPURun('RWIO') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5046,7 +5046,7 @@ begin
         begin
           OKButtonCaption := MSG79;
           ModuleList := StringList;
-          if ShowModal = mrOk then SArg1 := SelectedKey else exit;
+          if ShowModal = mrOk then SArg1 := SelectedKey else Exit;
         end;
       finally
         StringList.Free;
@@ -5095,7 +5095,7 @@ begin
     SysConsole1.WriteMessage(Message);
     PortInfo.Port.Enabled := CurrentStatus;
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
 end;
 
@@ -5105,7 +5105,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('RUN') then exit;
+  if ActionNotAllowedUnderCPURun('RUN') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5145,7 +5145,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('STEP') then exit;
+  if ActionNotAllowedUnderCPURun('STEP') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5185,7 +5185,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('STOP') then exit;
+  if ActionNotAllowedUnderCPURun('STOP') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5225,7 +5225,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('NMI') then exit;
+  if ActionNotAllowedUnderCPURun('NMI') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5265,7 +5265,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('RST') then exit;
+  if ActionNotAllowedUnderCPURun('RST') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5315,7 +5315,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SVSS') then exit;
+  if ActionNotAllowedUnderCPURun('SVSS') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5349,7 +5349,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('LDSS') then exit;
+  if ActionNotAllowedUnderCPURun('LDSS') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5380,8 +5380,8 @@ end;
 // SCRIPT/CREATE NEW SCRIPT ACTION =============================================
 procedure TForm1.SNewScriptExecute(Sender: TObject);
 begin
-  if ActionNotAllowedUnderCPURun('NWSC') then exit;
-  if not ChangeOpMode(omScript, True, True) then exit;
+  if ActionNotAllowedUnderCPURun('NWSC') then Exit;
+  if not ChangeOpMode(omScript, True, True) then Exit;
   // refresh and show ScriptEditor
   Form6.ClearModified;
   Form6.SetFilename('');
@@ -5408,7 +5408,7 @@ procedure TForm1.SLoadScriptExecute(Sender: TObject);
     Caller:        TComponent;
     OpenDialog:    TOpenDialog;
   begin
-    if ActionNotAllowedUnderCPURun('LDSC') then exit;
+    if ActionNotAllowedUnderCPURun('LDSC') then Exit;
     ActionContext := TActionContext.Create;
     try
       with ActionContext do
@@ -5426,7 +5426,7 @@ procedure TForm1.SLoadScriptExecute(Sender: TObject);
         // check actual script status
         if Form6.Modified then
           if MessageDlg(MSG43, MSG44, mtConfirmation, [mbYes, mbNo], 0) = mrNo
-            then exit;
+            then Exit;
         // select file
         OpenDialog := TOpenDialog.Create(Form1);
         try
@@ -5436,7 +5436,7 @@ procedure TForm1.SLoadScriptExecute(Sender: TObject);
             Title := MSG46;
             Filter := MSG45;
           end;
-          if OpenDialog.Execute then SArg1 := OpenDialog.FileName else exit;
+          if OpenDialog.Execute then SArg1 := OpenDialog.FileName else Exit;
         finally
           OpenDialog.Free;
         end;
@@ -5466,7 +5466,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   FActualScript := Filename;                                    // with filename
   Form1.Caption := Application.Title + ' - ' + ExtractFilename(FActualScript);
@@ -5484,8 +5484,8 @@ procedure TForm1.SSaveScriptExecute(Sender: TObject);
 var
   Message: string;
 begin
-  if ActionNotAllowedUnderCPURun('SVSC') then exit;
-  if not Form6.Modified then exit;
+  if ActionNotAllowedUnderCPURun('SVSC') then Exit;
+  if not Form6.Modified then Exit;
   if Length(FActualScript) = 0 then SSaveScriptAsExecute(Sender) else
   begin
     // create backup
@@ -5503,7 +5503,7 @@ begin
       Message := MSG01 + Format(MSG49, [FActualScript]);
       ShowMessage(Message);
       SysConsole1.WriteMessage(Message);
-      exit;
+      Exit;
     end;
     // refresh ScriptEditor
     Form6.ClearModified;                                      // no need to save
@@ -5517,7 +5517,7 @@ var
   Caller:        TComponent;
   SaveDialog:    TSaveDialog;
 begin
-  if ActionNotAllowedUnderCPURun('SVSC') then exit;
+  if ActionNotAllowedUnderCPURun('SVSC') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5541,7 +5541,7 @@ begin
           Title := MSG47;
           Filter := MSG45;
         end;
-        if SaveDialog.Execute then SArg1 := SaveDialog.FileName else exit;
+        if SaveDialog.Execute then SArg1 := SaveDialog.FileName else Exit;
       finally
         SaveDialog.Free;
       end;
@@ -5574,7 +5574,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   FActualScript := Filename;                                            // named
   SysConsole1.WriteMessage(Format(MSG83, [FActualScript]));
@@ -5592,7 +5592,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('RUSC') then exit;
+  if ActionNotAllowedUnderCPURun('RUSC') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5626,7 +5626,7 @@ var
 begin
   Counter := 0;
   NewCounter := 0;
-  if FScriptIsRunning then exit;
+  if FScriptIsRunning then Exit;
   CommandEngine2.FScriptRuntime.GetRegister('C', Counter);
   // initialization, if starting from the beginning of the script
   if Counter = 0 then
@@ -5663,7 +5663,7 @@ begin
     if FScriptBuffer.Count = 0 then
     begin
       ShowMessage(MSG42);
-      exit;
+      Exit;
     end;
     // clear call stack and reset flags only when starting from line 0
     CommandEngine2.FScriptRuntime.ClearCallStack;
@@ -5673,12 +5673,12 @@ begin
     if not CommandEngine2.PrepareScript(FScriptBuffer, BadLabelName) then
     begin
       SysConsole1.WriteMessage(MSG01 + Format(MSG14, [BadLabelName]));
-      exit;
+      Exit;
     end;
   end else
   begin
     // if the script buffer is empty
-    if FScriptBuffer.Count = 0 then exit;
+    if FScriptBuffer.Count = 0 then Exit;
   end;
   // open ScriptConsole
   if not Form12.Visible then Form12.Show;
@@ -5695,7 +5695,7 @@ begin
     // bad label
     SysConsole1.WriteMessage(MSG01 + Format(MSG14, [BadLabelName]));
     FScriptIsRunning := False;
-    exit;
+    Exit;
   end;
   try
     while Counter < FScriptBuffer.Count do
@@ -5717,7 +5717,7 @@ begin
           -7: SysConsole1.WriteMessage(MSG01 + Format(MSG11, [CurrentCmd]));
           -8: SysConsole1.WriteMessage(MSG01 + Format(MSG12, [CurrentCmd]));
         end;
-        exit;
+        Exit;
       end;
       if CommandEngine2.FScriptRuntime.MainEnded or
          CommandEngine2.FScriptRuntime.Scriptexited then Break;
@@ -5745,7 +5745,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('SESC') then exit;
+  if ActionNotAllowedUnderCPURun('SESC') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5779,10 +5779,10 @@ var
 begin
   Counter := 0;
   NewCounter := 0;
-  if FScriptIsRunning then exit;
+  if FScriptIsRunning then Exit;
   // position check
   CommandEngine2.FScriptRuntime.GetRegister('C', Counter);
-  if (FScriptBuffer.Count > 0) and (Counter >= FScriptBuffer.Count) then exit;
+  if (FScriptBuffer.Count > 0) and (Counter >= FScriptBuffer.Count) then Exit;
   // initialization, if starting from the beginning of the script
   if Counter = 0 then
   begin
@@ -5818,7 +5818,7 @@ begin
     if FScriptBuffer.Count = 0 then
     begin
       ShowMessage(MSG42);
-      exit;
+      Exit;
     end;
     // clear call stack
     CommandEngine2.FScriptRuntime.ClearCallStack;
@@ -5831,12 +5831,12 @@ begin
       // bad label
       SysConsole1.WriteMessage(MSG01 + Format(MSG14, [BadLabelName]));
       FScriptIsRunning := False;
-      exit;
+      Exit;
     end;
   end else
   begin
     // if the script buffer is empty
-    if FScriptBuffer.Count = 0 then exit;
+    if FScriptBuffer.Count = 0 then Exit;
   end;
   // open ScriptConsole
   if not Form12.Visible then Form12.Show;
@@ -5858,14 +5858,14 @@ begin
         -7: SysConsole1.WriteMessage(MSG01 + Format(MSG11, [CurrentCmd]));
         -8: SysConsole1.WriteMessage(MSG01 + Format(MSG12, [CurrentCmd]));
       end;
-      exit;
+      Exit;
     end;
     if CommandEngine2.FScriptRuntime.MainEnded or
        CommandEngine2.FScriptRuntime.Scriptexited then
     begin
       Counter := FScriptBuffer.Count;
       CommandEngine2.FScriptRuntime.SetRegister('C', Counter, True);
-      exit;
+      Exit;
     end;
     // check whether there was a jump
     CommandEngine2.FScriptRuntime.GetRegister('C', NewCounter);
@@ -5891,7 +5891,7 @@ var
   ActionContext: TActionContext;
   Caller:        TComponent;
 begin
-  if ActionNotAllowedUnderCPURun('STSC') then exit;
+  if ActionNotAllowedUnderCPURun('STSC') then Exit;
   ActionContext := TActionContext.Create;
   try
     with ActionContext do
@@ -5961,7 +5961,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // set property
   try
@@ -6000,7 +6000,7 @@ begin
         ShowMessage(Message);
         SysConsole1.WriteMessage(Message);
         AActionContext.HasError := True;
-        exit;
+        Exit;
       end;
     end;
   except
@@ -6009,7 +6009,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG104, [InstanceName + '.' +
@@ -6037,7 +6037,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // set property
   try
@@ -6061,7 +6061,7 @@ begin
         ShowMessage(Message);
         SysConsole1.WriteMessage(Message);
         AActionContext.HasError := True;
-        exit;
+        Exit;
       end;
     end;
   except
@@ -6070,7 +6070,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG104, [InstanceName + '.' +
@@ -6098,7 +6098,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // set property
   try
@@ -6112,7 +6112,7 @@ begin
         ShowMessage(Message);
         SysConsole1.WriteMessage(Message);
         AActionContext.HasError := True;
-        exit;
+        Exit;
       end;
     end;
   except
@@ -6121,7 +6121,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // report
   SysConsole1.WriteMessage(Format(MSG104, [InstanceName + '.' +
@@ -6156,7 +6156,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // find instance
   try
@@ -6166,7 +6166,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // move panel
   try
@@ -6181,7 +6181,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
 end;
 
@@ -6202,7 +6202,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // find instance
   try
@@ -6212,7 +6212,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
   // resize panel
   try
@@ -6227,7 +6227,7 @@ begin
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
-    exit;
+    Exit;
   end;
 end;
 
@@ -6304,7 +6304,7 @@ procedure TForm1.ComboBox1Change(Sender: TObject);
 var
   s: string;
 begin
-  if ComboBox1.ItemIndex < 0 then exit;
+  if ComboBox1.ItemIndex < 0 then Exit;
   s := ComboBox1.Items[ComboBox1.ItemIndex];
   s := Copy(ComboBox1.Items[ComboBox1.ItemIndex], 1, Length(s) - 3);
   SimulationThread1.Delay := StrToInt(s);
@@ -6317,7 +6317,7 @@ var
   Error:   Boolean;
   i:       Integer;
 begin
-  FIgnoreHelp := false;
+  FIgnoreHelp := False;
   // system bus
   FSysBus := TSysBus.Create;
   // command interpreters
@@ -6463,7 +6463,7 @@ begin
       if not (MessageDlg(MSG43, MSG50, mtConfirmation, [mbYes, mbNo], 0) = mrYes) then
       begin
         CanClose := False;
-        exit;
+        Exit;
       end;
   end else
   begin
@@ -6472,7 +6472,7 @@ begin
       if not (MessageDlg(MSG43, MSG57, mtConfirmation, [mbYes, mbNo], 0) = mrYes) then
       begin
         CanClose := False;
-        exit;
+        Exit;
       end;
   end;
   // stop running script or simulation

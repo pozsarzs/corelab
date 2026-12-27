@@ -112,8 +112,8 @@ begin
   inherited Create;
   FModname := 'Minimalist console';
   FDescription := 'Minimalist I/O console with buffered input.';
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   FRxBuffer := '';
   Reset;
 end;
@@ -170,7 +170,7 @@ procedure TConsole.CreatePanel;
 var
   BevelPanel: TPanel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   {$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT}
     if not AppInitialized then
@@ -199,10 +199,10 @@ begin
   FStatusBar := TStatusBar.Create(FPanelForm);
   with FStatusBar do
   begin
-    ShowHint := true;
+    ShowHint := True;
     Parent := FPanelForm;
     Align := alBottom;
-    SimplePanel := false;
+    SimplePanel := False;
     Panels.Add;
     Panels[0].Width := 100;
     Panels.Add;
@@ -244,7 +244,7 @@ begin
   FTimer := TTimer.Create(FPanelForm);
   with FTimer do
   begin
-   Enabled := false;
+   Enabled := False;
    Interval := 500;
    OnTimer := @FTimerOnTime;
   end;

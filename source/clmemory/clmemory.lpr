@@ -114,26 +114,26 @@ end;
 
 begin
   // default values
-  IgnoreHelp := false;
+  IgnoreHelp := False;
   PluginDir := '.';
   ExeName := ExtractFilename(ParamStr(0));
   // arguments and operation modes
   if ParamCount > 0 then
   begin
-    InvalidArg := true;
+    InvalidArg := True;
     for i := 1 to ParamCount do
     begin
       if (ParamStr(i) = PARAMS[1, 1]) or (ParamStr(i) = PARAMS[1, 2]) then
       begin
         // show help and halt
-        InvalidArg := false;
+        InvalidArg := False;
         Help(False);
         Halt(0);
       end;
       if (ParamStr(i) = PARAMS[2, 1]) or (ParamStr(i) = PARAMS[2, 2]) then
       begin
         // show help and halt
-        InvalidArg := false;
+        InvalidArg := False;
         Version;
         Halt(0);
       end;
@@ -142,15 +142,15 @@ begin
         if i < ParamCount then
         begin
           // set plugin directory
-          InvalidArg := false;
-          if DirectoryExists(ParamStr(i + 1), true) then PluginDir := ParamStr(i + 1);
+          InvalidArg := False;
+          if DirectoryExists(ParamStr(i + 1), True) then PluginDir := ParamStr(i + 1);
         end;
       end;
       if (ParamStr(i) = PARAMS[4, 1]) or (ParamStr(i) = PARAMS[4, 2]) then
       begin
         // set IgnoreHelp variable
-        InvalidArg := false;
-        IgnoreHelp := true;
+        InvalidArg := False;
+        IgnoreHelp := True;
       end;
     end;
     if InvalidArg then

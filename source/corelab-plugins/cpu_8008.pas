@@ -134,7 +134,7 @@ begin
   FMaxMemAddress := $3FFF;                  // The highest (data) memory address
   FMaxCodeAddress := $3FFF;                   // The highest code memory address
   FMaxIOPortAddress := $001F;                    // The highest I/O port address
-  FHasSeparateIOBus := true;          // Indicates separate memory and I/O buses
+  FHasSeparateIOBus := True;          // Indicates separate memory and I/O buses
   FDefaultClockFreq := 500000; {500 kHz}             // original clock frequency
   // set register pointers
   RegPointers[0] := @FRegs.A;
@@ -153,16 +153,16 @@ function T8008CPU.CheckInterrupts: Boolean;
 var
   b: Byte;
 begin
-  Result := false;
+  Result := False;
   for b := 0 to Length(FIRQPending) - 1 do
   begin
     if FIRQPending[b] and FInterruptEnabled then
     begin
-      FIRQPending[b] := false;                                     // Accept IRQ
-      FHalted := false;                                           // Wake-up CPU
+      FIRQPending[b] := False;                                     // Accept IRQ
+      FHalted := False;                                           // Wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
-      Result := true;
-      exit;                                 // One check - one interrupt calling
+      Result := True;
+      Exit;                                 // One check - one interrupt calling
     end;
   end;
 end;
@@ -172,20 +172,20 @@ procedure T8008CPU.Reset;
 var
   b: Byte;
 begin
-  FRunning := false;
-  FHalted := false;
-  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := false;
-  FNMIPending := false;
+  FRunning := False;
+  FHalted := False;
+  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := False;
+  FNMIPending := False;
   FTotalCycles := 0;
   FTotalInstructions := 0;
   FillChar(FRegs, SizeOf(FRegs), 0);
   FillChar(FStack, SizeOf(FStack), 0);
   with FFlags do
   begin
-    C := false;
-    Z := false;
-    S := false;
-    P := false;
+    C := False;
+    Z := False;
+    S := False;
+    P := False;
   end;
   EmitEvent(ceReset);
 end;
@@ -199,7 +199,7 @@ end;
 // LOAD SAVED STATE
 function T8008CPU.LoadState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := False;
   with AStream do
     try
@@ -225,7 +225,7 @@ end;
 // SAVE ACTUAL STATE
 function T8008CPU.SaveState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := False;
   with AStream do
     try
@@ -252,9 +252,9 @@ procedure T8008CPU.Step;
 var
   OC: Byte;
 begin
-  if (not FEnabled) or (not Assigned(FBus)) then exit;
-  if CheckInterrupts then exit;
-  if FHalted then exit;
+  if (not FEnabled) or (not Assigned(FBus)) then Exit;
+  if CheckInterrupts then Exit;
+  if FHalted then Exit;
   OC := FBus.ReadMemory(FRegs.PC);
   with FLastInstruction do
   begin
@@ -319,7 +319,7 @@ end;
 function T8008CPU.GetRegister(const RegName: PChar): Word;
 begin
   Result := 0;
-  if (RegName = nil) or (RegName^ = #0) then exit;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
   case UpperCase(StrPas(RegName)) of
     'A':  Result := FRegs.A;
     'B':  Result := FRegs.B;
@@ -335,7 +335,7 @@ end;
 // SETTING REGISTERS
 procedure T8008CPU.SetRegister(const RegName: PChar; Value: Word);
 begin
-  if (RegName = nil) or (RegName^ = #0) then exit;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
   case UpperCase(StrPas(RegName)) of
     'A':  FRegs.A := Value and $FF;
     'B':  FRegs.B := Value and $FF;

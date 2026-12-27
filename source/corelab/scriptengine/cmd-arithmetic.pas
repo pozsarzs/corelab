@@ -26,19 +26,19 @@ begin
     Overflow := False;
     // get accu value
     Temp := 0;
-    if not FScriptRuntime.GetRegister('A', Temp) then exit;
+    if not FScriptRuntime.GetRegister('A', Temp) then Exit;
     // check type
-    if not TryStrToDWord(VarToStr(Temp), Operandus1) then exit;
+    if not TryStrToDWord(VarToStr(Temp), Operandus1) then Exit;
     if ChkRegName(SArg1, True) then
     begin
       // value in register
-      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(Temp), Operandus2) then exit;
+      if not TryStrToDWord(VarToStr(Temp), Operandus2) then Exit;
     end else
     begin
       // direct value
-      if not TryStrToDWord(SArg1, Operandus2) then exit;
+      if not TryStrToDWord(SArg1, Operandus2) then Exit;
     end;
     // control and operation
     {$PUSH}{$Q-}
@@ -46,9 +46,9 @@ begin
       Operandus1 := Operandus1 + Operandus2;
     {$POP}    
     // set accu and flags
-    if not FScriptRuntime.SetRegister('A', Operandus1, True) then exit;
-    if not FScriptRuntime.SetFlag('C', Overflow) then exit;
-    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then exit;
+    if not FScriptRuntime.SetRegister('A', Operandus1, True) then Exit;
+    if not FScriptRuntime.SetFlag('C', Overflow) then Exit;
+    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then Exit;
     HasError := False;
   end;
 end;
@@ -66,19 +66,19 @@ begin
     Overflow := False;
     // get accu value
     Temp := 0;
-    if not FScriptRuntime.GetRegister('A', Temp) then exit;
+    if not FScriptRuntime.GetRegister('A', Temp) then Exit;
     // check type
-    if not TryStrToDWord(VarToStr(Temp), Operandus1) then exit;
+    if not TryStrToDWord(VarToStr(Temp), Operandus1) then Exit;
     if ChkRegName(SArg1, True) then
     begin
       // value in register
-      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(Temp), Operandus2) then exit;
+      if not TryStrToDWord(VarToStr(Temp), Operandus2) then Exit;
     end else
     begin
       // direct value
-      if not TryStrToDWord(SArg1, Operandus2) then exit;
+      if not TryStrToDWord(SArg1, Operandus2) then Exit;
     end;
     // control and operation
     {$PUSH}{$Q-}
@@ -86,9 +86,9 @@ begin
       Operandus1 := Operandus1 - Operandus2;
     {$POP}  
     // set flags
-    if not FScriptRuntime.SetRegister('A', Operandus1, True) then exit;
-    if not FScriptRuntime.SetFlag('C', Overflow) then exit;
-    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then exit;
+    if not FScriptRuntime.SetRegister('A', Operandus1, True) then Exit;
+    if not FScriptRuntime.SetFlag('C', Overflow) then Exit;
+    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then Exit;
     HasError := False;
   end;
 end;
@@ -106,28 +106,28 @@ begin
     Overflow := False;
     // get accu value
     Temp := 0;
-    if not FScriptRuntime.GetRegister('A', Temp) then exit;
+    if not FScriptRuntime.GetRegister('A', Temp) then Exit;
     // check type
-    if not TryStrToDWord(VarToStr(Temp), Operandus1) then exit;
+    if not TryStrToDWord(VarToStr(Temp), Operandus1) then Exit;
     if ChkRegName(SArg1, True) then
     begin
       // value in register
-      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(Temp), Operandus2) then exit;
+      if not TryStrToDWord(VarToStr(Temp), Operandus2) then Exit;
     end else
     begin
       // direct value
-      if not TryStrToDWord(SArg1, Operandus2) then exit;
+      if not TryStrToDWord(SArg1, Operandus2) then Exit;
     end;
     // control and operation
     if (Operandus1 <> 0) and (Operandus2 > High(DWord) div Operandus1)
       then Overflow := True
       else Operandus1 := DWord(QWord(Operandus1) * QWord(Operandus2));
     // set accu and flags
-    if not FScriptRuntime.SetRegister('A', Operandus1, True) then exit;
-    if not FScriptRuntime.SetFlag('C', Overflow) then exit;
-    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then exit;
+    if not FScriptRuntime.SetRegister('A', Operandus1, True) then Exit;
+    if not FScriptRuntime.SetFlag('C', Overflow) then Exit;
+    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then Exit;
     HasError := False;
   end;
 end;
@@ -144,18 +144,18 @@ begin
     OverFlow := False;
     // get accu value
     Accu := 0;
-    if not FScriptRuntime.GetRegister('A', Accu) then exit;
+    if not FScriptRuntime.GetRegister('A', Accu) then Exit;
     // check type
-    if not TryStrToDWord(VarToStr(Accu), Operandus1) then exit;
+    if not TryStrToDWord(VarToStr(Accu), Operandus1) then Exit;
     // control and operation
     {$PUSH}{$Q-}
       Overflow := Operandus1 = High(DWord);
       Operandus1 := Operandus1 + 1;
     {$POP}  
     // set accu and flags
-    if not FScriptRuntime.SetRegister('A', Operandus1, True) then exit;
-    if not FScriptRuntime.SetFlag('C', Overflow) then exit;
-    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then exit;
+    if not FScriptRuntime.SetRegister('A', Operandus1, True) then Exit;
+    if not FScriptRuntime.SetFlag('C', Overflow) then Exit;
+    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then Exit;
     HasError := False;
   end;
 end;
@@ -172,18 +172,18 @@ begin
     OverFlow := False;
     // get accu value
     Accu := 0;
-    if not FScriptRuntime.GetRegister('A', Accu) then exit;
+    if not FScriptRuntime.GetRegister('A', Accu) then Exit;
     // check type
-    if not TryStrToDWord(VarToStr(Accu), Operandus1) then exit;
+    if not TryStrToDWord(VarToStr(Accu), Operandus1) then Exit;
     // control and operation
     {$PUSH}{$Q-}
       Overflow := Operandus1 = 0;
       Operandus1 := Operandus1 - 1;
     {$POP}  
     // set accu and flags
-    if not FScriptRuntime.SetRegister('A', Operandus1, True) then exit;
-    if not FScriptRuntime.SetFlag('C', Overflow) then exit;
-    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then exit;
+    if not FScriptRuntime.SetRegister('A', Operandus1, True) then Exit;
+    if not FScriptRuntime.SetFlag('C', Overflow) then Exit;
+    if not FScriptRuntime.SetFlag('Z', Operandus1 = 0) then Exit;
     HasError := False;
   end;
 end;

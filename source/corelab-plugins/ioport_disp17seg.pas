@@ -85,8 +85,8 @@ begin
   inherited Create;
   FModname := '7 segments display';
   FDescription := 'TIL302 style display with direct inversable and BCD input.';
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   FDP := TDisplayTIL302.Create;
   FDP.Reset;
 end;
@@ -151,7 +151,7 @@ end;
 // CREATE PANEL
 procedure TDisp17seg.CreatePanel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin

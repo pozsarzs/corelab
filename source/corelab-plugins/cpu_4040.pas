@@ -107,7 +107,7 @@ begin
   FMaxMemAddress := $FF;
   FMaxCodeAddress := $1FFF;
   FMaxIOPortAddress := $000F;
-  FHasSeparateIOBus := true;
+  FHasSeparateIOBus := True;
   FDefaultClockFreq := 500000; {500 kHz}
   FTestPin := True;
   // base sets
@@ -136,7 +136,7 @@ end;
 // LOAD SAVED STATE
 function T4040CPU.LoadState(AStream: TStream): Boolean;
 begin
-  if not inherited LoadState(AStream) then exit(False);
+  if not inherited LoadState(AStream) then Exit(False);
   Result := False;
   with AStream do
     try
@@ -155,7 +155,7 @@ end;
 // SAVE ACTUAL STATE
 function T4040CPU.SaveState(AStream: TStream): Boolean;
 begin
-  if not inherited SaveState(AStream) then exit(False);
+  if not inherited SaveState(AStream) then Exit(False);
   Result := False;
   with AStream do
     try
@@ -171,9 +171,9 @@ end;
 // EXECUTING AN INSTRUCTION
 procedure T4040CPU.Step;
 begin
-  if (not FEnabled) or (not Assigned(FBus)) then exit;
+  if (not FEnabled) or (not Assigned(FBus)) then Exit;
   CheckInterrupts;
-  if FHalted then exit;
+  if FHalted then Exit;
   inherited Step;
 end;
 

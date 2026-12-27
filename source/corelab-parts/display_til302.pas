@@ -135,7 +135,7 @@ begin
   // background
   FBuffer.Canvas.Brush.Color := RETRO_RED_BG;
   FBuffer.Canvas.FillRect(0, 0, FBuffer.Width, FBuffer.Height);
-  if AInputData.Blank then exit;
+  if AInputData.Blank then Exit;
   // segments
   DrawLine((AInputData.Segments and $01 = $01), 43, 05, 85, 05);
   DrawLine((AInputData.Segments and $02 = $02), 85, 05, 79, 47);

@@ -90,8 +90,8 @@ begin
   FModname := '2-digit 7 segments multiplexed display';
   FDescription := 'TIL302 style display; A0: direct inversable input, A1: select.';
   FAddressRangeSize:= 2;
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   FSelLine := 0;
   for b := 0 to MAXX do
   begin
@@ -181,7 +181,7 @@ end;
 // CREATE PANEL
 procedure TDisp27segMUX.CreatePanel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
   if not AppInitialized then
 
   begin

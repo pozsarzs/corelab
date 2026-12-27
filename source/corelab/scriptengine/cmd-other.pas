@@ -25,22 +25,22 @@ begin
     HasError := True;
     // get accu value
     Temp := 0;
-    if not FScriptRuntime.GetRegister('A', Temp) then exit;
+    if not FScriptRuntime.GetRegister('A', Temp) then Exit;
     // check value type
-    if not TryStrToDWord(VarToStr(Temp), Operandus1) then exit;
+    if not TryStrToDWord(VarToStr(Temp), Operandus1) then Exit;
     // get target register
-    if not ChkRegName(SArg1, False) then exit;
+    if not ChkRegName(SArg1, False) then Exit;
     // get base (2, 8, 16)
     if ChkRegName(SArg2, True) then
     begin
       // value in register
-      if not FScriptRuntime.GetRegister(SArg2[3], Temp) then exit;
+      if not FScriptRuntime.GetRegister(SArg2[3], Temp) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(Temp), Operandus3) then exit;
+      if not TryStrToDWord(VarToStr(Temp), Operandus3) then Exit;
     end else
     begin
       // direct value
-      if not TryStrToDWord(SArg2, Operandus3) then exit;
+      if not TryStrToDWord(SArg2, Operandus3) then Exit;
     end;
     // convert value $RA
     case Operandus3 of
@@ -48,13 +48,13 @@ begin
       8: s := DezToOkt(IntToStr(Operandus1));
       16: s := DezToHex(IntToStr(Operandus1));
     else
-      exit;
+      Exit;
     end;
     // store in target register
-    if not FScriptRuntime.SetRegister(SArg1[2], s, False) then exit;
+    if not FScriptRuntime.SetRegister(SArg1[2], s, False) then Exit;
     // set flags
-    if not FScriptRuntime.SetFlag('C', False) then exit;
-    if not FScriptRuntime.SetFlag('Z', False) then exit;
+    if not FScriptRuntime.SetFlag('C', False) then Exit;
+    if not FScriptRuntime.SetFlag('Z', False) then Exit;
     HasError := False;
   end;
 end;
@@ -73,12 +73,12 @@ begin
     // get and check arguments
     if ChkRegName(SArg1, True) then
     begin
-      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], Temp) then Exit;
       Text1 := VarToStr(Temp);
     end else Text1 := SArg1;
     if ChkRegName(SArg2, True) then
     begin
-      if not FScriptRuntime.GetRegister(SArg2[3], Temp) then exit;
+      if not FScriptRuntime.GetRegister(SArg2[3], Temp) then Exit;
       Text2 := VarToStr(Temp);
     end else Text2 := SArg2;
     Form12.WriteMessage(Text1 + Text2);
@@ -100,14 +100,14 @@ begin
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], Delay) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], Delay) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(Delay), WDelay) then exit;
+      if not TryStrToDWord(VarToStr(Delay), WDelay) then Exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WDelay) then exit;
+      if not TryStrToDWord(SArg1, WDelay) then Exit;
     end;
     // sleeping
     Sleep(WDelay);

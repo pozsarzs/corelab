@@ -50,7 +50,7 @@ begin
   for x := 0 to Amx do
     for y := 0 to Amy do
       if Assigned(FPanelForm) and Assigned(FSB[x, y])
-        then FSB[x, y].Down := false;
+        then FSB[x, y].Down := False;
 end;
 
 // COMMON ONCLICK EVENT
@@ -67,7 +67,7 @@ begin
   inherited Create;
   FModname := '4x4 switch matrix input with BCD output';
   FDescription := 'One switch can be pressed at a time, the value of which can be read in BCD format.';
-  FHasPanel := true;
+  FHasPanel := True;
 end;
 
 // DESTROY TBUTTON16BCD INSTANCE
@@ -107,7 +107,7 @@ procedure TSwitch16BCD.CreatePanel;
 var
   x, y: Byte;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin

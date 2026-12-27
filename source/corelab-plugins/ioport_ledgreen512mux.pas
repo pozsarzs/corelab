@@ -88,8 +88,8 @@ begin
   FDescription := 'Select the column and write the row status.';
   FAddressRangeSize:= 2;
   FSelLine := 0;
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   for x := 0 to MAXX do
    for y := 0 to MAXY do
   begin
@@ -191,7 +191,7 @@ end;
 // CREATE PANEL
 procedure TLEDGreen512MUX.CreatePanel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin

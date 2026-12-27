@@ -64,7 +64,7 @@ function TRealPort.LoadIODLL(ALibDir: string): Boolean;
 {$ENDIF}
 begin
   {$IFDEF WINDOWS}
-    Result := true;
+    Result := True;
     DLLWithPath := ALibDir + DirectorySeparator + IODLL;
     if not FileExists(DLLWithPath) then DLLWithPath := IODLL;
     try
@@ -80,12 +80,12 @@ begin
         Out32 := TOut32(GetProcAddress(Inpout32, 'out32'));
         if (@Out32 = Nil) then Result := False;
 
-      end else Result := false;
+      end else Result := False;
     except
-      Result := false;
+      Result := False;
     end;
   {$ELSE}
-    Result := false;
+    Result := False;
   {$ENDIF}
 end;
 
@@ -93,15 +93,15 @@ end;
 function TRealPort.UnLoadIODLL: Boolean;
 begin
   {$IFDEF WINDOWS}
-    Result := true;
+    Result := True;
     try
       FreeLibrary(Inpout32);
       Inpout32 := 0;
     except
-      Result := false;
+      Result := False;
     end;
   {$ELSE}
-    Result := false;
+    Result := False;
   {$ENDIF}
 end;
 
@@ -110,7 +110,7 @@ end;
 // READ A BYTE FROM I/O PORT
 function TRealPort.ReadByteFromIOPort(AAddress: Word; var AData: Byte): Boolean;
 begin
-  Result := true;
+  Result := True;
   try
     {$IFDEF UNIX}
       IOPerm(AAddress, 1, 1);
@@ -120,14 +120,14 @@ begin
       AData := Byte(Inp32(SmallInt(AAddress)));
     {$ENDIF}
   except
-    Result := false;
+    Result := False;
   end;
 end;
 
 // WRITE A BYTE TO I/O PORT
 function TRealPort.WriteByteToIOPort(AAddress: Word; AData: Byte): Boolean;
 begin
-  Result := true;
+  Result := True;
   try
     {$IFDEF UNIX}
       IOPerm(AAddress, 1, 1);
@@ -137,7 +137,7 @@ begin
       Out32(SmallInt(AAddress), SmallInt(AData));
     {$ENDIF}
   except
-    Result := false;
+    Result := False;
   end;
 end;
 
@@ -149,7 +149,7 @@ begin
   inherited Create;
   FModname := 'Real I/O port';
   FDescription := 'Redirect to a real I/O port.';
-  FHasPanel := false;
+  FHasPanel := False;
   LoadIODLL('');
 end;
 

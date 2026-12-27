@@ -58,8 +58,8 @@ begin
   inherited Create;
   FModname := 'Standard I/O port';
   FDescription := 'It reads the entered value and displays the output value.';
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   Reset;
 end;
 
@@ -111,7 +111,7 @@ procedure TStandardPort.CreatePanel;
 var
   L1, L2: TLabel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   {$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT}
     if not AppInitialized then

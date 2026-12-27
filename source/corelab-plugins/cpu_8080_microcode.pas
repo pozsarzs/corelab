@@ -392,7 +392,7 @@
     // HLT
     $76: begin
            FLastInstruction.Mnemonic := 'HLT';
-           FHalted := true;
+           FHalted := True;
            EmitEvent(ceHalt);
            FLastInstruction.Cycles := 7;
          end;
@@ -1108,7 +1108,7 @@
     // DI
     $F3: begin
            FLastInstruction.Mnemonic := 'DI';
-           FInterruptEnabled := false;
+           FInterruptEnabled := False;
            FLastInstruction.Cycles := 4;
          end;
     // CP a16
@@ -1186,7 +1186,7 @@
     // EI
     $FB: begin
            FLastInstruction.Mnemonic := 'EI';
-           FInterruptEnabled := true;
+           FInterruptEnabled := True;
            FLastInstruction.Cycles := 4;
          end;
     // CM a16

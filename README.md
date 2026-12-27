@@ -50,9 +50,13 @@ architectures easier to explore. The project has several main objectives:
 _0.2.0_
 The second release is planned to include the following changes:
 
+GUI:
 - [ ] Hex program editor with instant disassembler,
+- [ ] Integrated OpDict (currently accessible only via the Unix-like command line),
 - [ ] System topology viewer,
 - [ ] Saving and restoring the current state of the program and the simulation,
+
+Base components:
 - [ ] General, property-based I/O port assignment across all module types (replacing the btMCS4 memory-only assignment),
 - [ ] Configurable general-purpose I/O interface base class,
   - [ ] Intel 8255 PPI class and plugin,
@@ -63,8 +67,8 @@ The second release is planned to include the following changes:
 - [ ] Motorola MC6800 processor class and plugin (8 bit Neumann, big-endian, memory-mapped I/O),
 - [ ] MOS Technology 6502 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O).
 
-Experimental things:
-- [ ] 16-bit data bus in addition to the existing two (Магистраль параллельного интерфейса)
+Experimental base components:
+- [x] 16-bit data bus in addition to the existing two (Магистраль параллельного интерфейса)
 - [ ] К1801ВМ1 processor class and plugin (16 bit Neumann, little-endian, memory-mapped I/O),
 - [ ] К1801ВМ2 processor class and plugin (16 bit Neumann, little-endian, memory-mapped I/O),
 - [ ] К1801ВП1-033 PIO interface class and plugin,

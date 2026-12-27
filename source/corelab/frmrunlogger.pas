@@ -201,7 +201,7 @@ var
   RecCount: Integer;
   NeedDraw: Boolean;
 begin
-  if not Visible then exit;
+  if not Visible then Exit;
   FLogLock.Acquire;
   try
     NeedDraw := FDirty;
@@ -210,7 +210,7 @@ begin
   finally
     FLogLock.Release;
   end;
-  if not NeedDraw then exit;
+  if not NeedDraw then Exit;
   DrawGrid1.RowCount := RecCount + 1;
   if DrawGrid1.RowCount > 1 then DrawGrid1.Row := DrawGrid1.RowCount - 1;
   DrawGrid1.Invalidate;
@@ -299,7 +299,7 @@ var
   LogRec: TLogRec;
   Style:  TTextStyle;
 begin
-  if aRow = 0 then exit else LogRec := ReadBuffer(aRow - 1);
+  if aRow = 0 then Exit else LogRec := ReadBuffer(aRow - 1);
   with DrawGrid1.Canvas do
   begin
     // background
@@ -348,14 +348,14 @@ var
   Needle, s:                   string;
 begin
   Needle := LowerCase(Trim(EditButton1.Text));
-  if Needle = '' then exit;
+  if Needle = '' then Exit;
   FLogLock.Acquire;
   try
     RecCount := FRecordCount;
   finally
     FLogLock.Release;
   end;
-  if RecCount <= 0 then exit;
+  if RecCount <= 0 then Exit;
   if DrawGrid1.Row > 0 then StartIdx := DrawGrid1.Row else StartIdx := 0;
   for Step := 0 to RecCount - 1 do
   begin
@@ -372,7 +372,7 @@ begin
     begin
       DrawGrid1.Row := i + 1;
       DrawGrid1.TopRow := i + 1;
-      exit;
+      Exit;
     end;
   end;
 end;

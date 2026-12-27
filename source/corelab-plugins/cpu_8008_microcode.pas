@@ -17,7 +17,7 @@
     $00, $01, $FF:
          begin
            FLastInstruction.Mnemonic := 'HLT';
-           FHalted := true;
+           FHalted := True;
            EmitEvent(ceHalt);
            FLastInstruction.Cycles := 8;
          end;

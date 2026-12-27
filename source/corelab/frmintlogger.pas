@@ -284,7 +284,7 @@ var
   IntLogRec: TIntLogRec;
   Style:  TTextStyle;
 begin
-  if aRow = 0 then exit else IntLogRec := ReadBuffer(aRow - 1);
+  if aRow = 0 then Exit else IntLogRec := ReadBuffer(aRow - 1);
   with DrawGrid1.Canvas do
   begin
     // background

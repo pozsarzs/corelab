@@ -37,7 +37,7 @@ begin
   inherited Create;
   FModname := 'BELL device';
   FDescription := 'It rings at a value greater than zero.';
-  FHasPanel := false;
+  FHasPanel := False;
   Reset;
 end;
 

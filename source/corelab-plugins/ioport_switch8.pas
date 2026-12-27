@@ -47,7 +47,7 @@ var
   x: Byte;
 begin
   for x := 0 to Amx do
-    if Assigned(FPanelForm) and Assigned(FSB[x]) then FSB[x].Down := false;
+    if Assigned(FPanelForm) and Assigned(FSB[x]) then FSB[x].Down := False;
 end;
 
 // COMMON ONCLICK EVENT
@@ -64,7 +64,7 @@ begin
   inherited Create;
   FModname := '4-switch input';
   FDescription := 'This is a 4-switch input, each switch controls a specific bit within a low nibble.';
-  FHasPanel := true;
+  FHasPanel := True;
 end;
 
 // DESTROY PANEL
@@ -109,7 +109,7 @@ procedure TSwitch8.CreatePanel;
 var
   x, y: Byte;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin

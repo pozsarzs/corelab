@@ -6,7 +6,7 @@
       <AttachedToBus>true</AttachedToBus>
     </TCPU>
     <TIOPort id="Keyboard" type="ioport_button16bcd">
-      <BaseAddress>0081</BaseAddress>
+      <BaseAddress>000081</BaseAddress>
       <DataInMode>lmBCD</DataInMode>
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmBCD</DataOutMode>
@@ -21,7 +21,7 @@
       <AttachedToBus>true</AttachedToBus>
     </TIOPort>
     <TIOPort id="Console" type="ioport_console">
-      <BaseAddress>0080</BaseAddress>
+      <BaseAddress>000080</BaseAddress>
       <DataInMode>lmBCD</DataInMode>
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmBCD</DataOutMode>
@@ -36,7 +36,7 @@
       <AttachedToBus>true</AttachedToBus>
     </TIOPort>
     <TIOPort id="Display" type="ioport_disp1hexbcd">
-      <BaseAddress>0090</BaseAddress>
+      <BaseAddress>000090</BaseAddress>
       <DataInMode>lmBCD</DataInMode>
       <DataInNegation>false</DataInNegation>
       <DataOutMode>lmBCD</DataOutMode>
@@ -51,7 +51,7 @@
       <AttachedToBus>true</AttachedToBus>
     </TIOPort>
     <TMemory id="RAM" type="memory_standard">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>1024</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>

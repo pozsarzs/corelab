@@ -303,22 +303,22 @@ begin
       ItemProps['Description'].ReadOnly := True;
       InsertRow('Int. vector (Hex)', IntToHex(LoadedPlugin.PIntVector, 2), True);
       ItemProps['Int. vector (Hex)'].ReadOnly := True;
-      InsertRow('HasPanel', BoolToStr(LoadedPlugin.PHasPanel, 'true', 'false'), True);
+      InsertRow('HasPanel', BoolToStr(LoadedPlugin.PHasPanel, 'True', 'False'), True);
       ItemProps['HasPanel'].ReadOnly := True;
-      InsertRow('Enabled', BoolToStr(LoadedPlugin.PEnabled, 'true', 'false'), True);
+      InsertRow('Enabled', BoolToStr(LoadedPlugin.PEnabled, 'True', 'False'), True);
       with ItemProps['Enabled'] do
       begin
         EditStyle := esPickList;
-        PickList.CommaText := 'true,false';
+        PickList.CommaText := 'True,False';
         ReadOnly := True;
       end;
       InsertRow('BusType', LoadedPlugin.PBusType.ToString, True);
       ItemProps['BusType'].ReadOnly := True;
       InsertRow('AddressRangeSize', LoadedPlugin.PAddressRangeSize.ToString, True);
       ItemProps['AddressRangeSize'].ReadOnly := True;
-      InsertRow('LatchedOutput', BoolToStr(LoadedPlugin.PLatchedOutput, 'true', 'false'), True);
+      InsertRow('LatchedOutput', BoolToStr(LoadedPlugin.PLatchedOutput, 'True', 'False'), True);
       ItemProps['LatchedOutput'].ReadOnly := True;
-      InsertRow('ReadBackOutput', BoolToStr(LoadedPlugin.PReadBackOutput, 'true', 'false'), True);
+      InsertRow('ReadBackOutput', BoolToStr(LoadedPlugin.PReadBackOutput, 'True', 'False'), True);
       ItemProps['ReadBackOutput'].ReadOnly := True;
       InsertRow('DataInMode', LoadedPlugin.PDataInMode.ToString, True);
       with ItemProps['DataInMode'] do
@@ -327,11 +327,11 @@ begin
         for lm := Low(TLineMode) to High(TLineMode) do PickList.Add(lm.ToString);
         ReadOnly := True;
       end;
-      InsertRow('DataInNegation', BoolToStr(LoadedPlugin.PDataInNegation, 'true', 'false'), True);
+      InsertRow('DataInNegation', BoolToStr(LoadedPlugin.PDataInNegation, 'True', 'False'), True);
       with ItemProps['DataInNegation'] do
       begin
         EditStyle := esPickList;
-        PickList.CommaText := 'true,false';
+        PickList.CommaText := 'True,False';
         ReadOnly := True;
       end;
       InsertRow('DataOutMode', LoadedPlugin.PDataOutMode.ToString, True);
@@ -341,11 +341,11 @@ begin
         for lm := Low(TLineMode) to High(TLineMode) do PickList.Add(lm.ToString);
         ReadOnly := True;
       end;
-      InsertRow('DataOutNegation', BoolToStr(LoadedPlugin.PDataOutNegation, 'true', 'false'), True);
+      InsertRow('DataOutNegation', BoolToStr(LoadedPlugin.PDataOutNegation, 'True', 'False'), True);
       with ItemProps['DataOutNegation'] do
       begin
         EditStyle := esPickList;
-        PickList.CommaText := 'true,false';
+        PickList.CommaText := 'True,False';
         ReadOnly := True;
       end;
       InsertRow('SelMode', LoadedPlugin.PSelMode.ToString, True);
@@ -355,11 +355,11 @@ begin
         for lm := Low(TLineMode) to High(TLineMode) do PickList.Add(lm.ToString);
         ReadOnly := True;
       end;
-      InsertRow('SelNegation', BoolToStr(LoadedPlugin.PSelNegation, 'true', 'false'), True);
+      InsertRow('SelNegation', BoolToStr(LoadedPlugin.PSelNegation, 'True', 'False'), True);
       with ItemProps['SelNegation'] do
       begin
         EditStyle := esPickList;
-        PickList.CommaText := 'true,false';
+        PickList.CommaText := 'True,False';
         ReadOnly := True;
       end;
       AutoSizeColumn(0);
@@ -442,13 +442,13 @@ begin
         CreateLCLHelpSystem;
         with CHMHelpDatabase1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           Filename := CHMFile;
           KeywordPrefix := 'html'
         end;
         with LHelpConnector1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           LHelpPath := CHMViewer;
         end;
       except
@@ -651,7 +651,7 @@ begin
     begin
       ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, GetLoadErrorStr]));
       ResetPluginUI;
-      exit;
+      Exit;
     end;
     // search exported function and instantiation
     // port
@@ -678,7 +678,7 @@ begin
         ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, 'CreatePort returned nil']));
         UnloadCurrentPlugin;
         ResetPluginUI;
-        exit;
+        Exit;
       end;
       LoadedPlugin.PFilename := SelectedFile;
       // set interrupt handler
@@ -711,7 +711,7 @@ begin
         SetPluginWindowCaption.Enabled := False;
         SetPluginWindowSizePosition.Enabled := False;
         ShowMessage(MSG28);
-        exit;
+        Exit;
       end;
       // show panel
       if LoadedPlugin.PHasPanel and
@@ -869,7 +869,7 @@ begin
         LoadStream.LoadFromFile(FileName);
       except
         ShowMessage(MSG01 + Format(MSG24, [FileName]));
-        exit;
+        Exit;
       end;
       if Assigned(CurrentPort) and Assigned(LoadState) then
         if not LoadState(CurrentPort, LoadStream) then ShowMessage(MSG01 + MSG25) else
@@ -930,7 +930,7 @@ procedure TForm1.FormCreate(Sender: TObject);
 begin
   UnloadCurrentPlugin;
   // general
-  FIgnoreHelp := false;
+  FIgnoreHelp := False;
   FLoadCounter := 0;
   FEXEDirectory := GetExeDir;
   FPluginDirectory := '.';

@@ -55,7 +55,7 @@ begin
   Result := TTokenList.Create;
   // check length of ALine
   Len := Length(ALine);
-  if Len = 0 then exit;
+  if Len = 0 then Exit;
   // set initial values
   CurrentTokenStr := '';
   InQuote := False;

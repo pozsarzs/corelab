@@ -111,8 +111,8 @@ var
         InsertRow(uproperties.IOPropertyInfoArray[0].Name, StrPas(PortInfo.Port.ModName), True);
         InsertRow(uproperties.IOPropertyInfoArray[1].Name, StrPas(PortInfo.Port.Description), True);
         InsertRow(uproperties.IOPropertyInfoArray[2].Name, PortInfo.Port.Version.ToString, True);
-        InsertRow(uproperties.IOPropertyInfoArray[3].Name, BoolToStr(PortInfo.Port.Enabled, 'true', 'false'), True);
-        InsertRow(uproperties.IOPropertyInfoArray[4].Name, BoolToStr(PortInfo.Port.HasPanel, 'true', 'false'), True);
+        InsertRow(uproperties.IOPropertyInfoArray[3].Name, BoolToStr(PortInfo.Port.Enabled, 'True', 'False'), True);
+        InsertRow(uproperties.IOPropertyInfoArray[4].Name, BoolToStr(PortInfo.Port.HasPanel, 'True', 'False'), True);
         InsertRow(uproperties.IOPropertyInfoArray[6].Name, IntToStr(PortInfo.Port.AddressRangeSize), True);
         InsertRow(uproperties.IOPropertyInfoArray[5].Name, IntToHex(PortInfo.Port.BaseAddress, 4), True);
         InsertRow(uproperties.IOPropertyInfoArray[16].Name, PortInfo.Port.BusType.ToString, True);
@@ -125,7 +125,7 @@ var
         InsertRow(uproperties.IOPropertyInfoArray[13].Name, BoolToStr(PortInfo.Port.SelNegation, True), True);
         InsertRow(uproperties.IOPropertyInfoArray[14].Name, BoolToStr(PortInfo.Port.LatchedOutput, True), True);
         InsertRow(uproperties.IOPropertyInfoArray[15].Name, BoolToStr(PortInfo.Port.ReadBackOutput, True), True);
-        InsertRow('Attached to bus', BoolToStr(PortInfo.AttachedToBus, 'true', 'false'), True);
+        InsertRow('Attached to bus', BoolToStr(PortInfo.AttachedToBus, 'True', 'False'), True);
         ValueListEditor1.TopRow := 1;
       end;
     except
@@ -148,12 +148,12 @@ var
         InsertRow(uproperties.MPropertyInfoArray[0].Name, StrPas(MemInfo.Memory.ModName), True);
         InsertRow(uproperties.MPropertyInfoArray[1].Name, StrPas(MemInfo.Memory.Description), True);
         InsertRow(uproperties.MPropertyInfoArray[2].Name, MemInfo.Memory.Version.ToString, True);
-        InsertRow(uproperties.MPropertyInfoArray[3].Name, BoolToStr(MemInfo.Memory.Enabled, 'true', 'false'), True);
+        InsertRow(uproperties.MPropertyInfoArray[3].Name, BoolToStr(MemInfo.Memory.Enabled, 'True', 'False'), True);
         InsertRow(uproperties.MPropertyInfoArray[5].Name, IntToStr(MemInfo.Memory.AddressRangeSize), True);
         InsertRow(uproperties.MPropertyInfoArray[4].Name, IntToHex(MemInfo.Memory.BaseAddress, 4), True);
         InsertRow(uproperties.MPropertyInfoArray[7].Name, MemInfo.Memory.BusType.ToString, True);
         InsertRow(uproperties.MPropertyInfoArray[6].Name, MemInfo.Memory.MemoryMode.ToString, True);
-        InsertRow('Attached to bus', BoolToStr(MemInfo.AttachedToBus, 'true', 'false'), True);
+        InsertRow('Attached to bus', BoolToStr(MemInfo.AttachedToBus, 'True', 'False'), True);
         if MemInfo.Memory.BusType = btMCS4 then
         begin
           if MemInfo.Memory.AddressRangeSize > 0
@@ -184,17 +184,17 @@ var
         InsertRow(uproperties.PPropertyInfoArray[0].Name, StrPas(ProcInfo.Processor.ModName), True);
         InsertRow(uproperties.PPropertyInfoArray[1].Name, StrPas(ProcInfo.Processor.Description), True);
         InsertRow(uproperties.PPropertyInfoArray[2].Name, ProcInfo.Processor.Version.ToString, True);
-        InsertRow(uproperties.PPropertyInfoArray[3].Name, BoolToStr(ProcInfo.Processor.Enabled, 'true', 'false'), True);
+        InsertRow(uproperties.PPropertyInfoArray[3].Name, BoolToStr(ProcInfo.Processor.Enabled, 'True', 'False'), True);
         InsertRow(uproperties.PPropertyInfoArray[5].Name, IntToStr(ProcInfo.Processor.AddressWidth), True);
         InsertRow(uproperties.PPropertyInfoArray[6].Name, ProcInfo.Processor.Architecture.ToString, True);
         InsertRow(uproperties.PPropertyInfoArray[12].Name, ProcInfo.Processor.BusType.ToString, True);
         InsertRow(uproperties.PPropertyInfoArray[13].Name, IntToStr(ProcInfo.Processor.DefaultClockFreq div 1000) + 'kHz', True);
         InsertRow(uproperties.PPropertyInfoArray[7].Name, ProcInfo.Processor.Endianness.ToString, True);
-        InsertRow(uproperties.PPropertyInfoArray[8].Name, BoolToStr(ProcInfo.Processor.HasSeparateIOBus, 'true', 'false'), True);
+        InsertRow(uproperties.PPropertyInfoArray[8].Name, BoolToStr(ProcInfo.Processor.HasSeparateIOBus, 'True', 'False'), True);
         InsertRow(uproperties.PPropertyInfoArray[9].Name, IntToHex(ProcInfo.Processor.MaxIOPortAddress, 4), True);
         InsertRow(uproperties.PPropertyInfoArray[10].Name, IntToHex(ProcInfo.Processor.MaxMemAddress, 6), True);
         InsertRow(uproperties.PPropertyInfoArray[11].Name, IntToHex(ProcInfo.Processor.MaxCodeAddress, 6), True);
-        InsertRow('Attached to bus', BoolToStr(ProcInfo.AttachedToBus, 'true', 'false'), True);
+        InsertRow('Attached to bus', BoolToStr(ProcInfo.AttachedToBus, 'True', 'False'), True);
         ValueListEditor1.TopRow := 1;
       end;
     except
@@ -205,12 +205,12 @@ begin
   // left click position
   MousePos := TreeView1.ScreenToClient(Mouse.CursorPos);
   Node := TreeView1.GetNodeAt(MousePos.X, MousePos.Y);
-  // if it is not a Node then exit
-  if not Assigned(Node) then exit;
+  // if it is not a Node then Exit
+  if not Assigned(Node) then Exit;
   // get node's parent
   ParentNode := Node.Parent;
-  // if this node is a parent then exit
-  if not Assigned(ParentNode) then exit;
+  // if this node is a parent then Exit
+  if not Assigned(ParentNode) then Exit;
   // fill table with node-depend data
   case ParentNode.Text of
     'I/O port & device': LoadIOProperties(Node);
@@ -228,19 +228,19 @@ begin
   TreeView1Click(Sender);
   // right click position
   Node := TreeView1.GetNodeAt(MousePos.X, MousePos.Y);
-  // if it is not a Node then exit
+  // if it is not a Node then Exit
   if not Assigned(Node) then
   begin
     Handled := True;
-    exit;
+    Exit;
   end;
   // get node's parent
   ParentNode := Node.Parent;
-  // if this node is a parent then exit
+  // if this node is a parent then Exit
   if not Assigned(ParentNode) then
   begin
     Handled := True;
-    exit;
+    Exit;
   end;
   Node.Selected := True;
   // hide btMCS4 related items

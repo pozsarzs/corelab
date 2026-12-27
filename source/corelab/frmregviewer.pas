@@ -89,7 +89,7 @@ begin
     SetLength(FRegValues, 0);
     SetLength(FRegSize, 0);
     ValueListEditor1.Clear;
-    exit;
+    Exit;
   end;
   FProcInstance.OnDestroy := @ProcInstanceDestroy;
   FRegCount := FProcInstance.GetRegisterCount;
@@ -126,7 +126,7 @@ var
   b:   Byte;
   Val: Integer;
 begin
-  if not Assigned(FProcInstance) then exit;
+  if not Assigned(FProcInstance) then Exit;
   GlobalSimLock.Acquire;
   try
     for b := 0 to FRegCount - 1 do
@@ -146,7 +146,7 @@ procedure TForm11.Button3Click(Sender: TObject);
 var
   b: Byte;
 begin
-  if not Assigned(FProcInstance) then exit;
+  if not Assigned(FProcInstance) then Exit;
   with ValueListEditor1 do
   begin
     Col := 0;

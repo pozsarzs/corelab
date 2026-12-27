@@ -147,7 +147,7 @@ begin
   FMaxMemAddress := $FFFF;                  // the highest (data) memory address
   FMaxCodeAddress := $FFFF;                   // the highest code memory address
   FMaxIOPortAddress := $00FF;                    // the highest I/O port address
-  FHasSeparateIOBus := true;          // indicates separate memory and I/O buses
+  FHasSeparateIOBus := True;          // indicates separate memory and I/O buses
   FDefaultClockFreq := 3000000; {3 MHz}              // original clock frequency
   // Reset CPU
   Reset;
@@ -194,14 +194,14 @@ function T8085CPU.CheckInterrupts: Boolean;
 var
   b: Byte;
 begin
-  Result := false;
+  Result := False;
   if FNMIPending then
   begin
-    FNMIPending := false;                                          // Accept NMI
-    FHalted := false;                                             // Wake-up CPU
+    FNMIPending := False;                                          // Accept NMI
+    FHalted := False;                                             // Wake-up CPU
     DoInterrupt(ceInterrupt, imNMI);              // Call the instance's handler
-    Result := true;
-    exit;
+    Result := True;
+    Exit;
   end;
   // priority: RST 7.5 -> RST 6.5 -> RST 5.5 -> INTR
   for b := 3 downto 0 do 
@@ -214,11 +214,11 @@ begin
         if ((FIRQMask shr (b - 1)) and $01) = 1 then
         Continue;
       end;
-      FIRQPending[b] := false;                                     // accept IRQ
-      FHalted := false;                                           // wake-up CPU
+      FIRQPending[b] := False;                                     // accept IRQ
+      FHalted := False;                                           // wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
-      Result := true;
-      exit;                                 // One check - one interrupt calling
+      Result := True;
+      Exit;                                 // One check - one interrupt calling
     end;
   end;
 end;

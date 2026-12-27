@@ -117,7 +117,7 @@ begin
     if LibList.Count = 0 then
     begin
       Result := -1;
-      exit;
+      Exit;
     end;
 
     for i := 0 to LibList.Count - 1 do
@@ -257,7 +257,7 @@ end;
 // DESTROY I/O PORT DICTIONARY ITEM
 destructor TPortPluginItem.Destroy;
 begin
-  // Do not unload GUI plugins to avoid LCL/GTK/Qt crashes on exit
+  // Do not unload GUI plugins to avoid LCL/GTK/Qt crashes on Exit
   if (FHandle <> NilHandle) and (not Assigned(FCreatePanel))
     then UnloadLibrary(FHandle);
   inherited Destroy;

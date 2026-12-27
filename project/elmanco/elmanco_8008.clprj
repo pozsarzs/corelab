@@ -51,7 +51,7 @@
       <AttachedToBus>true</AttachedToBus>
     </TIOPort>
     <TMemory id="RAM" type="memory_standard">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>1024</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>

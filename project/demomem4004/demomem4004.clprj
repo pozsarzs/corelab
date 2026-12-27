@@ -6,14 +6,14 @@
       <AttachedToBus>true</AttachedToBus>
     </TCPU>
     <TMemory id="rom" type="memory_4001rom">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>256</AddressRangeSize>
       <MemoryMode>mmROM</MemoryMode>
       <Enabled>true</Enabled>
       <AttachedToBus>true</AttachedToBus>
     </TMemory>
     <TMemory id="ram" type="memory_4002ram">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>

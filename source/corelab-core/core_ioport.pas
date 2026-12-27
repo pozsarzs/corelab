@@ -149,18 +149,18 @@ begin
   FBaseAddress := 0;
   FBusType := btStandard;
   FDataInMode := lmBCD;
-  FDataInNegation := false;
+  FDataInNegation := False;
   FDataOutMode := lmBCD;
-  FDataOutNegation := false;
-  FEnabled := false;
-  FHasPanel := false;
+  FDataOutNegation := False;
+  FEnabled := False;
+  FHasPanel := False;
   FIntVector := 0;
   FInstanceID := 0;
-  FLatchedOutput := false;
+  FLatchedOutput := False;
   FModname := 'MyIO';
-  FReadBackOutput := false;
+  FReadBackOutput := False;
   FSelMode := lmBCD;
-  FSelNegation := false;
+  FSelNegation := False;
   with FVersion do
   begin
     Major := 0;
@@ -178,8 +178,8 @@ end;
 // LOAD SAVED STATE
 function TIOPort.LoadState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
-  Result := true;
+  if not Assigned(AStream) then Exit(False);
+  Result := True;
   with AStream do
     try
       // common fields
@@ -193,15 +193,15 @@ begin
       ReadBuffer(FSelNegation, SizeOf(FSelNegation));
       ReadBuffer(FIntVector, SizeOf(FIntVector));
     except
-      Result := false;
+      Result := False;
     end;
 end;
 
 // SAVE ACTUAL STATE
 function TIOPort.SaveState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
-  Result := true;
+  if not Assigned(AStream) then Exit(False);
+  Result := True;
   if FInstanceID > -1 then
   begin
     with AStream do
@@ -218,7 +218,7 @@ begin
       WriteBuffer(FIntVector, SizeOf(FIntVector));
       // The FOnInterrupt method pointer cannot be saved, it must be set!
     except
-      exit(False);
+      Exit(False);
     end;
   end else Result := False;
 end;

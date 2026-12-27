@@ -25,24 +25,24 @@ begin
     Data := 0;
     VAddress := 0;
     WAddress := 0;
-    if not Assigned(FReadPortFunc) then exit;
+    if not Assigned(FReadPortFunc) then Exit;
     // get and check arguments
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then exit;
+      if not TryStrToDWord(SArg1, WAddress) then Exit;
     end;
     // read data from port via SysBus
     Data := FReadPortFunc(WAddress);
     // store in accumulator
-    if not FScriptRuntime.SetRegister('A', Data, False) then exit;
+    if not FScriptRuntime.SetRegister('A', Data, False) then Exit;
     HasError := False;
   end;
 end;
@@ -61,24 +61,24 @@ begin
     IData := 0;
     VAddress := 0;
     WAddress := 0;
-    if not Assigned(FWritePortProc) then exit;
+    if not Assigned(FWritePortProc) then Exit;
     // get and check arguments
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then exit;
+      if not TryStrToDWord(SArg1, WAddress) then Exit;
     end;
     // data in accumulator
-    if not FScriptRuntime.GetRegister('A', Data) then exit;
+    if not FScriptRuntime.GetRegister('A', Data) then Exit;
     // check data type
-    if not TryStrToInt(VarToStr(Data), IData) then exit;
+    if not TryStrToInt(VarToStr(Data), IData) then Exit;
     // write data to port via SysBus
     FWritePortProc(WAddress, Byte(IData));
     HasError := False;
@@ -97,24 +97,24 @@ begin
     Data := 0;
     VAddress := 0;
     WAddress := 0;
-    if not Assigned(FReadMemoryFunc) then exit;
+    if not Assigned(FReadMemoryFunc) then Exit;
     // get and check arguments
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then exit;
+      if not TryStrToDWord(SArg1, WAddress) then Exit;
     end;
     // read data from memory via SysBus
     Data := FReadMemoryFunc(WAddress);
     // store in accumulator
-    if not FScriptRuntime.SetRegister('A', Data, False) then exit;
+    if not FScriptRuntime.SetRegister('A', Data, False) then Exit;
     HasError := False;
   end;
 end;
@@ -133,24 +133,24 @@ begin
     IData := 0;
     VAddress := 0;
     WAddress := 0;
-    if not Assigned(FWriteMemoryProc) then exit;
+    if not Assigned(FWriteMemoryProc) then Exit;
     // get and check arguments
     if ChkRegName(SArg1, True) then
     begin
       // address in register
-      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then exit;
+      if not FScriptRuntime.GetRegister(SArg1[3], VAddress) then Exit;
       // check type
-      if not TryStrToDWord(VarToStr(VAddress), WAddress) then exit;
+      if not TryStrToDWord(VarToStr(VAddress), WAddress) then Exit;
     end else
     begin
       // address in value
       // check type
-      if not TryStrToDWord(SArg1, WAddress) then exit;
+      if not TryStrToDWord(SArg1, WAddress) then Exit;
     end;
     // data in accumulator
-    if not FScriptRuntime.GetRegister('A', Data) then exit;
+    if not FScriptRuntime.GetRegister('A', Data) then Exit;
     // check value type
-    if not TryStrToInt(VarToStr(Data), IData) then exit;
+    if not TryStrToInt(VarToStr(Data), IData) then Exit;
     // write data to memory via SysBus
     FWriteMemoryProc(WAddress, Byte(IData));
     HasError := False;
@@ -166,16 +166,16 @@ begin
     HasError := True;
     Data := 0;
     // get and check arguments
-    if not ChkRegName(SArg1, False) then exit;
+    if not ChkRegName(SArg1, False) then Exit;
     if ChkRegName(SArg2, True) then
     begin
       // register 2 -> register 1
-      if not FScriptRuntime.GetRegister(SArg2[3], Data) then exit;
-      if not FScriptRuntime.SetRegister(SArg1[2], Data, False) then exit;
+      if not FScriptRuntime.GetRegister(SArg2[3], Data) then Exit;
+      if not FScriptRuntime.SetRegister(SArg1[2], Data, False) then Exit;
     end else
     begin
       // value -> register 1
-      if not FScriptRuntime.SetRegister(SArg1[2], SArg2, False) then exit;
+      if not FScriptRuntime.SetRegister(SArg1[2], SArg2, False) then Exit;
     end;
     HasError := False;
   end;
@@ -191,12 +191,12 @@ begin
     Temp1 := 0;
     Temp2 := 0;
     // get and check arguments
-    if not (ChkRegName(SArg1, False) and ChkRegName(SArg2, False)) then exit;
+    if not (ChkRegName(SArg1, False) and ChkRegName(SArg2, False)) then Exit;
     // swap register content
-    if not FScriptRuntime.GetRegister(SArg1[2], Temp1) then exit;
-    if not FScriptRuntime.GetRegister(SArg2[2], Temp2) then exit;
-    if not FScriptRuntime.SetRegister(SArg1[2], Temp2, False) then exit;
-    if not FScriptRuntime.SetRegister(SArg2[2], Temp1, False) then exit;
+    if not FScriptRuntime.GetRegister(SArg1[2], Temp1) then Exit;
+    if not FScriptRuntime.GetRegister(SArg2[2], Temp2) then Exit;
+    if not FScriptRuntime.SetRegister(SArg1[2], Temp2, False) then Exit;
+    if not FScriptRuntime.SetRegister(SArg2[2], Temp1, False) then Exit;
     HasError := False;
   end;
 end;

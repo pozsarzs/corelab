@@ -41,7 +41,7 @@ RegisterCommand(TCommand.Create('JUMP',
                                 [omScript]));
 
 RegisterCommand(TCommand.Create('JPZE',
-                                'Jump to the specified label if RF/Z = true.',
+                                'Jump to the specified label if RF/Z = True.',
                                 [csScript],
                                 'JPZE label',
                                 1,
@@ -50,7 +50,7 @@ RegisterCommand(TCommand.Create('JPZE',
                                 [omScript]));
 
 RegisterCommand(TCommand.Create('JPNZ',
-                                'Jump to the specified label, if RF/Z = false.',
+                                'Jump to the specified label, if RF/Z = False.',
                                 [csScript],
                                 'JPNZ label',
                                 1,
@@ -59,7 +59,7 @@ RegisterCommand(TCommand.Create('JPNZ',
                                 [omScript]));
 
 RegisterCommand(TCommand.Create('JPCA',
-                                'Jump to the specified label, if RF/C = true.',
+                                'Jump to the specified label, if RF/C = True.',
                                 [csScript],
                                 'JPCA label',
                                 1,
@@ -68,7 +68,7 @@ RegisterCommand(TCommand.Create('JPCA',
                                 [omScript]));
 
 RegisterCommand(TCommand.Create('JPNC',
-                                'Jump to the specified label, if RF/C = false.',
+                                'Jump to the specified label, if RF/C = False.',
                                 [csScript],
                                 'JPNC label',
                                 1,

@@ -46,6 +46,6 @@
            }
            b1 := Fregs.A;
            if (b1 and $08) = $08 then FIRQMask := b1 and $07;
-           if (b1 and $10) = $10 then FIRQPending[imRST7_5] := false;
+           if (b1 and $10) = $10 then FIRQPending[imRST7_5] := False;
            FLastInstruction.Cycles := 4;
          end;

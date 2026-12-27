@@ -188,21 +188,21 @@ begin
   try
     // empty line or full-line comment
     Line := Trim(ALine);
-    if (Line = '') or (Line[1] = '#') or (Line[1] = ';') then exit;
+    if (Line = '') or (Line[1] = '#') or (Line[1] = ';') then Exit;
     // remove inline comment outside quotes
     Line := StripInlineComment(Line);
     // get tokens to a TTokenList instance
     Tokens := FParser.Tokenize(Line);
     try
       // if no any token
-      if Tokens.Count = 0 then exit;
+      if Tokens.Count = 0 then Exit;
       // get name of command
       CommandName := LowerCase(Tokens[0].RawText);
       // LABEL: labels
       if CommandName[Length(CommandName)] = ':' then
       begin
         Result := 0;
-        exit;
+        Exit;
       end;
       // HELP command
       if CommandName = 'help' then
@@ -218,7 +218,7 @@ begin
             for i := 0 to InfoList.Count - 1 do
               Form12.WriteMessage(InfoList.Strings[i]);
             Result := 0;
-            exit;
+            Exit;
           finally
             InfoList.Free;
           end;
@@ -228,7 +228,7 @@ begin
         if Command = nil then
         begin
           Result := -1;
-          exit;
+          Exit;
         end;
         with Command do
         begin
@@ -244,7 +244,7 @@ begin
         end;
         Form12.WriteMessage(InfoText);
         Result := 0;
-        exit;
+        Exit;
       end;
       // find command object in CommandRegistry
       Command := FRegistry.FindCommand(CommandName);
@@ -252,32 +252,32 @@ begin
       if Command = nil then
       begin
         Result := -1;
-        exit;
+        Exit;
       end;
       // cannot be used in script
       if not (csScript in Command.Scope) then
       begin
         Result := -3;
-        exit;
+        Exit;
       end;
       // argument number error
       if (Tokens.Count - 1) < Command.RequiredArgs then
       begin
         Result := -4;
-        exit;
+        Exit;
       end;
       // cannot run under simulation
       if not ((Form1.SimulationThread1.Mode = smNone) or
              ((Form1.SimulationThread1.Mode <> smNone) and Command.AllowedUnderCPURun)) then
       begin
         Result := -5;
-        exit;
+        Exit;
       end;
       // cannot be used in script operation mode
       if not (omScript in Command.AllowedOpModes) then
       begin
         Result := -7;
-        exit;
+        Exit;
       end;
       // arguments and calling
       ActionContext := TActionContext.Create;
@@ -333,14 +333,14 @@ begin
         // bad label name
         BadLabel := s;
         Result := False;
-        exit;
+        Exit;
       end;
       if not FScriptRuntime.AddLabel(Copy(s, 1, Length(s) - 1), i) then
       begin
         // duplicated label name
         BadLabel := Copy(s, 1, Length(s) - 1);
         Result := False;
-        exit;
+        Exit;
       end;
     end;
   end;

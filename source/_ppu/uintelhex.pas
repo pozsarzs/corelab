@@ -217,7 +217,7 @@ var
   FillBuf:         array[0..255] of Byte;
   Sum:             Integer;
 begin
-  if not Assigned(ATargetStream) then exit(255);
+  if not Assigned(ATargetStream) then Exit(255);
   Result := 0;
   BaseAddress := 0;
   StringList := TStringList.Create;
@@ -303,7 +303,7 @@ var
   Sum, Checksum:     Integer;
   Buffer:            array[0..15] of Byte;
 begin
-  if not Assigned(ASourceStream) then exit(255);
+  if not Assigned(ASourceStream) then Exit(255);
   Result := 0;
   StringList := TStringList.Create;
   try

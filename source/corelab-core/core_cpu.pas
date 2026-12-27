@@ -232,15 +232,15 @@ var
   b: Byte;
 begin
   inherited Create;
-  FEnabled := false;
+  FEnabled := False;
   // initial execution state
-  FRunning := false;
-  FHalted := false;
-  FInterruptEnabled := false;
+  FRunning := False;
+  FHalted := False;
+  FInterruptEnabled := False;
   // interrupts
   for b := 0 to Length(FIRQVector) - 1  do FIRQVector[b] := 0;
-  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := false;
-  FNMIPending := false;
+  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := False;
+  FNMIPending := False;
   // clear counters
   FTotalCycles := 0;
   FTotalInstructions := 0;
@@ -265,30 +265,30 @@ end;
 // START CPU EXECUTION
 procedure TCPU.Run;
 begin
-  if not FEnabled then exit;
-  FRunning := true;
+  if not FEnabled then Exit;
+  FRunning := True;
 end;
 
 // STOP CPU EXECUTION
 procedure TCPU.Stop;
 begin
-  FRunning := false;
+  FRunning := False;
 end;
 
 // SIGNAL MASKABLE INTERRUPT
 procedure TCPU.IRQ(AVector: Byte; AMode: Byte = 0);
 begin
-  if not FEnabled then exit;
+  if not FEnabled then Exit;
   FIRQVector[AMode] := AVector;
-  FIRQPending[AMode] := true;                            // Set pending IRQ flag
+  FIRQPending[AMode] := True;                            // Set pending IRQ flag
   EmitEvent(ceInterrupt);                             // Notify host application
 end;
 
 // SIGNAL NON-MASKABLE INTERRUPT
 procedure TCPU.NMI;
 begin
-  if not FEnabled then exit;
-  FNMIPending := true;                                   // Set pending NMI flag
+  if not FEnabled then Exit;
+  FNMIPending := True;                                   // Set pending NMI flag
   EmitEvent(ceInterrupt);                             // Notify host application
 end;
 
@@ -297,24 +297,24 @@ function TCPU.CheckInterrupts: Boolean;
 var
   b: Byte;
 begin
-  Result := false;
+  Result := False;
   if FNMIPending then
   begin
-    FNMIPending := false;                                          // Accept NMI
-    FHalted := false;                                             // Wake-up CPU
+    FNMIPending := False;                                          // Accept NMI
+    FHalted := False;                                             // Wake-up CPU
     DoInterrupt(ceInterrupt);                     // Call the instance's handler
-    Result := true;
-    exit;
+    Result := True;
+    Exit;
   end;
   for b := 0 to Length(FIRQPending) - 1 do
   begin
     if FIRQPending[b] and FInterruptEnabled then
     begin
-      FIRQPending[b] := false;                                     // Accept IRQ
-      FHalted := false;                                           // Wake-up CPU
+      FIRQPending[b] := False;                                     // Accept IRQ
+      FHalted := False;                                           // Wake-up CPU
       DoInterrupt(ceInterrupt, b);                                  // b = AMode
-      Result := true;
-      exit;                                 // One check - one interrupt calling
+      Result := True;
+      Exit;                                 // One check - one interrupt calling
     end;
   end;
 end;

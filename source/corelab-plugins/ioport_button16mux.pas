@@ -51,7 +51,7 @@ begin
   for x := 0 to Amx do
     for y := 0 to Amy do
       if Assigned(FPanelForm) and Assigned(FSB[x, y])
-        then FSB[x, y].Down := false;
+        then FSB[x, y].Down := False;
 end;
 
 // COMMON ONCLICK EVENT
@@ -68,9 +68,9 @@ begin
   inherited Create;
   FModname := '4x4 button matrix input';
   FDescription := 'Select the column and read the row status.';
-  FHasPanel := true;
+  FHasPanel := True;
   FAddressRangeSize := 2;
-  FLatchedOutput := true;
+  FLatchedOutput := True;
   SelLine := 0;
 end;
 
@@ -97,14 +97,14 @@ begin
   Result := $FF;
   if FEnabled and (APort = 0) then
   begin
-    if (SelLine < 0) or (SelLine > MAXX) then exit;
+    if (SelLine < 0) or (SelLine > MAXX) then Exit;
     x := SelLine;
     Value := 0;
     for y := 0 to MAXY do
       if FSB[x, y].Down then
       begin
         Value := Value + (1 shl y);
-        FSB[x, y].Down := false;
+        FSB[x, y].Down := False;
       end;
     if FDataInNegation then Value := not Value;
     Result := Value;
@@ -144,7 +144,7 @@ procedure TButton16MUX.CreatePanel;
 var
   x, y: Byte;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin

@@ -83,7 +83,7 @@ end;
 // RESET DISPLAY
 procedure TLED.Reset;
 begin
-  FIsOn := false;
+  FIsOn := False;
   DrawToBuffer(FIsOn, FColor, FBGColor);
 end;
 

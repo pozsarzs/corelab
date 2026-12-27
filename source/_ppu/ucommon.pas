@@ -122,11 +122,11 @@ begin
   Result := False;
   DigitCount := ADigit;
   if Odd(DigitCount) then Inc(DigitCount);
-  if DigitCount = 0 then exit;
+  if DigitCount = 0 then Exit;
 
   s := UpperCase(RemoveSpace(AValue));
   for i := 1 to Length(s) do
-    if not (s[i] in ['0'..'9', 'A'..'F']) then exit;
+    if not (s[i] in ['0'..'9', 'A'..'F']) then Exit;
 
   if Length(s) > DigitCount
     then Delete(s, 1, Length(s) - DigitCount)

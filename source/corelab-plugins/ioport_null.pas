@@ -37,7 +37,7 @@ begin
   inherited Create;
   FModname := 'NULL device';
   FDescription := 'It absorbs everything and returns 00h.';
-  FHasPanel := false;
+  FHasPanel := False;
   Reset;
 end;
 

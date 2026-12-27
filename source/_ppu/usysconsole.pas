@@ -103,14 +103,14 @@ begin
     AddPrompt;
     // make command event
     if Assigned(FOnCommand) then FOnCommand(Self, Command);
-    exit;
+    Exit;
   end;
   // [Home]
   if Key = VK_HOME then
   begin
     Key := 0;
     SelStart := FPromptBorder;
-    exit;
+    Exit;
   end;
   // protections against prompt deletion
   // [Left][Up][Backspace]

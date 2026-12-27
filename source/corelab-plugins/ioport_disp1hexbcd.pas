@@ -73,8 +73,8 @@ begin
   inherited Create;
   FModname := 'Hexadecimal display with BCD input';
   FDescription := 'TIL311 style display; low nibble: BCD input, high nibble: 0-blank-ldp-rdp.';
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   FDP := TDisplayTIL311.Create;
   FDP.Reset;
 end;
@@ -139,7 +139,7 @@ end;
 // CREATE PANEL
 procedure TDisp1HexBCD.CreatePanel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin

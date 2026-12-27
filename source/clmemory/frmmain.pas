@@ -194,7 +194,7 @@ resourcestring
 // IMPORT/EXPORT PROPERTIES
 procedure TForm1.ImpExpProperties(Direction: TOpDirection);
 begin
-  if not Assigned(CurrentMemory) then exit;
+  if not Assigned(CurrentMemory) then Exit;
   // import from plugin to variables
   if Direction = opPlugin2Var then
   begin
@@ -245,11 +245,11 @@ begin
       ItemProps['Modname'].ReadOnly := True;
       InsertRow('Description', LoadedPlugin.PDescription, True);
       ItemProps['Description'].ReadOnly := True;
-      InsertRow('Enabled', BoolToStr(LoadedPlugin.PEnabled, 'true', 'false'), True);
+      InsertRow('Enabled', BoolToStr(LoadedPlugin.PEnabled, 'True', 'False'), True);
       with ItemProps['Enabled'] do
       begin
         EditStyle := esPickList;
-        PickList.CommaText := 'true,false';
+        PickList.CommaText := 'True,False';
         ReadOnly := True;
       end;
       InsertRow('MemoryMode', LoadedPlugin.PMemoryMode.ToString, True);
@@ -340,13 +340,13 @@ begin
         CreateLCLHelpSystem;
         with CHMHelpDatabase1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           Filename := CHMFile;
           KeywordPrefix := 'html'
         end;
         with LHelpConnector1 do
         begin
-          Autoregister := true;
+          Autoregister := True;
           LHelpPath := CHMViewer;
         end;
       except
@@ -549,7 +549,7 @@ begin
     begin
       ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, GetLoadErrorStr]));
       ResetPluginUI;
-      exit;
+      Exit;
     end;
     // search exported function and instantiation
     Pointer(CreateMemory) := GetProcedureAddress(LibHandle, 'memory_create');
@@ -565,7 +565,7 @@ begin
         ShowMessage(MSG01 + Format(MSG04, [SelectedFile, LineEnding, 'CreateMemory returned nil']));
         UnloadCurrentPlugin;
         ResetPluginUI;
-        exit;
+        Exit;
       end;
       LoadedPlugin.PFilename := SelectedFile;
       ImpExpProperties(opPlugin2Var);
@@ -686,7 +686,7 @@ var
   Filename: string;
   LoadStream: TMemoryStream;
 begin
-  if not (Assigned(CurrentMemory) and Assigned(LoadState)) then exit;
+  if not (Assigned(CurrentMemory) and Assigned(LoadState)) then Exit;
   with OpenDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -702,7 +702,7 @@ begin
         LoadStream.LoadFromFile(FileName);
       except
         ShowMessage(MSG01 + Format(MSG24, [FileName]));
-        exit;
+        Exit;
       end;
       if not LoadState(CurrentMemory, LoadStream) then ShowMessage(MSG01 + MSG25) else
       begin
@@ -721,7 +721,7 @@ var
   Filename: string;
   SaveStream: TMemoryStream;
 begin
-  if not (Assigned(CurrentMemory) and Assigned(SaveState)) then exit;
+  if not (Assigned(CurrentMemory) and Assigned(SaveState)) then Exit;
   with SaveDialog1 do
   begin
     InitialDir := GetUserDir;
@@ -769,7 +769,7 @@ begin
   LoadState := nil;
   SaveState := nil;
   // general
-  FIgnoreHelp := false;
+  FIgnoreHelp := False;
   FLoadCounter := 0;
   FEXEDirectory := GetExeDir;
   FPluginDirectory := '.';

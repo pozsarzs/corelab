@@ -107,7 +107,7 @@ begin
   FModname := 'Intel 4001';
   FDescription := '256-byte ROM with 4-bit I/O port';
   FMemoryMode := mmROM;
-  FSelected := false;
+  FSelected := False;
   FTargetPort := nil;
   FTargetAddress := 0;
   FChipID := 0;
@@ -120,14 +120,14 @@ var
   NewSize: DWord;
   NewSelected: Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := False;
   try
     AStream.ReadBuffer(NewEnabled, SizeOf(NewEnabled));
     AStream.ReadBuffer(NewMode, SizeOf(NewMode));
     AStream.ReadBuffer(NewSize, SizeOf(NewSize));
-    if NewSize <> 256 then exit(False);
-    if AStream.Size - AStream.Position < Int64(256) + SizeOf(NewSelected) then exit(False);
+    if NewSize <> 256 then Exit(False);
+    if AStream.Size - AStream.Position < Int64(256) + SizeOf(NewSelected) then Exit(False);
     SetFAddressRangeSize(256);
     FEnabled := NewEnabled;
     FMemoryMode := mmROM;

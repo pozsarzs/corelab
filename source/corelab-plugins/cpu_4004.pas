@@ -118,7 +118,7 @@ begin
   FMaxMemAddress := $FF;                    // The highest (data) memory address
   FMaxCodeAddress := $FFF;                    // The highest code memory address
   FMaxIOPortAddress := $000F;                    // The highest I/O port address
-  FHasSeparateIOBus := true;          // Indicates separate memory and I/O buses
+  FHasSeparateIOBus := True;          // Indicates separate memory and I/O buses
   FDefaultClockFreq := 500000; {500 kHz}             // original clock frequency
   FTestPin := True;                                      // active low input pin
   // base sets
@@ -141,11 +141,11 @@ procedure T4004CPU.Reset;
 var
   b: Byte;
 begin
-  FRunning := false;
-  FHalted := false;
+  FRunning := False;
+  FHalted := False;
   FTotalCycles := 0;
   FTotalInstructions := 0;
-  FFlags.C := false;
+  FFlags.C := False;
   // registers
   for b := 0 to FRegCount - 1 do FRegs.R[b] := 0;
   FRegs.A := 0;
@@ -167,7 +167,7 @@ end;
 // LOAD SAVED STATE
 function T4004CPU.LoadState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := False;
   with AStream do
     try
@@ -197,7 +197,7 @@ end;
 // SAVE ACTUAL STATE
 function T4004CPU.SaveState(AStream: TStream): Boolean;
 begin
-  if not Assigned(AStream) then exit(False);
+  if not Assigned(AStream) then Exit(False);
   Result := False;
   with AStream do
     try
@@ -228,7 +228,7 @@ procedure T4004CPU.Step;
 var
   OC: Byte;
 begin
-  if (not FEnabled) or FHalted or (not Assigned(FBus)) then exit;
+  if (not FEnabled) or FHalted or (not Assigned(FBus)) then Exit;
   OC := FBus.ReadROM(FRegs.PC);
   with FLastInstruction do
   begin
@@ -277,7 +277,7 @@ var
   s:   string;
 begin
   Result := 0;
-  if (RegName = nil) or (RegName^ = #0) then exit;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
   s := UpperCase(StrPas(RegName));
   if s = 'A' then Result := FRegs.A
   else if s = 'PC' then Result := FRegs.PC
@@ -295,7 +295,7 @@ var
   Idx: Integer;
   s:   string;
 begin
-  if (RegName = nil) or (RegName^ = #0) then exit;
+  if (RegName = nil) or (RegName^ = #0) then Exit;
   s := UpperCase(StrPas(RegName));
   if s = 'A' then FRegs.A := Byte(Value) and $0F
   else if s = 'PC' then FRegs.PC := Value and FPCMask

@@ -112,7 +112,7 @@ begin
   // background
   FBuffer.Canvas.Brush.Color := RETRO_RED_BG;
   FBuffer.Canvas.FillRect(0, 0, FBuffer.Width, FBuffer.Height);
-  if AInputData.Blank then exit;
+  if AInputData.Blank then Exit;
   // sign
   for b := 0 to 6 do
   begin

@@ -26,11 +26,11 @@ type
   // Register set
   T8080Registers = record
     case boolean of
-      true: (
+      True: (
         BC, DE, HL, AF: Word;
         PC, SP:         Word;
       );
-      false: (
+      False: (
         C, B, E, D, L, H, F, A: Byte;
         PCL, PCH, SPL, SPH:     Byte;
       );
@@ -98,7 +98,7 @@ begin
     else FRegs.F := FRegs.F and $EF;
   // 3. Constant:        xxxx 0xxx
   // 2. Parity:          xxxx xPxx
-  l := true;
+  l := True;
   for b := 0 to 7 do
     if (Value8 and (1 shl b)) <> 0 then l := not l;
   if l 
@@ -121,7 +121,7 @@ begin
   if AEvent = ceInterrupt then
   begin
     // prohibit further interruption
-    FInterruptEnabled := false; 
+    FInterruptEnabled := False; 
     // execute the injected instruction (RST, CALL, etc.)
     RunOpCode(FIRQVector[AMode]);
   end;
@@ -154,7 +154,7 @@ begin
   FMaxMemAddress := $FFFF;                  // the highest (data) memory address
   FMaxCodeAddress := $FFFF;                   // the highest code memory address
   FMaxIOPortAddress := $00FF;                    // the highest I/O port address
-  FHasSeparateIOBus := true;          // indicates separate memory and I/O buses
+  FHasSeparateIOBus := True;          // indicates separate memory and I/O buses
   FDefaultClockFreq := 2000000; {2 MHz}              // original clock frequency
   // set register pointers
   RegPointers[0] := @FRegs.B;
@@ -175,12 +175,12 @@ var
   b: Byte;
 begin
   // Initial execution state
-  FRunning := false;
-  FHalted := false;
-  FInterruptEnabled := false;
+  FRunning := False;
+  FHalted := False;
+  FInterruptEnabled := False;
   // interrupts
-  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := false;
-  FNMIPending := false;
+  for b := 0 to Length(FIRQPending) - 1 do FIRQPending[b] := False;
+  FNMIPending := False;
   // Clear counters
   FTotalCycles := 0;
   FTotalInstructions := 0;
@@ -202,7 +202,7 @@ end;
 function T8080CPU.LoadState(AStream: TStream): Boolean;
 begin
   if not Assigned(AStream) then Exit(False);
-  Result := true;
+  Result := True;
   with AStream do
     try
       // common fields
@@ -219,7 +219,7 @@ begin
       ReadBuffer(FTotalCycles, SizeOf(FTotalCycles));
       ReadBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
     except
-      Result := false;
+      Result := False;
     end;
 end;
   
@@ -227,7 +227,7 @@ end;
 function T8080CPU.SaveState(AStream: TStream): Boolean;
 begin
   if not Assigned(AStream) then Exit(False);
-  Result := false;
+  Result := False;
   with AStream do
     try
       // common fields
@@ -243,7 +243,7 @@ begin
       WriteBuffer(FIRQVector, SizeOf(FIRQVector));
       WriteBuffer(FTotalCycles, SizeOf(FTotalCycles));
       WriteBuffer(FTotalInstructions, SizeOf(FTotalInstructions));
-      Result := true;
+      Result := True;
     except
       Result := False;
     end;
@@ -254,8 +254,8 @@ procedure T8080CPU.Step;
 var
   OC: Byte;
 begin
-  if (not FEnabled) or (not Assigned(FBus)) then exit;
-  if CheckInterrupts or FHalted then exit;
+  if (not FEnabled) or (not Assigned(FBus)) then Exit;
+  if CheckInterrupts or FHalted then Exit;
   OC := FBus.ReadMemory(FRegs.PC);                     // Fetch opcode from (PC)
   with FLastInstruction do
   begin

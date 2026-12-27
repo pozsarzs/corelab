@@ -211,15 +211,15 @@ procedure TForm15.FormShow(Sender: TObject);
         ItemProps[uproperties.IOPropertyInfoArray[1].Name].ReadOnly := not uproperties.IOPropertyInfoArray[1].Writable;
         InsertRow(uproperties.IOPropertyInfoArray[2].Name, APortInstance.Version.ToString, True);
         ItemProps[uproperties.IOPropertyInfoArray[2].Name].ReadOnly := not uproperties.IOPropertyInfoArray[2].Writable;
-        InsertRow(uproperties.IOPropertyInfoArray[3].Name, BoolToStr(APortInstance.Enabled, 'true', 'false'), True);
+        InsertRow(uproperties.IOPropertyInfoArray[3].Name, BoolToStr(APortInstance.Enabled, 'True', 'False'), True);
         ItemProps[uproperties.IOPropertyInfoArray[3].Name].ReadOnly := not uproperties.IOPropertyInfoArray[3].Writable;
         with ItemProps[uproperties.IOPropertyInfoArray[3].Name] do
         begin
           EditStyle := esPickList;
-          PickList.CommaText := 'true,false';
+          PickList.CommaText := 'True,False';
           ReadOnly := True;
         end;
-        InsertRow(uproperties.IOPropertyInfoArray[4].Name, BoolToStr(APortInstance.HasPanel, 'true', 'false'), True);
+        InsertRow(uproperties.IOPropertyInfoArray[4].Name, BoolToStr(APortInstance.HasPanel, 'True', 'False'), True);
         ItemProps[uproperties.IOPropertyInfoArray[4].Name].ReadOnly := not uproperties.IOPropertyInfoArray[4].Writable;
         InsertRow(uproperties.IOPropertyInfoArray[6].Name, IntToStr(APortInstance.AddressRangeSize), True);
         ItemProps[uproperties.IOPropertyInfoArray[6].Name].ReadOnly := not uproperties.IOPropertyInfoArray[6].Writable;
@@ -242,7 +242,7 @@ procedure TForm15.FormShow(Sender: TObject);
         with ItemProps[uproperties.IOPropertyInfoArray[9].Name] do
         begin
           EditStyle := esPickList;
-          PickList.CommaText := 'true,false';
+          PickList.CommaText := 'True,False';
           ReadOnly := True;
         end;
         InsertRow(uproperties.IOPropertyInfoArray[10].Name, APortInstance.DataOutMode.ToString, True);
@@ -258,7 +258,7 @@ procedure TForm15.FormShow(Sender: TObject);
         with ItemProps[uproperties.IOPropertyInfoArray[11].Name] do
         begin
           EditStyle := esPickList;
-          PickList.CommaText := 'true,false';
+          PickList.CommaText := 'True,False';
           ReadOnly := True;
         end;
         InsertRow(uproperties.IOPropertyInfoArray[12].Name, APortInstance.SelMode.ToString, True);
@@ -274,7 +274,7 @@ procedure TForm15.FormShow(Sender: TObject);
         with ItemProps[uproperties.IOPropertyInfoArray[13].Name] do
         begin
           EditStyle := esPickList;
-          PickList.CommaText := 'true,false';
+          PickList.CommaText := 'True,False';
           ReadOnly := True;
         end;
         InsertRow(uproperties.IOPropertyInfoArray[14].Name, BoolToStr(APortInstance.LatchedOutput, True), True);
@@ -304,12 +304,12 @@ procedure TForm15.FormShow(Sender: TObject);
         ItemProps[uproperties.MPropertyInfoArray[1].Name].ReadOnly := not uproperties.MPropertyInfoArray[1].Writable;
         InsertRow(uproperties.MPropertyInfoArray[2].Name, AMemInstance.Version.ToString, True);
         ItemProps[uproperties.MPropertyInfoArray[2].Name].ReadOnly := not uproperties.MPropertyInfoArray[2].Writable;
-        InsertRow(uproperties.MPropertyInfoArray[3].Name, BoolToStr(AMemInstance.Enabled, 'true', 'false'), True);
+        InsertRow(uproperties.MPropertyInfoArray[3].Name, BoolToStr(AMemInstance.Enabled, 'True', 'False'), True);
         ItemProps[uproperties.MPropertyInfoArray[3].Name].ReadOnly := not uproperties.MPropertyInfoArray[3].Writable;
         with ItemProps[uproperties.MPropertyInfoArray[3].Name] do
         begin
           EditStyle := esPickList;
-          PickList.CommaText := 'true,false';
+          PickList.CommaText := 'True,False';
           ReadOnly := True;
         end;
         InsertRow(uproperties.MPropertyInfoArray[5].Name, IntToStr(AMemInstance.AddressRangeSize), True);
@@ -358,12 +358,12 @@ procedure TForm15.FormShow(Sender: TObject);
         ItemProps[uproperties.PPropertyInfoArray[1].Name].ReadOnly := not uproperties.PPropertyInfoArray[1].Writable;
         InsertRow(uproperties.PPropertyInfoArray[2].Name, AProcInstance.Version.ToString, True);
         ItemProps[uproperties.PPropertyInfoArray[2].Name].ReadOnly := not uproperties.PPropertyInfoArray[2].Writable;
-        InsertRow(uproperties.PPropertyInfoArray[3].Name, BoolToStr(AProcInstance.Enabled, 'true', 'false'), True);
+        InsertRow(uproperties.PPropertyInfoArray[3].Name, BoolToStr(AProcInstance.Enabled, 'True', 'False'), True);
         ItemProps[uproperties.PPropertyInfoArray[3].Name].ReadOnly := not uproperties.PPropertyInfoArray[3].Writable;
         with ItemProps[uproperties.PPropertyInfoArray[3].Name] do
         begin
           EditStyle := esPickList;
-          PickList.CommaText := 'true,false';
+          PickList.CommaText := 'True,False';
           ReadOnly := True;
         end;
         InsertRow(uproperties.PPropertyInfoArray[5].Name, IntToStr(AProcInstance.AddressWidth), True);
@@ -376,7 +376,7 @@ procedure TForm15.FormShow(Sender: TObject);
         ItemProps[uproperties.PPropertyInfoArray[13].Name].ReadOnly := not uproperties.PPropertyInfoArray[13].Writable;
         InsertRow(uproperties.PPropertyInfoArray[7].Name, AProcInstance.Endianness.ToString, True);
         ItemProps[uproperties.PPropertyInfoArray[7].Name].ReadOnly := not uproperties.PPropertyInfoArray[7].Writable;
-        InsertRow(uproperties.PPropertyInfoArray[8].Name, BoolToStr(AProcInstance.HasSeparateIOBus, 'true', 'false'), True);
+        InsertRow(uproperties.PPropertyInfoArray[8].Name, BoolToStr(AProcInstance.HasSeparateIOBus, 'True', 'False'), True);
         ItemProps[uproperties.PPropertyInfoArray[8].Name].ReadOnly := not uproperties.PPropertyInfoArray[8].Writable;
         InsertRow(uproperties.PPropertyInfoArray[9].Name, IntToHex(AProcInstance.MaxIOPortAddress, 4), True);
         ItemProps[uproperties.PPropertyInfoArray[9].Name].ReadOnly := not uproperties.PPropertyInfoArray[9].Writable;

@@ -85,7 +85,7 @@ begin
     FMemSize := 0;
     DrawGrid1.RowCount := 1;
     DrawGrid1.Invalidate;
-    exit;
+    Exit;
   end;
   FMemInstance.OnDestroy := @MemInstanceDestroy;
   FMemSize := FMemInstance.AddressRangeSize;
@@ -136,7 +136,7 @@ var
   SText:         string;
   Style:         TTextStyle;
 begin
-  if (aRow = 0) or (not Assigned(FMemInstance)) then exit;
+  if (aRow = 0) or (not Assigned(FMemInstance)) then Exit;
 
   BaseAddress := DWord(aRow - 1) * 16;
   SText := '';
@@ -201,7 +201,7 @@ var
 begin
   Needle := LowerCase(Trim(EditButton1.Text));
   RowCnt := DrawGrid1.RowCount - 1;
-  if (not Assigned(FMemInstance)) or (Needle = '') or (RowCnt <= 0) then exit;
+  if (not Assigned(FMemInstance)) or (Needle = '') or (RowCnt <= 0) then Exit;
 
   for Step := 1 to RowCnt do
   begin
@@ -238,7 +238,7 @@ begin
     begin
       DrawGrid1.Row := r;
       DrawGrid1.TopRow := r;
-      exit;
+      Exit;
     end;
   end;
 end;

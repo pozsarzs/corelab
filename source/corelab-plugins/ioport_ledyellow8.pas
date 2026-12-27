@@ -79,8 +79,8 @@ begin
   FModname := '8-LED output';
   FDescription := 'This is an output with yellow LEDs, each bit controls a specific LED within a nibble.';
   FAddressRangeSize:= 1;
-  FHasPanel := true;
-  FLatchedOutput := true;
+  FHasPanel := True;
+  FLatchedOutput := True;
   for b := 0 to MAXX do
   begin
     FLED[b] := TLEDRound.Create;
@@ -157,7 +157,7 @@ end;
 // CREATE PANEL
 procedure TLEDYellow8.CreatePanel;
 begin
-  if Assigned(FPanelForm) then exit;
+  if Assigned(FPanelForm) then Exit;
 
   if not AppInitialized then
   begin
