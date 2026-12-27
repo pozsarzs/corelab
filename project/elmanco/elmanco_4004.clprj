@@ -81,7 +81,7 @@
       <AttachedToBus>false</AttachedToBus>
     </TIOPort>
     <TMemory id="ROM0" type="memory_4001rom">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>256</AddressRangeSize>
       <MemoryMode>mmROM</MemoryMode>
       <Enabled>true</Enabled>
@@ -89,7 +89,7 @@
       <MappedIOPort>0000@Buttons0</MappedIOPort>
     </TMemory>
     <TMemory id="ROM1" type="memory_4001rom">
-      <BaseAddress>256</BaseAddress>
+      <BaseAddress>000100</BaseAddress>
       <AddressRangeSize>256</AddressRangeSize>
       <MemoryMode>mmROM</MemoryMode>
       <Enabled>true</Enabled>
@@ -97,7 +97,7 @@
       <MappedIOPort>0000@Buttons1</MappedIOPort>
     </TMemory>
     <TMemory id="RAM0" type="memory_4002ram">
-      <BaseAddress>00</BaseAddress>
+      <BaseAddress>000000</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
@@ -105,7 +105,7 @@
       <MappedIOPort>0000@LEDs0</MappedIOPort>
     </TMemory>
     <TMemory id="RAM1" type="memory_4002ram">
-      <BaseAddress>80</BaseAddress>
+      <BaseAddress>000050</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
@@ -113,7 +113,7 @@
       <MappedIOPort>0000@LEDs1</MappedIOPort>
     </TMemory>
     <TMemory id="RAM2" type="memory_4002ram">
-      <BaseAddress>160</BaseAddress>
+      <BaseAddress>0000A0</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
@@ -121,7 +121,7 @@
       <MappedIOPort>0000@Display</MappedIOPort>
     </TMemory>
     <TMemory id="RAM3" type="memory_4002ram">
-      <BaseAddress>240</BaseAddress>
+      <BaseAddress>0000F0</BaseAddress>
       <AddressRangeSize>80</AddressRangeSize>
       <MemoryMode>mmRAM</MemoryMode>
       <Enabled>true</Enabled>
