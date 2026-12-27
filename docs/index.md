@@ -43,9 +43,7 @@ The following processors are currently supported:
 * Zilog Z80 — 8-bit Von Neumann-architecture microprocessor (1976).
   [Opcode reference (PDF)](opcode-pages/cpu_z80.pdf)
 
-Printable, tabulated opcode reference sheets are provided as PDF files. The
-source package also includes the editable ODS source files for all reference
-sheets, bundled together in a compressed `.tar.gz` archive.
+Printable, tabulated opcode reference sheets are provided as PDF files.
 
 ![CoreLAB application](demomem4004.png)
 

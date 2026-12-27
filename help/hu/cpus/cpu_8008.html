@@ -81,15 +81,93 @@
 <li><strong>P</strong> - Paritásjelző</li>
 <li><strong>C</strong> - Átviteljelző</li>
 </ul>
-<h3 id="opcode-ok">OpCode-ok</h3>
-<p><strong>Megjegyzések</strong>:</p>
+<h3 id="az-intel-8008-assembler-szintaxisa">Az Intel 8008 assembler
+szintaxisa</h3>
+<p>Az 1973-as specifikáció alapján:</p>
 <ul>
-<li><code>/</code>: a művelet végrehajtódik/nem hajtódik végre.</li>
-<li><code>*</code>: alternatív opkódok; nem használhatók.</li>
-<li><code>d8</code> vagy <code>d16</code>: 8 vagy 16 bites közvetlen
-adat.</li>
-<li><code>a16</code>: 16 bites memória-cím.</li>
+<li>Minden utasítás négy szabad formátumú mezőből áll: hely (címke),
+művelet, operandus és megjegyzés. A címkének az 1. oszlopban kell
+kezdődnie.</li>
+<li>A szimbólumok 1–6 karakter hosszúságúak lehetnek (A–Z, 0–9), és
+betűvel kell kezdődniük.</li>
+<li>A konstansok decimálisak (0–16383), vagy oktálisak, amelyeket a
+végükön álló <code>B</code> jelöl. A kifejezésekben csak a
+<code>+</code> és <code>-</code> műveletek használhatók; zárójelek nem
+alkalmazhatók.</li>
+<li>A <code>*</code> az aktuális címet jelöli. Az 1. oszlopban álló
+csillag megjegyzéssort jelöl.</li>
+<li>A pszeudoutasítások: <code>ORG</code>, <code>EQU</code>,
+<code>DEF</code> (adat definiálása), <code>DAD</code> (kétszeres
+bájthosszúságú cím definiálása), <code>ASB</code> (papírszalagos
+kimenet) és <code>END</code>.</li>
+<li>A <code>SHL address</code> egy négy bájtos assembler-kényelmi
+utasítás, amely <code>LHI</code> és <code>LLI</code> utasításokra bomlik
+le, és a cím felső, illetve alsó részét betölti a H és L
+regiszterekbe.</li>
 </ul>
+<p>A következő rutin egy nullával lezárt üzenetet küld egy kimeneti
+portra, az 1973-as specifikáció szintaxisát használva.</p>
+<p>A portszám csak példa. A tényleges rendszereken, például a SIM8-01
+vagy a SCELBI gépeken, a terminál csatlakoztatása és kezelése a
+hardvertől függött.</p>
+<h4 id="példa-nullával-lezárt-üzenet-kiírása">Példa: Nullával lezárt
+üzenet kiírása</h4>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode asm"><code class="sourceCode fasm"><span id="cb1-1">* PRINT A ZERO<span class="op">-</span>TERMINATED MESSAGE <span class="op">(</span>INTEL <span class="dv">1973</span> SYNTAX<span class="op">)</span></span>
+<span id="cb1-2">TTY    EQU  <span class="dv">10</span><span class="er">B</span>              OUTPUT PORT <span class="op">(</span>SYSTEM<span class="op">-</span>SPECIFIC<span class="op">)</span></span>
+<span id="cb1-3">       <span class="bu">ORG</span>  <span class="dv">100</span><span class="er">B</span></span>
+<span id="cb1-4">START  <span class="op">SHL</span>  MSG              H<span class="op">,</span>L POINT AT THE MESSAGE</span>
+<span id="cb1-5"><span class="cf">LOOP</span>   LAM                   LOAD A FROM MEMORY</span>
+<span id="cb1-6">       CPI  <span class="dv">0</span>                LOADS DO <span class="op">NOT</span> SET FLAGS</span>
+<span id="cb1-7">       JTZ  DONE             ZERO <span class="dt">BYTE</span> ENDS THE STRING</span>
+<span id="cb1-8">       <span class="bu">OUT</span>  TTY</span>
+<span id="cb1-9">       INL                   ADVANCE THE POINTER</span>
+<span id="cb1-10">       JFZ  LOOP             NO WRAP INTO H</span>
+<span id="cb1-11">       INH</span>
+<span id="cb1-12">       <span class="cf">JMP</span>  LOOP</span>
+<span id="cb1-13">DONE   HLT</span>
+<span id="cb1-14">MSG    DEF  <span class="dv">110</span><span class="er">B</span><span class="op">,</span><span class="dv">145</span><span class="er">B</span><span class="op">,</span><span class="dv">154</span><span class="er">B</span><span class="op">,</span><span class="dv">154</span><span class="er">B</span><span class="op">,</span><span class="dv">157</span><span class="er">B</span><span class="op">,</span><span class="dv">054</span><span class="er">B</span><span class="op">,</span><span class="dv">040</span><span class="er">B</span></span>
+<span id="cb1-15">       DEF  <span class="dv">127</span><span class="er">B</span><span class="op">,</span><span class="dv">157</span><span class="er">B</span><span class="op">,</span><span class="dv">162</span><span class="er">B</span><span class="op">,</span><span class="dv">154</span><span class="er">B</span><span class="op">,</span><span class="dv">144</span><span class="er">B</span><span class="op">,</span><span class="dv">041</span><span class="er">B</span><span class="op">,</span><span class="dv">015</span><span class="er">B</span><span class="op">,</span><span class="dv">012</span><span class="er">B</span><span class="op">,</span><span class="dv">0</span></span>
+<span id="cb1-16">       <span class="pp">END</span></span></code></pre></div>
+<p>Az üzenet bájtjai a <code>Hello, World!</code> ASCII-kódjait
+tartalmazzák, amelyeket kocsi vissza (CR) és soremelés (LF) karakter
+követ.</p>
+<p>A memóriamutató növeléséhez három utasítás szükséges
+(<code>INL</code>, <code>JFZ</code>, <code>INH</code>), mivel az Intel
+8008 nem rendelkezik 16 bites növelő utasítással.</p>
+<p>(Forrás: https://codearchaeology.dev/languages/8008-assembler/)</p>
+<h3 id="megszakításkezelés">Megszakításkezelés</h3>
+<p><strong>Működési elv</strong></p>
+<p>A megszakítás (<code>INTR</code>) elfogadásakor a CPU megszakítja a
+normál végrehajtást, és a memóriából történő utasításolvasás helyett az
+adatbuszról vesz át egy utasítást közvetlenül a megszakítást kérő
+perifériától.</p>
+<p><strong>Átadható opkódok</strong></p>
+<p>Elméletileg bármilyen utasítás bejuttatható a CPU-ba. A gyakorlatban
+szinte kizárólag egybájtos utasításokat használnak, hogy a hardveres
+vezérlés egyszerű maradjon. Többbájtos utasítás (pl. <code>CALL</code>
+vagy <code>JMP</code>) átadása is lehetséges, de ehhez az azt kérő
+hardvernek kell a megfelelő időzítéssel a buszra helyeznie az utasítás
+2. és 3. bájtját is.</p>
+<p><strong>Ugrási címek</strong></p>
+<p>A leggyakrabban átadott utasítás az <code>RST</code>. Ez egy
+egybájtos szubrutinhívás, amely a hardveres verembe menti a
+programszámlálót (PC), majd a beépített 8 darab fix memóriacím egyikére
+ugrik:</p>
+<ul>
+<li>RST 0: <code>$0000</code></li>
+<li>RST 1: <code>$0008</code></li>
+<li>RST 2: <code>$0010</code></li>
+<li>RST 3: <code>$0018</code></li>
+<li>RST 4: <code>$0020</code></li>
+<li>RST 5: <code>$0028</code></li>
+<li>RST 6: <code>$0030</code></li>
+<li>RST 7: <code>$0038</code></li>
+</ul>
+<p><strong>Állapotmentés</strong></p>
+<p>A CPU az RST általi PC-mentésen kívül semmit nem csinál
+automatikusan. A regiszterek (A, B, C, D, E, H, L) és a flagek mentése
+és visszaállítása kizárólag a megszakítási rutin feladata.</p>
 <h3 id="műveleti-kódok">Műveleti kódok</h3>
 <table border="1" cellspacing="0" cellpadding="4">
 <thead>
@@ -341,67 +419,53 @@ adat.</li>
 <td>SZP-</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">22</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td></td>
-</tr>
-<tr class="even">
 <td style="text-align: center;">23</td>
 <td style="text-align: left;">RTC</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10/6</td>
 <td>—-</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: center;">24</td>
 <td style="text-align: left;">NDI d8</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">16</td>
 <td>SZP-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: center;">25</td>
 <td style="text-align: left;">RST 4</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10</td>
 <td>—-</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: center;">26</td>
 <td style="text-align: left;">LEI d8</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">16</td>
 <td>—-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: center;">27</td>
 <td style="text-align: left;">*RET</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10</td>
 <td>—-</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: center;">28</td>
 <td style="text-align: left;">INH</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10</td>
 <td>SZP-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: center;">29</td>
 <td style="text-align: left;">DCH</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10</td>
 <td>SZP-</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">2A</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2B</td>
@@ -453,67 +517,39 @@ adat.</li>
 <td>SZP-</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">32</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td></td>
-</tr>
-<tr class="even">
 <td style="text-align: center;">33</td>
 <td style="text-align: left;">RTS</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10/6</td>
 <td>—-</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: center;">34</td>
 <td style="text-align: left;">ORI d8</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">16</td>
 <td>SZP-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: center;">35</td>
 <td style="text-align: left;">RST 6</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10</td>
 <td>—-</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: center;">36</td>
 <td style="text-align: left;">LLI d8</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">16</td>
 <td>—-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: center;">37</td>
 <td style="text-align: left;">*RET</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10</td>
 <td>—-</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">38</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">39</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3A</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">3B</td>
@@ -1896,92 +1932,5 @@ adat.</li>
 </tr>
 </tbody>
 </table>
-<h3 id="az-intel-8008-assembler-szintaxisa">Az Intel 8008 assembler
-szintaxisa</h3>
-<p>Az 1973-as specifikáció alapján:</p>
-<ul>
-<li>Minden utasítás négy szabad formátumú mezőből áll: hely (címke),
-művelet, operandus és megjegyzés. A címkének az 1. oszlopban kell
-kezdődnie.</li>
-<li>A szimbólumok 1–6 karakter hosszúságúak lehetnek (A–Z, 0–9), és
-betűvel kell kezdődniük.</li>
-<li>A konstansok decimálisak (0–16383), vagy oktálisak, amelyeket a
-végükön álló <code>B</code> jelöl. A kifejezésekben csak a
-<code>+</code> és <code>-</code> műveletek használhatók; zárójelek nem
-alkalmazhatók.</li>
-<li>A <code>*</code> az aktuális címet jelöli. Az 1. oszlopban álló
-csillag megjegyzéssort jelöl.</li>
-<li>A pszeudoutasítások: <code>ORG</code>, <code>EQU</code>,
-<code>DEF</code> (adat definiálása), <code>DAD</code> (kétszeres
-bájthosszúságú cím definiálása), <code>ASB</code> (papírszalagos
-kimenet) és <code>END</code>.</li>
-<li>A <code>SHL address</code> egy négy bájtos assembler-kényelmi
-utasítás, amely <code>LHI</code> és <code>LLI</code> utasításokra bomlik
-le, és a cím felső, illetve alsó részét betölti a H és L
-regiszterekbe.</li>
-</ul>
-<p>A következő rutin egy nullával lezárt üzenetet küld egy kimeneti
-portra, az 1973-as specifikáció szintaxisát használva.</p>
-<p>A portszám csak példa. A tényleges rendszereken, például a SIM8-01
-vagy a SCELBI gépeken, a terminál csatlakoztatása és kezelése a
-hardvertől függött.</p>
-<h4 id="példa-nullával-lezárt-üzenet-kiírása">Példa: Nullával lezárt
-üzenet kiírása</h4>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode asm"><code class="sourceCode fasm"><span id="cb1-1">* PRINT A ZERO<span class="op">-</span>TERMINATED MESSAGE <span class="op">(</span>INTEL <span class="dv">1973</span> SYNTAX<span class="op">)</span></span>
-<span id="cb1-2">TTY    EQU  <span class="dv">10</span><span class="er">B</span>              OUTPUT PORT <span class="op">(</span>SYSTEM<span class="op">-</span>SPECIFIC<span class="op">)</span></span>
-<span id="cb1-3">       <span class="bu">ORG</span>  <span class="dv">100</span><span class="er">B</span></span>
-<span id="cb1-4">START  <span class="op">SHL</span>  MSG              H<span class="op">,</span>L POINT AT THE MESSAGE</span>
-<span id="cb1-5"><span class="cf">LOOP</span>   LAM                   LOAD A FROM MEMORY</span>
-<span id="cb1-6">       CPI  <span class="dv">0</span>                LOADS DO <span class="op">NOT</span> SET FLAGS</span>
-<span id="cb1-7">       JTZ  DONE             ZERO <span class="dt">BYTE</span> ENDS THE STRING</span>
-<span id="cb1-8">       <span class="bu">OUT</span>  TTY</span>
-<span id="cb1-9">       INL                   ADVANCE THE POINTER</span>
-<span id="cb1-10">       JFZ  LOOP             NO WRAP INTO H</span>
-<span id="cb1-11">       INH</span>
-<span id="cb1-12">       <span class="cf">JMP</span>  LOOP</span>
-<span id="cb1-13">DONE   HLT</span>
-<span id="cb1-14">MSG    DEF  <span class="dv">110</span><span class="er">B</span><span class="op">,</span><span class="dv">145</span><span class="er">B</span><span class="op">,</span><span class="dv">154</span><span class="er">B</span><span class="op">,</span><span class="dv">154</span><span class="er">B</span><span class="op">,</span><span class="dv">157</span><span class="er">B</span><span class="op">,</span><span class="dv">054</span><span class="er">B</span><span class="op">,</span><span class="dv">040</span><span class="er">B</span></span>
-<span id="cb1-15">       DEF  <span class="dv">127</span><span class="er">B</span><span class="op">,</span><span class="dv">157</span><span class="er">B</span><span class="op">,</span><span class="dv">162</span><span class="er">B</span><span class="op">,</span><span class="dv">154</span><span class="er">B</span><span class="op">,</span><span class="dv">144</span><span class="er">B</span><span class="op">,</span><span class="dv">041</span><span class="er">B</span><span class="op">,</span><span class="dv">015</span><span class="er">B</span><span class="op">,</span><span class="dv">012</span><span class="er">B</span><span class="op">,</span><span class="dv">0</span></span>
-<span id="cb1-16">       <span class="pp">END</span></span></code></pre></div>
-<p>Az üzenet bájtjai a <code>Hello, World!</code> ASCII-kódjait
-tartalmazzák, amelyeket kocsi vissza (CR) és soremelés (LF) karakter
-követ.</p>
-<p>A memóriamutató növeléséhez három utasítás szükséges
-(<code>INL</code>, <code>JFZ</code>, <code>INH</code>), mivel az Intel
-8008 nem rendelkezik 16 bites növelő utasítással.</p>
-<p>(Forrás: https://codearchaeology.dev/languages/8008-assembler/)</p>
-<h3 id="megszakításkezelés">Megszakításkezelés</h3>
-<p><strong>Működési elv</strong></p>
-<p>A megszakítás (<code>INTR</code>) elfogadásakor a CPU megszakítja a
-normál végrehajtást, és a memóriából történő utasításolvasás helyett az
-adatbuszról vesz át egy utasítást közvetlenül a megszakítást kérő
-perifériától.</p>
-<p><strong>Átadható opkódok</strong></p>
-<p>Elméletileg bármilyen utasítás bejuttatható a CPU-ba. A gyakorlatban
-szinte kizárólag egybájtos utasításokat használnak, hogy a hardveres
-vezérlés egyszerű maradjon. Többbájtos utasítás (pl. <code>CALL</code>
-vagy <code>JMP</code>) átadása is lehetséges, de ehhez az azt kérő
-hardvernek kell a megfelelő időzítéssel a buszra helyeznie az utasítás
-2. és 3. bájtját is.</p>
-<p><strong>Ugrási címek</strong></p>
-<p>A leggyakrabban átadott utasítás az <code>RST</code>. Ez egy
-egybájtos szubrutinhívás, amely a hardveres verembe menti a
-programszámlálót (PC), majd a beépített 8 darab fix memóriacím egyikére
-ugrik:</p>
-<ul>
-<li>RST 0: <code>$0000</code></li>
-<li>RST 1: <code>$0008</code></li>
-<li>RST 2: <code>$0010</code></li>
-<li>RST 3: <code>$0018</code></li>
-<li>RST 4: <code>$0020</code></li>
-<li>RST 5: <code>$0028</code></li>
-<li>RST 6: <code>$0030</code></li>
-<li>RST 7: <code>$0038</code></li>
-</ul>
-<p><strong>Állapotmentés</strong></p>
-<p>A CPU az RST általi PC-mentésen kívül semmit nem csinál
-automatikusan. A regiszterek (A, B, C, D, E, H, L) és a flagek mentése
-és visszaállítása kizárólag a megszakítási rutin feladata.</p>
 </body>
 </html>

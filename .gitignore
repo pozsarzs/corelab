@@ -1,6 +1,7 @@
 autom4te.cache/*
+build.log
 config.log
 config.status
-build.log
-Makefile.global
 script/opdict
+FILELIST.md
+Makefile.global
