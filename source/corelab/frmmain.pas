@@ -795,7 +795,7 @@ begin
       ModulesNode := WorkspaceNode.FindNode('Modules');
       if Assigned(ModulesNode) then
       begin
-        // <TCPU>
+// <TCPU>
         NodeList := TDOMElement(ModulesNode).GetElementsByTagName('TCPU');
         if Assigned(NodeList) then
         begin
@@ -810,27 +810,29 @@ begin
             }
             // create instance
             InstanceName := string(TDOMElement(Node).GetAttribute('id'));
+            ActionContext.HasError := False;
             ActionContext.SArg1 := string(TDOMElement(Node).GetAttribute('type'));
             ActionContext.SArg2 := InstanceName;
             PCreateOperation(ActionContext);
             // if instance has created
             if not ActionContext.HasError then
             begin
-            // set properties
+              // set properties
               for j := 0 to Length(CPUProperties) - 1 do
               begin
-                case j of
-                  1: if SameText(ActionContext.SArg2, 'true')
-                       then PAttachToBusOperation(ActionContext);
-                       else PConfigureOperation(ActionContext);
-                end;
                 ChildNode := Node.FindNode(DOMString(CPUProperties[j]));
                 if Assigned(ChildNode) and Assigned(ChildNode.FirstChild) then
                 begin
-                  ActionContext.SArg2 := string(ChildNode.FirstChild.NodeValue);
                   case j of
-                    1: PAttachToBusOperation(ActionContext);
+                    1: if SameText(string(ChildNode.FirstChild.NodeValue), 'true') then
+                       begin
+                         ActionContext.SArg1 := InstanceName;
+                         ActionContext.SArg2 := '';
+                         PAttachToBusOperation(ActionContext);
+                       end;
                   else
+                    ActionContext.SArg1 := InstanceName + '.' + CPUProperties[j];
+                    ActionContext.SArg2 := string(ChildNode.FirstChild.NodeValue);
                     PConfigureOperation(ActionContext);
                   end;
                   if ActionContext.HasError then Break;
@@ -840,58 +842,39 @@ begin
           end;
           NodeList.Free;
         end;
-        // <TIOPort>
+// <TIOPort>
         NodeList := TDOMElement(ModulesNode).GetElementsByTagName('TIOPort');
         if Assigned(NodeList) then
         begin
           for i := 0 to NodeList.Count - 1 do
           begin
             Node := NodeList.Item[i];
-            {
-              <TIOPort id="Keyboard" type="ioport_button16bcd">
-                <BaseAddress>81</BaseAddress>
-                <DataInMode>lmBCD</DataInMode>
-                <DataInNegation>false</DataInNegation>
-                <DataOutMode>lmBCD</DataOutMode>
-                <DataOutNegation>false</DataOutNegation>
-                <Enabled>true</Enabled>
-                <IntVector>CF</IntVector>
-                <SelMode>lmBCD</SelMode>
-                <SelNegation>false</SelNegation>
-                <PanelCaption>Display</PanelCaption>
-                <PanelSize>320-240</PanelSize>
-                <PanelPosition>20-20</PanelPosition>
-                <AttachedToBus>true</AttachedToBus>
-              </TIOPort>
-            }
             // create instance
             InstanceName := string(TDOMElement(Node).GetAttribute('id'));
+            ActionContext.HasError := False;
             ActionContext.SArg1 := string(TDOMElement(Node).GetAttribute('type'));
             ActionContext.SArg2 := InstanceName;
             IOCreateOperation(ActionContext);
             // if instance has created
             if not ActionContext.HasError then
             begin
-            // set properties
+              // set properties
               for j := 0 to Length(IOPortProperties) - 1 do
               begin
                 case j of
-                  9:  VRenameIOPanelOperation(ActionContext);
-                  10: IOResizePanelOperation(ActionContext);
-                  11: IOMovePanelOperation(ActionContext);
-                  12: if SameText(ActionContext.SArg2, 'true') then IOAttachToBusOperation(ActionContext);
+                  9..12: ActionContext.SArg1 := InstanceName;
                 else
-                  IOConfigureOperation(ActionContext);
+                  ActionContext.SArg1 := InstanceName + '.' + IOPortProperties[j];
                 end;
                 ChildNode := Node.FindNode(DOMString(IOPortProperties[j]));
                 if Assigned(ChildNode) and Assigned(ChildNode.FirstChild) then
                 begin
                   ActionContext.SArg2 := string(ChildNode.FirstChild.NodeValue);
                   case j of
-                    9: VRenameIOPanelOperation(ActionContext);
+                    9:  VRenameIOPanelOperation(ActionContext);
                     10: IOResizePanelOperation(ActionContext);
                     11: IOMovePanelOperation(ActionContext);
-                    12: IOAttachToBusOperation(ActionContext);
+                    12: if SameText(ActionContext.SArg2, 'true') then IOAttachToBusOperation(ActionContext);
                   else
                     IOConfigureOperation(ActionContext);
                   end;
@@ -909,18 +892,9 @@ begin
           for i := 0 to NodeList.Count - 1 do
           begin
             Node := NodeList.Item[i];
-            {
-              <TMemory id="RAM" type="memory_standard">
-                <AddressRangeSize>1024</AddressRangeSize>
-                <BaseAddress>0</BaseAddress>
-                <Enabled>true</Enabled>
-                <MemoryMode>mmRAM</MemoryMode>
-                <AttachedToBus>true</AttachedToBus>
-                <MappedIOPort>0001@display</MappedIOPort>
-              </TMemory>
-            }
             // create instance
             InstanceName := string(TDOMElement(Node).GetAttribute('id'));
+            ActionContext.HasError := False;
             ActionContext.SArg1 := string(TDOMElement(Node).GetAttribute('type'));
             ActionContext.SArg2 := InstanceName;
             MCreateOperation(ActionContext);
@@ -5983,7 +5957,7 @@ begin
   try
     PortInfo := FPortInstanceDict[InstanceName];
   except
-    Message := MSG01 + Format(MSG103, [Value]);
+    Message := MSG01 + Format(MSG101, [Value]);
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
@@ -6116,11 +6090,11 @@ begin
   InstanceName := Copy(AActionContext.SArg1, 1, Pos('.', AActionContext.SArg1) - 1);
   PropertyName := Copy(AActionContext.SArg1, Pos('.', AActionContext.SArg1) + 1, MaxInt);
   Value := AActionContext.SArg2;
-  // find instance
+// find instance
   try
     ProcInfo := FProcInstanceDict[InstanceName];
   except
-    Message := MSG01 + Format(MSG103, [Value]);
+    Message := MSG01 + Format(MSG101, [InstanceName]);
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
@@ -6143,7 +6117,7 @@ begin
     end;
   except
     // invalid value
-    Message := MSG01 + Format(MSG103, [InstanceName + '.' + PropertyName, Value]);
+    Message := MSG01 + Format(MSG103, [Value]);
     ShowMessage(Message);
     SysConsole1.WriteMessage(Message);
     AActionContext.HasError := True;
