@@ -16,7 +16,7 @@ unit frmloadsavememory;
 interface
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  EditBtn, Spin, core_cpu, ucommon;
+  EditBtn, Spin, Buttons, core_cpu, ucommon;
 type
   { TForm7 }
   TForm7 = class(TForm)
@@ -28,7 +28,8 @@ type
     Label1:      TLabel;
     Label2:      TLabel;
     Label3:      TLabel;
-    RadioGroup1: TRadioGroup;
+    SpeedButton1: TSpeedButton;
+    SpeedButton2: TSpeedButton;
     SpinEdit1:   TSpinEdit;
     procedure Button1Click(Sender: TObject);
     procedure Button5Click(Sender: TObject);
@@ -83,7 +84,8 @@ resourcestring
 procedure TForm7.SetFArchitecture(AArchitecture: TArchitecture);
 begin
   FArchitecture := AArchitecture;
-  RadioGroup1.Enabled := (FArchitecture = arHarvard);
+  SpeedButton1.Enabled := (FArchitecture = arHarvard);
+  SpeedButton2.Enabled := SpeedButton1.Enabled;
 end;
 
 // SET OPERATION'S DIRECTION
@@ -251,7 +253,10 @@ begin
     FAddressTo := FAddressFrom;
     FAddressFrom := Swap;
   end;
-  if not RadioGroup1.Enabled then FBank := 0 else FBank := RadioGroup1.ItemIndex;
+  if FArchitecture = arHarvard then
+  begin
+    if SpeedButton1.Down then FBank := 0 else FBank := 1;
+  end else FBank := 0;
   ModalResult := mrOk;
 end;
 

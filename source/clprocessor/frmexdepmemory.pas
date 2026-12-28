@@ -16,7 +16,7 @@ unit frmexdepmemory;
 interface
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  EditBtn, core_cpu, ucommon;
+  EditBtn, Buttons, core_cpu, ucommon;
 type
   { TForm5 }
   TForm5 = class(TForm)
@@ -28,7 +28,8 @@ type
     EditButton2: TEditButton;
     Label1:      TLabel;
     Label2:      TLabel;
-    RadioGroup1: TRadioGroup;
+    SpeedButton1: TSpeedButton;
+    SpeedButton2: TSpeedButton;
     procedure Button3Click(Sender: TObject);
     procedure Button4Click(Sender: TObject);
     procedure Button5Click(Sender: TObject);
@@ -70,7 +71,8 @@ resourcestring
 procedure TForm5.SetFArchitecture(AArchitecture: TArchitecture);
 begin
   FArchitecture := AArchitecture;
-  RadioGroup1.Enabled := (FArchitecture = arHarvard);
+  SpeedButton1.Enabled := (FArchitecture = arHarvard);
+  SpeedButton2.Enabled := SpeedButton1.Enabled;
 end;
 
 // ---- EVENT HANDLER METHODS ----
@@ -155,9 +157,12 @@ begin
     ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
     Exit;
   end;
-  if RadioGroup1.Enabled
-    then Data := Form1.GetMemoryCell(RadioGroup1.ItemIndex, Address)
-    else Data := Form1.GetMemoryCell(0, Address);
+  if FArchitecture = arHarvard then
+  begin
+    if SpeedButton1.Down
+      then Data := Form1.GetMemoryCell(0, Address)
+      else Data := Form1.GetMemoryCell(1, Address);
+  end else Data := Form1.GetMemoryCell(0, Address);
   if FormatHexValue(IntToHex(Data, 2), 2, NewText) then
   begin
     EditButton2.Text := NewText;
@@ -203,9 +208,12 @@ begin
     ShowMessage(MSG01 + Format(MSG04, [IntToHex(MaxAddress, 6)]));
     Exit;
   end;
-  if RadioGroup1.Enabled
-    then Form1.SetMemoryCell(RadioGroup1.ItemIndex, Address, Data)
-    else Form1.SetMemoryCell(0, Address, Data);
+  if FArchitecture = arHarvard then
+  begin
+    if SpeedButton1.Down
+      then Form1.SetMemoryCell(0, Address, Data)
+      else Form1.SetMemoryCell(1, Address, Data);
+  end else Form1.SetMemoryCell(0, Address, Data);
 end;
 
 // CLOSE

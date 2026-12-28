@@ -50,3 +50,4 @@ echo Usage: %0 [/?] [/noapp] [/nolib] [/nolhelp]
 goto end
 
 :end
+pause

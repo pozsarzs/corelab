@@ -4,7 +4,7 @@ object Form1: TForm1
   Top = 178
   Width = 640
   Caption = 'Form1'
-  ClientHeight = 453
+  ClientHeight = 480
   ClientWidth = 640
   Constraints.MinHeight = 480
   Constraints.MinWidth = 640
@@ -367,11 +367,11 @@ object Form1: TForm1
     597F
   }
   Menu = MainMenu1
+  ParentDoubleBuffered = False
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  ParentDoubleBuffered = False
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
   object ValueListEditor2: TValueListEditor
     AnchorSideLeft.Side = asrBottom
     AnchorSideTop.Control = DirectoryEdit1
@@ -380,8 +380,8 @@ object Form1: TForm1
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = StatusBar1
     Left = 456
-    Height = 346
-    Top = 78
+    Height = 384
+    Top = 65
     Width = 176
     Anchors = [akTop, akRight, akBottom]
     BorderSpacing.Left = 8
@@ -389,7 +389,6 @@ object Form1: TForm1
     BorderSpacing.Bottom = 8
     DefaultRowHeight = 30
     Enabled = False
-    FixedCols = 0
     RowCount = 3
     TabOrder = 2
     OnValidateEntry = ValueListEditor2ValidateEntry
@@ -403,7 +402,7 @@ object Form1: TForm1
     )
     ColWidths = (
       64
-      110
+      108
     )
   end
   object DirectoryEdit1: TDirectoryEdit
@@ -413,7 +412,7 @@ object Form1: TForm1
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 36
+    Height = 23
     Top = 34
     Width = 624
     DialogTitle = 'Select plugin directory'
@@ -437,8 +436,8 @@ object Form1: TForm1
     AnchorSideRight.Control = ValueListEditor2
     AnchorSideBottom.Control = StatusBar1
     Left = 8
-    Height = 346
-    Top = 78
+    Height = 384
+    Top = 65
     Width = 440
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Left = 8
@@ -447,7 +446,7 @@ object Form1: TForm1
     BorderSpacing.Bottom = 8
     BevelOuter = bvNone
     Caption = 'Panel1'
-    ClientHeight = 346
+    ClientHeight = 384
     ClientWidth = 440
     TabOrder = 1
     object ShellListView1: TShellListView
@@ -457,13 +456,11 @@ object Form1: TForm1
       Width = 440
       Align = alTop
       Color = clDefault
-      ReadOnly = True
       RowSelect = True
       SortColumn = 0
       SortType = stText
       TabOrder = 0
       OnDblClick = LoadChangePluginExecute
-      ObjectTypes = [otNonFolders]
     end
     object Splitter1: TSplitter
       Cursor = crVSplit
@@ -476,14 +473,13 @@ object Form1: TForm1
     end
     object ValueListEditor1: TValueListEditor
       Left = 0
-      Height = 228
+      Height = 266
       Top = 118
       Width = 440
       Align = alClient
       DefaultRowHeight = 30
       Enabled = False
       ExtendedSelect = False
-      FixedCols = 0
       RowCount = 2
       TabOrder = 2
       OnDrawCell = ValueListEditor1DrawCell
@@ -499,14 +495,14 @@ object Form1: TForm1
       )
       ColWidths = (
         64
-        374
+        372
       )
     end
   end
   object StatusBar1: TStatusBar
     Left = 0
-    Height = 21
-    Top = 432
+    Height = 23
+    Top = 457
     Width = 640
     Panels = <    
       item
@@ -587,26 +583,7 @@ object Form1: TForm1
       end
       object MenuItem11: TMenuItem
         Caption = 'Us&ual places'
-        object MenuItem14: TMenuItem
-          Caption = './'
-          OnClick = MenuItem14Click
-        end
-        object MenuItem16: TMenuItem
-          Caption = './plugins/'
-          OnClick = MenuItem16Click
-        end
-        object MenuItem18: TMenuItem
-          Caption = '~/.local/lib/corelab/'
-          OnClick = MenuItem18Click
-        end
-        object MenuItem15: TMenuItem
-          Caption = '/usr/lib/corelab/'
-          OnClick = MenuItem15Click
-        end
-        object MenuItem17: TMenuItem
-          Caption = '/usr/local/lib/corelab/'
-          OnClick = MenuItem17Click
-        end
+        Enabled = False
       end
       object Separator4: TMenuItem
         Caption = '-'
@@ -973,8 +950,8 @@ object Form1: TForm1
       Caption = 'Select plugin &directory...'
       Hint = 'Select plugin directory'
       ImageIndex = 0
-      OnExecute = SelectPluginDirectoryExecute
       ShortCut = 16452
+      OnExecute = SelectPluginDirectoryExecute
     end
     object RefreshPluginList: TAction
       Caption = 'Re&fresh plugin list'
@@ -1005,15 +982,15 @@ object Form1: TForm1
       Caption = '&Examine'
       Hint = 'Examine content of memory cell'
       ImageIndex = 20
-      OnExecute = ExamineExecute
       ShortCut = 16453
+      OnExecute = ExamineExecute
     end
     object Deposit: TAction
       Caption = '&Deposit'
       Hint = 'Deposit data in memory cell'
       ImageIndex = 19
-      OnExecute = DepositExecute
       ShortCut = 16464
+      OnExecute = DepositExecute
     end
     object LoadStatus: TAction
       Caption = 'Load status'

@@ -22,8 +22,8 @@ library ioport_console;
 {$I define.pas}
 uses
   {$IFNDEF NOT_A_LIBRARY_BUT_A_UNIT} CMem, {$ENDIF}
-  Classes, ComCtrls, Controls, Graphics, Interfaces, ExtCtrls, Forms,
-  StdCtrls, SysUtils, core_ioport, core_gioport;
+  Interfaces, Classes, ComCtrls, Controls, Graphics, ExtCtrls, Forms, StdCtrls,
+  SysUtils, core_ioport, core_gioport;
 type
   { TConsole }
   TConsole = class(TGIOPort)
@@ -184,16 +184,19 @@ begin
   with FPanelForm do
   begin
     Caption := StrPas(FPanelCaption);
-    Position := poDefault;
+    Position := poDesigned;
     BorderIcons := [biSystemMenu, biMinimize, biMaximize]; 
     ClientWidth := 400;
     ClientHeight := 300;
+    Left := 100;
+    Top := 100;
     Constraints.MinWidth := 258;
     Constraints.MinHeight := 150;
     FPanelLeft := Left;
     FPanelTop := Top;
     FPanelHeight := Height;
     FPanelWidth := Width;
+    Visible := True;
   end;
 
   FStatusBar := TStatusBar.Create(FPanelForm);

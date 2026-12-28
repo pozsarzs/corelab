@@ -1,11 +1,11 @@
 object Form7: TForm7
-  Left = 621
-  Height = 191
-  Top = 283
+  Left = 441
+  Height = 164
+  Top = 294
   Width = 308
   BorderStyle = bsDialog
   Caption = 'Form7'
-  ClientHeight = 191
+  ClientHeight = 164
   ClientWidth = 308
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
@@ -364,9 +364,9 @@ object Form7: TForm7
     0000000000000000C0B4000000000000000000000000002F6B7F000000000000
     0000
   }
-  OnCreate = FormCreate
   Position = poMainFormCenter
-  LCLVersion = '2.2.6.0'
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
     AnchorSideRight.Control = Owner
@@ -374,7 +374,7 @@ object Form7: TForm7
     AnchorSideBottom.Control = Button5
     Left = 8
     Height = 4
-    Top = 143
+    Top = 116
     Width = 292
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Left = 8
@@ -389,22 +389,22 @@ object Form7: TForm7
     AnchorSideBottom.Side = asrBottom
     Left = 225
     Height = 28
-    Top = 155
+    Top = 128
     Width = 75
     Anchors = [akRight, akBottom]
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
     Caption = 'Button5'
+    TabOrder = 3
     OnClick = Button5Click
-    TabOrder = 4
   end
   object Label1: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 8
-    Height = 17
+    Height = 15
     Top = 8
-    Width = 86
+    Width = 67
     BorderSpacing.Left = 8
     BorderSpacing.Top = 8
     Caption = 'Start address'
@@ -414,13 +414,11 @@ object Form7: TForm7
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Label1
     AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = RadioGroup1
     Left = 8
-    Height = 34
-    Top = 33
-    Width = 178
+    Height = 23
+    Top = 31
+    Width = 202
     Alignment = taRightJustify
-    Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Right = 4
     BorderSpacing.Around = 8
     ButtonWidth = 23
@@ -428,59 +426,22 @@ object Form7: TForm7
     ImageIndex = 21
     MaxLength = 255
     NumGlyphs = 1
-    OnButtonClick = EditButton1ButtonClick
-    OnEditingDone = EditButton1EditingDone
     ParentShowHint = False
     PasswordChar = #0
     TabOrder = 0
     Text = '00 00 00'
-  end
-  object RadioGroup1: TRadioGroup
-    AnchorSideTop.Control = Owner
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = EditButton1
-    AnchorSideBottom.Side = asrBottom
-    Left = 198
-    Height = 59
-    Hint = 'Select memory type of the Harvard architecture'
-    Top = 8
-    Width = 102
-    Anchors = [akTop, akRight, akBottom]
-    AutoFill = True
-    BorderSpacing.Top = 8
-    BorderSpacing.Right = 8
-    ChildSizing.LeftRightSpacing = 6
-    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
-    ChildSizing.EnlargeVertical = crsHomogenousChildResize
-    ChildSizing.ShrinkHorizontal = crsScaleChilds
-    ChildSizing.ShrinkVertical = crsScaleChilds
-    ChildSizing.Layout = cclLeftToRightThenTopToBottom
-    ChildSizing.ControlsPerLine = 1
-    ClientHeight = 57
-    ClientWidth = 100
-    Enabled = False
-    ItemIndex = 0
-    Items.Strings = (
-      'Code'
-      'Data'
-    )
-    ParentBidiMode = False
-    ParentShowHint = False
-    ShowHint = True
-    TabOrder = 1
+    OnButtonClick = EditButton1ButtonClick
+    OnEditingDone = EditButton1EditingDone
   end
   object EditButton2: TEditButton
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Label2
     AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = RadioGroup1
     Left = 8
-    Height = 34
-    Top = 100
-    Width = 178
+    Height = 23
+    Top = 85
+    Width = 202
     Alignment = taRightJustify
-    Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Right = 4
     BorderSpacing.Around = 8
     ButtonWidth = 23
@@ -488,21 +449,21 @@ object Form7: TForm7
     ImageIndex = 21
     MaxLength = 255
     NumGlyphs = 1
-    OnButtonClick = EditButton2ButtonClick
-    OnEditingDone = EditButton2EditingDone
     ParentShowHint = False
     PasswordChar = #0
-    TabOrder = 2
+    TabOrder = 1
     Text = '00 00 00'
+    OnButtonClick = EditButton2ButtonClick
+    OnEditingDone = EditButton2EditingDone
   end
   object Label2: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = EditButton1
     AnchorSideTop.Side = asrBottom
     Left = 8
-    Height = 17
-    Top = 75
-    Width = 79
+    Height = 15
+    Top = 62
+    Width = 63
     BorderSpacing.Left = 8
     BorderSpacing.Top = 8
     BorderSpacing.Bottom = 8
@@ -510,21 +471,22 @@ object Form7: TForm7
     ParentColor = False
   end
   object SpinEdit1: TSpinEdit
-    AnchorSideLeft.Control = RadioGroup1
+    AnchorSideLeft.Control = SpeedButton1
     AnchorSideTop.Control = EditButton2
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = EditButton2
     AnchorSideBottom.Side = asrBottom
-    Left = 198
-    Height = 34
-    Top = 100
-    Width = 102
+    Left = 226
+    Height = 23
+    Top = 85
+    Width = 74
+    Alignment = taRightJustify
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Right = 8
     MaxValue = 16777215
     MinValue = 1
-    TabOrder = 3
+    TabOrder = 2
     Value = 1
   end
   object Label3: TLabel
@@ -532,10 +494,10 @@ object Form7: TForm7
     AnchorSideTop.Control = Label2
     AnchorSideBottom.Control = Label2
     AnchorSideBottom.Side = asrBottom
-    Left = 198
-    Height = 17
-    Top = 75
-    Width = 37
+    Left = 226
+    Height = 15
+    Top = 62
+    Width = 28
     Anchors = [akTop, akLeft, akBottom]
     Caption = 'Bytes'
     ParentColor = False
@@ -547,13 +509,50 @@ object Form7: TForm7
     AnchorSideBottom.Side = asrBottom
     Left = 142
     Height = 28
-    Top = 155
+    Top = 128
     Width = 75
     Anchors = [akTop, akRight, akBottom]
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Cancel'
+    TabOrder = 4
     OnClick = Button1Click
-    TabOrder = 5
+  end
+  object SpeedButton1: TSpeedButton
+    AnchorSideLeft.Control = EditButton1
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = EditButton1
+    AnchorSideBottom.Control = EditButton1
+    AnchorSideBottom.Side = asrBottom
+    Left = 226
+    Height = 23
+    Hint = 'Harvard code memory'
+    Top = 31
+    Width = 23
+    Anchors = [akTop, akLeft, akBottom]
+    BorderSpacing.Left = 16
+    Caption = 'C'
+    Down = True
+    GroupIndex = 1
+    ShowHint = True
+    ParentShowHint = False
+  end
+  object SpeedButton2: TSpeedButton
+    AnchorSideLeft.Control = SpeedButton1
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = SpeedButton1
+    AnchorSideBottom.Control = EditButton1
+    AnchorSideBottom.Side = asrBottom
+    Left = 253
+    Height = 23
+    Hint = 'Harvard data memory'
+    Top = 31
+    Width = 23
+    Anchors = [akTop, akLeft, akBottom]
+    BorderSpacing.Left = 4
+    Caption = 'D'
+    GroupIndex = 1
+    ShowHint = True
+    ParentShowHint = False
   end
 end

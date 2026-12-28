@@ -1,7 +1,7 @@
 object Form4: TForm4
-  Left = 550
+  Left = 518
   Height = 308
-  Top = 226
+  Top = 235
   Width = 478
   Caption = 'RunLogger'
   ClientHeight = 308
@@ -363,11 +363,11 @@ object Form4: TForm4
     2020000000000029743E00000000002020200000000000256E6100000000002C
     7565
   }
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnCreate = FormCreate
   OnShow = FormShow
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
   object Button1: TButton
     AnchorSideTop.Control = Button2
     AnchorSideRight.Control = Owner
@@ -382,8 +382,8 @@ object Form4: TForm4
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Close'
-    OnClick = Button1Click
     TabOrder = 0
+    OnClick = Button1Click
   end
   object Button2: TButton
     AnchorSideLeft.Control = Owner
@@ -397,8 +397,8 @@ object Form4: TForm4
     Anchors = [akLeft, akBottom]
     BorderSpacing.Around = 8
     Caption = 'Clea&r'
-    OnClick = Button2Click
     TabOrder = 1
+    OnClick = Button2Click
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -419,7 +419,7 @@ object Form4: TForm4
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 34
+    Height = 23
     Hint = 'Search in log records'
     Top = 8
     Width = 462
@@ -430,12 +430,12 @@ object Form4: TForm4
     ImageIndex = 27
     MaxLength = 0
     NumGlyphs = 1
-    OnButtonClick = EditButton1ButtonClick
-    OnEditingDone = EditButton1ButtonClick
     ParentShowHint = False
     PasswordChar = #0
     ShowHint = True
     TabOrder = 2
+    OnButtonClick = EditButton1ButtonClick
+    OnEditingDone = EditButton1ButtonClick
   end
   object Button3: TButton
     AnchorSideLeft.Control = Button2
@@ -450,8 +450,8 @@ object Form4: TForm4
     Anchors = [akTop, akLeft, akBottom]
     BorderSpacing.Left = 8
     Caption = '&Save...'
-    OnClick = Button3Click
     TabOrder = 3
+    OnClick = Button3Click
   end
   object DrawGrid1: TDrawGrid
     AnchorSideLeft.Control = Owner
@@ -461,8 +461,8 @@ object Form4: TForm4
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 205
-    Top = 50
+    Height = 216
+    Top = 39
     Width = 462
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8

@@ -87,7 +87,7 @@ begin
     with FLED[b] do
     begin
       Color := RETRO_COLORS[clRetroYellow];
-      BGColor := clBackground;
+      BGColor := clForm;
       Reset;
     end;
   end;

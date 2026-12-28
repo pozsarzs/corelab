@@ -187,6 +187,8 @@ begin
   Form2.SetAboutLabels(AboutLabels);
   Form1.PluginDirectory := PluginDir;
   Form1.IgnoreHelp := IgnoreHelp;
+  Application.Scaled:=True;
+  Application.Title:='CoreLAB | Processor plugin tester';
   Application.ProcessMessages;
   Application.Run;
 end.

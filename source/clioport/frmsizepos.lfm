@@ -1,11 +1,11 @@
 object Form4: TForm4
   Left = 636
-  Height = 166
+  Height = 152
   Top = 234
   Width = 304
   BorderStyle = bsDialog
   Caption = 'Set panel size and position'
-  ClientHeight = 166
+  ClientHeight = 152
   ClientWidth = 304
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
@@ -365,7 +365,7 @@ object Form4: TForm4
     0000
   }
   Position = poDefault
-  LCLVersion = '2.2.6.0'
+  LCLVersion = '4.8.0.0'
   object Button1: TButton
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
@@ -373,15 +373,15 @@ object Form4: TForm4
     AnchorSideBottom.Side = asrBottom
     Left = 221
     Height = 28
-    Top = 130
+    Top = 116
     Width = 75
     Anchors = [akRight, akBottom]
     BorderSpacing.Around = 8
     Caption = '&Set'
     Default = True
     ModalResult = 1
-    OnClick = Button1Click
     TabOrder = 2
+    OnClick = Button1Click
   end
   object Button2: TButton
     AnchorSideRight.Control = Button1
@@ -389,36 +389,36 @@ object Form4: TForm4
     AnchorSideBottom.Side = asrBottom
     Left = 138
     Height = 28
-    Top = 130
+    Top = 116
     Width = 75
     Anchors = [akRight, akBottom]
     BorderSpacing.Around = 8
     Cancel = True
     Caption = '&Cancel'
     ModalResult = 2
-    OnClick = Button2Click
     TabOrder = 3
+    OnClick = Button2Click
   end
   object GroupBox1: TGroupBox
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 8
-    Height = 104
+    Height = 88
     Top = 8
     Width = 140
     BorderSpacing.Around = 8
     Caption = 'Size'
-    ClientHeight = 84
-    ClientWidth = 138
+    ClientHeight = 68
+    ClientWidth = 136
     TabOrder = 0
     object Label1: TLabel
       AnchorSideLeft.Control = GroupBox1
       AnchorSideTop.Control = SpinEdit1
       AnchorSideTop.Side = asrCenter
       Left = 8
-      Height = 19
-      Top = 9
-      Width = 36
+      Height = 15
+      Top = 4
+      Width = 32
       BorderSpacing.Around = 8
       Caption = 'Width'
       ParentColor = False
@@ -428,9 +428,9 @@ object Form4: TForm4
       AnchorSideTop.Control = SpinEdit2
       AnchorSideTop.Side = asrCenter
       Left = 8
-      Height = 19
-      Top = 53
-      Width = 42
+      Height = 15
+      Top = 35
+      Width = 36
       Caption = 'Height'
       ParentColor = False
     end
@@ -438,8 +438,8 @@ object Form4: TForm4
       AnchorSideTop.Control = GroupBox1
       AnchorSideRight.Control = GroupBox1
       AnchorSideRight.Side = asrBottom
-      Left = 70
-      Height = 36
+      Left = 68
+      Height = 23
       Top = 0
       Width = 60
       Anchors = [akTop, akRight]
@@ -454,9 +454,9 @@ object Form4: TForm4
       AnchorSideTop.Side = asrBottom
       AnchorSideRight.Control = GroupBox1
       AnchorSideRight.Side = asrBottom
-      Left = 70
-      Height = 36
-      Top = 44
+      Left = 68
+      Height = 23
+      Top = 31
       Width = 60
       Anchors = [akTop, akRight]
       BorderSpacing.Top = 8
@@ -474,24 +474,24 @@ object Form4: TForm4
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 156
-    Height = 104
+    Height = 88
     Top = 8
     Width = 140
     Anchors = [akTop, akRight]
     BorderSpacing.Top = 8
     BorderSpacing.Right = 8
     Caption = 'Position'
-    ClientHeight = 84
-    ClientWidth = 138
+    ClientHeight = 68
+    ClientWidth = 136
     TabOrder = 1
     object Label3: TLabel
       AnchorSideLeft.Control = GroupBox2
       AnchorSideTop.Control = SpinEdit3
       AnchorSideTop.Side = asrCenter
       Left = 8
-      Height = 19
-      Top = 9
-      Width = 25
+      Height = 15
+      Top = 4
+      Width = 20
       BorderSpacing.Around = 8
       Caption = 'Left'
       ParentColor = False
@@ -501,9 +501,9 @@ object Form4: TForm4
       AnchorSideTop.Control = SpinEdit4
       AnchorSideTop.Side = asrCenter
       Left = 8
-      Height = 19
-      Top = 53
-      Width = 22
+      Height = 15
+      Top = 35
+      Width = 19
       Caption = 'Top'
       ParentColor = False
     end
@@ -511,8 +511,8 @@ object Form4: TForm4
       AnchorSideTop.Control = GroupBox2
       AnchorSideRight.Control = GroupBox2
       AnchorSideRight.Side = asrBottom
-      Left = 70
-      Height = 36
+      Left = 68
+      Height = 23
       Top = 0
       Width = 60
       Anchors = [akTop, akRight]
@@ -526,9 +526,9 @@ object Form4: TForm4
       AnchorSideTop.Side = asrBottom
       AnchorSideRight.Control = GroupBox2
       AnchorSideRight.Side = asrBottom
-      Left = 70
-      Height = 36
-      Top = 44
+      Left = 68
+      Height = 23
+      Top = 31
       Width = 60
       Anchors = [akTop, akRight]
       BorderSpacing.Top = 8
@@ -545,7 +545,7 @@ object Form4: TForm4
     AnchorSideBottom.Control = Button1
     Left = 8
     Height = 2
-    Top = 120
+    Top = 106
     Width = 288
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Left = 8

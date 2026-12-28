@@ -20,12 +20,13 @@ uses
 type
   { TForm3 }
   TForm3 = class(TForm)
-    Bevel1:      TBevel;
-    Button1:     TButton;
-    DrawGrid1:   TDrawGrid;
-    EditButton1: TEditButton;
-    FindDialog1: TFindDialog;
-    RadioGroup1: TRadioGroup;
+    Bevel1:       TBevel;
+    Button1:      TButton;
+    DrawGrid1:    TDrawGrid;
+    EditButton1:  TEditButton;
+    FindDialog1:  TFindDialog;
+    SpeedButton1: TSpeedButton;
+    SpeedButton2: TSpeedButton;
     procedure Button1Click(Sender: TObject);
     procedure DrawGrid1DrawCell(Sender: TObject; aCol, aRow: Integer; aRect: TRect; aState: TGridDrawState);
     procedure EditButton1ButtonClick(Sender: TObject);
@@ -113,7 +114,8 @@ end;
 procedure TForm3.SetFArchitecture(AArchitecture: TArchitecture);
 begin
   FArchitecture := AArchitecture;
-  RadioGroup1.Enabled := (FArchitecture = arHarvard);
+  SpeedButton1.Enabled := (FArchitecture = arHarvard);
+  SpeedButton2.Enabled := SpeedButton1.Enabled;
 end;
 
 // SET MEMORY SIZE (16 BYTES PER ROW)
@@ -154,9 +156,12 @@ begin
     CellAddress := BaseAddress + aCol - 1;
     if CellAddress < FMemSize then
     begin
-      if RadioGroup1.Enabled
-        then BData := Form1.GetMemoryCell(RadioGroup1.ItemIndex, CellAddress)
-        else BData := Form1.GetMemoryCell(0, CellAddress);
+      if (FArchitecture = arHarvard) then
+      begin
+        if SpeedButton1.Down
+          then BData := Form1.GetMemoryCell(0, CellAddress)
+          else BData := Form1.GetMemoryCell(1, CellAddress)
+      end else BData := Form1.GetMemoryCell(0, CellAddress);
       FormatHexValue(IntToHex(BData), 2, SText);
     end;
   end;
@@ -210,9 +215,12 @@ begin
       CellAddress := BaseAddress + c;
       if CellAddress < FMemSize then
       begin
-        if RadioGroup1.Enabled
-          then BData := Form1.GetMemoryCell(RadioGroup1.ItemIndex, CellAddress)
-          else BData := Form1.GetMemoryCell(0, CellAddress);
+        if (FArchitecture = arHarvard) then
+        begin
+          if SpeedButton1.Down
+            then BData := Form1.GetMemoryCell(0, CellAddress)
+            else BData := Form1.GetMemoryCell(1, CellAddress)
+        end else BData := Form1.GetMemoryCell(0, CellAddress);
         SData := '';
         FormatHexValue(IntToHex(BData, 2), 2, SData);
         s := s + #9 + SData;

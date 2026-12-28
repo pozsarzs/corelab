@@ -208,26 +208,6 @@ msgstr ""
 msgid "Us&ual places"
 msgstr ""
 
-#: tform1.menuitem14.caption
-msgid "./"
-msgstr ""
-
-#: tform1.menuitem15.caption
-msgid "/usr/lib/corelab/"
-msgstr ""
-
-#: tform1.menuitem16.caption
-msgid "./plugins/"
-msgstr ""
-
-#: tform1.menuitem17.caption
-msgid "/usr/local/lib/corelab/"
-msgstr ""
-
-#: tform1.menuitem18.caption
-msgid "~/.local/lib/corelab/"
-msgstr ""
-
 #: tform1.menuitem19.caption
 msgid "&View"
 msgstr ""

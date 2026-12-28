@@ -86,11 +86,6 @@ type
     MenuItem11:                TMenuItem;
     MenuItem12:                TMenuItem;
     MenuItem13:                TMenuItem;
-    MenuItem14:                TMenuItem;
-    MenuItem15:                TMenuItem;
-    MenuItem16:                TMenuItem;
-    MenuItem17:                TMenuItem;
-    MenuItem18:                TMenuItem;
     MenuItem19:                TMenuItem;
     MenuItem1:                 TMenuItem;
     MenuItem20:                TMenuItem;
@@ -181,6 +176,7 @@ type
     procedure ASCIIConsoleExecute(Sender: TObject);
     procedure ClearCodeMemoryExecute(Sender: TObject);
     procedure ClearDataMemoryExecute(Sender: TObject);
+    procedure ClickOnDLLMenu(Sender: TObject);
     procedure CPUEventHandler(Sender: TObject; Event: TCPUEvent);
     procedure Edit1EditingDone(Sender: TObject);
     procedure ExamineDepositExecute(Sender: TObject);
@@ -191,11 +187,6 @@ type
     procedure LoadChangePluginExecute(Sender: TObject);
     procedure LoadRegisterValuesFromCPUExecute(Sender: TObject);
     procedure LoadStatusExecute(Sender: TObject);
-    procedure MenuItem14Click(Sender: TObject);
-    procedure MenuItem15Click(Sender: TObject);
-    procedure MenuItem16Click(Sender: TObject);
-    procedure MenuItem17Click(Sender: TObject);
-    procedure MenuItem18Click(Sender: TObject);
     procedure MenuItem38Click(Sender: TObject);
     procedure NMIExecute(Sender: TObject);
     procedure QuitExecute(Sender: TObject);
@@ -746,42 +737,6 @@ begin
   end;
 end;
 
-// --- MAIN MENU ---
-
-// MAIN MENU: FILE/USUAL PLACES/
-procedure TForm1.MenuItem14Click(Sender: TObject);
-begin
-  if MenuItem14.Enabled then PluginDirectory := MenuItem14.Caption;
-end;
-
-procedure TForm1.MenuItem15Click(Sender: TObject);
-begin
-  if DirectoryExists(MenuItem15.Caption, True)
-    then PluginDirectory := MenuItem15.Caption
-    else MenuItem15.Enabled := False;
-end;
-
-procedure TForm1.MenuItem16Click(Sender: TObject);
-begin
-  if DirectoryExists(MenuItem16.Caption, True)
-    then PluginDirectory := MenuItem16.Caption
-    else MenuItem16.Enabled := False;
-end;
-
-procedure TForm1.MenuItem17Click(Sender: TObject);
-begin
-  if DirectoryExists(MenuItem17.Caption, True)
-    then PluginDirectory := MenuItem17.Caption
-    else MenuItem17.Enabled := False;
-end;
-
-procedure TForm1.MenuItem18Click(Sender: TObject);
-begin
-  if DirectoryExists(MenuItem18.Caption, True)
-    then PluginDirectory := MenuItem18.Caption
-    else MenuItem18.Enabled := False;
-end;
-
 // --- ACTIONS ---
 
 // SELECT PLUGIN DIRECTORY
@@ -1308,8 +1263,26 @@ begin
   end;
 end;
 
+// CLICK ON DLL SUBMENU EVENT
+procedure TForm1.ClickOnDLLMenu(Sender: TObject);
+var
+  DLLDir: string;
+begin
+  DLLDir := TMenuItem(Sender).Hint;
+  if DirectoryExists(DLLDir, True)
+    then PluginDirectory := DLLDir
+    else TMenuItem(Sender).Visible := False;
+end;
+
 // ONCREATE EVENT
 procedure TForm1.FormCreate(Sender: TObject);
+var
+  Found:       Boolean;
+  DLLDir:      string;
+  DLLFound:    TSearchRec;
+  DLLMenuItem: TMenuItem;
+  s:           string;
+  UsualDirs:   TStringList;
 begin
   CurrentProcessor := nil;
   LibHandle := NilHandle;
@@ -1361,11 +1334,47 @@ begin
   Stop.Enabled := False;
   LoadStatus.Enabled := False;
   SaveStatus.Enabled := False;
-  // enable/disable menuitems
-  if not DirectoryExists(MenuItem15.Caption, True) then MenuItem15.Visible := False;
-  if not DirectoryExists(MenuItem16.Caption, True) then MenuItem16.Visible := False;
-  if not DirectoryExists(MenuItem17.Caption, True) then MenuItem17.Visible := False;
-  if not DirectoryExists(MenuItem18.Caption, True) then MenuItem18.Visible := False;
+  // search for dll/so libraries
+  UsualDirs := TStringList.Create;
+  try
+    // add dll directory names
+    with UsualDirs do
+    begin
+      {$IFDEF UNIX}
+        Add('/usr/lib/' + BASENAME + '/');
+        Add('/usr/local/lib/' + BASENAME + '/');
+        Add(GetExeDir + 'library/');
+        Add(GetUserDir + '.local/lib/'+ BASENAME + '/');
+      {$ELSE}
+        Add(GetExeDir + 'library\');
+        Add(GetEnvironmentVariable('LOCALAPPDATA') + DirectorySeparator + BASENAME + '\library\');
+      {$ENDIF}
+    end;
+    // search directores and add to main menu as submenu
+    for DLLDir in UsualDirs do
+    begin
+      Found := False;
+      // CPU plugins
+      {$IFDEF UNIX}
+        if FindFirst(DLLDir + 'libcpu_*.so', faAnyFile, DLLFound) = 0 then Found := True;
+      {$ELSE}
+        if FindFirst(DLLDir + 'cpu_*.dll', faAnyFile, DLLFound) = 0 then Found := True;
+      {$ENDIF}
+      FindClose(DLLFound);
+      if Found then
+      begin
+        DLLMenuItem := TMenuItem.Create(MainMenu1);
+        DLLMenuItem.Caption := DLLDir;
+        DLLMenuItem.Hint := DLLDir;
+        DLLMenuItem.OnClick := @ClickOnDLLMenu;
+        MenuItem11.Add(DLLMenuItem);
+        MenuItem11.Enabled := True;
+      end;
+    end;
+  finally
+    UsualDirs.Free;
+  end;
+  LoadChangePlugin.Enabled := False;
   // default i/o irq vector value
   FPortIntVector := IVECT_CONSOLE;
   Edit1.Text := IntToHex(FPortIntVector, 2);

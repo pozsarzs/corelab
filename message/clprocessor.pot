@@ -410,26 +410,6 @@ msgstr ""
 msgid "Us&ual places"
 msgstr ""
 
-#: tform1.menuitem14.caption
-msgid "./"
-msgstr ""
-
-#: tform1.menuitem15.caption
-msgid "/usr/lib/corelab/"
-msgstr ""
-
-#: tform1.menuitem16.caption
-msgid "./plugins/"
-msgstr ""
-
-#: tform1.menuitem17.caption
-msgid "/usr/local/lib/corelab/"
-msgstr ""
-
-#: tform1.menuitem18.caption
-msgid "~/.local/lib/corelab/"
-msgstr ""
-
 #: tform1.menuitem27.caption
 msgid "&Memory"
 msgstr ""
@@ -646,9 +626,24 @@ msgstr ""
 msgid "Search in dump"
 msgstr ""
 
-#: tform3.radiogroup1.hint
-msgctxt "tform3.radiogroup1.hint"
-msgid "Select memory type of the Harvard architecture"
+#: tform3.speedbutton1.caption
+msgctxt "tform3.speedbutton1.caption"
+msgid "C"
+msgstr ""
+
+#: tform3.speedbutton1.hint
+msgctxt "tform3.speedbutton1.hint"
+msgid "Harvard code memory"
+msgstr ""
+
+#: tform3.speedbutton2.caption
+msgctxt "tform3.speedbutton2.caption"
+msgid "D"
+msgstr ""
+
+#: tform3.speedbutton2.hint
+msgctxt "tform3.speedbutton2.hint"
+msgid "Harvard data memory"
 msgstr ""
 
 #: tform4.button1.caption
@@ -708,9 +703,24 @@ msgstr ""
 msgid "Data"
 msgstr ""
 
-#: tform5.radiogroup1.hint
-msgctxt "tform5.radiogroup1.hint"
-msgid "Select memory type of the Harvard architecture"
+#: tform5.speedbutton1.caption
+msgctxt "tform5.speedbutton1.caption"
+msgid "C"
+msgstr ""
+
+#: tform5.speedbutton1.hint
+msgctxt "tform5.speedbutton1.hint"
+msgid "Harvard code memory"
+msgstr ""
+
+#: tform5.speedbutton2.caption
+msgctxt "tform5.speedbutton2.caption"
+msgid "D"
+msgstr ""
+
+#: tform5.speedbutton2.hint
+msgctxt "tform5.speedbutton2.hint"
+msgid "Harvard data memory"
 msgstr ""
 
 #: tform7.button1.caption
@@ -747,8 +757,23 @@ msgstr ""
 msgid "Bytes"
 msgstr ""
 
-#: tform7.radiogroup1.hint
-msgctxt "tform7.radiogroup1.hint"
-msgid "Select memory type of the Harvard architecture"
+#: tform7.speedbutton1.caption
+msgctxt "tform7.speedbutton1.caption"
+msgid "C"
+msgstr ""
+
+#: tform7.speedbutton1.hint
+msgctxt "tform7.speedbutton1.hint"
+msgid "Harvard code memory"
+msgstr ""
+
+#: tform7.speedbutton2.caption
+msgctxt "tform7.speedbutton2.caption"
+msgid "D"
+msgstr ""
+
+#: tform7.speedbutton2.hint
+msgctxt "tform7.speedbutton2.hint"
+msgid "Harvard data memory"
 msgstr ""
 
