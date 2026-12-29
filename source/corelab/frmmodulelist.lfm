@@ -2,10 +2,10 @@ object Form17: TForm17
   Left = 672
   Height = 315
   Top = 204
-  Width = 276
+  Width = 224
   Caption = 'Select module'
   ClientHeight = 315
-  ClientWidth = 276
+  ClientWidth = 224
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
     0000800000000100200000000000002A00006400000064000000000000000000
@@ -363,14 +363,14 @@ object Form17: TForm17
     0000000000000000000000000000000000000000000000000000000000000000
     0000
   }
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   object Button1: TButton
     AnchorSideTop.Control = Button5
     AnchorSideRight.Control = Button5
     AnchorSideBottom.Control = Button5
     AnchorSideBottom.Side = asrBottom
-    Left = 60
+    Left = 8
     Height = 28
     Top = 279
     Width = 100
@@ -386,7 +386,7 @@ object Form17: TForm17
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Owner
     AnchorSideBottom.Side = asrBottom
-    Left = 168
+    Left = 116
     Height = 28
     Top = 279
     Width = 100
@@ -397,8 +397,8 @@ object Form17: TForm17
     Constraints.MaxHeight = 28
     Constraints.MinWidth = 75
     Enabled = False
-    OnClick = Button5Click
     TabOrder = 1
+    OnClick = Button5Click
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -408,7 +408,7 @@ object Form17: TForm17
     Left = 8
     Height = 4
     Top = 267
-    Width = 260
+    Width = 208
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Left = 8
     BorderSpacing.Right = 8
@@ -423,24 +423,23 @@ object Form17: TForm17
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 226
-    Top = 33
-    Width = 260
+    Height = 228
+    Top = 31
+    Width = 208
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8
     ItemHeight = 0
-    OnDblClick = Button5Click
     Sorted = True
     TabOrder = 0
-    TopIndex = -1
+    OnDblClick = Button5Click
   end
   object Label2: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 8
-    Height = 17
+    Height = 15
     Top = 8
-    Width = 124
+    Width = 100
     BorderSpacing.Around = 8
     Caption = 'Available modules:'
     ParentColor = False

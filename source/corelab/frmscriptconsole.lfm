@@ -363,10 +363,11 @@ object Form12: TForm12
     0000000000000000000000000000000000000000000000000000000000000000
     0000
   }
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
-  LCLVersion = '2.2.6.0'
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
     AnchorSideRight.Control = Owner
@@ -392,8 +393,8 @@ object Form12: TForm12
     Anchors = [akLeft, akBottom]
     BorderSpacing.Around = 8
     Caption = 'Clea&r'
-    OnClick = Button2Click
     TabOrder = 0
+    OnClick = Button2Click
   end
   object Button1: TButton
     AnchorSideTop.Control = Button2
@@ -409,7 +410,7 @@ object Form12: TForm12
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Close'
-    OnClick = Button1Click
     TabOrder = 1
+    OnClick = Button1Click
   end
 end

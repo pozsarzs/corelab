@@ -363,11 +363,12 @@ object Form8: TForm8
     4646000000000030464600000000003046460000000000304646000000000030
     4646
   }
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
-  LCLVersion = '2.2.6.0'
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
     AnchorSideRight.Control = Owner
@@ -393,8 +394,8 @@ object Form8: TForm8
     Anchors = [akLeft, akBottom]
     BorderSpacing.Around = 8
     Caption = 'Clea&r'
-    OnClick = Button2Click
     TabOrder = 0
+    OnClick = Button2Click
   end
   object Button3: TButton
     AnchorSideLeft.Control = Button2
@@ -409,8 +410,8 @@ object Form8: TForm8
     Anchors = [akTop, akLeft, akBottom]
     BorderSpacing.Left = 8
     Caption = '&Save...'
-    OnClick = Button3Click
     TabOrder = 1
+    OnClick = Button3Click
   end
   object Button1: TButton
     AnchorSideTop.Control = Button2
@@ -426,8 +427,8 @@ object Form8: TForm8
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Close'
-    OnClick = Button1Click
     TabOrder = 2
+    OnClick = Button1Click
   end
   object EditButton1: TEditButton
     AnchorSideLeft.Control = Owner
@@ -435,7 +436,7 @@ object Form8: TForm8
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 34
+    Height = 23
     Hint = 'Search in log records'
     Top = 8
     Width = 384
@@ -446,11 +447,11 @@ object Form8: TForm8
     ImageIndex = 27
     MaxLength = 0
     NumGlyphs = 1
-    OnButtonClick = EditButton1ButtonClick
     ParentShowHint = False
     PasswordChar = #0
     ShowHint = True
     TabOrder = 3
+    OnButtonClick = EditButton1ButtonClick
   end
   object DrawGrid1: TDrawGrid
     AnchorSideLeft.Control = Owner
@@ -460,8 +461,8 @@ object Form8: TForm8
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 175
-    Top = 50
+    Height = 186
+    Top = 39
     Width = 384
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8

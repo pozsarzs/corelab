@@ -2,10 +2,10 @@ object Form16: TForm16
   Left = 672
   Height = 315
   Top = 204
-  Width = 276
+  Width = 223
   Caption = 'Select plugin'
   ClientHeight = 315
-  ClientWidth = 276
+  ClientWidth = 223
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
     0000800000000100200000000000002A00006400000064000000000000000000
@@ -363,15 +363,15 @@ object Form16: TForm16
     0000000000000000000000000000000000000000000000000000000000000000
     0000
   }
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnShow = FormShow
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
   object Button1: TButton
     AnchorSideTop.Control = Button5
     AnchorSideRight.Control = Button5
     AnchorSideBottom.Control = Button5
     AnchorSideBottom.Side = asrBottom
-    Left = 60
+    Left = 7
     Height = 25
     Top = 282
     Width = 100
@@ -387,7 +387,7 @@ object Form16: TForm16
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Owner
     AnchorSideBottom.Side = asrBottom
-    Left = 168
+    Left = 115
     Height = 25
     Top = 282
     Width = 100
@@ -396,8 +396,8 @@ object Form16: TForm16
     BorderSpacing.Bottom = 8
     Caption = '&Instantiate'
     Enabled = False
-    OnClick = Button5Click
     TabOrder = 2
+    OnClick = Button5Click
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -407,7 +407,7 @@ object Form16: TForm16
     Left = 8
     Height = 4
     Top = 270
-    Width = 260
+    Width = 207
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Left = 8
     BorderSpacing.Right = 8
@@ -418,9 +418,9 @@ object Form16: TForm16
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 8
-    Height = 17
+    Height = 15
     Top = 8
-    Width = 43
+    Width = 35
     BorderSpacing.Around = 8
     Caption = 'Name:'
     ParentColor = False
@@ -433,25 +433,24 @@ object Form16: TForm16
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 162
-    Top = 100
-    Width = 260
+    Height = 177
+    Top = 85
+    Width = 207
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8
     ItemHeight = 0
-    OnDblClick = Button5Click
     Sorted = True
     TabOrder = 1
-    TopIndex = -1
+    OnDblClick = Button5Click
   end
   object Label2: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Edit1
     AnchorSideTop.Side = asrBottom
     Left = 8
-    Height = 17
-    Top = 75
-    Width = 115
+    Height = 15
+    Top = 62
+    Width = 93
     BorderSpacing.Around = 8
     Caption = 'Available plugins:'
     ParentColor = False
@@ -463,12 +462,12 @@ object Form16: TForm16
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 34
-    Top = 33
-    Width = 260
+    Height = 23
+    Top = 31
+    Width = 207
     Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Around = 8
-    OnEditingDone = Button5Click
     TabOrder = 0
+    OnEditingDone = Button5Click
   end
 end

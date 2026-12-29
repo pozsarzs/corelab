@@ -363,11 +363,12 @@ object Form6: TForm6
     0000000000000000000000000000000000000000000000000000000000000000
     0000
   }
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnHide = FormHide
   OnShow = FormShow
-  LCLVersion = '2.2.6.0'
   inline SynEdit1: TSynEdit
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
@@ -375,7 +376,7 @@ object Form6: TForm6
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = StatusBar1
     Left = 4
-    Height = 326
+    Height = 322
     Top = 4
     Width = 598
     BorderSpacing.Left = 4
@@ -391,7 +392,7 @@ object Form6: TForm6
     ParentFont = False
     TabOrder = 0
     OnExit = SynEdit1Exit
-    Gutter.Width = 27
+    Gutter.Width = 24
     Gutter.MouseActions = <>
     RightGutter.Width = 0
     RightGutter.MouseActions = <>
@@ -842,7 +843,7 @@ object Form6: TForm6
     OnStatusChange = SynEdit1StatusChange
     inline SynLeftGutterPartList1: TSynGutterPartList
       object SynGutterLineNumber1: TSynGutterLineNumber
-        Width = 25
+        Width = 22
         MouseActions = <>
         MarkupInfo.Background = clBtnFace
         MarkupInfo.Foreground = clNone
@@ -861,8 +862,8 @@ object Form6: TForm6
   end
   object StatusBar1: TStatusBar
     Left = 0
-    Height = 19
-    Top = 334
+    Height = 23
+    Top = 330
     Width = 606
     Panels = <    
       item

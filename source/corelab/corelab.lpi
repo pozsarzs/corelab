@@ -13,9 +13,8 @@
         <TextName Value="PozsarZsolt.CoreLAB.CoreLAB"/>
         <TextDesc Value="Processor simulation framework"/>
       </XPManifest>
-      <Icon Value="0"/>
       <Resources Count="5">
-        <Resource_0 FileName="xsd/project.xsd" Type="RCDATA" ResourceName="PROJECTXSD"/>
+        <Resource_0 FileName="application.ico" Type="ICON" ResourceName="APPLICATION"/>
         <Resource_1 FileName="application-x-corelab-project.ico" Type="ICON" ResourceName="APPLICATION-X-CORELAB-PROJECT"/>
         <Resource_2 FileName="application-x-corelab-scriptembly.ico" Type="ICON" ResourceName="APPLICATION-X-CORELAB-SCRIPTEMBLY"/>
         <Resource_3 FileName="application-x-corelab-snapshot.ico" Type="ICON" ResourceName="APPLICATION-X-CORELAB-SNAPSHOT"/>

@@ -1,34 +1,49 @@
 inherited Form51: TForm51
+  Height = 175
   Caption = 'Read/write'
+  ClientHeight = 175
   inherited Bevel1: TBevel
     AnchorSideLeft.Control = Owner
     AnchorSideRight.Control = Owner
+    Top = 127
   end
   inherited Button3: TButton
     AnchorSideRight.Control = Owner
+    Top = 52
     Caption = '&Read'
     OnClick = Button3Click
   end
   inherited Button4: TButton
     AnchorSideRight.Control = Owner
+    Top = 88
     Caption = '&Write'
     OnClick = Button4Click
   end
   inherited Button5: TButton
     AnchorSideRight.Control = Owner
     AnchorSideBottom.Control = Owner
+    Top = 139
   end
   inherited Label1: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
+    Height = 15
+    Width = 84
   end
   inherited Label2: TLabel
     AnchorSideLeft.Control = Owner
+    Height = 15
+    Top = 70
+    Width = 24
   end
   inherited EditButton1: TEditButton
     AnchorSideLeft.Control = Owner
+    Height = 23
+    Top = 31
   end
   inherited EditButton2: TEditButton
     AnchorSideLeft.Control = Owner
+    Height = 23
+    Top = 93
   end
 end

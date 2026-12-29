@@ -248,6 +248,8 @@ begin
     Form1.SetProjectMode;
   end;
   // start application
+  Application.Scaled:=True;
+  Application.Title:='CoreLAB | Processor simulation framework';
   Application.ProcessMessages;
   Application.Run;
 end.

@@ -364,8 +364,8 @@ object Form13: TForm13
     343600000000002276610000000000222650000000000034696500000000003D
     2C0A
   }
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   object Button1: TButton
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
@@ -380,8 +380,8 @@ object Form13: TForm13
     Caption = '&Set'
     Default = True
     ModalResult = 1
-    OnClick = Button1Click
     TabOrder = 1
+    OnClick = Button1Click
   end
   object Button2: TButton
     AnchorSideRight.Control = Button1
@@ -396,8 +396,8 @@ object Form13: TForm13
     Cancel = True
     Caption = '&Cancel'
     ModalResult = 2
-    OnClick = Button2Click
     TabOrder = 2
+    OnClick = Button2Click
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -421,8 +421,8 @@ object Form13: TForm13
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 36
-    Top = 35
+    Height = 23
+    Top = 31
     Width = 288
     Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Around = 8
@@ -433,9 +433,9 @@ object Form13: TForm13
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 8
-    Height = 19
+    Height = 15
     Top = 8
-    Width = 79
+    Width = 70
     BorderSpacing.Around = 8
     Caption = 'New caption:'
     ParentColor = False

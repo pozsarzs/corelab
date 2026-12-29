@@ -365,8 +365,8 @@ object Form19: TForm19
     0000000000000000000000000000000000000000000000000000000000000000
     0000
   }
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   object Button1: TButton
     AnchorSideTop.Control = Button5
     AnchorSideRight.Control = Button5
@@ -399,8 +399,8 @@ object Form19: TForm19
     Constraints.MaxHeight = 28
     Constraints.MinWidth = 75
     Enabled = False
-    OnClick = Button5Click
     TabOrder = 1
+    OnClick = Button5Click
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -450,9 +450,9 @@ object Form19: TForm19
         AnchorSideLeft.Control = Panel2
         AnchorSideTop.Control = Panel2
         Left = 8
-        Height = 17
+        Height = 15
         Top = 8
-        Width = 116
+        Width = 95
         BorderSpacing.Around = 8
         Caption = 'MCS-4 memories:'
         ParentColor = False
@@ -466,16 +466,15 @@ object Form19: TForm19
         AnchorSideBottom.Control = Panel2
         AnchorSideBottom.Side = asrBottom
         Left = 0
-        Height = 216
-        Top = 33
+        Height = 218
+        Top = 31
         Width = 170
         Anchors = [akTop, akLeft, akRight, akBottom]
         BorderSpacing.Top = 8
         ItemHeight = 0
-        OnDblClick = Button5Click
         Sorted = True
         TabOrder = 0
-        TopIndex = -1
+        OnDblClick = Button5Click
       end
     end
     object Splitter1: TSplitter
@@ -499,9 +498,9 @@ object Form19: TForm19
         AnchorSideLeft.Control = Panel3
         AnchorSideTop.Control = Panel3
         Left = 8
-        Height = 17
+        Height = 15
         Top = 8
-        Width = 83
+        Width = 69
         BorderSpacing.Around = 8
         Caption = 'I/O modules:'
         ParentColor = False
@@ -514,17 +513,16 @@ object Form19: TForm19
         AnchorSideRight.Side = asrBottom
         AnchorSideBottom.Control = Edit1
         Left = 0
-        Height = 174
-        Top = 33
+        Height = 187
+        Top = 31
         Width = 170
         Anchors = [akTop, akLeft, akRight, akBottom]
         BorderSpacing.Top = 8
         BorderSpacing.Bottom = 8
         ItemHeight = 0
-        OnDblClick = Button5Click
         Sorted = True
         TabOrder = 0
-        TopIndex = -1
+        OnDblClick = Button5Click
       end
       object Edit1: TEdit
         AnchorSideLeft.Control = Label4
@@ -534,24 +532,24 @@ object Form19: TForm19
         AnchorSideRight.Side = asrBottom
         AnchorSideBottom.Control = Panel3
         AnchorSideBottom.Side = asrBottom
-        Left = 72
-        Height = 34
-        Top = 215
-        Width = 98
+        Left = 61
+        Height = 23
+        Top = 226
+        Width = 109
         Anchors = [akLeft, akRight, akBottom]
         BorderSpacing.Left = 8
-        OnEditingDone = Edit1EditingDone
         TabOrder = 1
         Text = '00 00 00'
+        OnEditingDone = Edit1EditingDone
       end
       object Label4: TLabel
         AnchorSideLeft.Control = Panel3
         AnchorSideTop.Control = Edit1
         AnchorSideTop.Side = asrCenter
         Left = 8
-        Height = 17
-        Top = 224
-        Width = 56
+        Height = 15
+        Top = 230
+        Width = 45
         BorderSpacing.Around = 8
         Caption = 'Address:'
         ParentColor = False

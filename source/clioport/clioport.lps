@@ -7,7 +7,8 @@
       <Unit>
         <Filename Value="clioport.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos Y="116"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="3" Y="2"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -17,9 +18,8 @@
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="6" Y="2"/>
+        <CursorPos X="52" Y="45"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -33,7 +33,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="17"/>
         <CursorPos Y="29"/>
-        <UsageCount Value="174"/>
+        <UsageCount Value="177"/>
       </Unit>
       <Unit>
         <Filename Value="frmabout.pas"/>
@@ -43,7 +43,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="23" Y="15"/>
-        <UsageCount Value="196"/>
+        <UsageCount Value="199"/>
       </Unit>
       <Unit>
         <Filename Value="frmsizepos.pas"/>
@@ -54,7 +54,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="60"/>
         <CursorPos X="22" Y="84"/>
-        <UsageCount Value="113"/>
+        <UsageCount Value="116"/>
       </Unit>
       <Unit>
         <Filename Value="frmcaption.lfm"/>
@@ -82,40 +82,15 @@
         <CursorPos X="13" Y="19"/>
         <UsageCount Value="17"/>
       </Unit>
+      <Unit>
+        <Filename Value="../_ext/modlcltranslator/modlcltranslator.pas"/>
+        <UnitName Value="ModLCLTranslator"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="53" Y="137"/>
+        <UsageCount Value="12"/>
+      </Unit>
     </Units>
-    <JumpHistory HistoryIndex="25">
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="729" Column="35" TopLine="709"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="797" Column="31" TopLine="777"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="395" Column="27" TopLine="383"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="733" TopLine="430"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="781" Column="13" TopLine="761"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="1067" Column="50" TopLine="1047"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="182" Column="21" TopLine="172"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="480" TopLine="471"/>
-      </Position>
+    <JumpHistory HistoryIndex="18">
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="712" Column="14" TopLine="692"/>
@@ -188,6 +163,10 @@
         <Filename Value="frmmain.pas"/>
         <Caret Line="21" Column="24"/>
       </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="2" Column="6"/>
+      </Position>
     </JumpHistory>
     <RunParams>
       <FormatVersion Value="2"/>
@@ -204,4 +183,11 @@
       </List>
     </HistoryLists>
   </ProjectSession>
+  <Debugging>
+    <Watches>
+      <Item>
+        <Expression Value="Lang"/>
+      </Item>
+    </Watches>
+  </Debugging>
 </CONFIG>

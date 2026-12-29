@@ -363,12 +363,12 @@ object Form3: TForm3
     3046000000000031304600000000003130460000000000313046000000000031
     3046
   }
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
   object Button1: TButton
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
@@ -383,8 +383,8 @@ object Form3: TForm3
     BorderSpacing.Bottom = 8
     Cancel = True
     Caption = '&Close'
-    OnClick = Button1Click
     TabOrder = 2
+    OnClick = Button1Click
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -404,7 +404,7 @@ object Form3: TForm3
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 34
+    Height = 23
     Hint = 'Search in dump'
     Top = 8
     Width = 463
@@ -416,12 +416,12 @@ object Form3: TForm3
     ImageIndex = 27
     MaxLength = 0
     NumGlyphs = 1
-    OnButtonClick = EditButton1ButtonClick
-    OnEditingDone = EditButton1ButtonClick
     ParentShowHint = False
     PasswordChar = #0
     ShowHint = True
     TabOrder = 0
+    OnButtonClick = EditButton1ButtonClick
+    OnEditingDone = EditButton1ButtonClick
   end
   object DrawGrid1: TDrawGrid
     AnchorSideLeft.Control = Owner
@@ -431,8 +431,8 @@ object Form3: TForm3
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 205
-    Top = 50
+    Height = 216
+    Top = 39
     Width = 467
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8

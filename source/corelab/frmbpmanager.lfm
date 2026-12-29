@@ -364,10 +364,10 @@ object Form10: TForm10
     5D7F000000000000000000000000000000000000000000000000000000000000
     0000
   }
+  Position = poDefaultPosOnly
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnShow = FormShow
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
     AnchorSideRight.Control = Owner
@@ -394,8 +394,8 @@ object Form10: TForm10
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
     Caption = '&Apply'
-    OnClick = Button1Click
     TabOrder = 2
+    OnClick = Button1Click
   end
   object ScrollBox1: TScrollBox
     AnchorSideLeft.Control = Owner
@@ -427,8 +427,8 @@ object Form10: TForm10
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
     Caption = '&Add new'
-    OnClick = Button2Click
     TabOrder = 1
+    OnClick = Button2Click
   end
   object Button3: TButton
     AnchorSideRight.Control = Button1
@@ -442,7 +442,7 @@ object Form10: TForm10
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
     Caption = '&Cancel'
-    OnClick = Button3Click
     TabOrder = 3
+    OnClick = Button3Click
   end
 end
