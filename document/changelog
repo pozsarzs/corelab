@@ -5,7 +5,7 @@ corelab (0.1.0-alpha2) unstable; urgency=low
     The `bus-core.pas` unit has also been extended with a 16-bit MPI interface,
     which is not yet in use.
 
- -- Pozsár Zsolt <pozsarzs@gmail.com> xxx, 00 dec 2026 00:00:00
+ -- Pozsár Zsolt <pozsarzs@gmail.com> WED, 30 dec 2026 00:17:44
 
 corelab (0.1.0-alpha1) unstable; urgency=low
 
