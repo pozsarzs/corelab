@@ -5,3 +5,7 @@ config.status
 script/opdict
 FILELIST.md
 Makefile.global
+library/cpu*.dll
+library/ioport*.dll
+library/memory*.dll
+*.exe
