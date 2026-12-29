@@ -5081,11 +5081,6 @@ begin
     finally
       PortInfo.Port.Enabled := CurrentStatus;
     end;
-    // read/write
-    with Form51 do
-    begin
-      ShowModal;
-    end;
     // restore original status
     PortInfo.Port.Enabled := CurrentStatus;
   except

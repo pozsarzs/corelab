@@ -1,12 +1,13 @@
 object Form3: TForm3
-  Left = 653
-  Height = 122
-  Top = 317
-  Width = 304
+  Left = 425
+  Height = 123
+  Top = 243
+  Width = 264
+  AutoSize = True
   BorderStyle = bsDialog
   Caption = 'Set panel caption'
-  ClientHeight = 122
-  ClientWidth = 304
+  ClientHeight = 123
+  ClientWidth = 264
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
     0000800000000100200000000000002A00006400000064000000000000000000
@@ -367,16 +368,17 @@ object Form3: TForm3
   Position = poDefault
   LCLVersion = '2.2.6.0'
   object Button1: TButton
-    AnchorSideRight.Control = Owner
+    AnchorSideTop.Control = Bevel1
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Edit1
     AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = Owner
-    AnchorSideBottom.Side = asrBottom
-    Left = 221
+    Left = 183
     Height = 28
-    Top = 86
+    Top = 89
     Width = 75
-    Anchors = [akRight, akBottom]
-    BorderSpacing.Around = 8
+    Anchors = [akTop, akRight]
+    BorderSpacing.Top = 8
+    BorderSpacing.Bottom = 8
     Caption = '&Set'
     Default = True
     ModalResult = 1
@@ -384,15 +386,16 @@ object Form3: TForm3
     TabOrder = 0
   end
   object Button2: TButton
+    AnchorSideTop.Control = Button1
     AnchorSideRight.Control = Button1
-    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Control = Button1
     AnchorSideBottom.Side = asrBottom
-    Left = 138
+    Left = 100
     Height = 28
-    Top = 86
+    Top = 89
     Width = 75
-    Anchors = [akRight, akBottom]
-    BorderSpacing.Around = 8
+    Anchors = [akTop, akRight]
+    BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Cancel'
     ModalResult = 2
@@ -401,31 +404,31 @@ object Form3: TForm3
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
-    AnchorSideRight.Control = Owner
+    AnchorSideTop.Control = Edit1
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Edit1
     AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = Button1
     Left = 8
     Height = 2
-    Top = 76
-    Width = 288
-    Anchors = [akLeft, akRight, akBottom]
+    Top = 79
+    Width = 250
+    Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Left = 8
-    BorderSpacing.Right = 8
-    BorderSpacing.Bottom = 8
+    BorderSpacing.Top = 8
     Shape = bsTopLine
   end
   object Edit1: TEdit
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Label1
     AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
     Height = 36
     Top = 35
-    Width = 288
-    Anchors = [akTop, akLeft, akRight]
-    BorderSpacing.Around = 8
+    Width = 250
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
     MaxLength = 32
     TabOrder = 2
   end

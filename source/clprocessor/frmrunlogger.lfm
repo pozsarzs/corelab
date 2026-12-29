@@ -1,10 +1,10 @@
 object Form4: TForm4
   Left = 518
-  Height = 308
+  Height = 307
   Top = 235
   Width = 478
   Caption = 'RunLogger'
-  ClientHeight = 308
+  ClientHeight = 307
   ClientWidth = 478
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
@@ -363,11 +363,11 @@ object Form4: TForm4
     2020000000000029743E00000000002020200000000000256E6100000000002C
     7565
   }
-  Position = poDefaultPosOnly
-  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnCreate = FormCreate
   OnShow = FormShow
+  Position = poDefaultPosOnly
+  LCLVersion = '2.2.6.0'
   object Button1: TButton
     AnchorSideTop.Control = Button2
     AnchorSideRight.Control = Owner
@@ -376,14 +376,14 @@ object Form4: TForm4
     AnchorSideBottom.Side = asrBottom
     Left = 395
     Height = 25
-    Top = 275
+    Top = 274
     Width = 75
     Anchors = [akTop, akRight, akBottom]
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Close'
-    TabOrder = 0
     OnClick = Button1Click
+    TabOrder = 0
   end
   object Button2: TButton
     AnchorSideLeft.Control = Owner
@@ -392,13 +392,13 @@ object Form4: TForm4
     AnchorSideBottom.Side = asrBottom
     Left = 8
     Height = 25
-    Top = 275
+    Top = 274
     Width = 75
     Anchors = [akLeft, akBottom]
     BorderSpacing.Around = 8
     Caption = 'Clea&r'
-    TabOrder = 1
     OnClick = Button2Click
+    TabOrder = 1
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -407,7 +407,7 @@ object Form4: TForm4
     AnchorSideBottom.Control = Button2
     Left = 8
     Height = 4
-    Top = 263
+    Top = 262
     Width = 462
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Around = 8
@@ -419,7 +419,7 @@ object Form4: TForm4
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 23
+    Height = 36
     Hint = 'Search in log records'
     Top = 8
     Width = 462
@@ -430,12 +430,12 @@ object Form4: TForm4
     ImageIndex = 27
     MaxLength = 0
     NumGlyphs = 1
+    OnButtonClick = EditButton1ButtonClick
+    OnEditingDone = EditButton1ButtonClick
     ParentShowHint = False
     PasswordChar = #0
     ShowHint = True
     TabOrder = 2
-    OnButtonClick = EditButton1ButtonClick
-    OnEditingDone = EditButton1ButtonClick
   end
   object Button3: TButton
     AnchorSideLeft.Control = Button2
@@ -445,13 +445,13 @@ object Form4: TForm4
     AnchorSideBottom.Side = asrBottom
     Left = 91
     Height = 25
-    Top = 275
+    Top = 274
     Width = 75
     Anchors = [akTop, akLeft, akBottom]
     BorderSpacing.Left = 8
     Caption = '&Save...'
-    TabOrder = 3
     OnClick = Button3Click
+    TabOrder = 3
   end
   object DrawGrid1: TDrawGrid
     AnchorSideLeft.Control = Owner
@@ -461,8 +461,8 @@ object Form4: TForm4
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 216
-    Top = 39
+    Height = 202
+    Top = 52
     Width = 462
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8

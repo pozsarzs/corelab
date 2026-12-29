@@ -89,7 +89,7 @@
   <CompilerOptions>
     <Version Value="11"/>
     <Target>
-      <Filename Value="clioport"/>
+      <Filename Value="lib/$(TargetCPU)-$(TargetOS)/clioport"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir);../_inc"/>

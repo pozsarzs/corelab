@@ -364,11 +364,11 @@ object Form11: TForm11
     1ABA00000000002200AA00000000000000000000000000000000000000000000
     0000
   }
-  Position = poDefaultPosOnly
-  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
+  Position = poDefaultPosOnly
+  LCLVersion = '2.2.6.0'
   object Button1: TButton
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
@@ -382,8 +382,8 @@ object Form11: TForm11
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
     Caption = '&Close'
-    TabOrder = 0
     OnClick = Button1Click
+    TabOrder = 0
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -410,12 +410,13 @@ object Form11: TForm11
     Width = 239
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8
+    FixedCols = 0
     RowCount = 2
     TabOrder = 1
     Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goEditing, goAlwaysShowEditor, goThumbTracking, goDblClickAutoSize]
     ColWidths = (
       64
-      171
+      173
     )
   end
   object Button2: TButton
@@ -432,8 +433,8 @@ object Form11: TForm11
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
     Caption = '&Put'
-    TabOrder = 2
     OnClick = Button2Click
+    TabOrder = 2
   end
   object Button3: TButton
     AnchorSideLeft.Control = Owner
@@ -448,7 +449,7 @@ object Form11: TForm11
     BorderSpacing.Bottom = 8
     Cancel = True
     Caption = '&Get'
-    TabOrder = 3
     OnClick = Button3Click
+    TabOrder = 3
   end
 end

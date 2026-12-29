@@ -1,11 +1,11 @@
 object Form3: TForm3
   Left = 439
-  Height = 308
+  Height = 324
   Top = 230
-  Width = 487
+  Width = 482
   Caption = 'HexViewer'
-  ClientHeight = 308
-  ClientWidth = 487
+  ClientHeight = 324
+  ClientWidth = 482
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
     0000800000000100200000000000002A00006400000064000000000000000000
@@ -363,25 +363,25 @@ object Form3: TForm3
     2020000000000029743E00000000002020200000000000256E6100000000002C
     7565
   }
-  Position = poDefaultPosOnly
-  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnCreate = FormCreate
+  Position = poDefaultPosOnly
+  LCLVersion = '2.2.6.0'
   object Button1: TButton
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Owner
     AnchorSideBottom.Side = asrBottom
-    Left = 404
+    Left = 399
     Height = 25
-    Top = 275
+    Top = 291
     Width = 75
     Anchors = [akRight, akBottom]
     BorderSpacing.Around = 8
     Cancel = True
     Caption = '&Close'
-    TabOrder = 2
     OnClick = Button1Click
+    TabOrder = 2
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -389,8 +389,8 @@ object Form3: TForm3
     AnchorSideRight.Side = asrBottom
     Left = 8
     Height = 4
-    Top = 263
-    Width = 471
+    Top = 279
+    Width = 466
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Around = 8
     Shape = bsBottomLine
@@ -400,7 +400,7 @@ object Form3: TForm3
     AnchorSideTop.Control = Owner
     AnchorSideBottom.Side = asrBottom
     Left = 8
-    Height = 23
+    Height = 36
     Hint = 'Search in dump'
     Top = 8
     Width = 346
@@ -411,12 +411,12 @@ object Form3: TForm3
     ImageIndex = 27
     MaxLength = 0
     NumGlyphs = 1
+    OnButtonClick = EditButton1ButtonClick
+    OnEditingDone = EditButton1ButtonClick
     ParentShowHint = False
     PasswordChar = #0
     ShowHint = True
     TabOrder = 0
-    OnButtonClick = EditButton1ButtonClick
-    OnEditingDone = EditButton1ButtonClick
   end
   object DrawGrid1: TDrawGrid
     AnchorSideLeft.Control = Owner
@@ -426,9 +426,9 @@ object Form3: TForm3
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 216
-    Top = 39
-    Width = 471
+    Height = 219
+    Top = 52
+    Width = 466
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8
     ColCount = 1
@@ -450,7 +450,7 @@ object Form3: TForm3
     AnchorSideBottom.Control = EditButton1
     AnchorSideBottom.Side = asrBottom
     Left = 370
-    Height = 23
+    Height = 36
     Hint = 'Harvard code memory'
     Top = 8
     Width = 23
@@ -469,7 +469,7 @@ object Form3: TForm3
     AnchorSideBottom.Control = SpeedButton1
     AnchorSideBottom.Side = asrBottom
     Left = 397
-    Height = 23
+    Height = 36
     Hint = 'Harvard data memory'
     Top = 8
     Width = 23

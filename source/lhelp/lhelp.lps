@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <Version Value="12"/>
+    <Units Count="9">
+      <Unit0>
+        <Filename Value="lhelp.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <UsageCount Value="20"/>
+        <Loaded Value="True"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="chmdataprovider.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="ChmDataProvider"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="20"/>
+      </Unit1>
+      <Unit2>
+        <Filename Value="chmspecialparser.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="ChmSpecialParser"/>
+        <UsageCount Value="20"/>
+      </Unit2>
+      <Unit3>
+        <Filename Value="lhelpcore.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="HelpForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="LHelpCore"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="20"/>
+      </Unit3>
+      <Unit4>
+        <Filename Value="basecontentprovider.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="BaseContentProvider"/>
+        <UsageCount Value="20"/>
+      </Unit4>
+      <Unit5>
+        <Filename Value="chmcontentprovider.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="ChmContentProvider"/>
+        <UsageCount Value="20"/>
+      </Unit5>
+      <Unit6>
+        <Filename Value="httpcontentprovider.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="HTTPContentProvider"/>
+        <UsageCount Value="20"/>
+      </Unit6>
+      <Unit7>
+        <Filename Value="lhelpstrconsts.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="LHelpStrConsts"/>
+        <UsageCount Value="20"/>
+      </Unit7>
+      <Unit8>
+        <Filename Value="filecontentprovider.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="FileContentProvider"/>
+        <UsageCount Value="20"/>
+      </Unit8>
+    </Units>
+    <JumpHistory HistoryIndex="-1"/>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode="default"/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

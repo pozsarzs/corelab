@@ -189,7 +189,7 @@
     <Version Value="11"/>
     <PathDelim Value="\"/>
     <Target>
-      <Filename Value="lhelp"/>
+      <Filename Value="lib\$(TargetCPU)-$(TargetOS)\lhelp"/>
     </Target>
     <SearchPaths>
       <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>

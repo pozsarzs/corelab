@@ -103,7 +103,7 @@
   <CompilerOptions>
     <Version Value="11"/>
     <Target>
-      <Filename Value="clprocessor"/>
+      <Filename Value="lib/$(TargetCPU)-$(TargetOS)/clprocessor"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir);../_inc"/>

@@ -363,12 +363,12 @@ object Form4: TForm4
     0000000000000000000000000000000000000000000000000000000000000000
     0000
   }
-  Position = poDefaultPosOnly
-  LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
+  Position = poDefaultPosOnly
+  LCLVersion = '2.2.6.0'
   object Button1: TButton
     AnchorSideTop.Control = Button2
     AnchorSideRight.Control = Owner
@@ -383,8 +383,8 @@ object Form4: TForm4
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Close'
-    TabOrder = 0
     OnClick = Button1Click
+    TabOrder = 0
   end
   object Button2: TButton
     AnchorSideLeft.Control = Owner
@@ -398,8 +398,8 @@ object Form4: TForm4
     Anchors = [akLeft, akBottom]
     BorderSpacing.Around = 8
     Caption = 'Clea&r'
-    TabOrder = 1
     OnClick = Button2Click
+    TabOrder = 1
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -420,7 +420,7 @@ object Form4: TForm4
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 23
+    Height = 36
     Hint = 'Search in log records'
     Top = 8
     Width = 602
@@ -431,12 +431,12 @@ object Form4: TForm4
     ImageIndex = 27
     MaxLength = 0
     NumGlyphs = 1
+    OnButtonClick = EditButton1ButtonClick
+    OnEditingDone = EditButton1ButtonClick
     ParentShowHint = False
     PasswordChar = #0
     ShowHint = True
     TabOrder = 2
-    OnButtonClick = EditButton1ButtonClick
-    OnEditingDone = EditButton1ButtonClick
   end
   object Button3: TButton
     AnchorSideLeft.Control = Button2
@@ -451,8 +451,8 @@ object Form4: TForm4
     Anchors = [akTop, akLeft, akBottom]
     BorderSpacing.Left = 8
     Caption = '&Save...'
-    TabOrder = 3
     OnClick = Button3Click
+    TabOrder = 3
   end
   object DrawGrid1: TDrawGrid
     AnchorSideLeft.Control = Owner
@@ -462,8 +462,8 @@ object Form4: TForm4
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Bevel1
     Left = 8
-    Height = 216
-    Top = 39
+    Height = 203
+    Top = 52
     Width = 602
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 8

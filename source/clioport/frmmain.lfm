@@ -4,7 +4,7 @@ object Form1: TForm1
   Top = 176
   Width = 640
   Caption = 'Form1'
-  ClientHeight = 480
+  ClientHeight = 453
   ClientWidth = 640
   Constraints.MinHeight = 480
   Constraints.MinWidth = 640
@@ -367,11 +367,11 @@ object Form1: TForm1
     2020
   }
   Menu = MainMenu1
-  ParentDoubleBuffered = False
-  Position = poDefaultPosOnly
-  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
+  ParentDoubleBuffered = False
+  Position = poDefaultPosOnly
+  LCLVersion = '2.2.6.0'
   object ValueListEditor2: TValueListEditor
     AnchorSideLeft.Side = asrBottom
     AnchorSideTop.Control = DirectoryEdit1
@@ -380,8 +380,8 @@ object Form1: TForm1
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = StatusBar1
     Left = 456
-    Height = 384
-    Top = 65
+    Height = 346
+    Top = 78
     Width = 176
     Anchors = [akTop, akRight, akBottom]
     BorderSpacing.Left = 8
@@ -389,6 +389,7 @@ object Form1: TForm1
     BorderSpacing.Bottom = 8
     DefaultRowHeight = 30
     Enabled = False
+    FixedCols = 0
     RowCount = 2
     TabOrder = 2
     OnValidateEntry = ValueListEditor2ValidateEntry
@@ -399,7 +400,7 @@ object Form1: TForm1
     )
     ColWidths = (
       64
-      108
+      110
     )
   end
   object DirectoryEdit1: TDirectoryEdit
@@ -409,7 +410,7 @@ object Form1: TForm1
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 23
+    Height = 36
     Top = 34
     Width = 624
     DialogTitle = 'Select plugin directory'
@@ -433,8 +434,8 @@ object Form1: TForm1
     AnchorSideRight.Control = ValueListEditor2
     AnchorSideBottom.Control = StatusBar1
     Left = 8
-    Height = 384
-    Top = 65
+    Height = 346
+    Top = 78
     Width = 440
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Left = 8
@@ -443,7 +444,7 @@ object Form1: TForm1
     BorderSpacing.Bottom = 8
     BevelOuter = bvNone
     Caption = 'Panel1'
-    ClientHeight = 384
+    ClientHeight = 346
     ClientWidth = 440
     TabOrder = 1
     object ShellListView1: TShellListView
@@ -453,11 +454,13 @@ object Form1: TForm1
       Width = 440
       Align = alTop
       Color = clDefault
+      ReadOnly = True
       RowSelect = True
       SortColumn = 0
       SortType = stText
       TabOrder = 0
       OnDblClick = LoadChangePluginExecute
+      ObjectTypes = [otNonFolders]
     end
     object Splitter1: TSplitter
       Cursor = crVSplit
@@ -470,13 +473,14 @@ object Form1: TForm1
     end
     object ValueListEditor1: TValueListEditor
       Left = 0
-      Height = 266
+      Height = 228
       Top = 118
       Width = 440
       Align = alClient
       DefaultRowHeight = 30
       Enabled = False
       ExtendedSelect = False
+      FixedCols = 0
       RowCount = 2
       TabOrder = 2
       OnDrawCell = ValueListEditor1DrawCell
@@ -491,14 +495,14 @@ object Form1: TForm1
       )
       ColWidths = (
         64
-        372
+        374
       )
     end
   end
   object StatusBar1: TStatusBar
     Left = 0
-    Height = 23
-    Top = 457
+    Height = 21
+    Top = 432
     Width = 640
     Panels = <    
       item
@@ -966,8 +970,8 @@ object Form1: TForm1
       Caption = 'Select plugin &directory...'
       Hint = 'Select plugin directory'
       ImageIndex = 0
-      ShortCut = 16452
       OnExecute = SelectPluginDirectoryExecute
+      ShortCut = 16452
     end
     object RefreshPluginList: TAction
       Caption = 'Re&fresh plugin list'
@@ -1017,15 +1021,15 @@ object Form1: TForm1
       Caption = '&Read a byte'
       Hint = 'Read a byte'
       ImageIndex = 20
-      ShortCut = 16466
       OnExecute = ReadAByteExecute
+      ShortCut = 16466
     end
     object WriteAByte: TAction
       Caption = '&Write a byte'
       Hint = 'Write a byte'
       ImageIndex = 19
-      ShortCut = 16471
       OnExecute = WriteAByteExecute
+      ShortCut = 16471
     end
     object LoadStatus: TAction
       Caption = 'Load status'

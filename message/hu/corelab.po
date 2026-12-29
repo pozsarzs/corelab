@@ -1489,7 +1489,7 @@ msgstr "ToolButton80"
 
 #: tform1.toolbutton83.caption
 msgid "ToolButton83"
-msgstr ""
+msgstr "ToolButton83"
 
 #: tform1.toolbutton9.caption
 msgid "ToolButton9"
@@ -2004,7 +2004,7 @@ msgstr "&Mégsem"
 #: tform19.button5.caption
 msgctxt "tform19.button5.caption"
 msgid "Button5"
-msgstr ""
+msgstr "Button5"
 
 #: tform19.caption
 msgid "Mapping I/O port to memory"
@@ -2013,7 +2013,7 @@ msgstr "I/O port hozzárendelés MCS-4 memóriához"
 #: tform19.edit1.text
 msgctxt "tform19.edit1.text"
 msgid "00 00 00"
-msgstr ""
+msgstr "00 00 00"
 
 #: tform19.label2.caption
 msgid "MCS-4 memories:"
@@ -2030,15 +2030,15 @@ msgstr "Cím:"
 
 #: tform19.panel1.caption
 msgid "Panel1"
-msgstr ""
+msgstr "Panel1"
 
 #: tform19.panel2.caption
 msgid "Panel2"
-msgstr ""
+msgstr "Panel2"
 
 #: tform19.panel3.caption
 msgid "Panel3"
-msgstr ""
+msgstr "Panel3"
 
 #: tform2.button1.caption
 msgctxt "tform2.button1.caption"
@@ -2330,11 +2330,11 @@ msgstr "MenuItem7"
 
 #: tform9.menuitem8.caption
 msgid "MenuItem8"
-msgstr ""
+msgstr "MenuItem8"
 
 #: tform9.menuitem9.caption
 msgid "MenuItem9"
-msgstr ""
+msgstr "MenuItem9"
 
 #: tframe1.button3.caption
 msgid "Remove"

@@ -8,7 +8,8 @@
         <Filename Value="clprocessor.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="5" Y="2"/>
+        <TopLine Value="74"/>
+        <CursorPos X="36" Y="172"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -19,7 +20,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="5" Y="2"/>
+        <CursorPos X="22" Y="9"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -31,6 +32,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
+        <TopLine Value="83"/>
         <CursorPos X="19" Y="107"/>
         <UsageCount Value="204"/>
       </Unit>
@@ -63,7 +65,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="155"/>
-        <CursorPos Y="166"/>
+        <CursorPos X="66" Y="172"/>
         <UsageCount Value="233"/>
       </Unit>
       <Unit>
@@ -73,8 +75,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="150"/>
-        <CursorPos Y="260"/>
+        <TopLine Value="237"/>
+        <CursorPos X="65" Y="260"/>
         <UsageCount Value="205"/>
       </Unit>
       <Unit>
@@ -183,7 +185,7 @@
         <UsageCount Value="8"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="26">
+    <JumpHistory HistoryIndex="25">
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="766" Column="3" TopLine="764"/>
@@ -247,10 +249,6 @@
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="1398" Column="41" TopLine="1397"/>
-      </Position>
-      <Position>
-        <Filename Value="frmmain.pas"/>
-        <Caret Line="1374" TopLine="1392"/>
       </Position>
       <Position>
         <Filename Value="frmmain.pas"/>

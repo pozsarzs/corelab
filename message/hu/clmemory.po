@@ -235,26 +235,6 @@ msgstr "&Fájl"
 msgid "Us&ual places"
 msgstr "Gyakori helyek"
 
-#: tform1.menuitem14.caption
-msgid "./"
-msgstr "./"
-
-#: tform1.menuitem15.caption
-msgid "/usr/lib/corelab/"
-msgstr "/usr/lib/corelab/"
-
-#: tform1.menuitem16.caption
-msgid "./plugins/"
-msgstr "./plugins/"
-
-#: tform1.menuitem17.caption
-msgid "/usr/local/lib/corelab/"
-msgstr "/usr/local/lib/corelab/"
-
-#: tform1.menuitem18.caption
-msgid "~/.local/lib/corelab/"
-msgstr "~/.local/lib/corelab/"
-
 #: tform1.menuitem4.caption
 msgid "&Operation"
 msgstr "Mű&velet"
@@ -356,6 +336,21 @@ msgstr "E-mail:"
 #: tform2.label8.caption
 msgid "Label8"
 msgstr "Label8"
+
+#~ msgid "./"
+#~ msgstr "./"
+
+#~ msgid "/usr/lib/corelab/"
+#~ msgstr "/usr/lib/corelab/"
+
+#~ msgid "./plugins/"
+#~ msgstr "./plugins/"
+
+#~ msgid "/usr/local/lib/corelab/"
+#~ msgstr "/usr/local/lib/corelab/"
+
+#~ msgid "~/.local/lib/corelab/"
+#~ msgstr "~/.local/lib/corelab/"
 
 #~ msgid "The data width can be 4-64 bits."
 #~ msgstr "Az adat szélessége 4-64 bit lehet."

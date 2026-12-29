@@ -8,7 +8,7 @@
         <Filename Value="corelab.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="25" Y="19"/>
+        <CursorPos X="8" Y="2"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -19,7 +19,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="83"/>
+        <TopLine Value="84"/>
         <CursorPos X="19" Y="108"/>
         <UsageCount Value="206"/>
       </Unit>
@@ -50,7 +50,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="13" Y="192"/>
+        <CursorPos X="33" Y="12"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -60,8 +60,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="63"/>
-        <CursorPos X="54" Y="83"/>
+        <CursorPos X="66" Y="69"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -71,7 +70,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="59" Y="36"/>
+        <CursorPos X="29" Y="4"/>
         <UsageCount Value="206"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -195,7 +194,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="43"/>
-        <CursorPos Y="50"/>
+        <CursorPos X="56" Y="52"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -323,7 +322,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="66" Y="118"/>
+        <TopLine Value="95"/>
+        <CursorPos X="58" Y="98"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -340,7 +340,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="16"/>
         <CursorPos X="52" Y="35"/>
-        <UsageCount Value="148"/>
+        <UsageCount Value="150"/>
       </Unit>
       <Unit>
         <Filename Value="../_ext/convert/convert.pas"/>
@@ -349,7 +349,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="167"/>
         <CursorPos X="22" Y="219"/>
-        <UsageCount Value="81"/>
+        <UsageCount Value="83"/>
       </Unit>
       <Unit>
         <Filename Value="frmiomapping.pas"/>
@@ -359,7 +359,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="77" Y="18"/>
-        <UsageCount Value="31"/>
+        <UsageCount Value="33"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/uproject.pas"/>
@@ -565,9 +565,11 @@
       </Unit>
       <Unit>
         <Filename Value="tsysbus-imcs4bus.pas"/>
+        <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <TopLine Value="203"/>
         <CursorPos X="47" Y="226"/>
-        <UsageCount Value="9"/>
+        <UsageCount Value="22"/>
       </Unit>
       <Unit>
         <Filename Value="/usr/lib/lazarus/2.2.6/lcl/lazhelpintf.pas"/>
@@ -577,11 +579,31 @@
         <CursorPos Y="924"/>
         <UsageCount Value="9"/>
       </Unit>
+      <Unit>
+        <Filename Value="tsysbus-common.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="22"/>
+      </Unit>
+      <Unit>
+        <Filename Value="tsysbus-istandardbus.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="22"/>
+      </Unit>
     </Units>
-    <JumpHistory>
+    <JumpHistory HistoryIndex="2">
       <Position>
         <Filename Value="corelab.lpr"/>
         <Caret Line="94" Column="19" TopLine="87"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="36" Column="59"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="4988" Column="5" TopLine="4965"/>
       </Position>
     </JumpHistory>
     <RunParams>

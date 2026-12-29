@@ -426,26 +426,6 @@ msgstr "&Fájl"
 msgid "Us&ual places"
 msgstr "Gyakori helyek"
 
-#: tform1.menuitem14.caption
-msgid "./"
-msgstr "./"
-
-#: tform1.menuitem15.caption
-msgid "/usr/lib/corelab/"
-msgstr "/usr/lib/corelab/"
-
-#: tform1.menuitem16.caption
-msgid "./plugins/"
-msgstr "./plugins/"
-
-#: tform1.menuitem17.caption
-msgid "/usr/local/lib/corelab/"
-msgstr "/usr/local/lib/corelab/"
-
-#: tform1.menuitem18.caption
-msgid "~/.local/lib/corelab/"
-msgstr "~/.local/lib/corelab/"
-
 #: tform1.menuitem27.caption
 msgid "&Memory"
 msgstr "&Memória"
@@ -662,10 +642,25 @@ msgstr "HexViewer"
 msgid "Search in dump"
 msgstr "Keresés a memóriakiíratásban"
 
-#: tform3.radiogroup1.hint
-msgctxt "tform3.radiogroup1.hint"
-msgid "Select memory type of the Harvard architecture"
-msgstr "A Harvard-architektúra memóriatípusának kiválasztása"
+#: tform3.speedbutton1.caption
+msgctxt "tform3.speedbutton1.caption"
+msgid "C"
+msgstr "C"
+
+#: tform3.speedbutton1.hint
+msgctxt "tform3.speedbutton1.hint"
+msgid "Harvard code memory"
+msgstr "Harvard kódmemória"
+
+#: tform3.speedbutton2.caption
+msgctxt "tform3.speedbutton2.caption"
+msgid "D"
+msgstr "D"
+
+#: tform3.speedbutton2.hint
+msgctxt "tform3.speedbutton2.hint"
+msgid "Harvard data memory"
+msgstr "Harvard adatmemória"
 
 #: tform4.button1.caption
 msgctxt "tform4.button1.caption"
@@ -724,10 +719,25 @@ msgstr "Cím"
 msgid "Data"
 msgstr "Adat"
 
-#: tform5.radiogroup1.hint
-msgctxt "tform5.radiogroup1.hint"
-msgid "Select memory type of the Harvard architecture"
-msgstr "A Harvard-architektúra memóriatípusának kiválasztása"
+#: tform5.speedbutton1.caption
+msgctxt "tform5.speedbutton1.caption"
+msgid "C"
+msgstr "C"
+
+#: tform5.speedbutton1.hint
+msgctxt "tform5.speedbutton1.hint"
+msgid "Harvard code memory"
+msgstr "Harvard kódmemória"
+
+#: tform5.speedbutton2.caption
+msgctxt "tform5.speedbutton2.caption"
+msgid "D"
+msgstr "D"
+
+#: tform5.speedbutton2.hint
+msgctxt "tform5.speedbutton2.hint"
+msgid "Harvard data memory"
+msgstr "Harvard adatmemória"
 
 #: tform7.button1.caption
 msgid "&Cancel"
@@ -763,7 +773,49 @@ msgstr "Végcím"
 msgid "Bytes"
 msgstr "Bájtok"
 
-#: tform7.radiogroup1.hint
-msgctxt "tform7.radiogroup1.hint"
-msgid "Select memory type of the Harvard architecture"
-msgstr "A Harvard-architektúra memóriatípusának kiválasztása"
+#: tform7.speedbutton1.caption
+msgctxt "tform7.speedbutton1.caption"
+msgid "C"
+msgstr "C"
+
+#: tform7.speedbutton1.hint
+msgctxt "tform7.speedbutton1.hint"
+msgid "Harvard code memory"
+msgstr "Harvard kódmemória"
+
+#: tform7.speedbutton2.caption
+msgctxt "tform7.speedbutton2.caption"
+msgid "D"
+msgstr "D"
+
+#: tform7.speedbutton2.hint
+msgctxt "tform7.speedbutton2.hint"
+msgid "Harvard data memory"
+msgstr "Harvard adatmemória"
+
+#~ msgid "./"
+#~ msgstr "./"
+
+#~ msgid "/usr/lib/corelab/"
+#~ msgstr "/usr/lib/corelab/"
+
+#~ msgid "./plugins/"
+#~ msgstr "./plugins/"
+
+#~ msgid "/usr/local/lib/corelab/"
+#~ msgstr "/usr/local/lib/corelab/"
+
+#~ msgid "~/.local/lib/corelab/"
+#~ msgstr "~/.local/lib/corelab/"
+
+#~ msgctxt "tform3.radiogroup1.hint"
+#~ msgid "Select memory type of the Harvard architecture"
+#~ msgstr "A Harvard-architektúra memóriatípusának kiválasztása"
+
+#~ msgctxt "tform5.radiogroup1.hint"
+#~ msgid "Select memory type of the Harvard architecture"
+#~ msgstr "A Harvard-architektúra memóriatípusának kiválasztása"
+
+#~ msgctxt "tform7.radiogroup1.hint"
+#~ msgid "Select memory type of the Harvard architecture"
+#~ msgstr "A Harvard-architektúra memóriatípusának kiválasztása"

@@ -75,7 +75,7 @@
   <CompilerOptions>
     <Version Value="11"/>
     <Target>
-      <Filename Value="clmemory"/>
+      <Filename Value="lib/$(TargetCPU)-$(TargetOS)/clmemory"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir);../_inc"/>
