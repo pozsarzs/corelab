@@ -8,7 +8,7 @@
         <Filename Value="corelab.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="8" Y="2"/>
+        <CursorPos X="29" Y="14"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -30,7 +30,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="3" Y="19"/>
+        <TopLine Value="37"/>
+        <CursorPos X="34" Y="46"/>
         <UsageCount Value="206"/>
       </Unit>
       <Unit>
@@ -70,7 +71,6 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="29" Y="4"/>
         <UsageCount Value="206"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -194,7 +194,7 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="43"/>
-        <CursorPos X="56" Y="52"/>
+        <CursorPos X="48" Y="49"/>
         <UsageCount Value="200"/>
       </Unit>
       <Unit>
@@ -256,8 +256,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="85"/>
-        <CursorPos X="65" Y="107"/>
+        <TopLine Value="110"/>
+        <CursorPos X="3" Y="131"/>
         <UsageCount Value="202"/>
       </Unit>
       <Unit>
@@ -267,7 +267,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="3" Y="19"/>
+        <TopLine Value="98"/>
+        <CursorPos X="42" Y="114"/>
         <UsageCount Value="202"/>
       </Unit>
       <Unit>
@@ -322,7 +323,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="95"/>
+        <TopLine Value="96"/>
         <CursorPos X="58" Y="98"/>
         <UsageCount Value="200"/>
       </Unit>
@@ -340,7 +341,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="16"/>
         <CursorPos X="52" Y="35"/>
-        <UsageCount Value="150"/>
+        <UsageCount Value="152"/>
       </Unit>
       <Unit>
         <Filename Value="../_ext/convert/convert.pas"/>
@@ -349,7 +350,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="167"/>
         <CursorPos X="22" Y="219"/>
-        <UsageCount Value="83"/>
+        <UsageCount Value="85"/>
       </Unit>
       <Unit>
         <Filename Value="frmiomapping.pas"/>
@@ -359,7 +360,27 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="77" Y="18"/>
-        <UsageCount Value="33"/>
+        <UsageCount Value="35"/>
+      </Unit>
+      <Unit>
+        <Filename Value="tsysbus-imcs4bus.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="203"/>
+        <CursorPos X="47" Y="226"/>
+        <UsageCount Value="24"/>
+      </Unit>
+      <Unit>
+        <Filename Value="tsysbus-common.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="24"/>
+      </Unit>
+      <Unit>
+        <Filename Value="tsysbus-istandardbus.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="24"/>
       </Unit>
       <Unit>
         <Filename Value="../_ppu/uproject.pas"/>
@@ -564,14 +585,6 @@
         <UsageCount Value="6"/>
       </Unit>
       <Unit>
-        <Filename Value="tsysbus-imcs4bus.pas"/>
-        <IsPartOfProject Value="True"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="203"/>
-        <CursorPos X="47" Y="226"/>
-        <UsageCount Value="22"/>
-      </Unit>
-      <Unit>
         <Filename Value="/usr/lib/lazarus/2.2.6/lcl/lazhelpintf.pas"/>
         <UnitName Value="LazHelpIntf"/>
         <EditorIndex Value="-1"/>
@@ -580,19 +593,15 @@
         <UsageCount Value="9"/>
       </Unit>
       <Unit>
-        <Filename Value="tsysbus-common.pas"/>
-        <IsPartOfProject Value="True"/>
+        <Filename Value="../../../../../../lazarus/lcl/grids.pas"/>
+        <UnitName Value="Grids"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="22"/>
-      </Unit>
-      <Unit>
-        <Filename Value="tsysbus-istandardbus.pas"/>
-        <IsPartOfProject Value="True"/>
-        <EditorIndex Value="-1"/>
-        <UsageCount Value="22"/>
+        <TopLine Value="3188"/>
+        <CursorPos Y="3201"/>
+        <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="2">
+    <JumpHistory HistoryIndex="11">
       <Position>
         <Filename Value="corelab.lpr"/>
         <Caret Line="94" Column="19" TopLine="87"/>
@@ -604,6 +613,42 @@
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="4988" Column="5" TopLine="4965"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="4" Column="29"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="429" Column="23" TopLine="408"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="1134" Column="11" TopLine="1113"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="1170" Column="52" TopLine="1159"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="5636" Column="13" TopLine="5615"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="1170" Column="52" TopLine="1157"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="3123" Column="32" TopLine="3108"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="1170" Column="52" TopLine="1157"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="3157" Column="14" TopLine="3156"/>
       </Position>
     </JumpHistory>
     <RunParams>
@@ -621,4 +666,14 @@
       </List>
     </HistoryLists>
   </ProjectSession>
+  <Debugging>
+    <Watches>
+      <Item>
+        <Expression Value="self"/>
+      </Item>
+      <Item>
+        <Expression Value="FMemInstance"/>
+      </Item>
+    </Watches>
+  </Debugging>
 </CONFIG>

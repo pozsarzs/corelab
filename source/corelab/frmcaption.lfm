@@ -1,7 +1,7 @@
 object Form13: TForm13
-  Left = 394
+  Left = 572
   Height = 123
-  Top = 268
+  Top = 344
   Width = 215
   AutoSize = True
   BorderStyle = bsDialog
@@ -365,8 +365,8 @@ object Form13: TForm13
     343600000000002276610000000000222650000000000034696500000000003D
     2C0A
   }
-  Position = poDefault
-  LCLVersion = '2.2.6.0'
+  Position = poMainFormCenter
+  LCLVersion = '4.8.0.0'
   object Button1: TButton
     AnchorSideTop.Control = Bevel1
     AnchorSideTop.Side = asrBottom
@@ -375,7 +375,7 @@ object Form13: TForm13
     AnchorSideBottom.Side = asrBottom
     Left = 133
     Height = 28
-    Top = 89
+    Top = 72
     Width = 75
     Anchors = [akTop, akRight]
     BorderSpacing.Top = 8
@@ -383,8 +383,8 @@ object Form13: TForm13
     Caption = '&Set'
     Default = True
     ModalResult = 1
-    OnClick = Button1Click
     TabOrder = 1
+    OnClick = Button1Click
   end
   object Button2: TButton
     AnchorSideTop.Control = Button1
@@ -393,15 +393,15 @@ object Form13: TForm13
     AnchorSideBottom.Side = asrBottom
     Left = 50
     Height = 28
-    Top = 89
+    Top = 72
     Width = 75
     Anchors = [akTop, akRight, akBottom]
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Cancel'
     ModalResult = 2
-    OnClick = Button2Click
     TabOrder = 2
+    OnClick = Button2Click
   end
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
@@ -411,7 +411,7 @@ object Form13: TForm13
     AnchorSideRight.Side = asrBottom
     Left = 8
     Height = 2
-    Top = 79
+    Top = 62
     Width = 200
     Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Left = 8
@@ -424,8 +424,8 @@ object Form13: TForm13
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 36
-    Top = 35
+    Height = 23
+    Top = 31
     Width = 200
     BorderSpacing.Left = 8
     BorderSpacing.Top = 8
@@ -438,9 +438,9 @@ object Form13: TForm13
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 8
-    Height = 19
+    Height = 15
     Top = 8
-    Width = 79
+    Width = 70
     BorderSpacing.Around = 8
     Caption = 'New caption:'
     ParentColor = False

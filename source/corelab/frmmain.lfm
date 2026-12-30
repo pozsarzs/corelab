@@ -1,11 +1,11 @@
 object Form1: TForm1
-  Left = 13
+  Left = -3
   Height = 160
-  Top = 11
+  Top = 4
   Width = 930
   ActiveControl = Panel1
   Caption = 'Form1'
-  ClientHeight = 133
+  ClientHeight = 160
   ClientWidth = 930
   Constraints.MinHeight = 160
   Constraints.MinWidth = 640
@@ -367,11 +367,11 @@ object Form1: TForm1
     D27F
   }
   Menu = MainMenu1
+  LCLVersion = '4.8.0.0'
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
-  LCLVersion = '2.2.6.0'
   object Panel1: TPanel
     Left = 0
     Height = 60
@@ -392,13 +392,13 @@ object Form1: TForm1
       TabOrder = 2
       object TabSheet1: TTabSheet
         Caption = 'Operation'
-        ClientHeight = 25
-        ClientWidth = 677
+        ClientHeight = 30
+        ClientWidth = 679
         object ToolBar2: TToolBar
           Left = 0
-          Height = 25
+          Height = 30
           Top = 0
-          Width = 677
+          Width = 679
           Align = alClient
           Caption = 'ToolBar2'
           Images = ImageList1
@@ -456,12 +456,12 @@ object Form1: TForm1
             AnchorSideBottom.Control = ToolBar2
             AnchorSideBottom.Side = asrBottom
             Left = 149
-            Height = 22
+            Height = 23
             Top = 2
             Width = 147
             AutoSize = False
             BorderSpacing.Left = 4
-            ItemHeight = 0
+            ItemHeight = 15
             ItemIndex = 3
             Items.Strings = (
               '1000 ms'
@@ -473,25 +473,25 @@ object Form1: TForm1
               '10 ms'
               '5 ms'
             )
-            OnChange = ComboBox1Change
             ParentShowHint = False
             ReadOnly = True
             ShowHint = True
             TabOrder = 0
             Text = '100 ms'
             TextHint = 'Run delay between steps in ms'
+            OnChange = ComboBox1Change
           end
         end
       end
       object TabSheet2: TTabSheet
         Caption = 'Processor'
-        ClientHeight = 25
-        ClientWidth = 677
+        ClientHeight = 30
+        ClientWidth = 679
         object ToolBar3: TToolBar
           Left = 0
-          Height = 25
+          Height = 30
           Top = 0
-          Width = 677
+          Width = 679
           Align = alClient
           Caption = 'ToolBar3'
           Images = ImageList1
@@ -563,13 +563,13 @@ object Form1: TForm1
       end
       object TabSheet3: TTabSheet
         Caption = 'Memory'
-        ClientHeight = 25
-        ClientWidth = 677
+        ClientHeight = 30
+        ClientWidth = 679
         object ToolBar4: TToolBar
           Left = 0
-          Height = 25
+          Height = 30
           Top = 0
-          Width = 677
+          Width = 679
           Align = alClient
           Caption = 'ToolBar4'
           Images = ImageList1
@@ -687,13 +687,13 @@ object Form1: TForm1
       end
       object TabSheet4: TTabSheet
         Caption = 'I/O port'
-        ClientHeight = 25
-        ClientWidth = 677
+        ClientHeight = 30
+        ClientWidth = 679
         object ToolBar5: TToolBar
           Left = 0
-          Height = 25
+          Height = 30
           Top = 0
-          Width = 677
+          Width = 679
           Align = alClient
           Caption = 'ToolBar5'
           Images = ImageList1
@@ -794,13 +794,13 @@ object Form1: TForm1
       end
       object TabSheet5: TTabSheet
         Caption = 'Script'
-        ClientHeight = 25
-        ClientWidth = 677
+        ClientHeight = 30
+        ClientWidth = 679
         object ToolBar6: TToolBar
           Left = 0
-          Height = 25
+          Height = 30
           Top = 0
-          Width = 677
+          Width = 679
           Align = alClient
           Caption = 'ToolBar6'
           Images = ImageList1
@@ -1316,36 +1316,36 @@ object Form1: TForm1
       Caption = 'Switch to &interactive mode'
       Hint = 'Switch to interactive mode'
       ImageIndex = 58
-      OnExecute = FSwitchToInteractiveModeExecute
       ShortCut = 16433
+      OnExecute = FSwitchToInteractiveModeExecute
     end
     object FSwitchToScriptMode: TAction
       Caption = 'Switch to s&cript mode'
       Hint = 'Switch to script mode'
       ImageIndex = 57
-      OnExecute = FSwitchToScriptModeExecute
       ShortCut = 16434
+      OnExecute = FSwitchToScriptModeExecute
     end
     object FNewProject: TAction
       Caption = '&New project'
       Hint = 'Create new project'
       ImageIndex = 53
-      OnExecute = FNewProjectExecute
       ShortCut = 16462
+      OnExecute = FNewProjectExecute
     end
     object FLoadProject: TAction
       Caption = '&Load project...'
       Hint = 'Load project'
       ImageIndex = 16
-      OnExecute = FLoadProjectExecute
       ShortCut = 16463
+      OnExecute = FLoadProjectExecute
     end
     object FSaveProject: TAction
       Caption = '&Save project'
       Hint = 'Save project'
       ImageIndex = 17
-      OnExecute = FSaveProjectExecute
       ShortCut = 16467
+      OnExecute = FSaveProjectExecute
     end
     object FSaveProjectAs: TAction
       Caption = 'Save project &as...'
@@ -1357,15 +1357,15 @@ object Form1: TForm1
       Caption = '&Change work directory'
       Hint = 'Change work directory'
       ImageIndex = 0
-      OnExecute = FChangeWorkDirectoryExecute
       ShortCut = 16452
+      OnExecute = FChangeWorkDirectoryExecute
     end
     object FSettings: TAction
       Caption = 'Set&tings...'
       Hint = 'Settings'
       ImageIndex = 54
-      OnExecute = FSettingsExecute
       ShortCut = 16464
+      OnExecute = FSettingsExecute
     end
     object FRestartApplication: TAction
       Caption = '&Restart application'
@@ -1383,36 +1383,36 @@ object Form1: TForm1
       Caption = 'Show Module Explorer...'
       Hint = 'Show Module Explorer'
       ImageIndex = 68
-      OnExecute = VModuleExplorerExecute
       ShortCut = 122
+      OnExecute = VModuleExplorerExecute
     end
     object VShowBreakpointManager: TAction
       Caption = 'Show &Breakpoint Manager...'
       Hint = 'Show Breakpoint Manager'
       ImageIndex = 56
-      OnExecute = VShowBreakpointManagerExecute
       ShortCut = 16450
+      OnExecute = VShowBreakpointManagerExecute
     end
     object VShowBusLogger: TAction
       Caption = 'Show &BusLogger...'
       Hint = ' &BusLogger'
       ImageIndex = 70
-      OnExecute = VShowBusLoggerExecute
       ShortCut = 16450
+      OnExecute = VShowBusLoggerExecute
     end
     object VShowRunLogger: TAction
       Caption = 'Show &RunLogger...'
       Hint = 'Show RunLogger'
       ImageIndex = 8
-      OnExecute = VShowRunLoggerExecute
       ShortCut = 16466
+      OnExecute = VShowRunLoggerExecute
     end
     object VShowIntLogger: TAction
       Caption = 'Show &IntLogger...'
       Hint = 'Show IntLogger'
       ImageIndex = 23
-      OnExecute = VShowIntLoggerExecute
       ShortCut = 16457
+      OnExecute = VShowIntLoggerExecute
     end
     object VShowRegViewer: TAction
       Caption = 'Show Re&gViewer...'
@@ -1430,15 +1430,15 @@ object Form1: TForm1
       Caption = 'Show S&criptEditor...'
       Hint = 'Show ScriptEditor'
       ImageIndex = 46
-      OnExecute = VShowScriptEditorExecute
       ShortCut = 8307
+      OnExecute = VShowScriptEditorExecute
     end
     object VShowScriptConsole: TAction
       Caption = 'Show Scrip&tConsole...'
       Hint = 'Show ScriptConsole'
       ImageIndex = 45
-      OnExecute = VShowScriptConsoleExecute
       ShortCut = 8315
+      OnExecute = VShowScriptConsoleExecute
     end
     object VRenameIOPanel: TAction
       Caption = 'Rename I/O panel...'
@@ -1641,22 +1641,22 @@ object Form1: TForm1
       Caption = '&Run'
       Hint = 'Run'
       ImageIndex = 14
-      OnExecute = ORunExecute
       ShortCut = 120
+      OnExecute = ORunExecute
     end
     object OStep: TAction
       Caption = 'S&tep'
       Hint = 'Step'
       ImageIndex = 13
-      OnExecute = OStepExecute
       ShortCut = 119
+      OnExecute = OStepExecute
     end
     object OStop: TAction
       Caption = '&Stop'
       Hint = 'Stop'
       ImageIndex = 15
-      OnExecute = OStopExecute
       ShortCut = 121
+      OnExecute = OStopExecute
     end
     object ONMI: TAction
       Caption = '&NMI'
@@ -1675,39 +1675,39 @@ object Form1: TForm1
       Enabled = False
       Hint = 'Make snapshot'
       ImageIndex = 29
-      OnExecute = OMakeSnapshotExecute
       ShortCut = 113
       Visible = False
+      OnExecute = OMakeSnapshotExecute
     end
     object ORestoreSnapshot: TAction
       Caption = 'Rest&ore snapshot...'
       Enabled = False
       Hint = 'Rest&ore snapshot'
       ImageIndex = 30
-      OnExecute = ORestoreSnapshotExecute
       ShortCut = 114
       Visible = False
+      OnExecute = ORestoreSnapshotExecute
     end
     object SNewScript: TAction
       Caption = '&New script'
       Hint = 'New script'
       ImageIndex = 33
-      OnExecute = SNewScriptExecute
       ShortCut = 24654
+      OnExecute = SNewScriptExecute
     end
     object SLoadScript: TAction
       Caption = '&Load script...'
       Hint = 'Load script'
       ImageIndex = 16
-      OnExecute = SLoadScriptExecute
       ShortCut = 24655
+      OnExecute = SLoadScriptExecute
     end
     object SSaveScript: TAction
       Caption = 'Save script'
       Hint = 'Save script'
       ImageIndex = 17
-      OnExecute = SSaveScriptExecute
       ShortCut = 24659
+      OnExecute = SSaveScriptExecute
     end
     object SSaveScriptAs: TAction
       Caption = 'S&ave script as...'
@@ -1719,28 +1719,28 @@ object Form1: TForm1
       Caption = '&Run script'
       Hint = 'Run script'
       ImageIndex = 34
-      OnExecute = SRunScriptExecute
       ShortCut = 8312
+      OnExecute = SRunScriptExecute
     end
     object SStepScript: TAction
       Caption = 'St&ep script'
       Hint = 'Step script'
       ImageIndex = 35
-      OnExecute = SStepScriptExecute
       ShortCut = 8311
+      OnExecute = SStepScriptExecute
     end
     object SStopScript: TAction
       Caption = 'S&top script'
       Hint = 'Stop script'
       ImageIndex = 36
-      OnExecute = SStopScriptExecute
       ShortCut = 8313
+      OnExecute = SStopScriptExecute
     end
     object HHelp: TAction
       Caption = '&Help  '
       ImageIndex = 25
-      OnExecute = HHelpExecute
       ShortCut = 112
+      OnExecute = HHelpExecute
     end
     object HAbout: TAction
       Caption = '&About'

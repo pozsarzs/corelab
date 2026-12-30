@@ -43,6 +43,7 @@ type
     procedure MemInstanceDestroy(Sender: TMemory);       // Memory destroy event
     procedure SetFMemInstance(AMemInstance: TMemory);
   public
+    destructor Destroy; override;
     procedure RefreshColors;
     procedure RefreshContent;
     property MemInstance: TMemory read FMemInstance write SetFMemInstance;
@@ -77,8 +78,7 @@ end;
 // SET INSTANCE AND MEMORY SIZE (16 BYTES PER ROW)
 procedure TForm3.SetFMemInstance(AMemInstance: TMemory);
 begin
-  if Assigned(FMemInstance) then
-    FMemInstance.OnDestroy := nil;
+  if Assigned(FMemInstance) then FMemInstance.OnDestroy := nil;
   FMemInstance := AMemInstance;
   if not Assigned(FMemInstance) then
   begin
@@ -96,6 +96,18 @@ begin
 end;
 
 // ---- PUBLIC METHODS ----
+
+// DESTROY FORM
+destructor TForm3.Destroy;
+begin
+  if Assigned(FMemInstance) then
+  begin
+    FMemInstance.OnDestroy := nil;
+    FMemInstance := nil;
+  end;
+  if Self = Form3 then Form3 := nil;
+  inherited Destroy;
+end;
 
 // REFRESH COLORS
 procedure TForm3.RefreshColors;

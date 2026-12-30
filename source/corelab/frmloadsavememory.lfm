@@ -1,13 +1,13 @@
 object Form7: TForm7
   Left = 393
-  Height = 199
+  Height = 168
   Top = 231
-  Width = 302
+  Width = 306
   AutoSize = True
   BorderStyle = bsDialog
   Caption = 'Form7'
-  ClientHeight = 199
-  ClientWidth = 302
+  ClientHeight = 168
+  ClientWidth = 306
   Icon.Data = {
     3E2C00000000010001002A40000001002000282C000016000000280000002A00
     0000800000000100200000000000002A00006400000064000000000000000000
@@ -365,9 +365,9 @@ object Form7: TForm7
     6765000000000032373A000000000029637300000000000A3237000000000035
     6465
   }
-  OnCreate = FormCreate
   Position = poDefault
-  LCLVersion = '2.2.6.0'
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
   object Bevel1: TBevel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = EditButton2
@@ -376,7 +376,7 @@ object Form7: TForm7
     AnchorSideRight.Side = asrBottom
     Left = 8
     Height = 4
-    Top = 150
+    Top = 116
     Width = 288
     Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Left = 8
@@ -391,22 +391,22 @@ object Form7: TForm7
     AnchorSideBottom.Side = asrBottom
     Left = 221
     Height = 28
-    Top = 162
+    Top = 128
     Width = 75
     Anchors = [akTop, akRight]
     BorderSpacing.Top = 8
     BorderSpacing.Bottom = 8
     Caption = 'Button5'
-    OnClick = Button5Click
     TabOrder = 3
+    OnClick = Button5Click
   end
   object Label1: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 8
-    Height = 19
+    Height = 15
     Top = 8
-    Width = 81
+    Width = 67
     BorderSpacing.Left = 8
     BorderSpacing.Top = 8
     Caption = 'Start address'
@@ -417,8 +417,8 @@ object Form7: TForm7
     AnchorSideTop.Control = Label1
     AnchorSideTop.Side = asrBottom
     Left = 8
-    Height = 36
-    Top = 35
+    Height = 23
+    Top = 31
     Width = 200
     AutoSize = False
     Alignment = taRightJustify
@@ -429,12 +429,12 @@ object Form7: TForm7
     ImageIndex = 21
     MaxLength = 255
     NumGlyphs = 1
-    OnButtonClick = EditButton1ButtonClick
-    OnEditingDone = EditButton1EditingDone
     ParentShowHint = False
     PasswordChar = #0
     TabOrder = 0
     Text = '00 00 00'
+    OnButtonClick = EditButton1ButtonClick
+    OnEditingDone = EditButton1EditingDone
   end
   object EditButton2: TEditButton
     AnchorSideLeft.Control = Owner
@@ -443,8 +443,8 @@ object Form7: TForm7
     AnchorSideRight.Control = EditButton1
     AnchorSideRight.Side = asrBottom
     Left = 8
-    Height = 36
-    Top = 106
+    Height = 23
+    Top = 85
     Width = 200
     AutoSize = False
     Alignment = taRightJustify
@@ -456,21 +456,21 @@ object Form7: TForm7
     ImageIndex = 21
     MaxLength = 255
     NumGlyphs = 1
-    OnButtonClick = EditButton2ButtonClick
-    OnEditingDone = EditButton2EditingDone
     ParentShowHint = False
     PasswordChar = #0
     TabOrder = 1
     Text = '00 00 00'
+    OnButtonClick = EditButton2ButtonClick
+    OnEditingDone = EditButton2EditingDone
   end
   object Label2: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = EditButton1
     AnchorSideTop.Side = asrBottom
     Left = 8
-    Height = 19
-    Top = 79
-    Width = 74
+    Height = 15
+    Top = 62
+    Width = 63
     BorderSpacing.Left = 8
     BorderSpacing.Top = 8
     Caption = 'End address'
@@ -484,10 +484,9 @@ object Form7: TForm7
     AnchorSideBottom.Control = EditButton2
     AnchorSideBottom.Side = asrBottom
     Left = 224
-    Height = 36
-    Top = 106
+    Height = 23
+    Top = 85
     Width = 72
-    Anchors = [akTop, akLeft, akBottom]
     BorderSpacing.Left = 16
     BorderSpacing.Right = 8
     MaxValue = 16777215
@@ -501,9 +500,9 @@ object Form7: TForm7
     AnchorSideBottom.Control = Label2
     AnchorSideBottom.Side = asrBottom
     Left = 224
-    Height = 19
-    Top = 79
-    Width = 35
+    Height = 15
+    Top = 62
+    Width = 28
     Anchors = [akTop, akLeft, akBottom]
     Caption = 'Bytes'
     ParentColor = False
@@ -515,13 +514,13 @@ object Form7: TForm7
     AnchorSideBottom.Side = asrBottom
     Left = 138
     Height = 28
-    Top = 162
+    Top = 128
     Width = 75
     Anchors = [akTop, akRight, akBottom]
     BorderSpacing.Right = 8
     Cancel = True
     Caption = '&Cancel'
-    OnClick = Button1Click
     TabOrder = 4
+    OnClick = Button1Click
   end
 end

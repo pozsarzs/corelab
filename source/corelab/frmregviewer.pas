@@ -40,6 +40,7 @@ type
     procedure ProcInstanceDestroy(Sender: TCPU);      // Processor destroy event
     procedure SetFProcInstance(AProcInstance: TCPU);
   public
+    destructor Destroy; override;
     property ProcInstance: TCPU read FProcInstance write SetFProcInstance;
     procedure RefreshContent;
   end;
@@ -105,6 +106,18 @@ begin
 end;
 
 // ---- PUBLIC METHODS ----
+
+// DESTROY FORM
+destructor TForm11.Destroy;
+begin
+  if Assigned(FProcInstance) then
+  begin
+    FProcInstance.OnDestroy := nil;
+    FProcInstance := nil;
+  end;
+  if Self = Form11 then Form11 := nil;
+  inherited Destroy;
+end;
 
 // UPDATE REGISTER CONTENTS
 procedure TForm11.RefreshContent;

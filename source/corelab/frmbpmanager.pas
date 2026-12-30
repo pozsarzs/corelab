@@ -94,9 +94,9 @@ var
   BPLine: TFrame1;
 begin
   BPLine := TFrame1.Create(nil);
-  BPLine.Parent := ScrollBox1;
-  BPLine.Top := MaxInt;
+  BPLine.Top := ScrollBox1.ControlCount * BPLine.Height;
   BPLine.Align := alTop;
+  BPLine.Parent := ScrollBox1;
 end;
 
 // SHOW FORM
@@ -127,8 +127,9 @@ begin
       else BPLine.Edit1.Text := '00 00 00';
     BPLine.CheckBox1.Checked := FBreakpointList.Items[i].Enabled;
     BPLine.Parent := ScrollBox1;
-    BPLine.Top := MaxInt;
+    BPLine.Top := ScrollBox1.ControlCount * BPLine.Height;
     BPLine.Align := alTop;
+    BPLine.Parent := ScrollBox1;
   end;
 end;
 
