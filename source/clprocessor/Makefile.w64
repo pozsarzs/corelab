@@ -44,4 +44,7 @@ all:
 	@copy $(outdir)\$(name).exe ..\..
 
 clean:
-	@erase $(outdir)\*.*
+	@del /q $(outdir)\*.o 2>nul
+	@del /q $(outdir)\*.obj 2>nul
+	@del /q $(outdir)\*.ppu 2>nul
+	@del /q $(outdir)\*.exe 2>nul
