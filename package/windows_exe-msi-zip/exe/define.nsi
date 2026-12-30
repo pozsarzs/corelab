@@ -28,7 +28,7 @@
 !insertmacro MUI_LANGUAGE "Hungarian"
 
 Name "${PRODUCT_NAME} ${PRODUCT_VERSION}"
-OutFile "corelab-0.1.0-win64.exe"
+OutFile "corelab-0.1.0-1-win64.exe"
 InstallDirRegKey HKLM "${PRODUCT_DIR_REGKEY}" ""
 ShowInstDetails show
 ShowUnInstDetails show

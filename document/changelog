@@ -1,6 +1,15 @@
+corelab (0.1.0) unstable; urgency=low
+
+  * "Opcode Odyssey" Release.
+    This is the first (non-stable) release of the framework.
+    Minor improvements have been made to the GUI to ensure a consistent
+    appearance across different OS, and the packaging files have been refined.
+
+ -- Pozsár Zsolt <pozsarzs@gmail.com> THU, 30 dec 2026 16:00:00
+
 corelab (0.1.0-alpha2) unstable; urgency=low
 
-  * Code Polish Pre-release.
+  * "Code Polish" Pre-release.
     AI-assisted code review and documentation improvements have been completed.
     The `bus-core.pas` unit has also been extended with a 16-bit MPI interface,
     which is not yet in use.
@@ -9,7 +18,7 @@ corelab (0.1.0-alpha2) unstable; urgency=low
 
 corelab (0.1.0-alpha1) unstable; urgency=low
 
-  * Feature Freeze Pre-release.
+  * "Feature Freeze" Pre-release.
     It’s done. From this point on, there will only be bug fixes until the v0.1.0 release.
 
  -- Pozsár Zsolt <pozsarzs@gmail.com> FRI, 11 dec 2026 21:55:12

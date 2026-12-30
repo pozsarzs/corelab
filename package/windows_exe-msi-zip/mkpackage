@@ -66,6 +66,7 @@ EOT
   instfiles >> "$RECIPE"
 
   cat << 'EOT' >> "$RECIPE"
+  SetOutPath "$INSTDIR"
   CreateShortCut "$DESKTOP\CoreLAB.lnk" "$INSTDIR\corelab.exe"
   CreateDirectory "$SMPROGRAMS\CoreLAB"
   CreateShortCut "$SMPROGRAMS\CoreLAB\CoreLAB.lnk" "$INSTDIR\corelab.exe"

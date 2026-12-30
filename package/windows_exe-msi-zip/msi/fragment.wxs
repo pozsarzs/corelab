@@ -2,7 +2,7 @@
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Fragment>
     <DirectoryRef Id="INSTALLDIR">
-      <Directory Id="dir46D258F03C62398BEC82FEB22AF39571" Name=".">
+      <Directory Id="dir966A6DDD63B3F39D08A3EB2B3A001C3B" Name=".">
         <Component Id="cmp6E0AD2B047414107E8CE2F294FA40D21" Guid="*">
           <File Id="fil066E06FF4A060779D1810FE0E758C24D" KeyPath="yes" Source="$(var.SourceDir)/LICENCE"/>
         </Component>
@@ -10,7 +10,7 @@
           <File Id="filC3E090343174C840CF48B8DD8660037F" KeyPath="yes" Source="$(var.SourceDir)/clmemory.exe"/>
         </Component>
       </Directory>
-      <Directory Id="dir64173E010FF24A244589C9F98EBF60CC" Name="message">
+      <Directory Id="dir7DE64F44391E0936B91CEE31432BB38D" Name="message">
         <Component Id="cmpB3FFD198816EE6693E0139FAA5FA762C" Guid="*">
           <File Id="fil3021D2BA1496E083803DE9FF4C165632" KeyPath="yes" Source="$(var.SourceDir)/message/clioport.pot"/>
         </Component>
@@ -23,7 +23,7 @@
         <Component Id="cmp6370A10D5B0E82806DE4B7B79B097EF6" Guid="*">
           <File Id="fil16CF400EF4B80C2ED0F37875A2B3020A" KeyPath="yes" Source="$(var.SourceDir)/message/lhelp.pot"/>
         </Component>
-        <Directory Id="dirC70A499A5A15CD016A32ABE323668C1C" Name="hu">
+        <Directory Id="dirEA84715728CE616285924857C24378C8" Name="hu">
           <Component Id="cmpA83233DB65EF603218DBC53EFC77015E" Guid="*">
             <File Id="filC77265FA686CCA4F5DFF97191F52B63E" KeyPath="yes" Source="$(var.SourceDir)/message/hu/clioport.mo"/>
           </Component>
@@ -44,12 +44,12 @@
           <File Id="fil1F2AF163CEDEC819CE721D97C0A8F470" KeyPath="yes" Source="$(var.SourceDir)/message/corelab.pot"/>
         </Component>
       </Directory>
-      <Directory Id="dir755BA0CE6805A92BD7B51E4341B6C9D7" Name=".">
+      <Directory Id="dir5F47DCD30C778B4D8BB4ECB9C61E380B" Name=".">
         <Component Id="cmpFC5B4BC787C2A91CF66E684344771BC9" Guid="*">
           <File Id="fil096DC3312A1683D04CBD3A072456DBC5" KeyPath="yes" Source="$(var.SourceDir)/clioport.exe"/>
         </Component>
       </Directory>
-      <Directory Id="dir049253C390F185688668076020904B5A" Name="help">
+      <Directory Id="dirC60D49D917E8FA9EAD18091BA31B9E7A" Name="help">
         <Component Id="cmp282E9E4D3775E8C92EB8D536A3EBF0DB" Guid="*">
           <File Id="fil465D13601B312F75E259BFB79877904D" KeyPath="yes" Source="$(var.SourceDir)/help/corelab_en.chm"/>
         </Component>
@@ -57,11 +57,11 @@
           <File Id="fil4F8674570A00AC7AFA9709209DED3E27" KeyPath="yes" Source="$(var.SourceDir)/help/corelab_hu.chm"/>
         </Component>
       </Directory>
-      <Directory Id="dir996A3E0CFCFA06E93F9FD7191B81FAA8" Name="document">
+      <Directory Id="dir4856C06457C240CE27053061678C3540" Name="document">
         <Component Id="cmpEE442633C7098415CD7AD25FBFE70C50" Guid="*">
           <File Id="filD84583CAE12E3BA6CDA111E5EB41109A" KeyPath="yes" Source="$(var.SourceDir)/document/copyright"/>
         </Component>
-        <Directory Id="dir996A4414BD822A1A1AC6920AB4CBF528" Name="inpout32">
+        <Directory Id="dir1F8D1FDD0E9E60840AF6A5E44C99882D" Name="inpout32">
           <Component Id="cmp372264E041956305FED34AED6779C8DC" Guid="*">
             <File Id="filBC1A1F6594E03BCA1049BD0E31C772D3" KeyPath="yes" Source="$(var.SourceDir)/document/inpout32/DLPortIO.txt"/>
           </Component>
@@ -88,7 +88,7 @@
           <File Id="fil34464C2FD633588E755F8F611EA24F61" KeyPath="yes" Source="$(var.SourceDir)/document/VERSION"/>
         </Component>
       </Directory>
-      <Directory Id="dirD3779F8150F7963E647C5F4061CCF38A" Name="syntax">
+      <Directory Id="dir7CAA7E4E8AB5E8A033628F86E74C0D5A" Name="syntax">
         <Component Id="cmpD0E8AA572045E5E69056DAE48F12E689" Guid="*">
           <File Id="fil65A6F25AFFA09641B2D08FF87BD921B9" KeyPath="yes" Source="$(var.SourceDir)/syntax/scripts.vim"/>
         </Component>
@@ -101,14 +101,14 @@
         <Component Id="cmp5E48DD0200CFAA668E988549893FB791" Guid="*">
           <File Id="fil788C950728087B1DA9F2EB3FC205D198" KeyPath="yes" Source="$(var.SourceDir)/syntax/corelab.vim"/>
         </Component>
+        <Component Id="cmp124ABB721ED8E4FC13641AF06700DF4B" Guid="*">
+          <File Id="filD7777151E68191D2A5B689DA21D6363E" KeyPath="yes" Source="$(var.SourceDir)/syntax/corelab-scriptembly-0.0.1.vsix"/>
+        </Component>
         <Component Id="cmp11AC955363EB062CB74B83FF7F25048D" Guid="*">
           <File Id="fil01656554692F5171A79ADC31D0831495" KeyPath="yes" Source="$(var.SourceDir)/syntax/corelab.nanorc"/>
         </Component>
         <Component Id="cmp7D35F21458A46DA23EA0BFB47D81708C" Guid="*">
           <File Id="fil1F4369E746530ED60C79796DDC4477BC" KeyPath="yes" Source="$(var.SourceDir)/syntax/corelab.lang"/>
-        </Component>
-        <Component Id="cmp40F41DE2213E4DD6289491DAEAC4A5BF" Guid="*">
-          <File Id="filBCBF99FFE1EA8D6AFA548DD59E72C1A9" KeyPath="yes" Source="$(var.SourceDir)/syntax/corelab-script-0.0.2.vsix"/>
         </Component>
         <Component Id="cmp2C73540A1CEF9D60B1E8BED7B53F54F9" Guid="*">
           <File Id="filA72C627C766C3AA0B280A49B32DCF9F0" KeyPath="yes" Source="$(var.SourceDir)/syntax/README.md"/>
@@ -120,7 +120,7 @@
           <File Id="fil972A2D38DF468AD83CDFD874AE2C2878" KeyPath="yes" Source="$(var.SourceDir)/syntax/Syntax"/>
         </Component>
       </Directory>
-      <Directory Id="dirB765B1707B1E14DFE630686F249437B3" Name="library">
+      <Directory Id="dir57AE20750B2D26EE241DE1ADF9CD4F6E" Name="library">
         <Component Id="cmp41551347F1F725B393B1D409552A6D92" Guid="*">
           <File Id="fil785D080AC3323D01DCC926106063471E" KeyPath="yes" Source="$(var.SourceDir)/library/ioport_ledred512mux.dll"/>
         </Component>
@@ -160,6 +160,9 @@
         <Component Id="cmp52D74BBD216F167E91528B06DAAF6208" Guid="*">
           <File Id="filBB0B1ECF7DBD6C04EAB16FFD0D24A94D" KeyPath="yes" Source="$(var.SourceDir)/library/ioport_ledyellow4.dll"/>
         </Component>
+        <Component Id="cmpE97F718C397E424076A0FD06FF181D3F" Guid="*">
+          <File Id="fil9C1C27E026F32E575E2F9121D6598953" KeyPath="yes" Source="$(var.SourceDir)/library/ioport_console.dll"/>
+        </Component>
         <Component Id="cmpF197FFF7CECC7350A2D5FD8EF8CC571B" Guid="*">
           <File Id="filF8C7918353BD7CB4C2A577ED0F741D35" KeyPath="yes" Source="$(var.SourceDir)/library/ioport_disp8hexmuxbcd.dll"/>
         </Component>
@@ -183,9 +186,6 @@
         </Component>
         <Component Id="cmp64F23597BD3C16945BB309BB25BEE512" Guid="*">
           <File Id="filC995869061357555A86B89DDB661012E" KeyPath="yes" Source="$(var.SourceDir)/library/ioport_button16mux.dll"/>
-        </Component>
-        <Component Id="cmp677A0DE2BEEBEA47B9AF1C21FDD41321" Guid="*">
-          <File Id="fil8BA1DF3EED45434EA6D3DE1404BD1045" KeyPath="yes" Source="$(var.SourceDir)/library/ioport_co.dllle.dll"/>
         </Component>
         <Component Id="cmp8B163BD742AD67EE7795BC463C051DC9" Guid="*">
           <File Id="filC9573C49528AA46EE7E389AE1B77DD3C" KeyPath="yes" Source="$(var.SourceDir)/library/ioport_ledred64mux.dll"/>
@@ -254,7 +254,7 @@
           <File Id="fil977336B26459C536E692F378C0B61E15" KeyPath="yes" Source="$(var.SourceDir)/library/cpu_4040.dll"/>
         </Component>
       </Directory>
-      <Directory Id="dirCE7A95F3B6F8CDED01DC910925E332ED" Name=".">
+      <Directory Id="dir2A6A134DD435615D351E6A1B3657DCC6" Name=".">
         <Component Id="cmp2B2AC0F4FD4FBDF45E5051BA21EB590E" Guid="*">
           <File Id="fil4AC183A9A4E363A38CDE05F7E5D6F220" KeyPath="yes" Source="$(var.SourceDir)/lhelp.exe"/>
         </Component>
@@ -300,9 +300,9 @@
       <ComponentRef Id="cmp75EC417F8A447EEFF75F7BAE9A2F68D4"/>
       <ComponentRef Id="cmp0B6FD1A7A06F61BC77F9B2BAB853FAF8"/>
       <ComponentRef Id="cmp5E48DD0200CFAA668E988549893FB791"/>
+      <ComponentRef Id="cmp124ABB721ED8E4FC13641AF06700DF4B"/>
       <ComponentRef Id="cmp11AC955363EB062CB74B83FF7F25048D"/>
       <ComponentRef Id="cmp7D35F21458A46DA23EA0BFB47D81708C"/>
-      <ComponentRef Id="cmp40F41DE2213E4DD6289491DAEAC4A5BF"/>
       <ComponentRef Id="cmp2C73540A1CEF9D60B1E8BED7B53F54F9"/>
       <ComponentRef Id="cmp936437D4F2E9EA89893FD1F7D8F8E56F"/>
       <ComponentRef Id="cmp0B4B151213C2844604413913DFD3001C"/>
@@ -319,6 +319,7 @@
       <ComponentRef Id="cmp77EA4601A5F60E289B877B47332EA91B"/>
       <ComponentRef Id="cmp9514CD2DF7E88FC2DA49F6BE4D4D1191"/>
       <ComponentRef Id="cmp52D74BBD216F167E91528B06DAAF6208"/>
+      <ComponentRef Id="cmpE97F718C397E424076A0FD06FF181D3F"/>
       <ComponentRef Id="cmpF197FFF7CECC7350A2D5FD8EF8CC571B"/>
       <ComponentRef Id="cmpA0B16643BAB4008746D83FFA30ED2244"/>
       <ComponentRef Id="cmp4BFD9260124CBE1FEC6D8B30C437C072"/>
@@ -327,7 +328,6 @@
       <ComponentRef Id="cmp204F41E2D383D4D61F45322699D2F1FC"/>
       <ComponentRef Id="cmpE1743A6099E990631CEF8C56AEBC14E4"/>
       <ComponentRef Id="cmp64F23597BD3C16945BB309BB25BEE512"/>
-      <ComponentRef Id="cmp677A0DE2BEEBEA47B9AF1C21FDD41321"/>
       <ComponentRef Id="cmp8B163BD742AD67EE7795BC463C051DC9"/>
       <ComponentRef Id="cmpC5EAF4C357F80BC12E8B3D7EFC42D490"/>
       <ComponentRef Id="cmp85657FEEDD7539CBAF5948D4F721FEA8"/>
