@@ -49,13 +49,27 @@ Printable, tabulated opcode reference sheets are provided as PDF files.
 
 *(The image shows a simulation of the first commercial microprocessor, which turns 55 this year (15/11/2026).)*
 
-## Documentation and downloads
+## Webpages and download
 
-The full documentation, module descriptions, source code, and additional
-project information are available on the
+The source code and additional project information are available on the
+[CoreLAB homepage](https://pozsarzs.github.io/corelab/) and
 [GitHub project page](https://github.com/pozsarzs/corelab).
 
-Download the latest precompiled binaries and installers from
+Download the latest releases from
 [GitHub Releases](https://github.com/pozsarzs/corelab/releases).
 
-Copyright (C) 2026 Pozsár Zsolt, license: EUPL-1.2
+Alternatively, download the latest 64-bit binary and source packages:
+
+[Source package](https://www.pozsarzs.hu/60_myprogcom/package/corelab/corelab-0.1.0.tar.bz2).
+
+For Linux:
+[Debian package](https://www.pozsarzs.hu/60_myprogcom/package/corelab/corelab_0.1.0-1_amd64.deb),
+[Installer](https://www.pozsarzs.hu/60_myprogcom/package/corelab/corelab-0.1.0-1-x86_64.bin),
+[Archive](https://www.pozsarzs.hu/60_myprogcom/package/corelab/corelab-0.1.0-1-x86_64.tar.bz2).
+
+For Windows:
+[Installer](https://www.pozsarzs.hu/60_myprogcom/package/corelab/corelab-0.1.0-1-win64.exe),
+[MSI package](https://www.pozsarzs.hu/60_myprogcom/package/corelab/corelab-0.1.0-1-win64.msi),
+[Archive](https://www.pozsarzs.hu/60_myprogcom/package/corelab/corelab-0.1.0-1-win64.zip).
+
+Copyright (C) 2026 [Pozsár Zsolt](https://www.pozsarzs.hu). License: EUPL-1.2
