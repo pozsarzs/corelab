@@ -2,7 +2,7 @@
 
 **Modular Processor Simulation Framework**
 
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>  
+Copyright (C) 2026-2027 Pozsár Zsolt <pozsarzs@gmail.com>  
 
 ## About the software
 
