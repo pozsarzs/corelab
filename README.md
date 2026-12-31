@@ -62,7 +62,7 @@ Base components:
   - [ ] Intel 8255 PPI class and plugin,
   - [ ] Zilog Z80 PIO class and plugin,
   - [ ] Motorola MC6821 PIA class and plugin,
-  - [ ] MOS Technology 6250 PIA class and plugin,
+  - [ ] MOS Technology 6520 PIA class and plugin,
 - [ ] Memory-mapped I/O adapter class and plugin,
 - [ ] Motorola MC6800 processor class and plugin (8 bit Neumann, big-endian, memory-mapped I/O),
 - [ ] MOS Technology 6502 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O).
