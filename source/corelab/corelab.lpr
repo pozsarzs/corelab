@@ -22,7 +22,7 @@ uses
   frmproperties, frmrdwrioport, frmregviewer, frmrunlogger, frmscriptconsole,
   frmscripteditor, frmsettings, lhelpcontrolpkg, scriptengine, scriptruntime,
   simulationthread, ucommon, uconfig, uintelhex, uplugin, uproperties,
-  usysconsole;
+  usysconsole, frmopdict;
 const
   PRGCOPY = 'Copyright (C) 2026 Pozsar Zsolt';
   PRGHOME = 'https://pozsarzs.github.io/corelab';
@@ -230,6 +230,7 @@ begin
     CreateForm(TForm17, Form17);                     // Instantiated module list
     CreateForm(TForm18, Form18);                                     // Settings
     CreateForm(TForm19, Form19);                   // I/O port mapping to memory
+    CreateForm(TForm20, Form20);                            // Opcode Dictionary
     CreateForm(TForm51, Form51);                                   // RdWrIOPort
   end;
   // set properties

@@ -167,6 +167,10 @@ type
     MenuItem73:               TMenuItem;
     MenuItem74:               TMenuItem;
     MenuItem75:               TMenuItem;
+    MenuItem76: TMenuItem;
+    MenuItem77: TMenuItem;
+    MenuItem78: TMenuItem;
+    MenuItem79: TMenuItem;
     MenuItem8:                TMenuItem;
     MenuItem9:                TMenuItem;
     MExamineDeposit:          TAction;
@@ -212,6 +216,7 @@ type
     Separator22:              TMenuItem;
     Separator23:              TMenuItem;
     Separator24:              TMenuItem;
+    Separator25: TMenuItem;
     Separator3:               TMenuItem;
     Separator4:               TMenuItem;
     Separator5:               TMenuItem;
@@ -368,6 +373,7 @@ type
     procedure MDetachFromBusExecute(Sender: TObject);
     procedure MDisableExecute(Sender: TObject);
     procedure MEnableExecute(Sender: TObject);
+    procedure MenuItem77Click(Sender: TObject);
     procedure MExamineDepositExecute(Sender: TObject);
     procedure MLoadMemoryContentExecute(Sender: TObject);
     procedure MMapIOPortExecute(Sender: TObject);
@@ -3272,6 +3278,11 @@ begin
   finally
     ActionContext.Free;
   end;
+end;
+
+procedure TForm1.MenuItem77Click(Sender: TObject);
+begin
+  Form20.Show;
 end;
 
 // MEMORY/ENABLE OPERATION

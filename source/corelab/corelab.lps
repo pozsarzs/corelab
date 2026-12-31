@@ -7,8 +7,8 @@
       <Unit>
         <Filename Value="corelab.lpr"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
-        <CursorPos X="29" Y="14"/>
+        <TopLine Value="196"/>
+        <CursorPos X="25" Y="10"/>
         <UsageCount Value="216"/>
         <Loaded Value="True"/>
       </Unit>
@@ -70,7 +70,9 @@
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="1"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="3275"/>
+        <CursorPos X="34" Y="3288"/>
         <UsageCount Value="206"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -383,6 +385,21 @@
         <UsageCount Value="24"/>
       </Unit>
       <Unit>
+        <Filename Value="frmopdict.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Form20"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="13"/>
+        <CursorPos X="11" Y="18"/>
+        <ComponentState Value="1"/>
+        <UsageCount Value="20"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="../_ppu/uproject.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="6"/>
@@ -601,7 +618,7 @@
         <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="11">
+    <JumpHistory HistoryIndex="19">
       <Position>
         <Filename Value="corelab.lpr"/>
         <Caret Line="94" Column="19" TopLine="87"/>
@@ -649,6 +666,36 @@
       <Position>
         <Filename Value="frmmain.pas"/>
         <Caret Line="3157" Column="14" TopLine="3156"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="2009" Column="45" TopLine="2000"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="2010" Column="45" TopLine="2001"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="2011" Column="45" TopLine="2002"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="2012" Column="45" TopLine="2003"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="2013" Column="45" TopLine="2004"/>
+      </Position>
+      <Position>
+        <Filename Value="frmmain.pas"/>
+        <Caret Line="2015" Column="45" TopLine="2006"/>
+      </Position>
+      <Position>
+        <Filename Value="frmopdict.pas"/>
       </Position>
     </JumpHistory>
     <RunParams>

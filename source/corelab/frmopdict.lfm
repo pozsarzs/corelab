@@ -1,0 +1,152 @@
+object Form20: TForm20
+  Left = 377
+  Height = 319
+  Top = 207
+  Width = 631
+  Caption = 'OpDict'
+  ClientHeight = 319
+  ClientWidth = 631
+  LCLVersion = '4.8.0.0'
+  object Button1: TButton
+    AnchorSideTop.Control = Button2
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Button2
+    AnchorSideBottom.Side = asrBottom
+    Left = 568
+    Height = 25
+    Top = 286
+    Width = 55
+    Anchors = [akTop, akRight, akBottom]
+    AutoSize = True
+    BorderSpacing.Right = 8
+    Cancel = True
+    Caption = '&Close'
+    TabOrder = 0
+  end
+  object Button2: TButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Left = 8
+    Height = 25
+    Top = 286
+    Width = 97
+    Anchors = [akLeft, akBottom]
+    AutoSize = True
+    BorderSpacing.Around = 8
+    Caption = 'Copy &opcode'
+    TabOrder = 1
+  end
+  object Bevel1: TBevel
+    AnchorSideLeft.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Button2
+    Left = 8
+    Height = 4
+    Top = 274
+    Width = 615
+    Anchors = [akLeft, akRight, akBottom]
+    BorderSpacing.Around = 8
+    Shape = bsBottomLine
+  end
+  object EditButton1: TEditButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 8
+    Height = 23
+    Hint = 'Search in log records'
+    Top = 8
+    Width = 615
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Around = 8
+    ButtonWidth = 23
+    Images = Form1.ImageList1
+    ImageIndex = 27
+    MaxLength = 0
+    NumGlyphs = 1
+    ParentShowHint = False
+    PasswordChar = #0
+    ShowHint = True
+    TabOrder = 2
+  end
+  object Button3: TButton
+    AnchorSideLeft.Control = Button2
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = Button2
+    AnchorSideBottom.Control = Button2
+    AnchorSideBottom.Side = asrBottom
+    Left = 113
+    Height = 25
+    Top = 286
+    Width = 115
+    Anchors = [akTop, akLeft, akBottom]
+    AutoSize = True
+    BorderSpacing.Left = 8
+    Caption = 'Copy &mnemonic'
+    TabOrder = 3
+  end
+  object DrawGrid1: TDrawGrid
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = EditButton1
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Bevel1
+    Left = 8
+    Height = 227
+    Top = 39
+    Width = 615
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    BorderSpacing.Around = 8
+    ColCount = 6
+    Columns = <    
+      item
+        Title.Alignment = taCenter
+        Title.Caption = 'Opcode'
+        Width = 80
+      end    
+      item
+        Title.Alignment = taCenter
+        Title.Caption = 'Mnemonic'
+        Width = 150
+      end    
+      item
+        Title.Alignment = taCenter
+        Title.Caption = 'Size'
+        Width = 40
+      end    
+      item
+        Title.Alignment = taCenter
+        Title.Caption = 'Cycles'
+        Width = 50
+      end    
+      item
+        Title.Alignment = taCenter
+        Title.Caption = 'Flags'
+        Width = 40
+      end    
+      item
+        Title.Alignment = taCenter
+        Title.Caption = 'Description'
+        Width = 250
+      end>
+    ExtendedSelect = False
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goColSizing, goRowSelect, goSmoothScroll]
+    RowCount = 1
+    TabOrder = 4
+    ColWidths = (
+      80
+      150
+      40
+      50
+      40
+      250
+    )
+  end
+end

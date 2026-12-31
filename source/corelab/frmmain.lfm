@@ -1104,6 +1104,22 @@ object Form1: TForm1
         Action = VShowIOPanel
       end
     end
+    object MenuItem76: TMenuItem
+      Caption = '&Edit'
+      object MenuItem77: TMenuItem
+        Caption = 'Show Op&Dict...'
+        OnClick = MenuItem77Click
+      end
+      object MenuItem78: TMenuItem
+        Caption = 'Show HexEditor...'
+      end
+      object Separator25: TMenuItem
+        Caption = '-'
+      end
+      object MenuItem79: TMenuItem
+        Caption = 'Show S&criptEditor'
+      end
+    end
     object MenuItem3: TMenuItem
       Caption = '&Processor'
       object MenuItem47: TMenuItem
