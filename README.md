@@ -77,12 +77,21 @@ Experimental base components:
 ### Release history  
 
 <details>
- <summary><i>v0.1.0-alpha1 - Feature Freeze Pre-release</i></summary>
- This is the first developer test release. The program is functional, but it
- is not yet ready for general use. This release is intended to test the build
- process, operation, packaging, and installation in all supported environments.
- It will also help identify errors in the documentation and other project files.
- Only the source package will be released.<br>
+  <summary><i>v0.1.0 - "Opcode Odyssey" Release</i></summary>
+  This is the first (non-stable) release of the framework. Minor improvements
+  have been made to the GUI to ensure a consistent appearance across different
+  OS, and the packaging files have been refined.<br>
+</details>
+<details>
+  <summary><i>v0.1.0-alpha2 - "Code Polish" Pre-release</i></summary>
+  AI-assisted code review and documentation improvements have been completed.
+  The `bus-core.pas` unit has also been extended with a 16-bit MPI interface,
+  which is not yet in use.<br>
+</details>
+<details>
+  <summary><i>v0.1.0-alpha1 - "Feature Freeze" Pre-release</i></summary>
+  It’s done. From this point on, there will only be bug fixes until the v0.1.0
+  release.<br>
 </details>
 
 ## II. Features
@@ -413,8 +422,8 @@ Registers can store strings and double-word values.
 |SHRL       |Show RunLogger window.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
 |SHR        |Shift target bits right by count in-place.            |[csScript]               |[omScript]               |
 |SHRV       |Show RegViewer window.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
-|SHSC       |Show ScriptConsole window.                            |[csCommandLine, csScript]|[omScript]|
-|SHSE       |Show ScriptEditor window.                             |[csCommandLine, csScript]|[omScript]|
+|SHSC       |Show ScriptConsole window.                            |[csCommandLine, csScript]|[omScript]               |
+|SHSE       |Show ScriptEditor window.                             |[csCommandLine, csScript]|[omScript]               |
 |STEP       |Run simulation step-by-step.                          |[csCommandLine, csScript]|[omInteractive, omScript]|
 |STOP       |Stop simulation.                                      |[csCommandLine, csScript]|[omInteractive, omScript]|
 |STSC       |Stop script.                                          |[csCommandLine]          |[omScript]               |
