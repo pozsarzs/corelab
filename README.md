@@ -79,20 +79,59 @@ The third release is planned to include the following changes:
 ### Plugin API version history
 
 <details>
-  <summary><i>v2 - ??</i></summary>
-  -  Bus types: `btStandard`, `btMCS4`.<br>
-  -  New exported function: `memory_set_target_port`.
+  <summary><i>v3 - Added Soviet MPI support</i></summary>
+  <ul>
+    <li>Introduced in: v0.2.0.</li>
+    <li>Bus types: <code>btStandard</code>, <code>btMPI</code>, <code>btMCS4</code>.</li>
+    <li>New bus interface:
+      <ul>
+        <li><code>IMPIBus</code>: <code>ReadByte</code>, <code>WriteByte</code>,
+            <code>ReadWord</code>, <code>WriteWord</code>.</li>
+      </ul>
+    </li>
+    <li>New exported function: <code>plugin_getapiversion</code>.</li>
+  </ul>
 </details>
 <details>
-  <summary><i>v1 - ??</i></summary>
-  -  Bus type: `btStandard`.<br>
-  -  Exported functions:
-     - `cpu_create`, `cpu_destroy`, `cpu_loadstate`, `cpu_savestate`.
-     - `ioport_create`, `ioport_destroy`, `ioport_setinthandler`,
-       `ioport_loadstate`, `ioport_savestate`, `ioport_createpanel`, `ioport_freepanel`,
-       `ioport_showpanel`, `ioport_hidepanel`, `ioport_renamepanel`, `ioport_resizepanel`,
-       `ioport_movepanel`.
-     - `memory_create`, `memory_destroy`, `memory_loadstate`, `memory_savestate`.
+  <summary><i>v2 - Added Intel MCS-4 support</i></summary>
+  <ul>
+    <li>Introduced in: v0.1.0-alpha1.</li>
+    <li>Bus types: <code>btStandard</code>, <code>btMCS4</code>.</li>
+    <li>New bus interface:
+      <ul>
+        <li><code>IMCS4Bus</code>: <code>SendSRC</code>, <code>ReadRAM</code>,
+            <code>WriteRAM</code>, <code>ReadRAMStatus</code>, <code>WriteRAMStatus</code>,
+            <code>WriteRAMIOPort</code>, <code>ReadROM</code>, <code>ReadROMIOPort</code>,
+            <code>WriteROMIOPort</code>.</li>
+      </ul>
+    </li>
+    <li>New exported function: <code>memory_set_target_port</code>.</li>
+  </ul>
+</details>
+<details>
+  <summary><i>v1 - Base version</i></summary>
+  <ul>
+    <li>Introduced in: v0.1.0-alpha1.</li>
+    <li>Bus type:<i>btStandard</i>.</li>
+    <li>Bus interface:
+      <ul>
+        <li><code>IStandardBus</code>: <code>ReadMemory</code>, <code>WriteMemory</code>,
+            <code>ReadPort</code>, <code>WritePort</code>.</li>
+      </ul>
+    </li>
+    <li>Exported functions:
+      <ul>
+        <li><i>cpu_create</i>, <i>cpu_destroy</i>, <i>cpu_loadstate</i>,
+            <i>cpu_savestate</i>.</li>
+        <li><i>ioport_create</i>, <i>ioport_destroy</i>, <i>ioport_setinthandler</i>, 
+            <i>ioport_loadstate</i>, <i>ioport_savestate</i>, <i>ioport_createpanel</i>,
+            <i>ioport_freepanel</i>, <i>ioport_showpanel</i>, <i>ioport_hidepanel</i>,
+            <i>ioport_renamepanel</i>, <i>ioport_resizepanel</i>, <i>ioport_movepanel</i>.</li>
+        <li><i>memory_create</i>, <i>memory_destroy</i>, <i>memory_loadstate</i>,
+             <i>memory_savestate</i>.</li>
+      </ul>
+    </li>
+  </ul>
 </details>
 
 ## II. Features
@@ -103,7 +142,7 @@ The third release is planned to include the following changes:
 |--------------------------|-------------------------------------------------------------------------------------|
 |**Project type**          |Functional processor simulator                                                       |
 |**Current version**       |v0.2.0                                                                               |
-|**Current API version**   |v2                                                                                   |
+|**Current API version**   |v3                                                                                   |
 |**License**               |EUPL v1.2                                                                            |
 |**Language**              |en, hu                                                                               |
 |**Architecture**          |i586, amd64, armhf                                                                   |
