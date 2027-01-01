@@ -1,5 +1,14 @@
 ## Plugins
 
+Starting with version 0.2, an API compatibility check has been introduced. If
+the appropriate exported function (`plugin_getapiversion`) is not implemented
+(because the module is older), the module in question will be considered
+compatible with version 1.
+
+If the version number of the extension and/or the API differs from the default,
+this must be overridden in the constructor using the constants declared as
+`{$DEFINE VERSION := 'x.y.z'}` and/or `{$DEFINE APPVERSION := n}`.
+
 |Filename                    |Base, parent            |Class             |Description            |
 |----------------------------|------------------------|------------------|-----------------------|
 |*cpu_4004.pas*              |`TCPU`                  |`T4004CPU`        |Intel 4004 uP          |
@@ -44,4 +53,3 @@
 |*memory_4001rom.pas*        |`TMemory`               |`T4001ROM`        |Intel 4001 ROM chip    |
 |*memory_4002ram.pas*        |`TMemory`               |`T4002RAM`        |Intel 4002 RAM chip    |
 |*memory_standard.pas*       |`TMemory`               |`TStandardMemory` |Standard RAM/ROM       |
-

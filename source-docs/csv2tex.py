@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # +----------------------------------------------------------------------------+
-# | CoreLAB v0.2 - Modular Processor Simulation Framework                      |
-# | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>                  |
+# | CoreLAB - Modular Processor Simulation Framework                           |
+# | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
 # | csv2tex                                                                    |
 # | Convert CoreLAB cpu_*.csv(.gz) files to standalone LaTeX tables.           |
 # +----------------------------------------------------------------------------+

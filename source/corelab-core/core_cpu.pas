@@ -86,6 +86,7 @@ type
     FModname:           PChar;
     FDescription:       PChar;                              // Short description
     FVersion:           TSemanticVersion;                      // Module version
+    FAPIVersion:        Byte;                                     // API version
     // CPU features
     FAddressWidth:      Byte;                       // Address bus width in bits
     FArchitecture:      TArchitecture;                   // Type of architecture
@@ -252,7 +253,8 @@ begin
     Major := 0;
     Minor := 1;
     Patch := 0;
-  end; 
+  end;
+  FAPIVersion := 1;
 end;
 
 // DESTROY TCPU INSTANCE

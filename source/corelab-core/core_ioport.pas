@@ -41,6 +41,7 @@ type
   TIOPort = class
   protected
     FAddressRangeSize: DWord;                              // Address range size
+    FAPIVersion:       Byte;                                      // API version
     FBaseAddress:      DWord;                                    // Base address
     FBusType:          TBusType;                           // Type of system bus
     FDataInMode:       TLineMode;                   // Decoding input data lines
@@ -167,6 +168,7 @@ begin
     Minor := 1;
     Patch := 0;
   end; 
+  FAPIVersion := 1;
 end;
 
 // DESTROY TIOPORT INSTANCE

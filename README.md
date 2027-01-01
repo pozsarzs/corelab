@@ -45,7 +45,7 @@ main objectives:
 
 _v0.3.0_
 The third release is planned to include the following changes:
-- [ ] 16-bit Standard bus interface methods,
+- [ ] 16-bit standard bus interface,
 - [ ] Intel 8086 processor class and plugin (16 bit Von Neumann, little-endian),
 - [ ] Intel 8088 processor class and plugin (16 bit Von Neumann, little-endian).
 
@@ -53,9 +53,7 @@ The third release is planned to include the following changes:
 
 <details>
   <summary><i>v0.2.0 - "..." Release</i></summary>
-  ...
-  The `core_bus.pas` unit has also been extended with a 16-bit standard bus
-  interface, which is not yet in use.
+  Starting with this version, an API compatibility check has been introduced.
   ...
 </details>
 <details>
@@ -79,11 +77,11 @@ The third release is planned to include the following changes:
 ### Plugin API version history
 
 <details>
-  <summary><i>v3 - Added Soviet MPI support</i></summary>
+  <summary><i>v2 - Added Soviet MPI support</i></summary>
   <ul>
     <li>Introduced in: v0.2.0.</li>
-    <li>Bus types: <code>btStandard</code>, <code>btMPI</code>, <code>btMCS4</code>.</li>
-    <li>New bus interface:
+    <li>Bus types: <code>btStandard</code>, <code>btMCS4</code>, <code>btMPI</code>.</li>
+    <li>New bus interface methods:
       <ul>
         <li><code>IMPIBus</code>: <code>ReadByte</code>, <code>WriteByte</code>,
             <code>ReadWord</code>, <code>WriteWord</code>.</li>
@@ -93,42 +91,33 @@ The third release is planned to include the following changes:
   </ul>
 </details>
 <details>
-  <summary><i>v2 - Added Intel MCS-4 support</i></summary>
+  <summary><i>v1 - Base version</i></summary>
   <ul>
     <li>Introduced in: v0.1.0-alpha1.</li>
     <li>Bus types: <code>btStandard</code>, <code>btMCS4</code>.</li>
-    <li>New bus interface:
+    <li>Bus interface methods:
       <ul>
+        <li><code>IStandardBus</code>: <code>ReadMemory</code>, <code>WriteMemory</code>,
+            <code>ReadPort</code>, <code>WritePort</code>.</li>
         <li><code>IMCS4Bus</code>: <code>SendSRC</code>, <code>ReadRAM</code>,
             <code>WriteRAM</code>, <code>ReadRAMStatus</code>, <code>WriteRAMStatus</code>,
             <code>WriteRAMIOPort</code>, <code>ReadROM</code>, <code>ReadROMIOPort</code>,
             <code>WriteROMIOPort</code>.</li>
       </ul>
     </li>
-    <li>New exported function: <code>memory_set_target_port</code>.</li>
-  </ul>
-</details>
-<details>
-  <summary><i>v1 - Base version</i></summary>
-  <ul>
-    <li>Introduced in: v0.1.0-alpha1.</li>
-    <li>Bus type:<i>btStandard</i>.</li>
-    <li>Bus interface:
-      <ul>
-        <li><code>IStandardBus</code>: <code>ReadMemory</code>, <code>WriteMemory</code>,
-            <code>ReadPort</code>, <code>WritePort</code>.</li>
-      </ul>
-    </li>
     <li>Exported functions:
       <ul>
-        <li><i>cpu_create</i>, <i>cpu_destroy</i>, <i>cpu_loadstate</i>,
-            <i>cpu_savestate</i>.</li>
-        <li><i>ioport_create</i>, <i>ioport_destroy</i>, <i>ioport_setinthandler</i>, 
-            <i>ioport_loadstate</i>, <i>ioport_savestate</i>, <i>ioport_createpanel</i>,
-            <i>ioport_freepanel</i>, <i>ioport_showpanel</i>, <i>ioport_hidepanel</i>,
-            <i>ioport_renamepanel</i>, <i>ioport_resizepanel</i>, <i>ioport_movepanel</i>.</li>
-        <li><i>memory_create</i>, <i>memory_destroy</i>, <i>memory_loadstate</i>,
-             <i>memory_savestate</i>.</li>
+        <li><code>cpu_create</code>, <code>cpu_destroy</code>,
+            <code>cpu_loadstate</code>, <code>cpu_savestate</code>.</li>
+        <li><code>ioport_create</code>, <code>ioport_destroy</code>,
+            <code>ioport_setinthandler</code>, <code>ioport_loadstate</code>,
+            <code>ioport_savestate</code>, <code>ioport_createpanel</code>,
+            <code>ioport_freepanel</code>, <code>ioport_showpanel</code>,
+            <code>ioport_hidepanel</code>, <code>ioport_renamepanel</code>,
+            <code>ioport_resizepanel</code>, <code>ioport_movepanel</code>.</li>
+        <li><code>memory_create</code>, <code>memory_destroy</code>,
+            <code>memory_loadstate</code>, <code>memory_savestate</code>,
+            <code>memory_set_target_port</code>.</li>
       </ul>
     </li>
   </ul>

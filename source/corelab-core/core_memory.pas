@@ -41,6 +41,7 @@ type
   TMemory = class
   protected
     FAddressRangeSize: DWord;                              // Address range size
+    FAPIVersion:       Byte;                                      // API version
     FBaseAddress:      DWord;                                    // Base address
     FBusType:          TBusType;                           // Type of system bus
     FDescription:      PChar;                               // Short description
@@ -162,6 +163,7 @@ begin
     Minor := 1;
     Patch := 0;
   end; 
+  FAPIVersion := 1;
   Reset;
 end;
 

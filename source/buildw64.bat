@@ -1,6 +1,6 @@
 @echo off
-rem CoreLAB v0.2 - Modular Processor Simulation Framework
-rem Copyright (C) 2026-2027 Pozsar Zsolt pozsarzs@gmail.com
+rem CoreLAB - Modular Processor Simulation Framework
+rem Copyright (C) 2026 Pozsar Zsolt pozsarzs@gmail.com
 rem buildwin64.bat
 rem Build program for 64 bit Windows
 

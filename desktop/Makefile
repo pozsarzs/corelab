@@ -1,5 +1,5 @@
 # +----------------------------------------------------------------------------+
-# | CoreLAB v0.2 - Modular Processor Simulation Framework                      |
+# | CoreLAB - Modular Processor Simulation Framework                           |
 # | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
 # | Makefile                                                                   |
 # | Makefile for many files of the same type                                   |

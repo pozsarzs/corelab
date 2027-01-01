@@ -1,7 +1,7 @@
 #!/bin/bash
 # +----------------------------------------------------------------------------+
-# | CoreLAB v0.2 - Modular Processor Simulation Framework                      |
-# | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>                  |
+# | CoreLAB - Modular Processor Simulation Framework                           |
+# | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                       |
 # | bin2hex                                                                    |
 # | Convert binary file to Intel hexa                                          |
 # +----------------------------------------------------------------------------+

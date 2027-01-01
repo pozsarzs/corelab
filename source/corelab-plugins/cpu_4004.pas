@@ -111,6 +111,7 @@ begin
   FModname := '4004';
   FBusType := btMCS4;
   FDescription := 'Intel 4004 microprocessor';
+  FAPIVersion := APIVERSION;
   // CPU features
   FArchitecture := arHarvard;                            // Type of architecture
   FAddressWidth := 12;                              // Address bus width in bits

@@ -57,6 +57,49 @@ if test "$lclunits" == "no"; then AC_MSG_ERROR(LCL unit files not found!); fi
 AC_CHECK_FILE(document/VERSION, , AC_MSG_ERROR(VERSION file not found!))
 version=$(sed -n '1p' document/VERSION)
 
+dnl -- COLLECT ALL VERSION INFORMATION TO document/ALLVERSION --
+OUT_FILE="document/ALLVERSION"
+: > "$OUT_FILE"
+printf '%-28s %-10s %s\n' "name" "version" "API" >> "$OUT_FILE"
+
+AC_MSG_NOTICE([Collecting application versions...])
+PROJECT_DIR="source"
+PROJECTS="clioport clmemory clprocessor corelab"
+for f in $PROJECTS; do
+  pf="$PROJECT_DIR/$f/$f.lpr"
+  test -f "$pf" || continue
+  prg=$(sed -n "s/^ *program  *\([[^; ]]*\);.*/\1/p" "$pf" | head -n 1)
+  ver=$(sed -n "s/.*PRGVERS *= *'\([[^']]*\)'.*/\1/p" "$pf" | head -n 1)
+  api=$(sed -n "s/.*APIVERS *= *'*\([[^'; ]]*\)'*.*/\1/p" "$pf" | head -n 1)
+  if test -n "$prg"; then
+    printf '%-28s %-10s %s\n' "${prg}.lpr" "$ver" "$api" >> "$OUT_FILE"
+  fi
+done
+
+AC_MSG_NOTICE([Collecting script versions...])
+SCRIPT_DIR="script"
+SCRIPTS="opdict.in"
+for f in $SCRIPTS; do
+  pf="$SCRIPT_DIR/$f"
+  test -f "$pf" || continue
+  ver=$(sed -n "s/.*PRGVERS *= *[['\"]]\([[^'\"]]*\)[['\"]].*/\1/p" "$pf" | head -n 1)
+  printf '%-28s %-10s \n' "$f" "$ver" >> "$OUT_FILE"
+done
+
+AC_MSG_NOTICE([Collecting plugin versions...])
+PLUGIN_DIR="$srcdir/source/corelab-plugins"
+for f in "$PLUGIN_DIR"/*.pas; do
+  test -f "$f" || continue
+  lib=$(sed -n "s/^ *library  *\([[^; ]]*\);.*/\1/p" "$f" | head -n 1)
+  ver=$(sed -n "s/.*{\$DEFINE VERSION *:= *'\([[^']]*\)'.*/\1/p" "$f" | head -n 1)
+  api=$(sed -n "s/.*{\$DEFINE APIVERSION *:= *\([[^} ]]*\).*/\1/p" "$f" | head -n 1)
+  if test -z "$ver"; then ver=0.1.0; fi
+  if test -z "$api"; then api=1; fi
+  if test -n "$lib"; then
+    printf '%-28s %-10s %s\n' "${lib}.pas" "$ver" "$api" >> "$OUT_FILE"
+  fi
+done
+
 AC_CHECK_FILE(document/copyright, , AC_MSG_ERROR(copyright file not found!))
 copyright=`cat document/copyright`
 

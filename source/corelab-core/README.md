@@ -1,10 +1,12 @@
 ## Base classes
 
+The three base classes contain the default module and API version numbers (0.1.0 and 1).
+
 |Filename           |Base, parent|Class             |Description                                        |
 |-------------------|------------|------------------|-------------------------------------------------|
-|*core_bus.pas*     |            |`IStandardBus`    |Standard system bus and Intel 400x compatible bus|
-|                   |            |`IMCS4Bus`        |Standard system bus and Intel 400x compatible bus|
-|                   |            |`IMPIBus`         |Магистраль параллельного интерфейса|
+|*core_bus.pas*     |            |`IStandardBus`    |Standard system bus                              |
+|                   |            |`IMCS4Bus`        |Intel 400x compatible bus                        |
+|                   |            |`IMPIBus`         |Soviet MPI bus                                   |
 |*core_cpu.pas*     |            |`TCPU`            |Processor abstraction module                     |
 |*core_display.pas* |            |`TDisplay`        |Display abstraction module                       |
 |*core_gioport.pas* |`TIOPort`   |`TGIOPort`        |Graphical I/O device abstraction module          |

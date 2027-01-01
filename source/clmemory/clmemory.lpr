@@ -21,7 +21,8 @@ const
   PRGHOME = 'https://pozsarzs.github.io/corelab';
   AUTMAIL = 'pozsarzs@gmail.com';
   PRGNAME = 'CLMemory';
-  PRGVERS = '0.1';
+  PRGVERS = '0.1.0';
+  APIVERS = '1';
   PARAMS: array[1..4, 1..3] of string =
     (
     ('-h', '--help', 'show help'),
@@ -93,6 +94,7 @@ var
   {$ENDIF}
 begin
   Message := PRGNAME + ' v' + PRGVERS + ' * ' + MSG01 + LineEnding;
+  Message := Message + 'API: v' + APIVERS + LineEnding;
   Message := Message + PRGCOPY + '<' + PRGHOME + '>' + LineEnding + LineEnding;
   Message := Message +  MSG02 + {$I %DATE%} + ' ' + {$I %TIME%} + LineEnding;
   if Length(Username) > 0 then
