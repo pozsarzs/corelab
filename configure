@@ -619,7 +619,6 @@ LIBOBJS
 version
 vardir
 os
-libversion
 lib
 lhelp
 lclunits
@@ -1976,7 +1975,6 @@ test -n "$target_alias" &&
     NONENONEs,x,x, &&
   program_prefix=${target_alias}-
 
-
 # Extract the first word of "ln", so it can be a program name with args.
 set dummy ln; ac_word=$2
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
@@ -2657,7 +2655,6 @@ else $as_nop
 fi
 
 version=$(sed -n '1p' document/VERSION)
-libversion=$(sed -n '2p' document/VERSION)
 
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for document/copyright" >&5
 printf %s "checking for document/copyright... " >&6; }
@@ -2698,7 +2695,6 @@ if test "$stagedir" != ""; then mandir="$prefix/man"; fi
 if (test "$app" = "") || (test $app != "no"); then app="yes"; fi
 if (test "$lib" = "") || (test $lib != "no"); then lib="yes"; fi
 if (test "$lhelp" = "") || (test $lhelp != "no"); then lhelp="yes"; fi
-
 
 
 
@@ -3887,7 +3883,6 @@ fi
 echo "
 Summary:
   application version       v$version
-  library version           v$libversion
   target op. system         $os
   target processor          $architecture
   target directory          $prefix

@@ -1,0 +1,12 @@
+a
+backup
+core_bus.pas
+core_cpu.pas
+core_display.pas
+core_gioport.pas
+core_ioport.pas
+core_led.pas
+core_mappedio.pas
+core_memory.pas
+core_multiio.pas
+README.md

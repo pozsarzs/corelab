@@ -1,2 +1,7 @@
 0.2.0
-0.2.0
+---
+CLProcessor:	0.1.0	API1
+CLmemory:	0.1.0	API1
+CoreLAB:	0.2.0	API1
+cpu_4004	0.1.0	API1
+...

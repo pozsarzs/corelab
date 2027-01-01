@@ -37,8 +37,8 @@ The following processors are currently supported:
 * Intel 8085 — 8-bit Von Neumann-architecture microprocessor (1976). [Opcode reference](opcode-pages/cpu_8085.pdf)
 * К1801ВМ1 — 16-bit Von Neumann-architecture microprocessor (1981). [Opcode reference](opcode-pages/cpu_k1801vm1.pdf)
 * К1801ВМ2 — 16-bit Von Neumann-architecture microprocessor (1982). [Opcode reference](opcode-pages/cpu_k1801vm2.pdf)
-* Motorola MC6800 — 8-bit Von Neumann-architecture microprocessor (1974). [Opcode reference](opcode-pages/cpu_mc6800.pdf)
 * MOS Technology 6502 — 8-bit Von Neumann-architecture microprocessor (1975). [Opcode reference](opcode-pages/cpu_6502.pdf)
+* Motorola MC6800 — 8-bit Von Neumann-architecture microprocessor (1974). [Opcode reference](opcode-pages/cpu_mc6800.pdf)
 * Zilog Z80 — 8-bit Von Neumann-architecture microprocessor (1976). [Opcode reference](opcode-pages/cpu_z80.pdf)
 
 Printable, tabulated opcode reference sheets are provided as PDF files.

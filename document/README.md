@@ -6,9 +6,10 @@ Copyright (C) 2026-2027 Pozsár Zsolt <pozsarzs@gmail.com>
 
 ## About the software
 
-CoreLAB is an 8-bit microprocessor and microcontroller simulator that combines
+CoreLAB is a modular microprocessor and microcontroller simulator that combines
 academic research, technical interest, and the preservation of classic computing
-architectures.
+architectures. Built on an extensible multi-bus design, it supports 4-bit
+(MCS-4), 8-bit, and 16-bit (MPI) systems.
 
 CoreLAB performs instruction-level simulation rather than emulating complete
 computer systems. It provides a scriptable environment for studying classic

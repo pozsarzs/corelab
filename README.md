@@ -1,7 +1,3 @@
-> [!WARNING]
-> CoreLAB is still under development and is not yet ready for general use.  
->
-
 <img align="left" style="float: left; margin: 0 10px 0 0;" alt="Icon"
   src="desktop/48x48/apps/corelab-orange.png">
 
@@ -9,14 +5,14 @@
 
 **Modular Processor Simulation Framework**
 
-Copyright (C) 2026 Pozsár Zsolt <pozsarzs@gmail.com>  
+Copyright (C) 2026-2027 Pozsár Zsolt <pozsarzs@gmail.com>  
 
 ## I. Introduction and project goals
 
 CoreLAB is an instruction-level simulator for classic microprocessors and
-microcontrollers, with a focus on 8-bit processors. It brings together academic
-work, an interest in early computing, and the goal of making classic processor
-architectures easier to explore. The project has several main objectives:
+microcontrollers. It provides a scriptable environment for studying processor
+architectures and writing low-level programs for them. The project has several
+main objectives:
 
 - **Preserving early computing:** CoreLAB pays tribute to the hardware
     designers and engineers who shaped the early days of computing. By keeping
@@ -47,45 +43,31 @@ architectures easier to explore. The project has several main objectives:
 
 ### Next release and planned new features
 
-_0.2.0_
-The second release is planned to include the following changes:
-
-GUI:
-- [ ] Hex program editor with instant disassembler,
-- [ ] Integrated OpDict (currently accessible only via the Unix-like command line),
-- [ ] System topology viewer,
-- [ ] Saving and restoring the current state of the program and the simulation,
-
-Base components:
-- [ ] General, property-based I/O port assignment across all module types (replacing the btMCS4 memory-only assignment),
-- [ ] Configurable general-purpose I/O interface base class,
-  - [ ] Intel 8255 PPI class and plugin,
-  - [ ] Zilog Z80 PIO class and plugin,
-  - [ ] Motorola MC6821 PIA class and plugin,
-  - [ ] MOS Technology 6520 PIA class and plugin,
-- [ ] Memory-mapped I/O adapter class and plugin,
-- [ ] Motorola MC6800 processor class and plugin (8 bit Neumann, big-endian, memory-mapped I/O),
-- [ ] MOS Technology 6502 processor class and plugin (8 bit Neumann, little-endian, memory-mapped I/O).
-
-Experimental base components:
-- [x] 16-bit data bus in addition to the existing two (Магистраль параллельного интерфейса)
-- [ ] К1801ВМ1 processor class and plugin (16 bit Neumann, little-endian, memory-mapped I/O),
-- [ ] К1801ВМ2 processor class and plugin (16 bit Neumann, little-endian, memory-mapped I/O),
-- [ ] К1801ВП1-033 PIO interface class and plugin,
-- [ ] К1801ВП1-035 PIO interface class and plugin.
+_v0.3.0_
+The third release is planned to include the following changes:
+- [ ] 16-bit Standard bus interface methods,
+- [ ] Intel 8086 processor class and plugin (16 bit Von Neumann, little-endian),
+- [ ] Intel 8088 processor class and plugin (16 bit Von Neumann, little-endian).
 
 ### Release history  
 
 <details>
+  <summary><i>v0.2.0 - "..." Release</i></summary>
+  ...
+  The `core_bus.pas` unit has also been extended with a 16-bit standard bus
+  interface, which is not yet in use.
+  ...
+</details>
+<details>
   <summary><i>v0.1.0 - "Opcode Odyssey" Release</i></summary>
   This is the first (non-stable) release of the framework. Minor improvements
   have been made to the GUI to ensure a consistent appearance across different
-  OS, and the packaging files have been refined.<br>
+  OSs, and the packaging files have been refined.<br>
 </details>
 <details>
   <summary><i>v0.1.0-alpha2 - "Code Polish" Pre-release</i></summary>
   AI-assisted code review and documentation improvements have been completed.
-  The `bus-core.pas` unit has also been extended with a 16-bit MPI interface,
+  The `core_bus.pas` unit has also been extended with a 16-bit MPI interface,
   which is not yet in use.<br>
 </details>
 <details>
@@ -94,6 +76,14 @@ Experimental base components:
   release.<br>
 </details>
 
+### Plugin API version history
+
+|API version|Introduced in|Key changes                                                      |Compatibility          |
+|:---------:|:-----------:|-----------------------------------------------------------------|-----------------------|
+|**v1**     |v0.1.0       |Initial plugin interface (`btStandard` / `IStandardBus`, `btMCS4` / `IMCS4Bus`).|Base version|
+|**v2**     |v0.2.0       |Added `GetAPIVersion` export, `btMPI` (`IMPIBus`), and `btStandard16` placeholder.|Backward-compatible with v1|
+|**v2**     |v0.2.0       |Added `GetAPIVersion` export, `btMPI` (`IMPIBus`), and `btStandard16` placeholder.|Backward-compatible with v1|
+
 ## II. Features
 
 ### General features
@@ -101,7 +91,8 @@ Experimental base components:
 |Features                  |Specification / Description                                                          |
 |--------------------------|-------------------------------------------------------------------------------------|
 |**Project type**          |Functional processor simulator                                                       |
-|**Current version**       |v0.1                                                                                 |
+|**Current version**       |v0.2.0                                                                               |
+|**Current API version**   |v2                                                                                   |
 |**License**               |EUPL v1.2                                                                            |
 |**Language**              |en, hu                                                                               |
 |**Architecture**          |i586, amd64, armhf                                                                   |
@@ -110,12 +101,12 @@ Experimental base components:
 |**Running modes**         |Normal mode or interpreter mode                                                      |
 |**Simulation type**       |Instruction-level operation (not cycle-accurate)                                     |
 |**Supported architecture**|Neumann and Harvard architectures                                                    |
-|**Supported processors**  |4-bit and 8-bit microprocessors and simple microcontrollers                          |
+|**Supported processors**  |4-, 8- and 16-bit microprocessors and simple microcontrollers                        |
 |**Simulation environment**|Configurable memory space and virtual I/O ports or devices                           |
 |**Modular architecture**  |Dynamically loadable CPUs and peripherals                                            |
 |**Script syntax plugins** |For editors using GtkSourceView, MCEdit, Micro, Nano, Notepad++, (Neo)Vim and VS Code|
 
-### Applications
+### Applications and programs
 
 |Name           |Specification / Description                              |
 |---------------|---------------------------------------------------------|
@@ -123,6 +114,7 @@ Experimental base components:
 |**CLIOPort**   |Standard-bus-compatible I/O port and device plugin tester|
 |**CLMemory**   |Standard-bus-compatible memory plugin tester             |
 |**CLProcessor**|Standard-bus-compatible Neumann CPU plugin tester        |
+|**OpDict**     |Command line opcode dictionary                           |
 
 ### Command line utilities
 
@@ -132,7 +124,6 @@ Experimental base components:
 |**hex2bin**|Convert an Intel HEX file to binary      |
 |**lst2asm**|Convert list file to assembly            |
 |**lst2bin**|Convert list file to binary              |
-|**opdict** |Opcode dictionary                        |
 
 ### Integrated modules
 
@@ -140,48 +131,73 @@ Experimental base components:
 |----------------------|-------------------------------------------------------|
 |**Breakpoint Manager**|Manage breakpoints                                     |
 |**BusLogger**         |Log system bus traffic                                 |
+|**HexEditor**         |Hexadecimal program editor with instant disassembler   |
 |**HexViewer**         |Memory viewer component                                |
 |**IntLogger**         |Log interrupt requests                                 |
 |**Module Explorer**   |Manage module instances                                |
+|**OpDict**            |Opcode dictionary                                      |
 |**RegViewer**         |Inspect registers in real time                         |
 |**RunLogger**         |Real-time output of address, machine code, and mnemonic|
 |**ScriptConsole**     |Console for script output                              |
 |**ScriptEditor**      |Built-in editor for control scripts                    |
 |**SysConsole**        |Console for system messages and command-line input     |
+|**Topology Viewer**   |System topology viewer                                 |
 
 ### Plugin modules
 
-|Features                               |Specification / Description                                                                           |
-|---------------------------------------|------------------------------------------------------------------------------------------------------|
-|**Real port redirection**              |Bridges virtual port I/O streams directly to the physical hardware ports of the host machine.         |
-|**Simple console**                     |Basic text-based console for data stream monitoring.                                                  |
-|**Virtual 7-segment display**          |Single and multiplexed 7-segment displays for numeric and basic character output.                     |
-|**Virtual CPU**                        |Processor plugins with custom architectures.                                                          |
-|**Virtual hexadecimal display**        |Single and multiplexed hexadecimal displays mapped to virtual I/O ports.                              |
-|**Virtual LED array and matrix**       |Linear LED bars and dot-matrix displays for visual bit-state and coordinate-based output.             |
-|**Virtual memory (RAM/ROM)**           |Configurable volatile and non-volatile memory blocks with adjustable sizes and address mapping.       |
-|**Virtual pushbutton array and matrix**|Linear and matrix-arranged momentary pushbuttons for binary input.                                    |
-|**Virtual switch array and matrix**    |Linear and matrix-arranged toggle switches that provide persistent binary input through virtual ports.|
+|Features                               |Specification / Description                                                |
+|---------------------------------------|---------------------------------------------------------------------------|
+|**Real port redirection**              |Bridges virtual I/O ports directly to the host's physical ports            |
+|**Simple console**                     |Basic text console for monitoring I/O data streams                         |
+|**Virtual 7-segment display**          |Single and multiplexed 7-segment displays for numeric/character output     |
+|**Virtual CPU**                        |Modular processor plugins supporting multiple architectures                |
+|**Virtual hexadecimal display**        |Single and multiplexed hexadecimal displays for virtual port output        |
+|**Virtual LED array and matrix**       |Linear LED bars and dot-matrix displays for bit-state and coordinate output|
+|**Virtual memory (RAM/ROM)**           |Configurable RAM/ROM blocks with custom size and address mapping           |
+|**Virtual memory-mapped I/O adapter**  |Maps a variable number of I/O devices to memory addresses                  |
+|**Virtual multi I/O adapter**          |Connects a variable number of I/O devices, selected via the `BA+1` register|
+|**Virtual pushbutton array and matrix**|Linear and matrix momentary pushbuttons for binary input                   |
+|**Virtual switch array and matrix**    |Linear and matrix toggle switches for persistent binary input              |
 
 ### Supported chips
 
- - **Intel 4004:** 4-bit Harvard-architecture microprocessor (1971),
-   - **Intel 4001:** 256 Byte ROM with 4 bit I/O port,
-   - **Intel 4002:** 80 x 4 bit RAM with 4 bit output port.
+ - **Intel 4004:** 4-bit Harvard-architecture microprocessor (1971).
+   - **Intel 4001:** 256-byte mask-programmable ROM with 4-bit I/O port (1971).
+   - **Intel 4002:** 80 × 4-bit RAM with 4-bit output port (1971).
  - **Intel 4040:** 4-bit Harvard-architecture microprocessor (1974).
- - **Intel 8008:** 8-bit Neumann-architecture microprocessor (1972).
- - **Intel 8080:** 8-bit Neumann-architecture microprocessor (1974).
- - **Intel 8085:** 8-bit Neumann-architecture microprocessor (1976).
+ - **Intel 8008:** 8-bit Von Neumann-architecture microprocessor (1972).
+ - **Intel 8080:** 8-bit Von Neumann-architecture microprocessor (1974).
+ - **Intel 8085:** 8-bit Von Neumann-architecture microprocessor (1976).
+   - **Intel 8255:** Programmable Peripheral Interface (PPI) (1975).
+ - **К1801ВМ1:** 16-bit Von Neumann-architecture microprocessor (1981).
+ - **К1801ВМ2:** 16-bit Von Neumann-architecture microprocessor (1982).
+   - **К1801ВП1-033:** Multifunctional parallel interface controller (c. 1983).
+ - **MOS Technology 6502:** 8-bit Von Neumann-architecture microprocessor (1975).
+   - **MOS Technology 6520:** Peripheral Interface Adapter (PIA) (1975).
+ - **Motorola MC6800:** 8-bit Von Neumann-architecture microprocessor (1974).
+   - **Motorola MC6820:** Peripheral Interface Adapter (PIA) (1974).
+   - **Motorola MC6821:** Peripheral Interface Adapter (PIA) (1976).
  - **Zilog Z80:** 8-bit Neumann-architecture microprocessor (1976).
+   - **Zilog Z80 PIO:** Parallel Input/Output controller (1976).
 
 ### Eastern European clones by country of manufacture
 
-|Original         |USSR                  |GDR               |
-|-----------------|----------------------|------------------|
-|Intel 8008       |                      |U808, U808D       |
-|Intel 8080, 8080A|КР580ВМ80А, КР580ИК80А|                  |
-|Intel 8085, 8085A|КР1821ВМ85А           |                  |
-|Zilog Z80        |КР1858ВМ1, Т34ВМ1     |U880, UA880, UB880|
+|Original              |USSR                  |GDR               |Other Eastern Bloc                                       |
+|----------------------|----------------------|------------------|---------------------------------------------------------|
+|Intel 8008            |                      |U808, U808D       |                                                         |
+|Intel 8080, 8080A     |КР580ВМ80А, КР580ИК80А|                  |MHB8080A (CSSR), MCY7880 (PL), 8080APC (HU), MMN8080 (RO)|
+|Intel 8085, 8085A     |КР1821ВМ85А           |                  |                                                         |
+|Intel 8255, 8255A     |КР580ВВ55А, К580ИК55  |                  |MHB8255A (CSSR), MCY7855 (PL)                            |
+|*(DEC PDP-11 / Q-Bus)*|К1801ВМ1              |                  |                                                         |
+|*(DEC PDP-11 / Q-Bus)*|К1801ВМ2              |                  |                                                         |
+|*(DEC DRV11 / Q-Bus)* |К1801ВП1-033          |                  |                                                         |
+|MOS Technology 6502   |                      |                  |CM630, CM630P (BG)                                       |
+|MOS Technology 6520   |                      |                  |*(compatible: CM602, BG)*                                |
+|Motorola MC6800       |                      |                  |CM601, CM601P (BG)                                       |
+|Motorola MC6820       |                      |                  |*(compatible: CM602, BG)*                                |
+|Motorola MC6821       |                      |                  |CM602 (BG)                                               |
+|Zilog Z80             |КР1858ВМ1, Т34ВМ1     |U880, UA880, UB880|MMN80CPU (RO)                                            |
+|Zilog Z80 PIO         |                      |U855, UA855, UB855|MMN80PIO (RO)                                            |
 
 ## III. Screenshots
 
@@ -214,8 +230,8 @@ Experimental base components:
  - **Convert - Bin/Oct/Dec/Hex number converter**  
    Unit for Turbo Pascal v3.0  
    Public Domain, Copyright (C) 1993 Tom Wellige  
- - **Fugue Icons**
-   (C) 2013 Yusuke Kamiyamane
+ - **Fugue Icons**  
+   (C) 2013 Yusuke Kamiyamane  
    CCA v3.0
  - **InpOut32 v1.0.07 Driver Interface DLL** [^1]  
    Windows Dynamic Link Library (DLL)  
@@ -381,9 +397,9 @@ Registers can store strings and double-word values.
 |HELP       |Display help overview or detailed usage for a command.|[csCommandLine, csScript]|[omInteractive, omScript]|
 |INC        |Increment RA by 1 in-place.                           |[csScript]               |[omScript]               |
 |INRG       |Check if RA is between min and max.                   |[csScript]               |[omScript]               |
-|JPCA       |Jump to the specified label; if RF/C = true.          |[csScript]               |[omScript]               |
-|JPNC       |Jump to the specified label; if RF/C = false.         |[csScript]               |[omScript]               |
-|JPNZ       |Jump to the specified label; if RF/Z = false.         |[csScript]               |[omScript]               |
+|JPCA       |Jump to the specified label if RF/C = true.           |[csScript]               |[omScript]               |
+|JPNC       |Jump to the specified label if RF/C = false.          |[csScript]               |[omScript]               |
+|JPNZ       |Jump to the specified label if RF/Z = false.          |[csScript]               |[omScript]               |
 |JPZE       |Jump to the specified label if RF/Z = true.           |[csScript]               |[omScript]               |
 |JUMP       |Jump to the specified label.                          |[csScript]               |[omScript]               |
 |LDME       |Load memory content from file.                        |[csCommandLine, csScript]|[omInteractive, omScript]|
@@ -406,14 +422,14 @@ Registers can store strings and double-word values.
 |RSIO       |Reset I/O port or device module.                      |[csCommandLine, csScript]|[omInteractive, omScript]|
 |RSME       |Reset memory module.                                  |[csCommandLine, csScript]|[omInteractive, omScript]|
 |RSPU       |Reset processor module.                               |[csCommandLine, csScript]|[omInteractive, omScript]|
-|RST        |Reset all moduless.                                   |[csCommandLine, csScript]|[omInteractive]          |
+|RST        |Reset all modules.                                    |[csCommandLine, csScript]|[omInteractive]          |
 |RTRN       |Return from subroutine.                               |[csScript]               |[omScript]               |
 |RUN        |Run simulation.                                       |[csCommandLine, csScript]|[omInteractive, omScript]|
 |RUSC       |Run script.                                           |[csCommandLine]          |[omScript]               |
 |RWIO       |Show read/write window.                               |[csCommandLine]          |[omInteractive]          |
 |SESC       |Run script step-by-step.                              |[csCommandLine]          |[omScript]               |
 |SHBL       |Show BusLogger window.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
-|SHBM       |Show BreakPoint Manager window.                       |[csCommandLine]          |[omInteractive, omScript]|
+|SHBM       |Show Breakpoint Manager window.                       |[csCommandLine]          |[omInteractive, omScript]|
 |SHHV       |Show HexViewer window.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
 |SHIL       |Show IntLogger window.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
 |SHIO       |Show I/O device panel.                                |[csCommandLine, csScript]|[omInteractive, omScript]|
@@ -449,7 +465,7 @@ following ways:
   architectures.
 - **Command-line assistance:** Type the help command in the terminal to directly
   access usage guides and command references.
-- Additionally, you can view the manual page from *nix shell.  
+- **Manual page:** Additionally, you can view the manual page from *nix shell.  
 - **Source code documentation:** Detailed developer assistance and documentation
   in the *document* directory of the source package.
 - **Opcode reference sheets:** Printable PDF opcode tables are available for
@@ -484,4 +500,4 @@ suggest new features. See [CONTRIBUTING.md](CONTRIBUTING.md) and
  - [GitHub Page](https://github.com/pozsarzs/corelab)  
  - [GitHub Releases](https://github.com/pozsarzs/corelab/releases)
  
-[^1]: [InpOut32 Github repository](https://github.com/ellysh/InpOut32)
+[^1]: [InpOut32 GitHub repository](https://github.com/ellysh/InpOut32)

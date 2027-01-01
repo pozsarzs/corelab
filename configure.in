@@ -1,15 +1,14 @@
-dnl +------------------------------------------------------------------------+
-dnl | CoreLAB v0.2 - Modular Processor Simulation Framework                  |
-dnl | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>              |
-dnl | configure.in                                                           |
-dnl | Autoconf input file                                                    |
-dnl +------------------------------------------------------------------------+
+dnl +--------------------------------------------------------------------------+
+dnl | CoreLAB - Modular Processor Simulation Framework                         |
+dnl | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>                |
+dnl | configure.in                                                             |
+dnl | Autoconf input file                                                      |
+dnl +--------------------------------------------------------------------------+
 
 AC_INIT
 AC_CONFIG_SRCDIR([source/corelab/])
 AC_CONFIG_AUX_DIR(autoconf)
 AC_CANONICAL_TARGET
-
 
 dnl -- SEARCH PROGRAMS --
 AC_PATH_PROG(ln, ln, no)
@@ -57,7 +56,6 @@ if test "$lclunits" == "no"; then AC_MSG_ERROR(LCL unit files not found!); fi
 
 AC_CHECK_FILE(document/VERSION, , AC_MSG_ERROR(VERSION file not found!))
 version=$(sed -n '1p' document/VERSION)
-libversion=$(sed -n '2p' document/VERSION)
 
 AC_CHECK_FILE(document/copyright, , AC_MSG_ERROR(copyright file not found!))
 copyright=`cat document/copyright`
@@ -96,7 +94,6 @@ AC_SUBST(lclunits)
 AC_SUBST(lhelp)
 AC_SUBST(lib)
 AC_SUBST(libdir)
-AC_SUBST(libversion)
 AC_SUBST(ln)
 AC_SUBST(make)
 AC_SUBST(man)
@@ -117,7 +114,6 @@ AC_OUTPUT
 echo "
 Summary:
   application version       v$version
-  library version           v$libversion
   target op. system         $os
   target processor          $architecture
   target directory          $prefix
