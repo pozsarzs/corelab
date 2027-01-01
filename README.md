@@ -78,11 +78,22 @@ The third release is planned to include the following changes:
 
 ### Plugin API version history
 
-|API version|Introduced in|Key changes                                                      |Compatibility          |
-|:---------:|:-----------:|-----------------------------------------------------------------|-----------------------|
-|**v1**     |v0.1.0       |Initial plugin interface (`btStandard` / `IStandardBus`, `btMCS4` / `IMCS4Bus`).|Base version|
-|**v2**     |v0.2.0       |Added `GetAPIVersion` export, `btMPI` (`IMPIBus`), and `btStandard16` placeholder.|Backward-compatible with v1|
-|**v2**     |v0.2.0       |Added `GetAPIVersion` export, `btMPI` (`IMPIBus`), and `btStandard16` placeholder.|Backward-compatible with v1|
+<details>
+  <summary><i>v2 - ??</i></summary>
+  -  Bus types: `btStandard`, `btMCS4`.<br>
+  -  New exported function: `memory_set_target_port`.
+</details>
+<details>
+  <summary><i>v1 - ??</i></summary>
+  -  Bus type: `btStandard`.<br>
+  -  Exported functions:
+     - `cpu_create`, `cpu_destroy`, `cpu_loadstate`, `cpu_savestate`.
+     - `ioport_create`, `ioport_destroy`, `ioport_setinthandler`,
+       `ioport_loadstate`, `ioport_savestate`, `ioport_createpanel`, `ioport_freepanel`,
+       `ioport_showpanel`, `ioport_hidepanel`, `ioport_renamepanel`, `ioport_resizepanel`,
+       `ioport_movepanel`.
+     - `memory_create`, `memory_destroy`, `memory_loadstate`, `memory_savestate`.
+</details>
 
 ## II. Features
 
