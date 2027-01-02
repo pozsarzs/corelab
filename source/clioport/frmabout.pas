@@ -1,6 +1,6 @@
 { +--------------------------------------------------------------------------+ }
-{ | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
-{ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
+{ | CoreLab - Modular Processor Simulation Framework                         | }
+{ | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>                | }
 { | frmabout.pas                                                             | }
 { | About form                                                               | }
 { +--------------------------------------------------------------------------+ }
@@ -20,6 +20,7 @@ uses
 type
   { TForm2 }
   TAboutLabels = record
+    APIVersion:  string[3];
     Copyright:   string[32];
     Description: string;
     Email:       string[32];
@@ -69,7 +70,7 @@ begin
   with Labels do
   begin
     Label1.Caption := Name;
-    Label2.Caption := 'v' + Version;
+    Label2.Caption := 'v' + Version + ' (API: v' + APIVersion + ')';
     Label3.Caption := Description;
     Label4.Caption := Copyright;
     Label5.Caption := Homepage;

@@ -1,6 +1,6 @@
 { +--------------------------------------------------------------------------+ }
-{ | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
-{ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
+{ | CoreLab - Modular Processor Simulation Framework                         | }
+{ | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>                | }
 { | clioport.lpr                                                             | }
 { | I/O plugin tester application                                            | }
 { +--------------------------------------------------------------------------+ }
@@ -22,7 +22,7 @@ const
   PRGHOME = 'https://pozsarzs.github.io/corelab';
   AUTMAIL = 'pozsarzs@gmail.com';
   PRGNAME = 'CLIOPort';
-  PRGVERS = '0.1.0';
+  PRGVERS = '0.2.0';
   APIVERS = '1';
   PARAMS: array[1..4, 1..3] of string =
     (
@@ -167,6 +167,7 @@ begin
   RequireDerivedFormResource := True;
   with AboutLabels do
   begin
+    APIVersion := APIVERS;
     Copyright := PRGCOPY;
     Description := MSG01;
     Email := AUTMAIL;
@@ -185,6 +186,7 @@ begin
     CreateForm(TForm4, Form4);
   end;
   Form2.SetAboutLabels(AboutLabels);
+  Form1.AppAPIVersion := StrToInt(APIVERS);
   Form1.PluginDirectory := PluginDir;
   Form1.IgnoreHelp := IgnoreHelp;
   Application.ProcessMessages;

@@ -1,6 +1,6 @@
 { +--------------------------------------------------------------------------+ }
-{ | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
-{ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
+{ | CoreLab - Modular Processor Simulation Framework                         | }
+{ | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>                | }
 { | frmmain.pas                                                              | }
 { | Main form                                                                | }
 { +--------------------------------------------------------------------------+ }
@@ -42,6 +42,7 @@ type
   // direction pairs for data moving procedures
   TOpDirection =       (opPlugin2Var, opVar2List, opList2Var, opVar2Plugin);
   // procedural types pointing to the plugin entry point
+  TGetAPIVersionFunc = function: Byte; CALLTYPE;
   TCreatePortFunc =    function: TIOPort; CALLTYPE;
   TDestroyPortProc =   procedure(APort: TIOPort); CALLTYPE;
   TCreatePanelProc =   procedure(APort: TIOPort); CALLTYPE;
@@ -141,29 +142,32 @@ type
     procedure ValueListEditor2ValidateEntry(Sender: TObject; aCol, aRow: Integer; const OldValue: string; var NewValue: String);
     procedure WriteAByteExecute(Sender: TObject);
   private
-    CurrentPort:      TIOPort;                // created object of TIOPort class
-    LibHandle:        TLibHandle;                 // handle of the loaded module
-    LoadedPlugin:     TPluginAttributes;      // properties of the loaded module
+    CurrentPort:       TIOPort;               // created object of TIOPort class
+    LibHandle:         TLibHandle;                // handle of the loaded module
+    LoadedPlugin:      TPluginAttributes;     // properties of the loaded module
     // pointers to the plugin entry point
-    CreatePort:       TCreatePortFunc;                     // create plugin port
-    DestroyPort:      TDestroyPortProc;                   // destroy plugin port
-    CreatePanel:      TCreatePanelProc;                   // create plugin panel
-    ShowPanel:        TShowPanelProc;                       // show plugin panel
-    HidePanel:        THidePanelProc;                       // hide plugin panel
-    FreePanel:        TFreePanelProc;                    // destroy plugin panel
-    RenamePanel:      TRenamePanelProc;                   // rename plugin panel
-    ResizePanel:      TResizePanelFunc;                   // resize plugin panel
-    MovePanel:        TMovePanelFunc;                       // move plugin panel
-    SetIntHandler:    TSetIntHandlerProc;    // set interrupt callback procedure
-    LoadState:        TLoadStateFunc;                       // load plugin state
-    SaveState:        TSaveStateFunc;                       // save plugin state
+    GetAPIVersion:     TGetAPIVersionFunc;             // get API version number
+    CreatePort:        TCreatePortFunc;                    // create plugin port
+    DestroyPort:       TDestroyPortProc;                  // destroy plugin port
+    CreatePanel:       TCreatePanelProc;                  // create plugin panel
+    ShowPanel:         TShowPanelProc;                      // show plugin panel
+    HidePanel:         THidePanelProc;                      // hide plugin panel
+    FreePanel:         TFreePanelProc;                   // destroy plugin panel
+    RenamePanel:       TRenamePanelProc;                  // rename plugin panel
+    ResizePanel:       TResizePanelFunc;                  // resize plugin panel
+    MovePanel:         TMovePanelFunc;                      // move plugin panel
+    SetIntHandler:     TSetIntHandlerProc;   // set interrupt callback procedure
+    LoadState:         TLoadStateFunc;                      // load plugin state
+    SaveState:         TSaveStateFunc;                      // save plugin state
     // general variables
-    FIgnoreHelp:      Boolean;
-    FLoadCounter:     Integer;
-    FEXEDirectory:    string;
-    FPluginDirectory: string;
-    FSystemLanguage:  string;
-    FUserDirectory:   string;
+    FAppAPIVersion:    Byte;
+    FPluginAPIVersion: Byte;
+    FIgnoreHelp:       Boolean;
+    FLoadCounter:      Integer;
+    FEXEDirectory:     string;
+    FPluginDirectory:  string;
+    FSystemLanguage:   string;
+    FUserDirectory:    string;
     procedure ImpExpProperties(Direction: TOpDirection);
     procedure InterruptHandler(Sender: TIOPort; Vector: Byte);
     procedure RefreshProperties(Direction: TOpDirection);
@@ -172,6 +176,7 @@ type
     procedure SetPluginDirectory(APluginDirectory: string);
     procedure UnloadCurrentPlugin(IsDestroying: Boolean = False);
   public
+    property AppAPIVersion: Byte read FAppAPIVersion write FAppAPIVersion;
     property IgnoreHelp: Boolean read FIgnoreHelp write SetIgnoreHelp;
     property EXEDirectory: string read FEXEDirectory;
     property PluginDirectory: string read FPluginDirectory write SetPluginDirectory;
@@ -199,7 +204,7 @@ resourcestring
   MSG13 = ' %sh read from port %sh.';
   MSG14 = ' %sh write to port %sh.';
   MSG15 = 'Only 8-bit hexadecimal values can be entered (00 - FF)!';
-  MSG16 = 'Caption';
+  MSG16 = 'Incompatible API.';
   MSG17 = 'This is not a graphics plugin.';
   MSG18 = 'Bad or missing help file.';
   MSG19 = 'Missing help viewer.';
@@ -482,6 +487,8 @@ begin
     if not LoadedPlugin.PHasPanel then UnloadLibrary(LibHandle);
     LibHandle := NilHandle;
   end;
+  FPluginAPIVersion := 1;
+  GetAPIVersion := nil;
   CreatePort := nil;
   DestroyPort := nil;
   CreatePanel := nil;
@@ -609,6 +616,18 @@ begin
       Exit;
     end;
     // search exported function and instantiation
+    // check API version
+    Pointer(GetAPIVersion) := GetProcedureAddress(LibHandle, 'plugin_getapiversion');
+    if not Assigned(GetAPIVersion)
+      then FPluginAPIVersion := 1
+      else FPluginAPIVersion := GetAPIVersion();
+    if FPluginAPIVersion > FAppAPIVersion then
+    begin
+      ShowMessage(MSG01 + MSG16);
+      UnloadCurrentPlugin;
+      ResetPluginUI;
+      Exit;
+    end;
     // port
     Pointer(CreatePort) := GetProcedureAddress(LibHandle, 'ioport_create');
     Pointer(DestroyPort) := GetProcedureAddress(LibHandle, 'ioport_destroy');

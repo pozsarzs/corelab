@@ -131,7 +131,7 @@ The third release is planned to include the following changes:
 |--------------------------|-------------------------------------------------------------------------------------|
 |**Project type**          |Functional processor simulator                                                       |
 |**Current version**       |v0.2.0                                                                               |
-|**Current API version**   |v3                                                                                   |
+|**Current API version**   |v2                                                                                   |
 |**License**               |EUPL v1.2                                                                            |
 |**Language**              |en, hu                                                                               |
 |**Architecture**          |i586, amd64, armhf                                                                   |

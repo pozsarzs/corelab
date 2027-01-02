@@ -1,6 +1,6 @@
 { +--------------------------------------------------------------------------+ }
-{ | CoreLab v0.1 - Modular Processor Simulation Framework                    | }
-{ | Copyright (C) 2026 Pozsar Zsolt <pozsarzs@gmail.com>                     | }
+{ | CoreLab - Modular Processor Simulation Framework                         | }
+{ | Copyright (C) 2026-2027 Pozsar Zsolt <pozsarzs@gmail.com>                | }
 { | frmsizepos.pas                                                           | }
 { | Set panel size and position form                                         | }
 { +--------------------------------------------------------------------------+ }
