@@ -1,5 +1,5 @@
 name                         version    API
-clioport.lpr                 0.1.0      1
+clioport.lpr                 0.2.0      1
 clmemory.lpr                 0.1.0      1
 clprocessor.lpr              0.1.0      1
 corelab.lpr                  0.1.0      1

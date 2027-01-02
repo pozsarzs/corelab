@@ -18,7 +18,7 @@ uses
   LHelpControlPkg, ModLCLTranslator, StdCtrls, SysUtils, frmabout, frmmain,
   frmcaption, frmsizepos;
 const
-  PRGCOPY = 'Copyright (C) 2026 Pozsar Zsolt';
+  PRGCOPY = 'Copyright (C) 2026-2027 Pozsar Zsolt';
   PRGHOME = 'https://pozsarzs.github.io/corelab';
   AUTMAIL = 'pozsarzs@gmail.com';
   PRGNAME = 'CLIOPort';
@@ -96,7 +96,7 @@ var
 begin
   Message := PRGNAME + ' v' + PRGVERS + ' * ' + MSG01 + LineEnding;
   Message := Message + 'API: v' + APIVERS + LineEnding;
-  Message := Message + PRGCOPY + '<' + PRGHOME + '>' + LineEnding + LineEnding;
+  Message := Message + PRGCOPY + ' <' + PRGHOME + '>' + LineEnding + LineEnding;
   Message := Message +  MSG02 + {$I %DATE%} + ' ' + {$I %TIME%} + LineEnding;
   if Length(Username) > 0 then
   begin

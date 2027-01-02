@@ -21,7 +21,7 @@ type
   { TForm2 }
   TAboutLabels = record
     APIVersion:  string[3];
-    Copyright:   string[32];
+    Copyright:   string[64];
     Description: string;
     Email:       string[32];
     Homepage:    string[64];

@@ -38,6 +38,7 @@ type
     PReadBackOutput:   Boolean;         // output port with read-back capability
     PSelMode:          TLineMode;              // decoding matrix selector lines
     PSelNegation:      Boolean;              // negation of matrix selector bits
+    PVersion:          string;                                 // module version
   end;
   // direction pairs for data moving procedures
   TOpDirection =       (opPlugin2Var, opVar2List, opList2Var, opVar2Plugin);
@@ -204,7 +205,7 @@ resourcestring
   MSG13 = ' %sh read from port %sh.';
   MSG14 = ' %sh write to port %sh.';
   MSG15 = 'Only 8-bit hexadecimal values can be entered (00 - FF)!';
-  MSG16 = 'Incompatible API.';
+  MSG16 = 'Incompatible API (plugin: v%s - host: v%s).';
   MSG17 = 'This is not a graphics plugin.';
   MSG18 = 'Bad or missing help file.';
   MSG19 = 'Missing help viewer.';
@@ -253,6 +254,7 @@ begin
       PReadBackOutput := CurrentPort.ReadBackOutput;
       PSelMode := CurrentPort.SelMode;
       PSelNegation := CurrentPort.SelNegation;
+      PVersion := CurrentPort.Version.ToString;
     end;
   end;
   // export from variables to plugin
@@ -297,8 +299,10 @@ begin
       ItemProps['Modname'].ReadOnly := True;
       InsertRow('Description', LoadedPlugin.PDescription, True);
       ItemProps['Description'].ReadOnly := True;
-      InsertRow('Int. vector (Hex)', IntToHex(LoadedPlugin.PIntVector, 2), True);
-      ItemProps['Int. vector (Hex)'].ReadOnly := True;
+      InsertRow('Version', LoadedPlugin.PVersion, True);
+      ItemProps['Version'].ReadOnly := True;
+      InsertRow('API version', FPluginAPIVersion.ToString, True);
+      ItemProps['API version'].ReadOnly := True;
       InsertRow('HasPanel', BoolToStr(LoadedPlugin.PHasPanel, 'True', 'False'), True);
       ItemProps['HasPanel'].ReadOnly := True;
       InsertRow('Enabled', BoolToStr(LoadedPlugin.PEnabled, 'True', 'False'), True);
@@ -358,6 +362,8 @@ begin
         PickList.CommaText := 'True,False';
         ReadOnly := True;
       end;
+      InsertRow('Int. vector (Hex)', IntToHex(LoadedPlugin.PIntVector, 2), True);
+      ItemProps['Int. vector (Hex)'].ReadOnly := True;
       AutoSizeColumn(0);
       Row := 1;
     end;
@@ -621,9 +627,9 @@ begin
     if not Assigned(GetAPIVersion)
       then FPluginAPIVersion := 1
       else FPluginAPIVersion := GetAPIVersion();
-    if FPluginAPIVersion > FAppAPIVersion then
+    if (FPluginAPIVersion < 1) or (FPluginAPIVersion > FAppAPIVersion) then
     begin
-      ShowMessage(MSG01 + MSG16);
+      ShowMessage(MSG01 + Format(MSG16, [IntToStr(FPluginAPIVersion), IntToStr(FAppAPIVersion)]));
       UnloadCurrentPlugin;
       ResetPluginUI;
       Exit;
@@ -917,11 +923,11 @@ var
   DLLDir:      string;
   DLLFound:    TSearchRec;
   DLLMenuItem: TMenuItem;
-  s:           string;
   UsualDirs:   TStringList;
 begin
   UnloadCurrentPlugin;
   // general
+  FAppAPIVersion := 1;
   FIgnoreHelp := False;
   FLoadCounter := 0;
   FEXEDirectory := GetExeDir;

@@ -15,7 +15,8 @@ fpcargs = -T$(os) \
           -MObjFPC \
           -Scgi \
           -O1 \
-          -v0 \
+          -ve \
+          -vm6058 \
           -Fi../_inc \
           -Fu. \
           -Fu../_ext/* \

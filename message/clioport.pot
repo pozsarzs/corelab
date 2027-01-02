@@ -114,9 +114,8 @@ msgstr ""
 msgid "Only 8-bit hexadecimal values can be entered (00 - FF)!"
 msgstr ""
 
-#: frmmain.msg16
-msgctxt "frmmain.msg16"
-msgid "Caption"
+#: frmmain:msg16
+msgid "Incompatible API (plugin: v%s - host: v%s)."
 msgstr ""
 
 #: frmmain.msg17

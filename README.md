@@ -53,7 +53,12 @@ The third release is planned to include the following changes:
 
 <details>
   <summary><i>v0.2.0 - "..." Release</i></summary>
-  Starting with this version, an API compatibility check has been introduced.
+  From this version onwards, the version numbers of the components diverge:
+  the project version number matches that of the CoreLAB application, while
+  the version numbers for CLIOPort, CLProcessor, CLMemory, OpDict, and the
+  plugins are updated based on their respective development progress.<br>
+  Furthermore, an API compatibility check has been introduced, which applies
+  to all applications and plugins.<br>
   ...
 </details>
 <details>

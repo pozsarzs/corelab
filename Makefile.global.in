@@ -51,6 +51,7 @@ fpcargs		= -T@os@ \
                   -Scgi \
                   -O1 \
                   -ve \
+                  -vm6058 \
                   -Fi../_inc/ \
                   -Fi../_inc/* \
                   -Fi../corelab-parts/ \

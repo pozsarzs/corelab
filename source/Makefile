@@ -71,9 +71,7 @@ install:
 	@for x in $(plugins); do \
 	  if [ -f corelab-plugins/$(sourcedir)/lib$$x.so ]; \
 	  then \
-	    $(install) -m $(filemode) corelab-plugins/$(sourcedir)/lib$$x.so $(targetlibdir)/$(name)/lib$$x.so.$(libversion); \
-	    $(ln) $(targetlibdir)/$(name)/lib$$x.so.$(libversion) $(targetlibdir)/$(name)/lib$$x.so.$(majorlibversion); \
-	    $(ln) $(targetlibdir)/$(name)/lib$$x.so.$(majorlibversion) $(targetlibdir)/$(name)/lib$$x.so; \
+	    $(install) -m $(filemode) corelab-plugins/$(sourcedir)/lib$$x.so $(targetlibdir)/$(name)/lib$$x.so; \
 	    echo -n "#"; \
 	  fi; \
 	done

@@ -124,10 +124,10 @@ msgstr " %sh írva a(z) %sh portra."
 msgid "Only 8-bit hexadecimal values can be entered (00 - FF)!"
 msgstr "Csak 8 bites hexadecimális értékek adhatók meg (00 - FF)!"
 
-#: frmmain.msg16
+#: frmmain:msg16
 msgctxt "frmmain.msg16"
-msgid "Caption"
-msgstr "Felirat"
+msgid "Incompatible API (plugin: v%s - host: v%s)."
+msgstr "Nem kompatibilis API (bővítmény: v%s - hoszt: v%s)."
 
 #: frmmain.msg17
 msgid "This is not a graphics plugin."
